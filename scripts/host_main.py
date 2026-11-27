@@ -85,6 +85,8 @@ def _pull(root: Path) -> None:
             return  # rolled back locally: do not rebase onto the bad commit (host_pin.py)
     except Exception:
         pass
+    if os.environ.get("ETHER_SUPERVISOR") == "1":
+        return  # batch 11: the supervisor pulls (and recovers, scripts/pull_recover.py) every cycle
     from scripts.origin_publish import make_runner, sync_writer
     try:
         git, runner, _token = make_runner(root)
@@ -130,6 +132,19 @@ def _ensure_daemon(root: Path) -> Dict[str, Any]:
 def _learn(root: Path, row: Dict[str, Any]) -> None:
     """next_goal + one honest SOTA batch. Same queue the runtime uses, so the
     reported next_goal is the goal the batch will actually try."""
+    try:  # batch 11: swarm phase A/B decided from measurement (artifacts/autopilot.json)
+        from scripts.autopilot import step as autopilot_step
+        ap = autopilot_step(root)
+        row["autopilot"] = {k: ap.get(k) for k in ("phase", "swarm", "healthy", "healthy_h", "note",
+                                                   "baseline_kpgh", "b_gpu_hours", "b_kpgh", "judged")}
+        row["autopilot"]["events"] = (ap.get("events") or [])[-3:]
+    except Exception as exc:
+        row["autopilot_error"] = _e(exc)
+    try:  # batch 11: the queue refills itself before next_goal (artifacts/self_drive.json)
+        from core.agent.refill import ensure as refill_ensure
+        row["self_drive"] = refill_ensure(root)
+    except Exception as exc:
+        row["self_drive_error"] = _e(exc)
     try:
         from core.agent.sota import lost_kept, next_goal as sota_next_goal
         nxt = sota_next_goal(root)
@@ -198,6 +213,12 @@ def tick() -> Dict[str, Any]:
 def _tick(root: Path) -> Dict[str, Any]:
     os.environ["ETHER_ROOT"] = str(root)
     row: Dict[str, Any] = {"ts": datetime.now(timezone.utc).isoformat(), "root": str(root), "os": os.name}
+    if os.name == "nt" or os.environ.get("ETHER_HOST_DEFAULTS") == "1":
+        try:  # batch 11: committed defaults (config/host_defaults.json); the owner's env still wins
+            from scripts.host_config import apply as apply_defaults
+            row["config"] = apply_defaults(root)
+        except Exception as exc:
+            row["config_error"] = _e(exc)
     _selfcheck(root, row)
     if os.name == "nt":
         try:

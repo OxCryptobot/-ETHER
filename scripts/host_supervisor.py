@@ -127,6 +127,11 @@ def dry_backoff_s(streak: int, base: float = IDLE_S, cap: float = IDLE_MAX_S) ->
 
 def _quiet_env(base: Path) -> Dict[str, str]:
     env = dict(os.environ)
+    try:  # batch 11: committed defaults (config/host_defaults.json); the owner's own env still wins
+        from scripts.host_config import apply as apply_defaults
+        apply_defaults(base, env)
+    except Exception:
+        pass
     env["ETHER_ROOT"] = str(base)
     env["PYTHONPATH"] = str(base)
     env["ETHER_SUPERVISOR"] = "1"
@@ -220,6 +225,18 @@ def git_pull(base: Path) -> Dict[str, Any]:
     if rc:
         from scripts.host_signals import redact
         row["err"] = redact(err.strip())[-300:]  # batch 9: say why (rc 128 alone hid a diverged clone)
+        if os.environ.get("ETHER_PULL_RECOVER", "1") != "0":
+            # batch 11: recover by itself (artifact-only divergence, dirty artifacts, mergeable code)
+            try:
+                from scripts.pull_recover import recover
+                rec = recover(base, _git_run(base), _git())
+            except Exception as exc:
+                rec = {"ok": False, "note": "recover_error", "error": type(exc).__name__}
+            row["recover"] = rec
+            if rec.get("ok"):
+                after = git_head(base)
+                row.update({"ok": True, "rc": 0, "after": after, "note": "recovered:" + str(rec.get("note")),
+                            "moved": bool(before and after and before != after)})
     return row
 
 
@@ -450,6 +467,7 @@ class Supervisor:
         if pull.get("moved") and self.changed(self.base, str(pull.get("before") or ""), str(pull.get("after") or "")):
             return {"cycle": self.cycle, "pull": pull, "reload": True}
         oll = self.ollama()
+        os.environ["ETHER_DRY_STREAK"] = str(self.dry)  # batch 11: the pass's self-drive ladder escalates on it
         res = self.run(self.base)
         self.failures = 0 if res.get("ok") else self.failures + 1
         row = {"cycle": self.cycle, "pull": pull, "ollama": oll, "pass": res,

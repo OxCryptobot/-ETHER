@@ -7,7 +7,7 @@
     "watch": 7843,
     "retired": 8787
   },
-  "app_alive_ts": "2026-11-27T19:55:19.399287+00:00",
+  "app_alive_ts": "2026-11-30T22:22:14.442446+00:00",
   "ollama": true,
   "stale": false,
   "goal": "index",
@@ -73,7 +73,7 @@
     "2026-11-05 ignore: tests passed",
     "2026-11-05 index: tests passed"
   ],
-  "sota_goal": "fix_test_pipeline_code_stage_failure",
+  "sota_goal": "fix_test_runner_service_is_not_started_off_windows",
   "sota_kept": false,
   "sota_goals": [
     "packed_count",
@@ -176,8 +176,73 @@
     "fix_test_rewrite_windows_python"
   ],
   "env_kept": 98,
-  "env_disk": 187.3,
+  "env_disk": 167.6,
   "env_history": [
+    {
+      "ts": "2026-11-22T22:57:06.664661+00:00",
+      "kept": 92,
+      "disk": 225.4
+    },
+    {
+      "ts": "2026-11-22T22:57:43.701539+00:00",
+      "kept": 92,
+      "disk": 225.4
+    },
+    {
+      "ts": "2026-11-22T22:58:20.387677+00:00",
+      "kept": 92,
+      "disk": 225.4
+    },
+    {
+      "ts": "2026-11-22T22:58:57.337565+00:00",
+      "kept": 92,
+      "disk": 225.4
+    },
+    {
+      "ts": "2026-11-22T22:59:34.188903+00:00",
+      "kept": 92,
+      "disk": 225.4
+    },
+    {
+      "ts": "2026-11-22T23:00:16.326085+00:00",
+      "kept": 92,
+      "disk": 225.4
+    },
+    {
+      "ts": "2026-11-22T23:00:52.777143+00:00",
+      "kept": 92,
+      "disk": 225.4
+    },
+    {
+      "ts": "2026-11-22T23:01:29.613845+00:00",
+      "kept": 92,
+      "disk": 225.4
+    },
+    {
+      "ts": "2026-11-22T23:02:06.663445+00:00",
+      "kept": 92,
+      "disk": 225.4
+    },
+    {
+      "ts": "2026-11-22T23:02:43.318820+00:00",
+      "kept": 92,
+      "disk": 225.4
+    },
+    {
+      "ts": "2026-11-22T23:03:20.017106+00:00",
+      "kept": 92,
+      "disk": 225.4
+    },
+    {
+      "ts": "2026-11-22T23:03:56.566958+00:00",
+      "kept": 92,
+      "disk": 225.4
+    },
+    {
+      "ts": "2026-11-22T23:04:34.201904+00:00",
+      "kept": 92,
+      "disk": 225.4
+    },
     {
       "ts": "2026-11-22T23:05:10.452891+00:00",
       "kept": 92,
@@ -344,79 +409,14 @@
       "disk": 225.4
     },
     {
-      "ts": "2026-11-27T16:29:34.600979+00:00",
-      "kept": 94,
-      "disk": 185.3
-    },
-    {
-      "ts": "2026-11-27T16:46:52.973350+00:00",
-      "kept": 95,
-      "disk": 181.6
-    },
-    {
-      "ts": "2026-11-27T17:01:42.154801+00:00",
-      "kept": 95,
-      "disk": 179.5
-    },
-    {
-      "ts": "2026-11-27T17:17:50.586382+00:00",
-      "kept": 96,
-      "disk": 180.8
-    },
-    {
-      "ts": "2026-11-27T17:29:30.611063+00:00",
-      "kept": 96,
-      "disk": 186.4
-    },
-    {
-      "ts": "2026-11-27T17:40:41.968180+00:00",
-      "kept": 96,
-      "disk": 186.3
-    },
-    {
-      "ts": "2026-11-27T18:01:53.154768+00:00",
-      "kept": 96,
-      "disk": 187.3
-    },
-    {
-      "ts": "2026-11-27T18:21:15.130198+00:00",
-      "kept": 97,
-      "disk": 185.4
-    },
-    {
-      "ts": "2026-11-27T18:38:26.097625+00:00",
-      "kept": 97,
-      "disk": 185.2
-    },
-    {
-      "ts": "2026-11-27T18:49:40.760843+00:00",
-      "kept": 97,
-      "disk": 186.1
-    },
-    {
-      "ts": "2026-11-27T19:10:35.471945+00:00",
-      "kept": 97,
-      "disk": 185.9
-    },
-    {
-      "ts": "2026-11-27T19:24:54.598080+00:00",
-      "kept": 97,
-      "disk": 184.8
-    },
-    {
-      "ts": "2026-11-27T19:37:39.948683+00:00",
+      "ts": "2026-11-30T22:21:07.479827+00:00",
       "kept": 98,
-      "disk": 183.8
+      "disk": 170.9
     },
     {
-      "ts": "2026-11-27T19:53:39.819632+00:00",
+      "ts": "2026-11-30T22:38:02.805559+00:00",
       "kept": 98,
-      "disk": 188.6
-    },
-    {
-      "ts": "2026-11-27T20:17:48.083229+00:00",
-      "kept": 98,
-      "disk": 187.3
+      "disk": 167.6
     }
   ],
   "skills": [
@@ -426,20 +426,20 @@
   "learning": {
     "present": true,
     "schema": 2,
-    "generated": "2026-11-27T20:17:47.916334+00:00",
+    "generated": "2026-11-30T22:38:02.629160+00:00",
     "stale": false,
-    "attempts": 264,
+    "attempts": 268,
     "kept": 6,
-    "kept_per_attempt": 0.0227,
-    "kept_per_gpu_hour": 0.336,
-    "revert_rate": 0.1932,
-    "dup_share": 0.1765,
+    "kept_per_attempt": 0.0224,
+    "kept_per_gpu_hour": 0.325,
+    "revert_rate": 0.1978,
+    "dup_share": 0.1705,
     "filler_rate": 0.8776,
-    "regressions_caught": 32,
+    "regressions_caught": 34,
     "arms": {
       "fix_test": {
         "default": {
-          "pulls": 13,
+          "pulls": 14,
           "pass_rate": 0.0
         },
         "minimal": {
@@ -447,8 +447,8 @@
           "pass_rate": 0.045
         },
         "no_context": {
-          "pulls": 81,
-          "pass_rate": 0.037
+          "pulls": 84,
+          "pass_rate": 0.036
         },
         "repair_heavy": {
           "pulls": 106,
@@ -488,14 +488,13 @@
         }
       }
     },
-    "top_arm_share": 0.305,
+    "top_arm_share": 0.302,
     "bandit_algo": {
       "fix_test": "thompson",
       "lint": "thompson"
     },
     "real_queue": {
       "blocked": {
-        "abort_backoff": 1,
         "exhausted": 1
       },
       "done": 7,
@@ -506,12 +505,12 @@
         "source_text_assert": 9,
         "too_many_sites": 3
       },
-      "next_retry": "2026-11-27T20:23:38+00:00",
+      "next_retry": "2026-12-01T17:24:32+00:00",
       "open": 90,
-      "selectable": 88
+      "selectable": 89
     },
     "exemplars": {
-      "kept_per_attempt_other": 0.0227,
+      "kept_per_attempt_other": 0.0224,
       "kept_per_attempt_shown": null,
       "kept_when_shown": 0,
       "library": 6,
@@ -527,7 +526,7 @@
     "worst": null,
     "pull_failures": 0,
     "pull_fix": null,
-    "supervisor_ts": "2026-11-27T19:53:44.761322+00:00",
+    "supervisor_ts": "2026-11-30T22:21:09.771952+00:00",
     "supervisor_stale": false
   },
   "capabilities": {
@@ -536,9 +535,12 @@
     "swarm": "plan-only (owner decision open)",
     "web": "absent",
     "gate_sandbox": true,
-    "planted_goals": false,
+    "planted_goals": true,
     "live_only_goals": false,
     "exemplars": "record",
-    "sample_temp": []
+    "sample_temp": [
+      0.0,
+      0.7
+    ]
   }
 }

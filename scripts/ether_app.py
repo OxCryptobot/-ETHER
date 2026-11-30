@@ -46,36 +46,8 @@ def _venv_python() -> Path | None:
     return Path(sys.executable)
 
 
-def spawn_writer() -> Dict[str, Any]:
-    """Legacy entry: start the one supervisor (its OS lock makes a duplicate exit)."""
-    if os.name != "nt":
-        return {"ok": True, "note": "observe_only"}
-    keep = ROOT / "scripts" / "host_supervisor.py"
-    if not keep.is_file():
-        return {"ok": False, "error": "no_keepalive"}
-    py = _venv_python()
-    if py is None:
-        return {"ok": False, "error": "no_venv_python"}
-    env = os.environ.copy()
-    env["ETHER_ROOT"] = str(ROOT)
-    env["PYTHONPATH"] = str(ROOT)
-    try:
-        subprocess.Popen(
-            [str(py), str(keep)],
-            cwd=str(ROOT),
-            env=env,
-            stdout=subprocess.DEVNULL,
-            stderr=subprocess.DEVNULL,
-            creationflags=DETACH,
-            close_fds=True,
-        )
-        row = {"ok": True, "spawned": True}
-    except Exception as exc:
-        row = {"ok": False, "error": type(exc).__name__}
-    path = ROOT / "artifacts" / "exe_writer.json"
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(row, indent=2) + "\n", encoding="utf-8")
-    return row
+def spawn_writer() -> dict:
+    return {"ok": True, "note": "observe_only"}
 
 
 def disk_tick() -> Dict[str, Any]:

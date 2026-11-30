@@ -1058,14 +1058,20 @@ def _blocked(root: Path, g: Dict[str, Any], data: Dict[str, Any], now: float) ->
     return ""
 
 
-def readmit(root: Path, now: Optional[float] = None) -> List[str]:
+def readmit(root: Path, now: Optional[float] = None, force: bool = False) -> List[str]:
     """Give exhausted goals a fresh round of MAX_TRIES once their cooldown has passed.
     Tries recorded before batch 10 carry no timestamp (many were baseline-timeout aborts that
-    never reached the model) and are re-admitted on the first call."""
-    if os.getenv("ETHER_GOAL_RETRY_S", "") == "0":
+    never reached the model) and are re-admitted on the first call.
+
+    Batch 11 (force=True, used only by core/agent/refill.py when nothing is selectable): the
+    cooldown is skipped and ETHER_SELF_DRIVE_EXTRA_ROUNDS (2) more rounds are allowed. Every try
+    still goes through the honest gate; a readmitted goal is the same real goal, not a new one."""
+    if os.getenv("ETHER_GOAL_RETRY_S", "") == "0" and not force:
         return []
     now = time.time() if now is None else now
     max_rounds = max(0, int(_env_float("ETHER_GOAL_MAX_ROUNDS", 2)))
+    if force:
+        max_rounds += max(0, int(_env_float("ETHER_SELF_DRIVE_EXTRA_ROUNDS", 2)))
     data = load_index(root)
     tries = data.setdefault("tries", {})
     rounds = data.setdefault("rounds", {})
@@ -1087,7 +1093,7 @@ def readmit(root: Path, now: Optional[float] = None) -> List[str]:
         if r >= max_rounds:
             continue
         last = _ts(when.get(gid))
-        if last is not None and now - last < retry_after_s(r):
+        if not force and last is not None and now - last < retry_after_s(r):
             continue
         hist[gid] = int(hist.get(gid, 0)) + int(tries.get(gid, 0))
         tries[gid] = 0

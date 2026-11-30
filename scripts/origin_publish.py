@@ -35,6 +35,8 @@ TELEMETRY_PATHS = [
     "artifacts/edit_memory.json",
     "artifacts/pull_diverged.json",
 ]
+# Batch 11: artifacts/self_drive.json and artifacts/autopilot.json stay local (whitelist budget, batch 9
+# W17); their per-pass summary rides in host_main.json ("self_drive", "autopilot"), which is published.
 LEGACY_PATHS = TELEMETRY_PATHS + [
     "artifacts/host_attach.json",
     "artifacts/ollama_probe.json",
@@ -315,6 +317,9 @@ def _token(run: Callable[..., subprocess.CompletedProcess]) -> str:
     return (tok.stdout or "").strip()
 
 
+NET_TIMEOUT_S = int(os.environ.get("ETHER_GIT_NET_TIMEOUT_S", "120"))
+
+
 def make_runner(root: Path) -> tuple:
     """Quiet git runner. Network remotes use the gh token when one exists."""
     git = _git()
@@ -325,9 +330,10 @@ def make_runner(root: Path) -> tuple:
         use_env = dict(env)
         if extra_env:
             use_env.update(extra_env)
+        net = len(argv) > 1 and argv[1] in ("push", "fetch", "pull")
         kw: Dict[str, Any] = {
             "cwd": str(root),
-            "timeout": 20,
+            "timeout": NET_TIMEOUT_S if net else 20,
             "capture_output": True,
             "text": True,
             "env": use_env,
@@ -339,7 +345,11 @@ def make_runner(root: Path) -> tuple:
             si.wShowWindow = 0
             kw["startupinfo"] = si
             kw["stdin"] = subprocess.DEVNULL
-        return subprocess.run(argv, **kw)
+        try:
+            return subprocess.run(argv, **kw)
+        except subprocess.TimeoutExpired:
+            # batch 11: a slow network is a failed step (rc 124), not an exception that skips the fallbacks
+            return subprocess.CompletedProcess(argv, 124, "", "timeout after %ss" % kw["timeout"])
 
     token = _token(run)
 
@@ -375,9 +385,15 @@ def publish(root: Path, *, message: str = "1650 exe pulse") -> Dict[str, Any]:
         code = [p for p in paths if not p.startswith("artifacts/")]
         urgent = bool(publishable_code(root, git, run, code))
         row["urgent"] = urgent
+        if in_backoff(art, urgent=urgent):
+            row.update({"ok": True, "note": "backoff", "last_push_ts": prev})
+            _backoff_mark(art, row)
+            (art / "git_push.json").write_text(json.dumps(row, indent=2) + "\n", encoding="utf-8")
+            return row
         if throttled(prev, urgent=urgent):
             # Heartbeat-only commits at most every ETHER_PUBLISH_MIN_S; a kept edit goes out now.
             row.update({"ok": True, "note": "throttled", "last_push_ts": prev})
+            _backoff_mark(art, row)
             (art / "git_push.json").write_text(json.dumps(row, indent=2) + "\n", encoding="utf-8")
             return row
         run([git, "fetch", "origin", "main"])
@@ -435,8 +451,56 @@ def publish(root: Path, *, message: str = "1650 exe pulse") -> Dict[str, Any]:
         row["last_push_ts"] = row["ts"]
     elif "last_push_ts" not in row:
         row["last_push_ts"] = _last_push(art)
+    _backoff_mark(art, row)
     (art / "git_push.json").write_text(json.dumps(row, indent=2) + "\n", encoding="utf-8")
     return row
+
+
+PUSH_BACKOFF_S = float(os.environ.get("ETHER_PUSH_BACKOFF_S", "120"))
+PUSH_BACKOFF_MAX_S = float(os.environ.get("ETHER_PUSH_BACKOFF_MAX_S", "3600"))
+
+
+def _backoff_mark(art: Path, row: Dict[str, Any]) -> None:
+    """Batch 11: a failed push never blocks the pass; artifacts stay local and the next push waits
+    PUSH_BACKOFF_S x 2^(streak-1) (capped). A kept code edit (urgent) ignores the wait."""
+    if row.get("note") in ("throttled", "backoff", "no_change", "observe_only", "nothing_to_add"):
+        if row.get("note") == "no_change":
+            row["fail_streak"] = 0
+        else:
+            prev = _read_push(art)
+            for k in ("fail_streak", "retry_after_ts"):
+                if prev.get(k) is not None and k not in row:
+                    row[k] = prev[k]
+        return
+    if row.get("ok"):
+        row["fail_streak"] = 0
+        return
+    streak = int(_read_push(art).get("fail_streak") or 0) + 1
+    wait = min(PUSH_BACKOFF_MAX_S, PUSH_BACKOFF_S * 2 ** (streak - 1))
+    row["fail_streak"] = streak
+    row["retry_after_ts"] = datetime.fromtimestamp(datetime.now(timezone.utc).timestamp() + wait,
+                                                   timezone.utc).isoformat()
+
+
+def _read_push(art: Path) -> Dict[str, Any]:
+    try:
+        data = json.loads((art / "git_push.json").read_text(encoding="utf-8"))
+        return data if isinstance(data, dict) else {}
+    except Exception:
+        return {}
+
+
+def in_backoff(art: Path, *, urgent: bool, now: datetime | None = None) -> bool:
+    if urgent:
+        return False
+    prev = _read_push(art)
+    if not int(prev.get("fail_streak") or 0) or not prev.get("retry_after_ts"):
+        return False
+    try:
+        until = datetime.fromisoformat(str(prev["retry_after_ts"]))
+    except ValueError:
+        return False
+    return (now or datetime.now(timezone.utc)) < until
 
 
 # Batch 9: heartbeat-only commits at most every 30 min (was 5 min): <= 48 a day. A kept code

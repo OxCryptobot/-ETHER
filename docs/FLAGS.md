@@ -99,3 +99,34 @@ Item 0 (idle-host fix) is on by default and needs no flag. Planted goals are ser
   = 0, kept/attempt not below the Phase A rate).
 - **Kill**: turn the last flag off again if real kept per GPU-hour drops by more than 10 % against the
   previous phase (or any would-reject turns out to be a keep).
+
+## Batch 11: the host drives itself (docs/BATCH11.md)
+
+No flag has to be set by hand any more. `config/host_defaults.json` is read by the supervisor and by every
+writer pass (`scripts/host_config.py`); a variable already in the environment wins, and
+`ETHER_EXPLICIT_KEYS` (set by the host, not by people) records which keys the owner set. Defaults:
+`ETHER_SELF_DRIVE=1`, `ETHER_PLANTED_GOALS=1`, `ETHER_GOAL_SCOUTS=1`, `ETHER_GOAL_LIVE_ONLY=0`,
+`ETHER_GEM_PREGATE=1`, `ETHER_LSP_PREGATE=1`, `ETHER_SAMPLE_TEMP=0,0.7`, `ETHER_DEDUP_REPLY=1`,
+`ETHER_SWARM=record`, `ETHER_AUTOPILOT=1`. The batch 10 advice to set `ETHER_GOAL_LIVE_ONLY=1` is withdrawn:
+set user-wide it emptied the queue; remove it from the Windows user environment.
+
+| Flag | Default | Effect |
+|------|---------|--------|
+| `ETHER_SELF_DRIVE` | 1 | queue self-refill ladder (`core/agent/refill.py`): widen -> readmit -> unpark -> scouts -> planted |
+| `ETHER_SELF_DRIVE_WIDEN_H` | 24 | hours the live-only filter stays off once the ladder dropped it |
+| `ETHER_SELF_DRIVE_EXTRA_ROUNDS` | 2 | extra readmit rounds the ladder may give exhausted goals |
+| `ETHER_SELF_DRIVE_UNPARK_S` | 86400 | age before an abort-parked goal gets one more try |
+| `ETHER_SELF_DRIVE_STALE_H` | 6 | goals selectable but no attempt for this long -> `stale` in self_drive |
+| `ETHER_SELF_DRIVE_RESPECT_LIVE_ONLY` | 0 | 1 = never widen an owner-set `ETHER_GOAL_LIVE_ONLY=1` |
+| `ETHER_DRY_STREAK` | (host) | supervisor dry streak passed to the pass (reported in self_drive) |
+| `ETHER_EXPLICIT_KEYS` | (host) | keys the owner set; the autopilot / ladder never override those |
+| `ETHER_HOST_DEFAULTS` | 0 | 1 = apply the committed defaults off Windows too (tests, Linux runs) |
+| `ETHER_PULL_RECOVER` | 1 | supervisor recovers a failed fast-forward (`scripts/pull_recover.py`); 0 = batch 10 |
+| `ETHER_AUTOPILOT` | 1 | swarm phase A (record) -> B (1) after `ETHER_AUTOPILOT_HEALTHY_H` (6) healthy hours |
+| `ETHER_AUTOPILOT_HEALTHY_H` | 6 | healthy hours before promotion |
+| `ETHER_AUTOPILOT_JUDGE_GPU_H` | 6 | GPU-hours in phase B before the kill-switch comparison |
+| `ETHER_AUTOPILOT_DROP` | 0.10 | kill switch: real kept / GPU-hour down more than 10 % -> back to record |
+| `ETHER_AUTOPILOT_COOLDOWN_H` | 168 | no re-promotion for this long after a rollback |
+| `ETHER_GIT_NET_TIMEOUT_S` | 120 | publish fetch / push / pull timeout (a timeout is a failed step, rc 124) |
+| `ETHER_PUSH_BACKOFF_S` | 120 | failed push -> next heartbeat push waits this x 2^(n-1) (kept edits ignore it) |
+| `ETHER_PUSH_BACKOFF_MAX_S` | 3600 | backoff cap |

@@ -1,0 +1,15 @@
+{
+  "_doc": "Batch 11: committed host defaults. The 1650 reads these at every pass (scripts/host_config.py), so no ETHER_* flag has to be set by hand. A variable already in the environment wins. Tests never read this file (tests/conftest.py scrubs ETHER_*).",
+  "defaults": {
+    "ETHER_SELF_DRIVE": "1",
+    "ETHER_PLANTED_GOALS": "1",
+    "ETHER_GOAL_SCOUTS": "1",
+    "ETHER_GOAL_LIVE_ONLY": "0",
+    "ETHER_GEM_PREGATE": "1",
+    "ETHER_LSP_PREGATE": "1",
+    "ETHER_SAMPLE_TEMP": "0,0.7",
+    "ETHER_DEDUP_REPLY": "1",
+    "ETHER_SWARM": "record",
+    "ETHER_AUTOPILOT": "1"
+  }
+}

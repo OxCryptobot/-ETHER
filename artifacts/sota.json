@@ -1,5 +1,5 @@
 {
-  "day": "2026-11-30",
+  "day": "2026-12-01",
   "goals": [
     "packed_count",
     "fits_empty",
@@ -102,20 +102,20 @@
     "fix_test_spawn_writer_observe"
   ],
   "lessons": [
-    "2026-11-30 fix_test_grandidierite_gated: no edit: assignment GEM_STATUS_GRANDIDIERITE is new and not used by the edit",
-    "2026-11-30 fix_test_auto_fabricate_success_and_failure_paths_agree: no edit: assignment LOG is new and not used by the edit",
-    "2026-11-30 fix_test_spawn_writer_observe: tests passed, 0 regressions",
     "2026-11-30 fix_test_context_over_budget_without_compress: regression",
     "2026-11-30 fix_test_ungraded_result_falls_back_to_real_grading: no function",
     "2026-11-30 fix_test_flex_replace_exact_and_stripped: no function",
     "2026-11-30 fix_test_disk_tick_observe: tests failed",
-    "2026-11-30 fix_test_no_packed_self_update: gem blocked: subprocess"
+    "2026-11-30 fix_test_no_packed_self_update: gem blocked: subprocess",
+    "2026-12-01 fix_test_verify_paths_equivalent: tests failed",
+    "2026-12-01 fix_test_loop_runner_default_off_backward_compatible: regression",
+    "2026-12-01 fix_test_honest_gate_rejects_generate_fallback: regression"
   ],
   "last": {
-    "goal": "fix_test_no_packed_self_update",
+    "goal": "fix_test_honest_gate_rejects_generate_fallback",
     "kept": false,
     "file": "",
-    "ts": "2026-11-30T23:41:41.509348+00:00"
+    "ts": "2026-12-01T00:24:30.621383+00:00"
   },
   "kept_n": 0,
   "files": [
@@ -141,7 +141,6 @@
     "scripts/ether_app.py"
   ],
   "skipped": [
-    "describe_loop_runner",
     "describe_loop_shadow_progress",
     "describe_loop_stage_mark",
     "describe_loop_stream_obs",
@@ -180,6 +179,7 @@
     "fix_test_pipeline_code_stage_failure",
     "fix_test_handler_audit_approved",
     "fix_test_grandidierite_gated",
-    "fix_test_disk_tick_observe"
+    "fix_test_disk_tick_observe",
+    "fix_test_verify_paths_equivalent"
   ]
 }

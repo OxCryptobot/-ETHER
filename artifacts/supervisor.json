@@ -1,70 +1,42 @@
 {
-  "ts": "2026-12-01T03:04:13.483192+00:00",
-  "state": "running",
+  "ts": "2026-12-01T04:16:56.361782+00:00",
+  "state": "backoff",
   "pid": 2900,
   "started": "2026-11-30T21:52:15.583189+00:00",
-  "cycle": 17,
-  "failures": 0,
+  "cycle": 20,
+  "failures": 1,
   "pull_failures": 0,
-  "health": "ok",
-  "health_worst": null,
-  "health_signals": [],
+  "health": "failing",
+  "health_worst": "writer_pass: host_main pass rc -9: timeout",
+  "health_signals": [
+    {
+      "name": "writer_pass",
+      "level": "failing",
+      "detail": "host_main pass rc -9: timeout"
+    }
+  ],
   "note": "supervisor heartbeat only; LIVE is judged from app_alive.json; health = worst signal",
   "last": {
-    "cycle": 17,
+    "cycle": 20,
     "pull": {
       "ok": true,
       "rc": 0,
-      "before": "c0a74c6b5d1d0ceecaf4ab48cdbe6fdff216d8e6",
-      "after": "d4df224c52a42b7eb5e9c2914ac53d67a172e404",
-      "moved": true,
-      "cleared_index_lock": false,
-      "err": "hint: Diverging branches can't be fast-forwarded, you need to either:\nhint:\nhint: \tgit merge --no-ff\nhint:\nhint: or:\nhint:\nhint: \tgit rebase\nhint:\nhint: Disable this message with \"git config set advice.diverging false\"\nfatal: Not possible to fast-forward, aborting.",
-      "recover": {
-        "ok": true,
-        "ahead": 6,
-        "behind": 1,
-        "dirty_code": [
-          "scripts/ether_app.py",
-          "scripts/runner_watch.py",
-          "scripts/start_runner.py",
-          "scripts/win_quiet.py"
-        ],
-        "local_code": [
-          "scripts/ether_app.py"
-        ],
-        "restored": 39,
-        "note": "merged"
-      },
-      "note": "recovered:merged",
-      "smoke": {
-        "ok": true,
-        "compile": {
-          "ok": true,
-          "files": 60,
-          "bad": []
-        },
-        "imports": {
-          "ok": true,
-          "checked": 238,
-          "modules": 57,
-          "broken": [],
-          "n_broken": 0
-        },
-        "rc": 0
-      }
+      "before": "47e5abc74966d6f1be2d54e1c0bbdbbab0b4fee9",
+      "after": "47e5abc74966d6f1be2d54e1c0bbdbbab0b4fee9",
+      "moved": false,
+      "cleared_index_lock": false
     },
     "ollama": {
       "ok": true
     },
     "pass": {
-      "rc": 0,
-      "ok": true,
-      "secs": 1062.8,
-      "err_tail": ""
+      "rc": -9,
+      "ok": false,
+      "secs": 1800.0,
+      "err_tail": "timeout"
     },
-    "health": "ok"
+    "health": "failing"
   },
-  "next_in_s": 60.0,
+  "next_in_s": 15.0,
   "dry_streak": 0
 }

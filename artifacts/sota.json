@@ -103,20 +103,20 @@
     "fix_test_finalize_paths_equivalent"
   ],
   "lessons": [
-    "2026-12-01 fix_test_no_context_is_a_real_ablation_and_repo_map_on_is_a_real: no edit: assignment bandit_context_objective is new and not used by the edit",
-    "2026-12-01 fix_test_phase3_canaries: no edit: no change",
-    "2026-12-01 fix_test_identical_runs_are_deduplicated: regression",
-    "2026-12-01 fix_test_whats_next_signals: no edit: syntax: '{' was never closed",
     "2026-12-01 fix_test_grading_does_not_write_to_the_host: no edit: stale span",
     "2026-12-01 fix_test_grading_does_not_synthesize_or_harness: regression",
     "2026-12-01 fix_test_bench_holdouts_discriminate: tests failed",
-    "2026-12-01 fix_test_handler_scan_dirty_and_audit_rejected_clamps: regression"
+    "2026-12-01 fix_test_handler_scan_dirty_and_audit_rejected_clamps: regression",
+    "2026-12-01 fix_test_promote_needs_three_honest_passes: regression",
+    "2026-12-01 fix_test_flag_off_means_the_es_is_never_sampled: regression",
+    "2026-12-01 fix_test_promote_needs_three_honest_passes: tests failed",
+    "2026-12-01 fix_test_auto_fabricate_on_fail_path_reports_gem_error: regression"
   ],
   "last": {
-    "goal": "fix_test_handler_scan_dirty_and_audit_rejected_clamps",
+    "goal": "fix_test_auto_fabricate_on_fail_path_reports_gem_error",
     "kept": false,
     "file": "",
-    "ts": "2026-12-01T15:27:16.222014+00:00"
+    "ts": "2026-12-01T16:21:45.537862+00:00"
   },
   "kept_n": 0,
   "files": [
@@ -142,7 +142,6 @@
     "scripts/shadow_runner.py"
   ],
   "skipped": [
-    "fix_test_verify_solvable_reports_a_holdout_that_cannot_fail",
     "fix_test_correct_implementation_is_scored_a_pass",
     "fix_test_pipeline_happy_path_mocked",
     "fix_test_doctor_mentions_hygiene",
@@ -181,6 +180,7 @@
     "fix_test_real_policy_writes_both_tables_once",
     "fix_test_code_that_always_crashes_exits_non_zero_crash_with_asse",
     "fix_test_phase3_canaries",
-    "fix_test_bench_holdouts_discriminate"
+    "fix_test_bench_holdouts_discriminate",
+    "fix_test_promote_needs_three_honest_passes"
   ]
 }

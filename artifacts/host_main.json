@@ -1,5 +1,5 @@
 {
-  "ts": "2026-12-01T16:51:19.257985+00:00",
+  "ts": "2026-12-01T17:29:05.714534+00:00",
   "root": "C:\\Users\\Otcde\\ETHER",
   "os": "nt",
   "config": {
@@ -23,22 +23,22 @@
   },
   "alive": {
     "alive": true,
-    "ts": "2026-12-01T16:51:26.017006+00:00",
+    "ts": "2026-12-01T17:29:11.862460+00:00",
     "root": "C:\\Users\\Otcde\\ETHER",
     "ollama": true,
     "bin": "C:\\Users\\Otcde\\AppData\\Local\\Programs\\Ollama\\ollama.EXE"
   },
   "publish": {
-    "ts": "2026-12-01T16:51:20.537528+00:00",
+    "ts": "2026-12-01T17:29:06.705809+00:00",
     "os": "nt",
     "ok": true,
     "urgent": false,
     "note": "throttled",
-    "last_push_ts": "2026-12-01T16:21:45.996374+00:00",
+    "last_push_ts": "2026-12-01T17:06:53.655706+00:00",
     "fail_streak": 0
   },
   "heal": {
-    "ts": "2026-12-01T16:51:24.890138+00:00",
+    "ts": "2026-12-01T17:29:10.698281+00:00",
     "os": "nt",
     "ok": true,
     "armed": true,
@@ -80,7 +80,7 @@
     "note": "supervisor_owns_loop"
   },
   "keepalive": {
-    "ts": "2026-12-01T16:51:25.344780+00:00",
+    "ts": "2026-12-01T17:29:11.097321+00:00",
     "os": "nt",
     "ok": true,
     "armed": true,
@@ -114,7 +114,7 @@
   },
   "ollama_start": true,
   "attach": {
-    "updated": "2026-12-01T16:51:25.884177+00:00",
+    "updated": "2026-12-01T17:29:11.709430+00:00",
     "ok": true,
     "fast_lane": "matrix-worker",
     "live_lane": "ollama_4b",
@@ -160,66 +160,65 @@
     ]
   },
   "self_drive": {
-    "ts": "2026-12-01T16:51:26+00:00",
-    "selectable_before": 71,
+    "ts": "2026-12-01T17:29:11+00:00",
+    "selectable_before": 68,
     "steps": [],
-    "last_attempt_age_s": 77,
+    "last_attempt_age_s": 76,
     "dry_streak": 0,
     "ran": false,
     "why": "selectable",
-    "selectable": 71,
+    "selectable": 68,
     "widened": false
   },
-  "next_goal": "fix_test_retry_reward_is_credited_to_the_arm_that_produced_it",
+  "next_goal": "fix_test_doctor_mentions_hygiene",
   "lost_kept": 0,
   "seed_depth": 0,
   "real_queue": {
     "open": 89,
     "done": 10,
     "dropped": 31,
-    "scan_ts": "2026-12-01T16:24:13.756802+00:00",
-    "selectable": 71,
+    "scan_ts": "2026-12-01T17:10:04.534777+00:00",
+    "selectable": 68,
     "blocked": {
-      "exhausted": 15,
+      "exhausted": 18,
       "target_exhausted": 3
     },
     "abort_reasons": {
       "baseline timeout": 4
     },
-    "secs_per_file": 10.766,
-    "gate_timeout_s": 345,
+    "secs_per_file": 14.113,
+    "gate_timeout_s": 452,
     "next_retry": "2026-12-01T17:24:32+00:00"
   },
   "sota": {
-    "goal": "fix_test_same_objective_different_code_is_kept",
+    "goal": "fix_test_audit_gem_outage_does_not_train_the_bandit_to_punish_go",
     "kind": "fix_test",
-    "file": "core/train_gates.py",
+    "file": "core/learning.py",
     "ok": false,
-    "honest": false,
-    "note": "regression",
-    "regressions": 1,
-    "siblings_failing": 2,
-    "restored": [
-      "core/train_gates.py"
-    ],
+    "honest": true,
+    "note": "gate aborted: baseline timeout",
+    "gate_abort": "baseline timeout",
+    "abort_n": 1,
+    "timeout_s": 393,
+    "suite_n_files": 15,
     "batch": [],
     "tried": [
-      "fix_test_retry_reward_is_credited_to_the_arm_that_produced_it",
-      "fix_test_same_objective_different_code_is_kept"
+      "fix_test_doctor_mentions_hygiene",
+      "fix_test_audit_gem_outage_does_not_train_the_bandit_to_punish_go"
     ],
     "kept_n": 0,
     "batch_size": 3,
     "scan": {
       "ok": true,
       "files": 8,
-      "failing": 3,
+      "failing": 0,
       "added": 0,
       "goals": 90,
-      "secs": 87.0
+      "secs": 48.2
     },
     "scouts": {
       "ran": false,
-      "selectable": 71,
+      "selectable": 68,
       "why": "enough"
     }
   },
@@ -239,19 +238,19 @@
   },
   "learning_published": {
     "ok": true,
-    "bytes": 11668,
+    "bytes": 11691,
     "graded": 384
   },
   "env": {
-    "ts": "2026-12-01T17:06:53.361011+00:00",
+    "ts": "2026-12-01T17:40:26.733436+00:00",
     "os": "nt",
     "root": "C:\\Users\\Otcde\\ETHER",
-    "disk_free_gb": 161.5,
+    "disk_free_gb": 165.7,
     "disk_total_gb": 475.3,
     "ollama": true,
-    "alive_ts": "2026-12-01T16:51:26.017006+00:00",
+    "alive_ts": "2026-12-01T17:29:11.862460+00:00",
     "kept": 100,
-    "last_goal": "fix_test_same_objective_different_code_is_kept",
+    "last_goal": "fix_test_doctor_mentions_hygiene",
     "last_kept": false,
     "batch_size": 0
   },

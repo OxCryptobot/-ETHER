@@ -103,20 +103,20 @@
     "fix_test_finalize_paths_equivalent"
   ],
   "lessons": [
-    "2026-12-01 fix_test_steady_has_phase3_templates: no edit: syntax: closing parenthesis '}' does not match opening parenthesis '[' on line 104",
-    "2026-12-01 fix_test_flag_off_means_the_es_is_never_sampled: regression",
-    "2026-12-01 fix_test_whats_next_no_dual_dashboard_blocker: regression",
     "2026-12-01 fix_test_status_is_complete_on_a_clean_run: tests failed",
     "2026-12-01 fix_test_wrong_implementation_is_scored_a_fail: no edit: no change",
     "2026-12-01 fix_test_correct_code_passes_the_gate: regression",
     "2026-12-01 fix_test_doctor_mentions_hygiene: tests failed",
-    "2026-12-01 fix_test_audit_gem_outage_does_not_train_the_bandit_to_punish_go: regression"
+    "2026-12-01 fix_test_audit_gem_outage_does_not_train_the_bandit_to_punish_go: regression",
+    "2026-12-01 fix_test_flag_off_uses_verify_legacy: no function",
+    "2026-12-01 fix_test_pipeline_reselects_the_arm_on_retry_with_the_observed_f: regression",
+    "2026-12-01 fix_test_real_policy_writes_both_tables_once: no edit: stale span"
   ],
   "last": {
-    "goal": "fix_test_audit_gem_outage_does_not_train_the_bandit_to_punish_go",
+    "goal": "fix_test_real_policy_writes_both_tables_once",
     "kept": false,
     "file": "",
-    "ts": "2026-12-01T12:40:06.120919+00:00"
+    "ts": "2026-12-01T13:11:48.765792+00:00"
   },
   "kept_n": 0,
   "files": [
@@ -142,7 +142,6 @@
     "scripts/shadow_runner.py"
   ],
   "skipped": [
-    "fix_test_steady_has_phase3_templates",
     "fix_test_rewrite_windows_python",
     "fix_test_infrastructure_outages_are_not_stored_as_code_failures_",
     "fix_test_same_objective_different_code_is_kept",
@@ -181,6 +180,7 @@
     "fix_test_code_that_always_crashes_exits_non_zero_class_only_",
     "fix_test_correct_code_is_not_failed_by_argument_guessing_ctor_ar",
     "fix_test_run_on_a_local_llama_model_is_not_flagged_as_burst",
-    "fix_test_wrong_implementation_is_scored_a_fail"
+    "fix_test_wrong_implementation_is_scored_a_fail",
+    "fix_test_real_policy_writes_both_tables_once"
   ]
 }

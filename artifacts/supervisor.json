@@ -1,23 +1,23 @@
 {
-  "ts": "2026-12-01T08:58:30.931466+00:00",
+  "ts": "2026-12-01T09:16:07.854243+00:00",
   "state": "running",
   "pid": 2900,
   "started": "2026-11-30T21:52:15.583189+00:00",
-  "cycle": 39,
+  "cycle": 40,
   "failures": 0,
-  "pull_failures": 18,
+  "pull_failures": 19,
   "health": "failing",
-  "health_worst": "pull: git pull failed (rc 128), 18 cycle(s) in a row; the host is not receiving updates. Local branch is 8 commit(s) ahead / 8 behind origin/main and the local-only commits touch code (scripts/ether_app.py). Do NOT reset: inspect them (`git log -p origin/main..HEAD`), push or re-apply the code on origin, ",
+  "health_worst": "pull: git pull failed (rc 128), 19 cycle(s) in a row; the host is not receiving updates. Local branch is 8 commit(s) ahead / 8 behind origin/main and the local-only commits touch code (scripts/ether_app.py). Do NOT reset: inspect them (`git log -p origin/main..HEAD`), push or re-apply the code on origin, ",
   "health_signals": [
     {
       "name": "pull",
       "level": "failing",
-      "detail": "git pull failed (rc 128), 18 cycle(s) in a row; the host is not receiving updates. Local branch is 8 commit(s) ahead / 8 behind origin/main and the local-only commits touch code (scripts/ether_app.py). Do NOT reset: inspect them (`git log -p origin/main..HEAD`), push or re-apply the code on origin, "
+      "detail": "git pull failed (rc 128), 19 cycle(s) in a row; the host is not receiving updates. Local branch is 8 commit(s) ahead / 8 behind origin/main and the local-only commits touch code (scripts/ether_app.py). Do NOT reset: inspect them (`git log -p origin/main..HEAD`), push or re-apply the code on origin, "
     }
   ],
   "note": "supervisor heartbeat only; LIVE is judged from app_alive.json; health = worst signal",
   "last": {
-    "cycle": 39,
+    "cycle": 40,
     "pull": {
       "ok": false,
       "rc": 128,
@@ -79,7 +79,7 @@
     "pass": {
       "rc": 0,
       "ok": true,
-      "secs": 1600.5,
+      "secs": 992.9,
       "err_tail": ""
     },
     "health": "failing"

@@ -103,20 +103,20 @@
     "fix_test_finalize_paths_equivalent"
   ],
   "lessons": [
-    "2026-12-01 fix_test_handler_audit_approved: tests failed",
-    "2026-12-01 fix_test_loop_runner_default_off_backward_compatible: regression",
-    "2026-12-01 fix_test_flag_off_uses_verify_legacy: no function",
-    "2026-12-01 fix_test_pipeline_reselects_the_arm_on_retry_with_the_observed_f: tests failed",
     "2026-12-01 fix_test_grading_does_not_synthesize_or_harness: regression",
     "2026-12-01 fix_test_clean_correct_implementation_passes: tests failed",
     "2026-12-01 fix_test_handler_critique_wrong_payload_type: no edit: syntax: unexpected indent",
-    "2026-12-01 fix_test_infrastructure_outages_are_not_stored_as_code_failures_: no edit: assignment _FAIL_KINDS is new and not used by the edit"
+    "2026-12-01 fix_test_infrastructure_outages_are_not_stored_as_code_failures_: no edit: assignment _FAIL_KINDS is new and not used by the edit",
+    "2026-12-01 fix_test_same_objective_different_code_is_kept: regression",
+    "2026-12-01 fix_test_whats_next_signals: no edit: syntax: '{' was never closed",
+    "2026-12-01 fix_test_doctor_mentions_hygiene: no edit: no change",
+    "2026-12-01 fix_test_audit_gem_outage_does_not_train_the_bandit_to_punish_go: regression"
   ],
   "last": {
-    "goal": "fix_test_infrastructure_outages_are_not_stored_as_code_failures_",
+    "goal": "fix_test_audit_gem_outage_does_not_train_the_bandit_to_punish_go",
     "kept": false,
     "file": "",
-    "ts": "2026-12-01T05:56:07.718452+00:00"
+    "ts": "2026-12-01T07:02:32.073429+00:00"
   },
   "kept_n": 0,
   "files": [
@@ -142,7 +142,6 @@
     "scripts/shadow_runner.py"
   ],
   "skipped": [
-    "describe_loop_traces",
     "describe_loop_verify_legacy",
     "describe_loop_walk_fixture",
     "describe_loop_worktree",
@@ -181,6 +180,7 @@
     "fix_test_arm_set_is_small_and_every_arm_has_a_behaviour",
     "fix_test_pipeline_reselects_the_arm_on_retry_with_the_observed_f",
     "fix_test_clean_correct_implementation_passes",
-    "fix_test_handler_critique_wrong_payload_type"
+    "fix_test_handler_critique_wrong_payload_type",
+    "fix_test_whats_next_signals"
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "ts": "2026-12-01T10:34:50.683418+00:00",
+  "ts": "2026-12-01T11:05:42.675610+00:00",
   "root": "C:\\Users\\Otcde\\ETHER",
   "os": "nt",
   "config": {
@@ -23,22 +23,22 @@
   },
   "alive": {
     "alive": true,
-    "ts": "2026-12-01T10:34:57.189187+00:00",
+    "ts": "2026-12-01T11:05:48.927018+00:00",
     "root": "C:\\Users\\Otcde\\ETHER",
     "ollama": true,
     "bin": "C:\\Users\\Otcde\\AppData\\Local\\Programs\\Ollama\\ollama.EXE"
   },
   "publish": {
-    "ts": "2026-12-01T10:34:52.050185+00:00",
+    "ts": "2026-12-01T11:05:43.733212+00:00",
     "os": "nt",
     "ok": true,
     "urgent": false,
     "note": "throttled",
-    "last_push_ts": "2026-12-01T10:19:32.577337+00:00",
+    "last_push_ts": "2026-12-01T10:50:05.955838+00:00",
     "fail_streak": 0
   },
   "heal": {
-    "ts": "2026-12-01T10:34:56.128123+00:00",
+    "ts": "2026-12-01T11:05:47.819152+00:00",
     "os": "nt",
     "ok": true,
     "armed": true,
@@ -80,7 +80,7 @@
     "note": "supervisor_owns_loop"
   },
   "keepalive": {
-    "ts": "2026-12-01T10:34:56.544142+00:00",
+    "ts": "2026-12-01T11:05:48.212828+00:00",
     "os": "nt",
     "ok": true,
     "armed": true,
@@ -114,7 +114,7 @@
   },
   "ollama_start": true,
   "attach": {
-    "updated": "2026-12-01T10:34:57.074844+00:00",
+    "updated": "2026-12-01T11:05:48.812637+00:00",
     "ok": true,
     "fast_lane": "matrix-worker",
     "live_lane": "ollama_4b",
@@ -160,61 +160,72 @@
     ]
   },
   "self_drive": {
-    "ts": "2026-12-01T10:34:57+00:00",
-    "selectable_before": 78,
+    "ts": "2026-12-01T11:05:48+00:00",
+    "selectable_before": 77,
     "steps": [],
-    "last_attempt_age_s": 77,
+    "last_attempt_age_s": 489,
     "dry_streak": 0,
     "ran": false,
     "why": "selectable",
-    "selectable": 78,
+    "selectable": 77,
     "widened": false
   },
-  "next_goal": "fix_test_run_on_a_local_llama_model_is_not_flagged_as_burst",
+  "next_goal": "fix_test_steady_has_phase3_templates",
   "lost_kept": 0,
   "seed_depth": 0,
   "real_queue": {
     "open": 87,
     "done": 10,
     "dropped": 31,
-    "scan_ts": "2026-12-01T10:07:48.239236+00:00",
-    "selectable": 78,
+    "scan_ts": "2026-12-01T10:38:38.254259+00:00",
+    "selectable": 77,
     "blocked": {
-      "exhausted": 9
+      "exhausted": 9,
+      "abort_backoff": 1
     },
     "abort_reasons": {
-      "baseline timeout": 3
+      "baseline timeout": 4
     },
-    "secs_per_file": 12.487,
-    "gate_timeout_s": 400,
-    "next_retry": "2026-12-01T17:24:32+00:00"
+    "secs_per_file": 33.917,
+    "gate_timeout_s": 900,
+    "next_retry": "2026-12-01T11:34:33+00:00"
   },
   "sota": {
-    "goal": "fix_test_infrastructure_outages_are_not_stored_as_code_failures_",
+    "goal": "fix_test_flag_off_means_the_es_is_never_sampled",
     "kind": "fix_test",
-    "file": "core/experience.py",
+    "file": "core/learning.py",
     "ok": false,
     "honest": false,
     "note": "regression",
     "regressions": 1,
     "siblings_failing": 0,
     "restored": [
-      "core/experience.py"
+      "core/learning.py"
     ],
+    "learn": {
+      "arm": "default",
+      "bucket": "gen|complex",
+      "kind": "fail",
+      "reward": -0.9,
+      "promote": {
+        "action": "hold",
+        "arm": "default"
+      }
+    },
     "batch": [],
     "tried": [
-      "fix_test_run_on_a_local_llama_model_is_not_flagged_as_burst",
-      "fix_test_infrastructure_outages_are_not_stored_as_code_failures_"
+      "fix_test_steady_has_phase3_templates",
+      "fix_test_flag_off_means_the_es_is_never_sampled"
     ],
     "kept_n": 0,
     "batch_size": 3,
     "scan": {
       "ok": true,
       "files": 8,
-      "failing": 0,
-      "added": 0,
-      "goals": 88,
-      "secs": 214.2
+      "failing": 6,
+      "added": 1,
+      "goals": 89,
+      "secs": 125.6
     },
     "scouts": {
       "ran": false,
@@ -223,8 +234,8 @@
     }
   },
   "learning": {
-    "trajectories": 392,
-    "graded": 382,
+    "trajectories": 393,
+    "graded": 383,
     "passes": 51,
     "spoiler_share": 0.217,
     "promoted": {},
@@ -238,19 +249,19 @@
   },
   "learning_published": {
     "ok": true,
-    "bytes": 11534,
-    "graded": 382
+    "bytes": 11622,
+    "graded": 383
   },
   "env": {
-    "ts": "2026-12-01T10:50:05.677935+00:00",
+    "ts": "2026-12-01T11:25:37.409408+00:00",
     "os": "nt",
     "root": "C:\\Users\\Otcde\\ETHER",
-    "disk_free_gb": 163.3,
+    "disk_free_gb": 167.5,
     "disk_total_gb": 475.3,
     "ollama": true,
-    "alive_ts": "2026-12-01T10:34:57.189187+00:00",
+    "alive_ts": "2026-12-01T11:05:48.927018+00:00",
     "kept": 100,
-    "last_goal": "fix_test_infrastructure_outages_are_not_stored_as_code_failures_",
+    "last_goal": "fix_test_flag_off_means_the_es_is_never_sampled",
     "last_kept": false,
     "batch_size": 0
   },

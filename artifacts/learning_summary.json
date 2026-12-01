@@ -5,8 +5,8 @@
     "mean_reward": -0.9,
     "pass_rate": 0.0,
     "passes": 0,
-    "pulls": 16,
-    "regressions": 0
+    "pulls": 17,
+    "regressions": 1
    },
    "minimal": {
     "mean_reward": -0.828,
@@ -102,10 +102,10 @@
    "gen|complex": {
     "arms": {
      "default": {
-      "n": 3,
+      "n": 4,
       "passes": 0,
-      "post_mean": 0.2,
-      "secs_per_pull": 185.8
+      "post_mean": 0.167,
+      "secs_per_pull": 343.7
      },
      "minimal": {
       "n": 8,
@@ -132,13 +132,13 @@
       "secs_per_pull": 194.3
      }
     },
-    "entropy_bits": 2.2444,
+    "entropy_bits": 2.2729,
     "p_best": {
-     "default": 0.095,
-     "minimal": 0.738,
-     "no_context": 0.058,
+     "default": 0.072,
+     "minimal": 0.745,
+     "no_context": 0.062,
      "repair_heavy": 0.055,
-     "repo_map_on": 0.055
+     "repo_map_on": 0.065
     }
    },
    "repair_logic|complex": {
@@ -231,7 +231,7 @@
   }
  },
  "exemplars": {
-  "kept_per_attempt_other": 0.0268,
+  "kept_per_attempt_other": 0.0267,
   "kept_per_attempt_shown": null,
   "kept_when_shown": 0,
   "library": 8,
@@ -243,16 +243,16 @@
   "legacy": false,
   "real": true
  },
- "generated": "2026-12-01T10:50:05.532101+00:00",
+ "generated": "2026-12-01T11:25:37.282914+00:00",
  "metrics": {
   "arm_entropy_bits": {
-   "fix_test": 1.8879,
+   "fix_test": 1.8957,
    "lint": 2.1868
   },
-  "attempts": 299,
+  "attempts": 300,
   "by_temp": {
    "0.0": {
-    "attempts": 118,
+    "attempts": 119,
     "kept": 8
    },
    "0.7": {
@@ -261,6 +261,10 @@
    }
   },
   "by_via": {
+   "frame": {
+    "attempts": 1,
+    "kept": 0
+   },
    "import_error": {
     "attempts": 4,
     "kept": 1
@@ -283,21 +287,21 @@
    }
   },
   "demotions": 0,
-  "dup_share": 0.1327,
+  "dup_share": 0.1316,
   "filler_rate": 0.8431,
   "filler_rate_real": 0.0,
-  "gpu_hours": 22.594,
+  "gpu_hours": 22.821,
   "kept": 8,
-  "kept_per_attempt": 0.0268,
-  "kept_per_gpu_hour": 0.354,
+  "kept_per_attempt": 0.0267,
+  "kept_per_gpu_hour": 0.351,
   "kept_per_session": 1.333,
   "planted_attempts": 0,
   "planted_kept": 0,
   "promotions": 0,
-  "real_attempts": 299,
+  "real_attempts": 300,
   "real_kept": 8,
-  "regressions_caught": 46,
-  "revert_rate": 0.2341,
+  "regressions_caught": 47,
+  "revert_rate": 0.2367,
   "sessions": {
    "2026-11-22": {
     "attempts": 4,
@@ -320,14 +324,14 @@
     "kept": 1
    },
    "2026-12-01": {
-    "attempts": 23,
+    "attempts": 24,
     "kept": 1
    }
   },
   "swarm": {
-   "attempts": 1,
-   "model_calls": 2,
-   "valid": 1
+   "attempts": 2,
+   "model_calls": 4,
+   "valid": 3
   },
   "swarm_shadow": {
    "n": 34,
@@ -339,6 +343,7 @@
  "promoted": {},
  "real_queue": {
   "blocked": {
+   "abort_backoff": 1,
    "exhausted": 9
   },
   "done": 10,
@@ -349,30 +354,11 @@
    "source_text_assert": 9,
    "too_many_sites": 3
   },
-  "next_retry": "2026-12-01T17:24:32+00:00",
-  "open": 87,
+  "next_retry": "2026-12-01T11:34:33+00:00",
+  "open": 88,
   "selectable": 78
  },
  "recent": [
-  {
-   "algo": "thompson",
-   "arm": "no_context",
-   "dup": false,
-   "goal": "fix_test_disk_tick_observe",
-   "goal_kind": "fix_test",
-   "kind": "fail",
-   "note": "tests_failed",
-   "prompt_chars": 1074,
-   "regressions": 0,
-   "reward": -0.9,
-   "reward01": 0,
-   "secs": 826.0,
-   "spoiler": false,
-   "temp": 0.7,
-   "tests_ok": false,
-   "ts": "2026-12-01T02:21:32.961207_00:00",
-   "via": "test_import"
-  },
   {
    "algo": "thompson",
    "arm": "no_context",
@@ -574,16 +560,35 @@
    "tests_ok": false,
    "ts": "2026-12-01T05:56:07.718452_00:00",
    "via": "sbfl"
+  },
+  {
+   "algo": "thompson",
+   "arm": "default",
+   "dup": false,
+   "goal": "fix_test_flag_off_means_the_es_is_never_sampled",
+   "goal_kind": "fix_test",
+   "kind": "fail",
+   "note": "regression",
+   "prompt_chars": 1792,
+   "regressions": 1,
+   "reward": -0.9,
+   "reward01": 0,
+   "secs": 817.3,
+   "spoiler": false,
+   "temp": 0.0,
+   "tests_ok": false,
+   "ts": "2026-12-01T11:25:37.201030_00:00",
+   "via": "frame"
   }
  ],
  "schema": 2,
  "totals": {
-  "graded": 382,
+  "graded": 383,
   "passes": 51,
-  "real_graded": 299,
+  "real_graded": 300,
   "real_passes": 8,
-  "regressions_reverted": 46,
+  "regressions_reverted": 47,
   "spoiler_share": 0.217,
-  "trajectories": 392
+  "trajectories": 393
  }
 }

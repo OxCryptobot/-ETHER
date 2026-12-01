@@ -48,10 +48,10 @@
   },
   "lint": {
    "default": {
-    "mean_reward": -0.664,
-    "pass_rate": 0.143,
+    "mean_reward": -0.694,
+    "pass_rate": 0.125,
     "passes": 1,
-    "pulls": 7,
+    "pulls": 8,
     "regressions": 0
    },
    "minimal": {
@@ -189,10 +189,10 @@
    "gen|simple": {
     "arms": {
      "default": {
-      "n": 7,
+      "n": 8,
       "passes": 1,
-      "post_mean": 0.222,
-      "secs_per_pull": 269.2
+      "post_mean": 0.2,
+      "secs_per_pull": 282.8
      },
      "minimal": {
       "n": 3,
@@ -219,19 +219,19 @@
       "secs_per_pull": 187.6
      }
     },
-    "entropy_bits": 2.1868,
+    "entropy_bits": 2.1464,
     "p_best": {
      "default": 0.605,
-     "minimal": 0.098,
-     "no_context": 0.105,
-     "repair_heavy": 0.068,
-     "repo_map_on": 0.125
+     "minimal": 0.113,
+     "no_context": 0.095,
+     "repair_heavy": 0.065,
+     "repo_map_on": 0.122
     }
    }
   }
  },
  "exemplars": {
-  "kept_per_attempt_other": 0.0266,
+  "kept_per_attempt_other": 0.0265,
   "kept_per_attempt_shown": null,
   "kept_when_shown": 0,
   "library": 8,
@@ -243,20 +243,20 @@
   "legacy": false,
   "real": true
  },
- "generated": "2026-12-01T19:02:29.054727+00:00",
+ "generated": "2026-12-01T19:41:01.133040+00:00",
  "metrics": {
   "arm_entropy_bits": {
    "fix_test": 1.9032,
-   "lint": 2.1868
+   "lint": 2.1464
   },
-  "attempts": 301,
+  "attempts": 302,
   "by_temp": {
    "0.0": {
     "attempts": 119,
     "kept": 8
    },
    "0.7": {
-    "attempts": 21,
+    "attempts": 22,
     "kept": 0
    }
   },
@@ -270,7 +270,7 @@
     "kept": 1
    },
    "lint": {
-    "attempts": 19,
+    "attempts": 20,
     "kept": 1
    },
    "sbfl": {
@@ -290,18 +290,18 @@
   "dup_share": 0.1304,
   "filler_rate": 0.8431,
   "filler_rate_real": 0.0,
-  "gpu_hours": 22.95,
+  "gpu_hours": 23.055,
   "kept": 8,
-  "kept_per_attempt": 0.0266,
-  "kept_per_gpu_hour": 0.349,
+  "kept_per_attempt": 0.0265,
+  "kept_per_gpu_hour": 0.347,
   "kept_per_session": 1.333,
   "planted_attempts": 0,
   "planted_kept": 0,
   "promotions": 0,
-  "real_attempts": 301,
+  "real_attempts": 302,
   "real_kept": 8,
   "regressions_caught": 47,
-  "revert_rate": 0.2359,
+  "revert_rate": 0.2351,
   "sessions": {
    "2026-11-22": {
     "attempts": 4,
@@ -324,13 +324,13 @@
     "kept": 1
    },
    "2026-12-01": {
-    "attempts": 25,
+    "attempts": 26,
     "kept": 1
    }
   },
   "swarm": {
-   "attempts": 3,
-   "model_calls": 6,
+   "attempts": 4,
+   "model_calls": 8,
    "valid": 5
   },
   "swarm_shadow": {
@@ -343,8 +343,8 @@
  "promoted": {},
  "real_queue": {
   "blocked": {
-   "exhausted": 23,
-   "target_exhausted": 10
+   "exhausted": 26,
+   "target_exhausted": 15
   },
   "done": 10,
   "dropped": {
@@ -356,25 +356,9 @@
   },
   "next_retry": "2026-12-01T17:24:32+00:00",
   "open": 89,
-  "selectable": 56
+  "selectable": 48
  },
  "recent": [
-  {
-   "algo": "thompson",
-   "arm": "default",
-   "goal": "fix_test_verify_paths_equivalent",
-   "goal_kind": "fix_test",
-   "kind": "no_attempt",
-   "note": "gate_aborted:_baseline_timeout",
-   "prompt_chars": null,
-   "regressions": null,
-   "reward": null,
-   "secs": 465.2,
-   "spoiler": false,
-   "tests_ok": false,
-   "ts": "2026-12-01T02:40:05.730360_00:00",
-   "via": "test_import"
-  },
   {
    "algo": "thompson",
    "arm": "minimal",
@@ -580,16 +564,34 @@
    "tests_ok": false,
    "ts": "2026-12-01T13:38:58.056895_00:00",
    "via": "sbfl"
+  },
+  {
+   "algo": "thompson",
+   "arm": "default",
+   "goal": "lint_F841_fabricate_sandbox_selftest",
+   "goal_kind": "lint",
+   "kind": "fail",
+   "note": "no_function",
+   "prompt_chars": 1792,
+   "regressions": null,
+   "reward": -0.9,
+   "reward01": 0,
+   "secs": 378.6,
+   "spoiler": false,
+   "temp": 0.7,
+   "tests_ok": false,
+   "ts": "2026-12-01T19:41:01.048783_00:00",
+   "via": null
   }
  ],
  "schema": 2,
  "totals": {
-  "graded": 384,
+  "graded": 385,
   "passes": 51,
-  "real_graded": 301,
+  "real_graded": 302,
   "real_passes": 8,
   "regressions_reverted": 47,
   "spoiler_share": 0.216,
-  "trajectories": 394
+  "trajectories": 395
  }
 }

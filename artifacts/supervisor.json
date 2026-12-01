@@ -1,23 +1,23 @@
 {
-  "ts": "2026-12-01T04:59:39.507742+00:00",
+  "ts": "2026-12-01T05:28:33.467758+00:00",
   "state": "running",
   "pid": 2900,
   "started": "2026-11-30T21:52:15.583189+00:00",
-  "cycle": 22,
+  "cycle": 24,
   "failures": 0,
-  "pull_failures": 1,
-  "health": "degraded",
-  "health_worst": "pull: git pull failed (rc 128), 1 cycle(s) in a row; the host is not receiving updates. Local branch is 8 commit(s) ahead / 2 behind origin/main and the local-only commits touch code (scripts/ether_app.py). Do NOT reset: inspect them (`git log -p origin/main..HEAD`), push or re-apply the code on origin, t",
+  "pull_failures": 3,
+  "health": "failing",
+  "health_worst": "pull: git pull failed (rc 128), 3 cycle(s) in a row; the host is not receiving updates. Local branch is 8 commit(s) ahead / 3 behind origin/main and the local-only commits touch code (scripts/ether_app.py). Do NOT reset: inspect them (`git log -p origin/main..HEAD`), push or re-apply the code on origin, t",
   "health_signals": [
     {
       "name": "pull",
-      "level": "degraded",
-      "detail": "git pull failed (rc 128), 1 cycle(s) in a row; the host is not receiving updates. Local branch is 8 commit(s) ahead / 2 behind origin/main and the local-only commits touch code (scripts/ether_app.py). Do NOT reset: inspect them (`git log -p origin/main..HEAD`), push or re-apply the code on origin, t"
+      "level": "failing",
+      "detail": "git pull failed (rc 128), 3 cycle(s) in a row; the host is not receiving updates. Local branch is 8 commit(s) ahead / 3 behind origin/main and the local-only commits touch code (scripts/ether_app.py). Do NOT reset: inspect them (`git log -p origin/main..HEAD`), push or re-apply the code on origin, t"
     }
   ],
   "note": "supervisor heartbeat only; LIVE is judged from app_alive.json; health = worst signal",
   "last": {
-    "cycle": 22,
+    "cycle": 24,
     "pull": {
       "ok": false,
       "rc": 128,
@@ -29,27 +29,24 @@
       "recover": {
         "ok": false,
         "ahead": 8,
-        "behind": 2,
+        "behind": 3,
         "dirty_code": [
           "core/learning.py",
           "scripts/ether_app.py",
-          "scripts/runner_watch.py",
-          "scripts/shadow_runner.py",
-          "scripts/start_runner.py",
-          "scripts/win_quiet.py"
+          "scripts/shadow_runner.py"
         ],
         "local_code": [
           "scripts/ether_app.py"
         ],
         "conflicts": [],
-        "restored": 41,
+        "restored": 42,
         "note": "code_conflict",
-        "err": "king copy of 'scripts/win_quiet.py', CRLF will be replaced by LF the next time Git touches it\nerror: Your local changes to the following files would be overwritten by merge:\n\tscripts/shadow_runner.py\nPlease commit your changes or stash them before you merge.\nAborting\nMerge with strategy ort failed.\n"
+        "err": "error: Your local changes to the following files would be overwritten by merge:\n\tscripts/shadow_runner.py\nPlease commit your changes or stash them before you merge.\nAborting\nMerge with strategy ort failed.\n"
       },
       "diverged": {
         "ok": true,
         "ahead": 8,
-        "behind": 2,
+        "behind": 3,
         "diverged": true,
         "local_only_commits": [
           "47e5abc749 Merge remote-tracking branch 'origin/main'",
@@ -73,7 +70,7 @@
           "scripts/ether_app.py"
         ],
         "artifacts_only": false,
-        "fix": "Local branch is 8 commit(s) ahead / 2 behind origin/main and the local-only commits touch code (scripts/ether_app.py). Do NOT reset: inspect them (`git log -p origin/main..HEAD`), push or re-apply the code on origin, then reconcile by hand."
+        "fix": "Local branch is 8 commit(s) ahead / 3 behind origin/main and the local-only commits touch code (scripts/ether_app.py). Do NOT reset: inspect them (`git log -p origin/main..HEAD`), push or re-apply the code on origin, then reconcile by hand."
       }
     },
     "ollama": {
@@ -82,10 +79,10 @@
     "pass": {
       "rc": 0,
       "ok": true,
-      "secs": 1217.5,
+      "secs": 872.4,
       "err_tail": ""
     },
-    "health": "degraded"
+    "health": "failing"
   },
   "next_in_s": 60.0,
   "dry_streak": 0

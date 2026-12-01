@@ -7,7 +7,7 @@
     "watch": 7843,
     "retired": 8787
   },
-  "app_alive_ts": "2026-12-01T05:00:50.128065+00:00",
+  "app_alive_ts": "2026-12-01T05:29:44.010295+00:00",
   "ollama": true,
   "stale": false,
   "goal": "index",
@@ -73,7 +73,7 @@
     "2026-11-05 ignore: tests passed",
     "2026-11-05 index: tests passed"
   ],
-  "sota_goal": "fix_test_flag_off_uses_verify_legacy",
+  "sota_goal": "fix_test_handler_critique_wrong_payload_type",
   "sota_kept": false,
   "sota_goals": [
     "packed_count",
@@ -178,18 +178,8 @@
     "fix_test_finalize_paths_equivalent"
   ],
   "env_kept": 100,
-  "env_disk": 165.0,
+  "env_disk": 165.8,
   "env_history": [
-    {
-      "ts": "2026-11-22T23:09:28.395458+00:00",
-      "kept": 92,
-      "disk": 225.4
-    },
-    {
-      "ts": "2026-11-22T23:10:05.496814+00:00",
-      "kept": 92,
-      "disk": 225.4
-    },
     {
       "ts": "2026-11-22T23:10:42.231531+00:00",
       "kept": 92,
@@ -419,6 +409,16 @@
       "ts": "2026-12-01T05:12:41.667893+00:00",
       "kept": 100,
       "disk": 165.0
+    },
+    {
+      "ts": "2026-12-01T05:28:28.496967+00:00",
+      "kept": 100,
+      "disk": 165.0
+    },
+    {
+      "ts": "2026-12-01T05:50:45.451717+00:00",
+      "kept": 100,
+      "disk": 165.8
     }
   ],
   "skills": [
@@ -428,7 +428,7 @@
   "learning": {
     "present": true,
     "schema": 2,
-    "generated": "2026-12-01T05:12:41.477864+00:00",
+    "generated": "2026-12-01T05:50:45.269452+00:00",
     "stale": false,
     "attempts": 298,
     "kept": 8,
@@ -522,13 +522,13 @@
     }
   },
   "health": {
-    "health": "degraded",
-    "supervisor": "degraded",
+    "health": "failing",
+    "supervisor": "failing",
     "host": "ok",
-    "worst": "pull: git pull failed (rc 128), 1 cycle(s) in a row; the host is not receiving updates. Local branch is 8 commit(s) ahead / 2 behind origin/main and the local-only commits touch code (scripts/ether_app.py). Do NOT reset: inspect them (`git log -p origin/main..HEAD`), push or re-apply the code on origin, t",
-    "pull_failures": 1,
-    "pull_fix": "Local branch is 8 commit(s) ahead / 2 behind origin/main and the local-only commits touch code (scripts/ether_app.py). Do NOT reset: inspect them (`git log -p origin/main..HEAD`), push or re-apply the code on origin, then reconcile by hand.",
-    "supervisor_ts": "2026-12-01T04:59:39.507742+00:00",
+    "worst": "pull: git pull failed (rc 128), 3 cycle(s) in a row; the host is not receiving updates. Local branch is 8 commit(s) ahead / 3 behind origin/main and the local-only commits touch code (scripts/ether_app.py). Do NOT reset: inspect them (`git log -p origin/main..HEAD`), push or re-apply the code on origin, t",
+    "pull_failures": 3,
+    "pull_fix": "Local branch is 8 commit(s) ahead / 3 behind origin/main and the local-only commits touch code (scripts/ether_app.py). Do NOT reset: inspect them (`git log -p origin/main..HEAD`), push or re-apply the code on origin, then reconcile by hand.",
+    "supervisor_ts": "2026-12-01T05:28:33.467758+00:00",
     "supervisor_stale": false
   },
   "capabilities": {

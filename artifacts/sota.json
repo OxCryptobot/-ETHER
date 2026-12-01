@@ -103,20 +103,20 @@
     "fix_test_finalize_paths_equivalent"
   ],
   "lessons": [
-    "2026-12-01 fix_test_grading_does_not_synthesize_or_harness: regression",
-    "2026-12-01 fix_test_clean_correct_implementation_passes: tests failed",
-    "2026-12-01 fix_test_handler_critique_wrong_payload_type: no edit: syntax: unexpected indent",
-    "2026-12-01 fix_test_infrastructure_outages_are_not_stored_as_code_failures_: no edit: assignment _FAIL_KINDS is new and not used by the edit",
     "2026-12-01 fix_test_same_objective_different_code_is_kept: regression",
     "2026-12-01 fix_test_whats_next_signals: no edit: syntax: '{' was never closed",
     "2026-12-01 fix_test_doctor_mentions_hygiene: no edit: no change",
-    "2026-12-01 fix_test_audit_gem_outage_does_not_train_the_bandit_to_punish_go: regression"
+    "2026-12-01 fix_test_audit_gem_outage_does_not_train_the_bandit_to_punish_go: regression",
+    "2026-12-01 fix_test_one_experience_row_per_attempt: no edit: no change",
+    "2026-12-01 fix_test_grading_does_not_write_to_the_host: no edit: stale span",
+    "2026-12-01 fix_test_good_self_assert_still_passes: no edit: no change",
+    "2026-12-01 fix_test_pipeline_code_stage_failure: tests failed"
   ],
   "last": {
-    "goal": "fix_test_audit_gem_outage_does_not_train_the_bandit_to_punish_go",
+    "goal": "fix_test_pipeline_code_stage_failure",
     "kept": false,
     "file": "",
-    "ts": "2026-12-01T07:02:32.073429+00:00"
+    "ts": "2026-12-01T07:40:08.972968+00:00"
   },
   "kept_n": 0,
   "files": [
@@ -142,8 +142,6 @@
     "scripts/shadow_runner.py"
   ],
   "skipped": [
-    "describe_loop_verify_legacy",
-    "describe_loop_walk_fixture",
     "describe_loop_worktree",
     "describe_extra_tools",
     "describe_loop_worktree_worker",
@@ -181,6 +179,8 @@
     "fix_test_pipeline_reselects_the_arm_on_retry_with_the_observed_f",
     "fix_test_clean_correct_implementation_passes",
     "fix_test_handler_critique_wrong_payload_type",
-    "fix_test_whats_next_signals"
+    "fix_test_whats_next_signals",
+    "fix_test_one_experience_row_per_attempt",
+    "fix_test_good_self_assert_still_passes"
   ]
 }

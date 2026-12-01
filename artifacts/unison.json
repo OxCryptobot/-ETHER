@@ -7,7 +7,7 @@
     "watch": 7843,
     "retired": 8787
   },
-  "app_alive_ts": "2026-12-01T06:45:35.147605+00:00",
+  "app_alive_ts": "2026-12-01T07:16:11.694380+00:00",
   "ollama": true,
   "stale": false,
   "goal": "index",
@@ -73,7 +73,7 @@
     "2026-11-05 ignore: tests passed",
     "2026-11-05 index: tests passed"
   ],
-  "sota_goal": "fix_test_audit_gem_outage_does_not_train_the_bandit_to_punish_go",
+  "sota_goal": "fix_test_pipeline_code_stage_failure",
   "sota_kept": false,
   "sota_goals": [
     "packed_count",
@@ -178,18 +178,8 @@
     "fix_test_finalize_paths_equivalent"
   ],
   "env_kept": 100,
-  "env_disk": 169.2,
+  "env_disk": 168.8,
   "env_history": [
-    {
-      "ts": "2026-11-22T23:11:55.422880+00:00",
-      "kept": 92,
-      "disk": 225.4
-    },
-    {
-      "ts": "2026-11-22T23:12:32.689258+00:00",
-      "kept": 92,
-      "disk": 225.4
-    },
     {
       "ts": "2026-11-22T23:13:10.173906+00:00",
       "kept": 92,
@@ -419,6 +409,16 @@
       "ts": "2026-12-01T07:02:32.226772+00:00",
       "kept": 100,
       "disk": 169.2
+    },
+    {
+      "ts": "2026-12-01T07:14:55.734443+00:00",
+      "kept": 100,
+      "disk": 163.6
+    },
+    {
+      "ts": "2026-12-01T07:40:09.141328+00:00",
+      "kept": 100,
+      "disk": 168.8
     }
   ],
   "skills": [
@@ -428,7 +428,7 @@
   "learning": {
     "present": true,
     "schema": 2,
-    "generated": "2026-12-01T07:02:32.108335+00:00",
+    "generated": "2026-12-01T07:40:08.998200+00:00",
     "stale": false,
     "attempts": 299,
     "kept": 8,
@@ -502,8 +502,8 @@
       "done": 9,
       "dropped": {
         "infra": 1,
-        "no_repo_target": 5,
-        "protected_target": 10,
+        "no_repo_target": 7,
+        "protected_target": 11,
         "source_text_assert": 9,
         "too_many_sites": 3
       },
@@ -525,10 +525,10 @@
     "health": "failing",
     "supervisor": "failing",
     "host": "ok",
-    "worst": "pull: git pull failed (rc 128), 11 cycle(s) in a row; the host is not receiving updates. Local branch is 8 commit(s) ahead / 5 behind origin/main and the local-only commits touch code (scripts/ether_app.py). Do NOT reset: inspect them (`git log -p origin/main..HEAD`), push or re-apply the code on origin, ",
-    "pull_failures": 11,
-    "pull_fix": "Local branch is 8 commit(s) ahead / 5 behind origin/main and the local-only commits touch code (scripts/ether_app.py). Do NOT reset: inspect them (`git log -p origin/main..HEAD`), push or re-apply the code on origin, then reconcile by hand.",
-    "supervisor_ts": "2026-12-01T06:44:22.408880+00:00",
+    "worst": "pull: git pull failed (rc 128), 13 cycle(s) in a row; the host is not receiving updates. Local branch is 8 commit(s) ahead / 6 behind origin/main and the local-only commits touch code (scripts/ether_app.py). Do NOT reset: inspect them (`git log -p origin/main..HEAD`), push or re-apply the code on origin, ",
+    "pull_failures": 13,
+    "pull_fix": "Local branch is 8 commit(s) ahead / 6 behind origin/main and the local-only commits touch code (scripts/ether_app.py). Do NOT reset: inspect them (`git log -p origin/main..HEAD`), push or re-apply the code on origin, then reconcile by hand.",
+    "supervisor_ts": "2026-12-01T07:15:00.826941+00:00",
     "supervisor_stale": false
   },
   "capabilities": {

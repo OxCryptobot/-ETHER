@@ -1,5 +1,5 @@
 {
-  "ts": "2026-12-01T15:56:10.454507+00:00",
+  "ts": "2026-12-01T16:51:19.257985+00:00",
   "root": "C:\\Users\\Otcde\\ETHER",
   "os": "nt",
   "config": {
@@ -23,22 +23,22 @@
   },
   "alive": {
     "alive": true,
-    "ts": "2026-12-01T15:56:16.946463+00:00",
+    "ts": "2026-12-01T16:51:26.017006+00:00",
     "root": "C:\\Users\\Otcde\\ETHER",
     "ollama": true,
     "bin": "C:\\Users\\Otcde\\AppData\\Local\\Programs\\Ollama\\ollama.EXE"
   },
   "publish": {
-    "ts": "2026-12-01T15:56:11.610206+00:00",
+    "ts": "2026-12-01T16:51:20.537528+00:00",
     "os": "nt",
     "ok": true,
     "urgent": false,
     "note": "throttled",
-    "last_push_ts": "2026-12-01T15:27:16.636127+00:00",
+    "last_push_ts": "2026-12-01T16:21:45.996374+00:00",
     "fail_streak": 0
   },
   "heal": {
-    "ts": "2026-12-01T15:56:15.713720+00:00",
+    "ts": "2026-12-01T16:51:24.890138+00:00",
     "os": "nt",
     "ok": true,
     "armed": true,
@@ -80,7 +80,7 @@
     "note": "supervisor_owns_loop"
   },
   "keepalive": {
-    "ts": "2026-12-01T15:56:16.125797+00:00",
+    "ts": "2026-12-01T16:51:25.344780+00:00",
     "os": "nt",
     "ok": true,
     "armed": true,
@@ -114,7 +114,7 @@
   },
   "ollama_start": true,
   "attach": {
-    "updated": "2026-12-01T15:56:16.822567+00:00",
+    "updated": "2026-12-01T16:51:25.884177+00:00",
     "ok": true,
     "fast_lane": "matrix-worker",
     "live_lane": "ollama_4b",
@@ -160,65 +160,66 @@
     ]
   },
   "self_drive": {
-    "ts": "2026-12-01T15:56:16+00:00",
-    "selectable_before": 75,
+    "ts": "2026-12-01T16:51:26+00:00",
+    "selectable_before": 71,
     "steps": [],
-    "last_attempt_age_s": 76,
+    "last_attempt_age_s": 77,
     "dry_streak": 0,
     "ran": false,
     "why": "selectable",
-    "selectable": 75,
+    "selectable": 71,
     "widened": false
   },
-  "next_goal": "fix_test_promote_needs_three_honest_passes",
+  "next_goal": "fix_test_retry_reward_is_credited_to_the_arm_that_produced_it",
   "lost_kept": 0,
   "seed_depth": 0,
   "real_queue": {
     "open": 89,
     "done": 10,
     "dropped": 31,
-    "scan_ts": "2026-12-01T15:31:25.331240+00:00",
-    "selectable": 75,
+    "scan_ts": "2026-12-01T16:24:13.756802+00:00",
+    "selectable": 71,
     "blocked": {
-      "exhausted": 14
+      "exhausted": 15,
+      "target_exhausted": 3
     },
     "abort_reasons": {
       "baseline timeout": 4
     },
-    "secs_per_file": 18.479,
-    "gate_timeout_s": 591,
+    "secs_per_file": 10.766,
+    "gate_timeout_s": 345,
     "next_retry": "2026-12-01T17:24:32+00:00"
   },
   "sota": {
-    "goal": "fix_test_auto_fabricate_on_fail_path_reports_gem_error",
+    "goal": "fix_test_same_objective_different_code_is_kept",
     "kind": "fix_test",
-    "file": "core/pipeline.py",
+    "file": "core/train_gates.py",
     "ok": false,
     "honest": false,
     "note": "regression",
-    "regressions": 9,
-    "siblings_failing": 1,
+    "regressions": 1,
+    "siblings_failing": 2,
     "restored": [
-      "core/pipeline.py"
+      "core/train_gates.py"
     ],
     "batch": [],
     "tried": [
-      "fix_test_promote_needs_three_honest_passes",
-      "fix_test_auto_fabricate_on_fail_path_reports_gem_error"
+      "fix_test_retry_reward_is_credited_to_the_arm_that_produced_it",
+      "fix_test_same_objective_different_code_is_kept"
     ],
     "kept_n": 0,
     "batch_size": 3,
     "scan": {
       "ok": true,
       "files": 8,
-      "failing": 1,
+      "failing": 3,
       "added": 0,
       "goals": 90,
-      "secs": 55.5
+      "secs": 87.0
     },
     "scouts": {
       "ran": false,
-      "selectable": 75,
+      "selectable": 71,
       "why": "enough"
     }
   },
@@ -242,15 +243,15 @@
     "graded": 384
   },
   "env": {
-    "ts": "2026-12-01T16:21:45.711226+00:00",
+    "ts": "2026-12-01T17:06:53.361011+00:00",
     "os": "nt",
     "root": "C:\\Users\\Otcde\\ETHER",
-    "disk_free_gb": 161.9,
+    "disk_free_gb": 161.5,
     "disk_total_gb": 475.3,
     "ollama": true,
-    "alive_ts": "2026-12-01T15:56:16.946463+00:00",
+    "alive_ts": "2026-12-01T16:51:26.017006+00:00",
     "kept": 100,
-    "last_goal": "fix_test_auto_fabricate_on_fail_path_reports_gem_error",
+    "last_goal": "fix_test_same_objective_different_code_is_kept",
     "last_kept": false,
     "batch_size": 0
   },

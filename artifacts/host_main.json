@@ -1,5 +1,5 @@
 {
-  "ts": "2026-12-01T00:05:57.480703+00:00",
+  "ts": "2026-12-01T00:40:28.238244+00:00",
   "root": "C:\\Users\\Otcde\\ETHER",
   "os": "nt",
   "config": {
@@ -23,22 +23,22 @@
   },
   "alive": {
     "alive": true,
-    "ts": "2026-12-01T00:06:04.541870+00:00",
+    "ts": "2026-12-01T00:40:35.866079+00:00",
     "root": "C:\\Users\\Otcde\\ETHER",
     "ollama": true,
     "bin": "C:\\Users\\Otcde\\AppData\\Local\\Programs\\Ollama\\ollama.EXE"
   },
   "publish": {
-    "ts": "2026-12-01T00:05:58.444484+00:00",
+    "ts": "2026-12-01T00:40:29.512206+00:00",
     "os": "nt",
     "ok": true,
     "urgent": false,
     "note": "throttled",
-    "last_push_ts": "2026-11-30T23:41:41.872242+00:00",
+    "last_push_ts": "2026-12-01T00:24:31.050241+00:00",
     "fail_streak": 0
   },
   "heal": {
-    "ts": "2026-12-01T00:06:02.567012+00:00",
+    "ts": "2026-12-01T00:40:33.929148+00:00",
     "os": "nt",
     "ok": true,
     "armed": true,
@@ -80,7 +80,7 @@
     "note": "supervisor_owns_loop"
   },
   "keepalive": {
-    "ts": "2026-12-01T00:06:03.758976+00:00",
+    "ts": "2026-12-01T00:40:35.124906+00:00",
     "os": "nt",
     "ok": true,
     "armed": true,
@@ -114,7 +114,7 @@
   },
   "ollama_start": true,
   "attach": {
-    "updated": "2026-12-01T00:06:04.341742+00:00",
+    "updated": "2026-12-01T00:40:35.716812+00:00",
     "ok": true,
     "fast_lane": "matrix-worker",
     "live_lane": "ollama_4b",
@@ -144,7 +144,7 @@
     "phase": "A",
     "swarm": "record",
     "healthy": true,
-    "healthy_h": 2.23,
+    "healthy_h": 2.8,
     "note": "auto",
     "baseline_kpgh": null,
     "b_gpu_hours": null,
@@ -153,24 +153,24 @@
     "events": []
   },
   "self_drive": {
-    "ts": "2026-12-01T00:06:04+00:00",
+    "ts": "2026-12-01T00:40:35+00:00",
     "selectable_before": 87,
     "steps": [],
-    "last_attempt_age_s": 74,
+    "last_attempt_age_s": 75,
     "dry_streak": 0,
     "ran": false,
     "why": "selectable",
     "selectable": 87,
     "widened": false
   },
-  "next_goal": "fix_test_loop_runner_default_off_backward_compatible",
+  "next_goal": "fix_test_handler_audit_approved",
   "lost_kept": 0,
   "seed_depth": 0,
   "real_queue": {
     "open": 89,
     "done": 8,
     "dropped": 28,
-    "scan_ts": "2026-11-30T23:44:53.426306+00:00",
+    "scan_ts": "2026-12-01T00:27:24.168465+00:00",
     "selectable": 87,
     "blocked": {
       "abort_backoff": 1,
@@ -179,21 +179,21 @@
     "abort_reasons": {
       "baseline timeout": 3
     },
-    "secs_per_file": 57.292,
+    "secs_per_file": 80.803,
     "gate_timeout_s": 900,
-    "next_retry": "2026-12-01T00:20:36+00:00"
+    "next_retry": "2026-12-01T01:33:02+00:00"
   },
   "sota": {
-    "goal": "fix_test_honest_gate_rejects_generate_fallback",
+    "goal": "fix_test_new_modules_importable",
     "kind": "fix_test",
-    "file": "core/loop/handlers/tool_runtime_gate.py",
+    "file": "core/loop/__init__.py",
     "ok": false,
     "honest": false,
     "note": "regression",
     "regressions": 1,
     "siblings_failing": 0,
     "restored": [
-      "core/loop/handlers/tool_runtime_gate.py"
+      "core/loop/__init__.py"
     ],
     "learn": {
       "arm": "no_context",
@@ -207,19 +207,11 @@
     },
     "batch": [],
     "tried": [
-      "fix_test_loop_runner_default_off_backward_compatible",
-      "fix_test_honest_gate_rejects_generate_fallback"
+      "fix_test_handler_audit_approved",
+      "fix_test_new_modules_importable"
     ],
     "kept_n": 0,
     "batch_size": 3,
-    "scan": {
-      "ok": true,
-      "files": 8,
-      "failing": 3,
-      "added": 0,
-      "goals": 90,
-      "secs": 56.1
-    },
     "scouts": {
       "ran": false,
       "selectable": 87,
@@ -227,10 +219,10 @@
     }
   },
   "learning": {
-    "trajectories": 368,
-    "graded": 362,
+    "trajectories": 372,
+    "graded": 365,
     "passes": 50,
-    "spoiler_share": 0.229,
+    "spoiler_share": 0.227,
     "promoted": {},
     "explore_legacy": false,
     "explore_real": true,
@@ -242,19 +234,19 @@
   },
   "learning_published": {
     "ok": true,
-    "bytes": 11546,
-    "graded": 362
+    "bytes": 11442,
+    "graded": 365
   },
   "env": {
-    "ts": "2026-12-01T00:24:30.823013+00:00",
+    "ts": "2026-12-01T00:59:37.653031+00:00",
     "os": "nt",
     "root": "C:\\Users\\Otcde\\ETHER",
-    "disk_free_gb": 171.0,
+    "disk_free_gb": 166.2,
     "disk_total_gb": 475.3,
     "ollama": true,
-    "alive_ts": "2026-12-01T00:06:04.541870+00:00",
+    "alive_ts": "2026-12-01T00:40:35.866079+00:00",
     "kept": 99,
-    "last_goal": "fix_test_honest_gate_rejects_generate_fallback",
+    "last_goal": "fix_test_new_modules_importable",
     "last_kept": false,
     "batch_size": 0
   },

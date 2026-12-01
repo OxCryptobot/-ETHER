@@ -1,5 +1,5 @@
 {
-  "ts": "2026-12-01T14:19:26.318482+00:00",
+  "ts": "2026-12-01T15:01:51.480207+00:00",
   "root": "C:\\Users\\Otcde\\ETHER",
   "os": "nt",
   "config": {
@@ -23,22 +23,22 @@
   },
   "alive": {
     "alive": true,
-    "ts": "2026-12-01T14:19:32.616083+00:00",
+    "ts": "2026-12-01T15:01:57.855390+00:00",
     "root": "C:\\Users\\Otcde\\ETHER",
     "ollama": true,
     "bin": "C:\\Users\\Otcde\\AppData\\Local\\Programs\\Ollama\\ollama.EXE"
   },
   "publish": {
-    "ts": "2026-12-01T14:19:27.346232+00:00",
+    "ts": "2026-12-01T15:01:52.478635+00:00",
     "os": "nt",
     "ok": true,
     "urgent": false,
     "note": "throttled",
-    "last_push_ts": "2026-12-01T13:52:22.986777+00:00",
+    "last_push_ts": "2026-12-01T14:32:42.327490+00:00",
     "fail_streak": 0
   },
   "heal": {
-    "ts": "2026-12-01T14:19:31.450487+00:00",
+    "ts": "2026-12-01T15:01:56.598636+00:00",
     "os": "nt",
     "ok": true,
     "armed": true,
@@ -80,7 +80,7 @@
     "note": "supervisor_owns_loop"
   },
   "keepalive": {
-    "ts": "2026-12-01T14:19:31.856542+00:00",
+    "ts": "2026-12-01T15:01:57.016368+00:00",
     "os": "nt",
     "ok": true,
     "armed": true,
@@ -114,7 +114,7 @@
   },
   "ollama_start": true,
   "attach": {
-    "updated": "2026-12-01T14:19:32.473564+00:00",
+    "updated": "2026-12-01T15:01:57.634450+00:00",
     "ok": true,
     "fast_lane": "matrix-worker",
     "live_lane": "ollama_4b",
@@ -160,52 +160,65 @@
     ]
   },
   "self_drive": {
-    "ts": "2026-12-01T14:19:32+00:00",
-    "selectable_before": 77,
+    "ts": "2026-12-01T15:01:57+00:00",
+    "selectable_before": 75,
     "steps": [],
     "last_attempt_age_s": 76,
     "dry_streak": 0,
     "ran": false,
     "why": "selectable",
-    "selectable": 77,
+    "selectable": 75,
     "widened": false
   },
-  "next_goal": "fix_test_no_context_is_a_real_ablation_and_repo_map_on_is_a_real",
+  "next_goal": "fix_test_bench_holdouts_discriminate",
   "lost_kept": 0,
   "seed_depth": 0,
   "real_queue": {
     "open": 88,
     "done": 10,
     "dropped": 31,
-    "scan_ts": "2026-12-01T14:09:40.496857+00:00",
-    "selectable": 77,
+    "scan_ts": "2026-12-01T14:38:13.286300+00:00",
+    "selectable": 75,
     "blocked": {
-      "exhausted": 11
+      "exhausted": 13
     },
     "abort_reasons": {
       "baseline timeout": 4
     },
-    "secs_per_file": 13.256,
-    "gate_timeout_s": 424,
+    "secs_per_file": 11.438,
+    "gate_timeout_s": 366,
     "next_retry": "2026-12-01T17:24:32+00:00"
   },
   "sota": {
-    "goal": "fix_test_phase3_canaries",
+    "goal": "fix_test_handler_scan_dirty_and_audit_rejected_clamps",
     "kind": "fix_test",
-    "file": "core/gem_energy.py",
+    "file": "core/loop/handlers/verify.py",
     "ok": false,
     "honest": false,
-    "note": "no edit: no change",
+    "note": "regression",
+    "regressions": 12,
+    "siblings_failing": 1,
+    "restored": [
+      "core/loop/handlers/verify.py"
+    ],
     "batch": [],
     "tried": [
-      "fix_test_no_context_is_a_real_ablation_and_repo_map_on_is_a_real",
-      "fix_test_phase3_canaries"
+      "fix_test_bench_holdouts_discriminate",
+      "fix_test_handler_scan_dirty_and_audit_rejected_clamps"
     ],
     "kept_n": 0,
     "batch_size": 3,
+    "scan": {
+      "ok": true,
+      "files": 8,
+      "failing": 1,
+      "added": 0,
+      "goals": 89,
+      "secs": 174.0
+    },
     "scouts": {
       "ran": false,
-      "selectable": 77,
+      "selectable": 75,
       "why": "enough"
     }
   },
@@ -229,15 +242,15 @@
     "graded": 384
   },
   "env": {
-    "ts": "2026-12-01T14:32:41.998383+00:00",
+    "ts": "2026-12-01T15:27:16.383556+00:00",
     "os": "nt",
     "root": "C:\\Users\\Otcde\\ETHER",
-    "disk_free_gb": 161.6,
+    "disk_free_gb": 162.1,
     "disk_total_gb": 475.3,
     "ollama": true,
-    "alive_ts": "2026-12-01T14:19:32.616083+00:00",
+    "alive_ts": "2026-12-01T15:01:57.855390+00:00",
     "kept": 100,
-    "last_goal": "fix_test_phase3_canaries",
+    "last_goal": "fix_test_handler_scan_dirty_and_audit_rejected_clamps",
     "last_kept": false,
     "batch_size": 0
   },

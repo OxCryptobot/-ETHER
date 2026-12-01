@@ -1,23 +1,23 @@
 {
-  "ts": "2026-12-01T20:52:18.691617+00:00",
+  "ts": "2026-12-01T21:24:21.845984+00:00",
   "state": "running",
   "pid": 2900,
   "started": "2026-11-30T21:52:15.583189+00:00",
-  "cycle": 80,
+  "cycle": 82,
   "failures": 0,
-  "pull_failures": 59,
+  "pull_failures": 61,
   "health": "failing",
-  "health_worst": "pull: git pull failed (rc 128), 59 cycle(s) in a row; the host is not receiving updates. Local branch is 8 commit(s) ahead / 27 behind origin/main and the local-only commits touch code (scripts/ether_app.py). Do NOT reset: inspect them (`git log -p origin/main..HEAD`), push or re-apply the code on origin,",
+  "health_worst": "pull: git pull failed (rc 128), 61 cycle(s) in a row; the host is not receiving updates. Local branch is 8 commit(s) ahead / 28 behind origin/main and the local-only commits touch code (scripts/ether_app.py). Do NOT reset: inspect them (`git log -p origin/main..HEAD`), push or re-apply the code on origin,",
   "health_signals": [
     {
       "name": "pull",
       "level": "failing",
-      "detail": "git pull failed (rc 128), 59 cycle(s) in a row; the host is not receiving updates. Local branch is 8 commit(s) ahead / 27 behind origin/main and the local-only commits touch code (scripts/ether_app.py). Do NOT reset: inspect them (`git log -p origin/main..HEAD`), push or re-apply the code on origin,"
+      "detail": "git pull failed (rc 128), 61 cycle(s) in a row; the host is not receiving updates. Local branch is 8 commit(s) ahead / 28 behind origin/main and the local-only commits touch code (scripts/ether_app.py). Do NOT reset: inspect them (`git log -p origin/main..HEAD`), push or re-apply the code on origin,"
     }
   ],
   "note": "supervisor heartbeat only; LIVE is judged from app_alive.json; health = worst signal",
   "last": {
-    "cycle": 80,
+    "cycle": 82,
     "pull": {
       "ok": false,
       "rc": 128,
@@ -29,11 +29,14 @@
       "recover": {
         "ok": false,
         "ahead": 8,
-        "behind": 27,
+        "behind": 28,
         "dirty_code": [
           "core/learning.py",
           "scripts/ether_app.py",
-          "scripts/shadow_runner.py"
+          "scripts/runner_watch.py",
+          "scripts/shadow_runner.py",
+          "scripts/start_runner.py",
+          "scripts/win_quiet.py"
         ],
         "local_code": [
           "scripts/ether_app.py"
@@ -41,12 +44,12 @@
         "conflicts": [],
         "restored": 43,
         "note": "code_conflict",
-        "err": "error: Your local changes to the following files would be overwritten by merge:\n\tscripts/shadow_runner.py\nPlease commit your changes or stash them before you merge.\nAborting\nMerge with strategy ort failed.\n"
+        "err": "king copy of 'scripts/win_quiet.py', CRLF will be replaced by LF the next time Git touches it\nerror: Your local changes to the following files would be overwritten by merge:\n\tscripts/shadow_runner.py\nPlease commit your changes or stash them before you merge.\nAborting\nMerge with strategy ort failed.\n"
       },
       "diverged": {
         "ok": true,
         "ahead": 8,
-        "behind": 27,
+        "behind": 28,
         "diverged": true,
         "local_only_commits": [
           "47e5abc749 Merge remote-tracking branch 'origin/main'",
@@ -70,7 +73,7 @@
           "scripts/ether_app.py"
         ],
         "artifacts_only": false,
-        "fix": "Local branch is 8 commit(s) ahead / 27 behind origin/main and the local-only commits touch code (scripts/ether_app.py). Do NOT reset: inspect them (`git log -p origin/main..HEAD`), push or re-apply the code on origin, then reconcile by hand."
+        "fix": "Local branch is 8 commit(s) ahead / 28 behind origin/main and the local-only commits touch code (scripts/ether_app.py). Do NOT reset: inspect them (`git log -p origin/main..HEAD`), push or re-apply the code on origin, then reconcile by hand."
       }
     },
     "ollama": {
@@ -79,7 +82,7 @@
     "pass": {
       "rc": 0,
       "ok": true,
-      "secs": 1523.8,
+      "secs": 895.8,
       "err_tail": ""
     },
     "health": "failing"

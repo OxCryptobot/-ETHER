@@ -7,7 +7,7 @@
     "watch": 7843,
     "retired": 8787
   },
-  "app_alive_ts": "2026-12-01T13:40:14.449712+00:00",
+  "app_alive_ts": "2026-12-01T14:19:32.616083+00:00",
   "ollama": true,
   "stale": false,
   "goal": "index",
@@ -73,7 +73,7 @@
     "2026-11-05 ignore: tests passed",
     "2026-11-05 index: tests passed"
   ],
-  "sota_goal": "fix_test_correct_code_is_not_failed_by_argument_guessing_default",
+  "sota_goal": "fix_test_phase3_canaries",
   "sota_kept": false,
   "sota_goals": [
     "packed_count",
@@ -178,23 +178,8 @@
     "fix_test_finalize_paths_equivalent"
   ],
   "env_kept": 100,
-  "env_disk": 162.4,
+  "env_disk": 161.6,
   "env_history": [
-    {
-      "ts": "2026-11-30T22:38:02.805559+00:00",
-      "kept": 98,
-      "disk": 167.6
-    },
-    {
-      "ts": "2026-11-30T22:44:51.642837+00:00",
-      "kept": 98,
-      "disk": 165.5
-    },
-    {
-      "ts": "2026-11-30T23:09:21.649915+00:00",
-      "kept": 99,
-      "disk": 166.7
-    },
     {
       "ts": "2026-11-30T23:20:29.686045+00:00",
       "kept": 99,
@@ -419,6 +404,21 @@
       "ts": "2026-12-01T13:52:22.689817+00:00",
       "kept": 100,
       "disk": 162.4
+    },
+    {
+      "ts": "2026-12-01T14:07:30.249726+00:00",
+      "kept": 100,
+      "disk": 162.0
+    },
+    {
+      "ts": "2026-12-01T14:18:16.784581+00:00",
+      "kept": 100,
+      "disk": 162.2
+    },
+    {
+      "ts": "2026-12-01T14:32:41.998383+00:00",
+      "kept": 100,
+      "disk": 161.6
     }
   ],
   "skills": [
@@ -428,7 +428,7 @@
   "learning": {
     "present": true,
     "schema": 2,
-    "generated": "2026-12-01T13:52:22.513344+00:00",
+    "generated": "2026-12-01T14:32:41.847052+00:00",
     "stale": false,
     "attempts": 301,
     "kept": 8,
@@ -497,7 +497,7 @@
     },
     "real_queue": {
       "blocked": {
-        "exhausted": 11
+        "exhausted": 12
       },
       "done": 10,
       "dropped": {
@@ -509,7 +509,7 @@
       },
       "next_retry": "2026-12-01T17:24:32+00:00",
       "open": 88,
-      "selectable": 77
+      "selectable": 76
     },
     "exemplars": {
       "kept_per_attempt_other": 0.0266,
@@ -525,10 +525,10 @@
     "health": "failing",
     "supervisor": "failing",
     "host": "ok",
-    "worst": "pull: git pull failed (rc 128), 34 cycle(s) in a row; the host is not receiving updates. Local branch is 8 commit(s) ahead / 16 behind origin/main and the local-only commits touch code (scripts/ether_app.py). Do NOT reset: inspect them (`git log -p origin/main..HEAD`), push or re-apply the code on origin,",
-    "pull_failures": 34,
-    "pull_fix": "Local branch is 8 commit(s) ahead / 16 behind origin/main and the local-only commits touch code (scripts/ether_app.py). Do NOT reset: inspect them (`git log -p origin/main..HEAD`), push or re-apply the code on origin, then reconcile by hand.",
-    "supervisor_ts": "2026-12-01T13:39:03.500648+00:00",
+    "worst": "pull: git pull failed (rc 128), 37 cycle(s) in a row; the host is not receiving updates. Local branch is 8 commit(s) ahead / 17 behind origin/main and the local-only commits touch code (scripts/ether_app.py). Do NOT reset: inspect them (`git log -p origin/main..HEAD`), push or re-apply the code on origin,",
+    "pull_failures": 37,
+    "pull_fix": "Local branch is 8 commit(s) ahead / 17 behind origin/main and the local-only commits touch code (scripts/ether_app.py). Do NOT reset: inspect them (`git log -p origin/main..HEAD`), push or re-apply the code on origin, then reconcile by hand.",
+    "supervisor_ts": "2026-12-01T14:18:21.870823+00:00",
     "supervisor_stale": false
   },
   "capabilities": {

@@ -7,7 +7,7 @@
     "watch": 7843,
     "retired": 8787
   },
-  "app_alive_ts": "2026-12-01T05:29:44.010295+00:00",
+  "app_alive_ts": "2026-12-01T06:19:55.526985+00:00",
   "ollama": true,
   "stale": false,
   "goal": "index",
@@ -73,7 +73,7 @@
     "2026-11-05 ignore: tests passed",
     "2026-11-05 index: tests passed"
   ],
-  "sota_goal": "fix_test_handler_critique_wrong_payload_type",
+  "sota_goal": "fix_test_infrastructure_outages_are_not_stored_as_code_failures_",
   "sota_kept": false,
   "sota_goals": [
     "packed_count",
@@ -524,11 +524,11 @@
   "health": {
     "health": "failing",
     "supervisor": "failing",
-    "host": "ok",
-    "worst": "pull: git pull failed (rc 128), 3 cycle(s) in a row; the host is not receiving updates. Local branch is 8 commit(s) ahead / 3 behind origin/main and the local-only commits touch code (scripts/ether_app.py). Do NOT reset: inspect them (`git log -p origin/main..HEAD`), push or re-apply the code on origin, t",
-    "pull_failures": 3,
-    "pull_fix": "Local branch is 8 commit(s) ahead / 3 behind origin/main and the local-only commits touch code (scripts/ether_app.py). Do NOT reset: inspect them (`git log -p origin/main..HEAD`), push or re-apply the code on origin, then reconcile by hand.",
-    "supervisor_ts": "2026-12-01T05:28:33.467758+00:00",
+    "host": "degraded",
+    "worst": "pull: git pull failed (rc 128), 8 cycle(s) in a row; the host is not receiving updates. Local branch is 8 commit(s) ahead / 4 behind origin/main and the local-only commits touch code (scripts/ether_app.py). Do NOT reset: inspect them (`git log -p origin/main..HEAD`), push or re-apply the code on origin, t",
+    "pull_failures": 8,
+    "pull_fix": "Local branch is 8 commit(s) ahead / 4 behind origin/main and the local-only commits touch code (scripts/ether_app.py). Do NOT reset: inspect them (`git log -p origin/main..HEAD`), push or re-apply the code on origin, then reconcile by hand.",
+    "supervisor_ts": "2026-12-01T06:18:46.030227+00:00",
     "supervisor_stale": false
   },
   "capabilities": {

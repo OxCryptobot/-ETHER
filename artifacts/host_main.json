@@ -1,5 +1,5 @@
 {
-  "ts": "2026-12-02T00:24:48.358611+00:00",
+  "ts": "2026-12-02T01:04:11.439080+00:00",
   "root": "C:\\Users\\Otcde\\ETHER",
   "os": "nt",
   "config": {
@@ -23,22 +23,22 @@
   },
   "alive": {
     "alive": true,
-    "ts": "2026-12-02T00:24:54.577436+00:00",
+    "ts": "2026-12-02T01:04:17.707062+00:00",
     "root": "C:\\Users\\Otcde\\ETHER",
     "ollama": true,
     "bin": "C:\\Users\\Otcde\\AppData\\Local\\Programs\\Ollama\\ollama.EXE"
   },
   "publish": {
-    "ts": "2026-12-02T00:24:49.375183+00:00",
+    "ts": "2026-12-02T01:04:12.571045+00:00",
     "os": "nt",
     "ok": true,
     "urgent": false,
     "note": "throttled",
-    "last_push_ts": "2026-12-02T00:23:27.631294+00:00",
+    "last_push_ts": "2026-12-02T00:38:52.382796+00:00",
     "fail_streak": 0
   },
   "heal": {
-    "ts": "2026-12-02T00:24:53.454561+00:00",
+    "ts": "2026-12-02T01:04:16.493961+00:00",
     "os": "nt",
     "ok": true,
     "armed": true,
@@ -80,7 +80,7 @@
     "note": "supervisor_owns_loop"
   },
   "keepalive": {
-    "ts": "2026-12-02T00:24:53.827328+00:00",
+    "ts": "2026-12-02T01:04:16.885603+00:00",
     "os": "nt",
     "ok": true,
     "armed": true,
@@ -114,7 +114,7 @@
   },
   "ollama_start": true,
   "attach": {
-    "updated": "2026-12-02T00:24:54.410594+00:00",
+    "updated": "2026-12-02T01:04:17.565931+00:00",
     "ok": true,
     "fast_lane": "matrix-worker",
     "live_lane": "ollama_4b",
@@ -160,48 +160,59 @@
     ]
   },
   "self_drive": {
-    "ts": "2026-12-02T00:24:54+00:00",
-    "selectable_before": 89,
+    "ts": "2026-12-02T01:04:17+00:00",
+    "selectable_before": 88,
     "steps": [],
-    "last_attempt_age_s": 87,
+    "last_attempt_age_s": 78,
     "dry_streak": 0,
     "ran": false,
     "why": "selectable",
-    "selectable": 89,
+    "selectable": 88,
     "widened": false
   },
-  "next_goal": "fix_test_runner_service_is_not_started_off_windows",
+  "next_goal": "fix_test_context_over_budget_without_compress",
   "lost_kept": 0,
   "seed_depth": 0,
   "real_queue": {
-    "open": 89,
-    "done": 10,
+    "open": 88,
+    "done": 11,
     "dropped": 31,
-    "scan_ts": "2026-12-02T00:09:58.443632+00:00",
-    "selectable": 89,
+    "scan_ts": "2026-12-02T00:44:25.425861+00:00",
+    "selectable": 88,
     "blocked": {},
     "abort_reasons": {
       "baseline timeout": 7
     },
-    "secs_per_file": 15.903,
-    "gate_timeout_s": 509
+    "secs_per_file": 13.713,
+    "gate_timeout_s": 439
   },
   "sota": {
-    "goal": "fix_test_grandidierite_gated",
+    "goal": "fix_test_flex_replace_exact_and_stripped",
     "kind": "fix_test",
-    "file": "gems/protocol.py",
+    "file": "core/hard_live_tools.py",
     "ok": false,
     "honest": false,
-    "note": "no function",
-    "batch": [
-      "fix_test_runner_service_is_not_started_off_windows"
+    "note": "regression",
+    "regressions": 1,
+    "siblings_failing": 0,
+    "restored": [
+      "core/hard_live_tools.py"
     ],
+    "batch": [],
     "tried": [
-      "fix_test_runner_service_is_not_started_off_windows",
-      "fix_test_grandidierite_gated"
+      "fix_test_context_over_budget_without_compress",
+      "fix_test_flex_replace_exact_and_stripped"
     ],
-    "kept_n": 1,
+    "kept_n": 0,
     "batch_size": 3,
+    "scan": {
+      "ok": true,
+      "files": 8,
+      "failing": 6,
+      "added": 1,
+      "goals": 90,
+      "secs": 100.8
+    },
     "scouts": {
       "ran": false,
       "selectable": 89,
@@ -228,17 +239,17 @@
     "graded": 390
   },
   "env": {
-    "ts": "2026-12-02T00:38:52.139308+00:00",
+    "ts": "2026-12-02T01:15:15.219934+00:00",
     "os": "nt",
     "root": "C:\\Users\\Otcde\\ETHER",
-    "disk_free_gb": 160.4,
+    "disk_free_gb": 159.0,
     "disk_total_gb": 475.3,
     "ollama": true,
-    "alive_ts": "2026-12-02T00:24:54.577436+00:00",
+    "alive_ts": "2026-12-02T01:04:17.707062+00:00",
     "kept": 101,
-    "last_goal": "fix_test_grandidierite_gated",
+    "last_goal": "fix_test_flex_replace_exact_and_stripped",
     "last_kept": false,
-    "batch_size": 1
+    "batch_size": 0
   },
   "agent": {
     "ok": true,
@@ -263,7 +274,7 @@
   },
   "service": {
     "ok": true,
-    "note": "listener_already_up"
+    "note": "observe_only"
   },
   "unison": {
     "ok": true

@@ -1,9 +1,9 @@
 {
-  "ts": "2026-12-02T07:38:22.698454+00:00",
+  "ts": "2026-12-02T08:05:25.125245+00:00",
   "state": "running",
   "pid": 12808,
   "started": "2026-12-02T05:09:12.600157+00:00",
-  "cycle": 9,
+  "cycle": 11,
   "failures": 0,
   "pull_failures": 0,
   "health": "ok",
@@ -11,14 +11,48 @@
   "health_signals": [],
   "note": "supervisor heartbeat only; LIVE is judged from app_alive.json; health = worst signal",
   "last": {
-    "cycle": 9,
+    "cycle": 11,
     "pull": {
       "ok": true,
       "rc": 0,
-      "before": "b4711b8c50efb694ae24a5200e0e858d8fcc6c8b",
-      "after": "b4711b8c50efb694ae24a5200e0e858d8fcc6c8b",
-      "moved": false,
-      "cleared_index_lock": false
+      "before": "3c8d3aff7304bbf372b31862639ddc7cd25f9509",
+      "after": "4bb4922ebc56feed236128e7acea1c06400a1f17",
+      "moved": true,
+      "cleared_index_lock": false,
+      "err": "hint: Diverging branches can't be fast-forwarded, you need to either:\nhint:\nhint: \tgit merge --no-ff\nhint:\nhint: or:\nhint:\nhint: \tgit rebase\nhint:\nhint: Disable this message with \"git config set advice.diverging false\"\nfatal: Not possible to fast-forward, aborting.",
+      "recover": {
+        "ok": true,
+        "ahead": 4,
+        "behind": 1,
+        "dirty_code": [
+          "scripts/ether_app.py",
+          "scripts/runner_watch.py",
+          "scripts/start_runner.py",
+          "scripts/win_quiet.py"
+        ],
+        "local_code": [
+          "scripts/ether_app.py"
+        ],
+        "restored": 39,
+        "note": "merged"
+      },
+      "note": "recovered:merged",
+      "smoke": {
+        "ok": true,
+        "compile": {
+          "ok": true,
+          "files": 60,
+          "bad": []
+        },
+        "imports": {
+          "ok": true,
+          "checked": 238,
+          "modules": 57,
+          "broken": [],
+          "n_broken": 0
+        },
+        "rc": 0
+      }
     },
     "ollama": {
       "ok": true
@@ -26,7 +60,7 @@
     "pass": {
       "rc": 0,
       "ok": true,
-      "secs": 1156.0,
+      "secs": 801.1,
       "err_tail": ""
     },
     "health": "ok"

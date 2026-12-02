@@ -1,5 +1,5 @@
 {
-  "ts": "2026-12-02T12:45:26.828382+00:00",
+  "ts": "2026-12-02T13:23:57.750983+00:00",
   "root": "C:\\Users\\Otcde\\ETHER",
   "os": "nt",
   "config": {
@@ -23,22 +23,22 @@
   },
   "alive": {
     "alive": true,
-    "ts": "2026-12-02T12:45:33.059345+00:00",
+    "ts": "2026-12-02T13:24:03.958735+00:00",
     "root": "C:\\Users\\Otcde\\ETHER",
     "ollama": true,
     "bin": "C:\\Users\\Otcde\\AppData\\Local\\Programs\\Ollama\\ollama.EXE"
   },
   "publish": {
-    "ts": "2026-12-02T12:45:27.839516+00:00",
+    "ts": "2026-12-02T13:23:58.724480+00:00",
     "os": "nt",
     "ok": true,
     "urgent": false,
     "note": "throttled",
-    "last_push_ts": "2026-12-02T12:23:24.899118+00:00",
+    "last_push_ts": "2026-12-02T12:55:56.639550+00:00",
     "fail_streak": 0
   },
   "heal": {
-    "ts": "2026-12-02T12:45:31.935336+00:00",
+    "ts": "2026-12-02T13:24:02.820642+00:00",
     "os": "nt",
     "ok": true,
     "armed": true,
@@ -80,7 +80,7 @@
     "note": "supervisor_owns_loop"
   },
   "keepalive": {
-    "ts": "2026-12-02T12:45:32.318113+00:00",
+    "ts": "2026-12-02T13:24:03.208691+00:00",
     "os": "nt",
     "ok": true,
     "armed": true,
@@ -114,7 +114,7 @@
   },
   "ollama_start": true,
   "attach": {
-    "updated": "2026-12-02T12:45:32.938717+00:00",
+    "updated": "2026-12-02T13:24:03.813410+00:00",
     "ok": true,
     "fast_lane": "matrix-worker",
     "live_lane": "ollama_4b",
@@ -147,7 +147,7 @@
     "healthy_h": 6.17,
     "note": "auto",
     "baseline_kpgh": 0.0,
-    "b_gpu_hours": 1.092,
+    "b_gpu_hours": 1.511,
     "b_kpgh": null,
     "judged": null,
     "events": [
@@ -160,24 +160,24 @@
     ]
   },
   "self_drive": {
-    "ts": "2026-12-02T12:45:33+00:00",
+    "ts": "2026-12-02T13:24:04+00:00",
     "selectable_before": 80,
     "steps": [],
-    "last_attempt_age_s": 73,
+    "last_attempt_age_s": 303,
     "dry_streak": 0,
     "ran": false,
     "why": "selectable",
     "selectable": 80,
     "widened": false
   },
-  "next_goal": "fix_test_infrastructure_outages_are_not_stored_as_code_failures_",
+  "next_goal": "fix_test_flag_off_uses_verify_legacy",
   "lost_kept": 0,
   "seed_depth": 0,
   "real_queue": {
     "open": 88,
     "done": 12,
     "dropped": 31,
-    "scan_ts": "2026-12-02T12:26:12.582155+00:00",
+    "scan_ts": "2026-12-02T13:15:37.131561+00:00",
     "selectable": 80,
     "blocked": {
       "exhausted": 8
@@ -185,16 +185,21 @@
     "abort_reasons": {
       "baseline timeout": 10
     },
-    "secs_per_file": 16.313,
-    "gate_timeout_s": 522
+    "secs_per_file": 13.159,
+    "gate_timeout_s": 421
   },
   "sota": {
-    "goal": "fix_test_whats_next_no_dual_dashboard_blocker",
+    "goal": "fix_test_pipeline_reselects_the_arm_on_retry_with_the_observed_f",
     "kind": "fix_test",
-    "file": "scripts/write_whats_next.py",
+    "file": "core/pipeline_select.py",
     "ok": false,
     "honest": false,
-    "note": "no edit: syntax: '{' was never closed",
+    "note": "regression",
+    "regressions": 6,
+    "siblings_failing": 1,
+    "restored": [
+      "core/pipeline_select.py"
+    ],
     "learn": {
       "arm": "no_context",
       "bucket": "repair_logic|complex",
@@ -207,19 +212,11 @@
     },
     "batch": [],
     "tried": [
-      "fix_test_infrastructure_outages_are_not_stored_as_code_failures_",
-      "fix_test_whats_next_no_dual_dashboard_blocker"
+      "fix_test_flag_off_uses_verify_legacy",
+      "fix_test_pipeline_reselects_the_arm_on_retry_with_the_observed_f"
     ],
     "kept_n": 0,
     "batch_size": 3,
-    "scan": {
-      "ok": true,
-      "files": 8,
-      "failing": 3,
-      "added": 0,
-      "goals": 89,
-      "secs": 88.4
-    },
     "scouts": {
       "ran": false,
       "selectable": 80,
@@ -227,10 +224,10 @@
     }
   },
   "learning": {
-    "trajectories": 466,
-    "graded": 450,
+    "trajectories": 472,
+    "graded": 455,
     "passes": 51,
-    "spoiler_share": 0.184,
+    "spoiler_share": 0.182,
     "promoted": {},
     "explore_legacy": false,
     "explore_real": true,
@@ -242,19 +239,19 @@
   },
   "learning_published": {
     "ok": true,
-    "bytes": 11840,
-    "graded": 450
+    "bytes": 11649,
+    "graded": 455
   },
   "env": {
-    "ts": "2026-12-02T12:55:56.377235+00:00",
+    "ts": "2026-12-02T13:38:15.850524+00:00",
     "os": "nt",
     "root": "C:\\Users\\Otcde\\ETHER",
-    "disk_free_gb": 160.6,
+    "disk_free_gb": 157.8,
     "disk_total_gb": 475.3,
     "ollama": true,
-    "alive_ts": "2026-12-02T12:45:33.059345+00:00",
+    "alive_ts": "2026-12-02T13:24:03.958735+00:00",
     "kept": 101,
-    "last_goal": "fix_test_whats_next_no_dual_dashboard_blocker",
+    "last_goal": "fix_test_pipeline_reselects_the_arm_on_retry_with_the_observed_f",
     "last_kept": false,
     "batch_size": 0
   },

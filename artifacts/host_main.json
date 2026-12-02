@@ -1,5 +1,5 @@
 {
-  "ts": "2026-12-02T21:44:26.823994+00:00",
+  "ts": "2026-12-02T22:26:43.003061+00:00",
   "root": "C:\\Users\\Otcde\\ETHER",
   "os": "nt",
   "config": {
@@ -23,22 +23,22 @@
   },
   "alive": {
     "alive": true,
-    "ts": "2026-12-02T21:44:32.997242+00:00",
+    "ts": "2026-12-02T22:26:49.241379+00:00",
     "root": "C:\\Users\\Otcde\\ETHER",
     "ollama": true,
     "bin": "C:\\Users\\Otcde\\AppData\\Local\\Programs\\Ollama\\ollama.EXE"
   },
   "publish": {
-    "ts": "2026-12-02T21:44:27.776480+00:00",
+    "ts": "2026-12-02T22:26:43.995916+00:00",
     "os": "nt",
     "ok": true,
     "urgent": false,
     "note": "throttled",
-    "last_push_ts": "2026-12-02T21:16:24.443375+00:00",
+    "last_push_ts": "2026-12-02T22:02:03.279594+00:00",
     "fail_streak": 0
   },
   "heal": {
-    "ts": "2026-12-02T21:44:31.884374+00:00",
+    "ts": "2026-12-02T22:26:48.106414+00:00",
     "os": "nt",
     "ok": true,
     "armed": true,
@@ -80,7 +80,7 @@
     "note": "supervisor_owns_loop"
   },
   "keepalive": {
-    "ts": "2026-12-02T21:44:32.273848+00:00",
+    "ts": "2026-12-02T22:26:48.518321+00:00",
     "os": "nt",
     "ok": true,
     "armed": true,
@@ -114,7 +114,7 @@
   },
   "ollama_start": true,
   "attach": {
-    "updated": "2026-12-02T21:44:32.863821+00:00",
+    "updated": "2026-12-02T22:26:49.070390+00:00",
     "ok": true,
     "fast_lane": "matrix-worker",
     "live_lane": "ollama_4b",
@@ -147,7 +147,7 @@
     "healthy_h": 6.17,
     "note": "auto",
     "baseline_kpgh": 0.0,
-    "b_gpu_hours": 8.058,
+    "b_gpu_hours": 8.703,
     "b_kpgh": 0.0,
     "judged": true,
     "events": [
@@ -166,7 +166,7 @@
     ]
   },
   "self_drive": {
-    "ts": "2026-12-02T21:44:33+00:00",
+    "ts": "2026-12-02T22:26:49+00:00",
     "selectable_before": 68,
     "steps": [],
     "last_attempt_age_s": 73,
@@ -176,14 +176,14 @@
     "selectable": 68,
     "widened": false
   },
-  "next_goal": "fix_test_handler_critique_recorded",
+  "next_goal": "fix_test_handler_tool_scan_dirty_secrets_clamps",
   "lost_kept": 0,
   "seed_depth": 0,
   "real_queue": {
     "open": 100,
     "done": 13,
     "dropped": 32,
-    "scan_ts": "2026-12-02T21:31:11.623045+00:00",
+    "scan_ts": "2026-12-02T22:04:23.636198+00:00",
     "selectable": 68,
     "blocked": {
       "exhausted": 24,
@@ -192,19 +192,21 @@
     "abort_reasons": {
       "baseline timeout": 12
     },
-    "secs_per_file": 11.992,
-    "gate_timeout_s": 384,
+    "secs_per_file": 17.841,
+    "gate_timeout_s": 571,
     "next_retry": "2026-12-04T16:07:32+00:00"
   },
   "sota": {
-    "goal": "fix_test_handler_grade_raises_fails_closed",
+    "goal": "fix_test_handler_tool_scan_risky_exec_clamps",
     "kind": "fix_test",
     "file": "core/loop/handlers/verify.py",
     "ok": false,
     "honest": false,
-    "note": "no edit: syntax: '{' was never closed",
+    "note": "tests failed",
+    "regressions": 0,
+    "siblings_failing": 5,
     "learn": {
-      "arm": "repair_heavy",
+      "arm": "minimal",
       "bucket": "gen|complex",
       "kind": "fail",
       "reward": -0.9,
@@ -215,11 +217,19 @@
     },
     "batch": [],
     "tried": [
-      "fix_test_handler_critique_recorded",
-      "fix_test_handler_grade_raises_fails_closed"
+      "fix_test_handler_tool_scan_dirty_secrets_clamps",
+      "fix_test_handler_tool_scan_risky_exec_clamps"
     ],
     "kept_n": 0,
     "batch_size": 3,
+    "scan": {
+      "ok": true,
+      "files": 8,
+      "failing": 0,
+      "added": 0,
+      "goals": 102,
+      "secs": 73.0
+    },
     "scouts": {
       "ran": false,
       "selectable": 68,
@@ -227,10 +237,10 @@
     }
   },
   "learning": {
-    "trajectories": 534,
-    "graded": 513,
+    "trajectories": 538,
+    "graded": 517,
     "passes": 51,
-    "spoiler_share": 0.162,
+    "spoiler_share": 0.161,
     "promoted": {},
     "explore_legacy": false,
     "explore_real": true,
@@ -242,19 +252,19 @@
   },
   "learning_published": {
     "ok": true,
-    "bytes": 11850,
-    "graded": 513
+    "bytes": 11831,
+    "graded": 517
   },
   "env": {
-    "ts": "2026-12-02T22:02:03.002023+00:00",
+    "ts": "2026-12-02T22:49:50.675266+00:00",
     "os": "nt",
     "root": "C:\\Users\\Otcde\\ETHER",
-    "disk_free_gb": 156.7,
+    "disk_free_gb": 156.5,
     "disk_total_gb": 475.3,
     "ollama": true,
-    "alive_ts": "2026-12-02T21:44:32.997242+00:00",
+    "alive_ts": "2026-12-02T22:26:49.241379+00:00",
     "kept": 101,
-    "last_goal": "fix_test_handler_grade_raises_fails_closed",
+    "last_goal": "fix_test_handler_tool_scan_risky_exec_clamps",
     "last_kept": false,
     "batch_size": 0
   },

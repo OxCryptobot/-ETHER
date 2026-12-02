@@ -1,90 +1,13 @@
 {
-  "ts": "2026-12-02T04:29:40.806507+00:00",
+  "ts": "2026-12-02T05:09:12.612683+00:00",
   "state": "running",
-  "pid": 2900,
-  "started": "2026-11-30T21:52:15.583189+00:00",
-  "cycle": 107,
+  "pid": 12808,
+  "started": "2026-12-02T05:09:12.600157+00:00",
+  "cycle": 0,
   "failures": 0,
-  "pull_failures": 86,
-  "health": "failing",
-  "health_worst": "pull: git pull failed (rc 128), 86 cycle(s) in a row; the host is not receiving updates. Local branch is 8 commit(s) ahead / 38 behind origin/main and the local-only commits touch code (scripts/ether_app.py). Do NOT reset: inspect them (`git log -p origin/main..HEAD`), push or re-apply the code on origin,",
-  "health_signals": [
-    {
-      "name": "pull",
-      "level": "failing",
-      "detail": "git pull failed (rc 128), 86 cycle(s) in a row; the host is not receiving updates. Local branch is 8 commit(s) ahead / 38 behind origin/main and the local-only commits touch code (scripts/ether_app.py). Do NOT reset: inspect them (`git log -p origin/main..HEAD`), push or re-apply the code on origin,"
-    }
-  ],
-  "note": "supervisor heartbeat only; LIVE is judged from app_alive.json; health = worst signal",
-  "last": {
-    "cycle": 107,
-    "pull": {
-      "ok": false,
-      "rc": 128,
-      "before": "47e5abc74966d6f1be2d54e1c0bbdbbab0b4fee9",
-      "after": "47e5abc74966d6f1be2d54e1c0bbdbbab0b4fee9",
-      "moved": false,
-      "cleared_index_lock": false,
-      "err": "hint: Diverging branches can't be fast-forwarded, you need to either:\nhint:\nhint: \tgit merge --no-ff\nhint:\nhint: or:\nhint:\nhint: \tgit rebase\nhint:\nhint: Disable this message with \"git config set advice.diverging false\"\nfatal: Not possible to fast-forward, aborting.",
-      "recover": {
-        "ok": false,
-        "ahead": 8,
-        "behind": 38,
-        "dirty_code": [
-          "core/learning.py",
-          "scripts/ether_app.py",
-          "scripts/runner_service.py",
-          "scripts/shadow_runner.py"
-        ],
-        "local_code": [
-          "scripts/ether_app.py"
-        ],
-        "conflicts": [],
-        "restored": 43,
-        "note": "code_conflict",
-        "err": "error: Your local changes to the following files would be overwritten by merge:\n\tscripts/runner_service.py\n\tscripts/shadow_runner.py\nPlease commit your changes or stash them before you merge.\nAborting\nMerge with strategy ort failed.\n"
-      },
-      "diverged": {
-        "ok": true,
-        "ahead": 8,
-        "behind": 38,
-        "diverged": true,
-        "local_only_commits": [
-          "47e5abc749 Merge remote-tracking branch 'origin/main'",
-          "d4df224c52 Merge remote-tracking branch 'origin/main'",
-          "c0a74c6b5d Merge remote-tracking branch 'origin/main'",
-          "aa07a7b0a1 Merge remote-tracking branch 'origin/main'",
-          "e466f435ab Merge remote-tracking branch 'origin/main'",
-          "eb4871037e Merge remote-tracking branch 'origin/main'",
-          "7c4de4455d Merge remote-tracking branch 'origin/main'",
-          "aef04b68a6 1650 app attach"
-        ],
-        "local_only_files": [
-          "artifacts/app_alive.json",
-          "artifacts/env.json",
-          "artifacts/git_push.json",
-          "artifacts/host_main.json",
-          "artifacts/learning_summary.json",
-          "artifacts/sota.json",
-          "artifacts/supervisor.json",
-          "artifacts/unison.json",
-          "scripts/ether_app.py"
-        ],
-        "artifacts_only": false,
-        "fix": "Local branch is 8 commit(s) ahead / 38 behind origin/main and the local-only commits touch code (scripts/ether_app.py). Do NOT reset: inspect them (`git log -p origin/main..HEAD`), push or re-apply the code on origin, then reconcile by hand."
-      }
-    },
-    "ollama": {
-      "ok": true
-    },
-    "pass": {
-      "rc": 0,
-      "ok": true,
-      "secs": 963.5,
-      "err_tail": ""
-    },
-    "health": "failing"
-  },
-  "next_in_s": 60.0,
-  "dry_streak": 0
+  "pull_failures": 0,
+  "health": "ok",
+  "health_worst": null,
+  "health_signals": [],
+  "note": "supervisor heartbeat only; LIVE is judged from app_alive.json; health = worst signal"
 }

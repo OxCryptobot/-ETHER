@@ -1,9 +1,9 @@
 {
-  "ts": "2026-12-02T05:24:07.665367+00:00",
+  "ts": "2026-12-02T05:39:56.836921+00:00",
   "state": "running",
   "pid": 12808,
   "started": "2026-12-02T05:09:12.600157+00:00",
-  "cycle": 1,
+  "cycle": 2,
   "failures": 0,
   "pull_failures": 0,
   "health": "ok",
@@ -11,14 +11,45 @@
   "health_signals": [],
   "note": "supervisor heartbeat only; LIVE is judged from app_alive.json; health = worst signal",
   "last": {
-    "cycle": 1,
+    "cycle": 2,
     "pull": {
       "ok": true,
       "rc": 0,
       "before": "79d2db89e130b6dd55a5f6388f9354804cdcceb7",
-      "after": "79d2db89e130b6dd55a5f6388f9354804cdcceb7",
-      "moved": false,
-      "cleared_index_lock": false
+      "after": "de8af93fa50e4af28f2332ca73333c394c2fb10c",
+      "moved": true,
+      "cleared_index_lock": false,
+      "err": "hint: Diverging branches can't be fast-forwarded, you need to either:\nhint:\nhint: \tgit merge --no-ff\nhint:\nhint: or:\nhint:\nhint: \tgit rebase\nhint:\nhint: Disable this message with \"git config set advice.diverging false\"\nfatal: Not possible to fast-forward, aborting.",
+      "recover": {
+        "ok": true,
+        "ahead": 1,
+        "behind": 1,
+        "dirty_code": [
+          "scripts/runner_watch.py",
+          "scripts/start_runner.py",
+          "scripts/win_quiet.py"
+        ],
+        "local_code": [],
+        "restored": 38,
+        "note": "artifact_only_reset"
+      },
+      "note": "recovered:artifact_only_reset",
+      "smoke": {
+        "ok": true,
+        "compile": {
+          "ok": true,
+          "files": 60,
+          "bad": []
+        },
+        "imports": {
+          "ok": true,
+          "checked": 238,
+          "modules": 57,
+          "broken": [],
+          "n_broken": 0
+        },
+        "rc": 0
+      }
     },
     "ollama": {
       "ok": true
@@ -26,7 +57,7 @@
     "pass": {
       "rc": 0,
       "ok": true,
-      "secs": 891.4,
+      "secs": 883.5,
       "err_tail": ""
     },
     "health": "ok"

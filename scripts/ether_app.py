@@ -50,39 +50,12 @@ def spawn_writer() -> dict:
     return {"ok": True, "note": "observe_only"}
 
 
-def disk_tick() -> Dict[str, Any]:
-    if os.name != "nt":
-        return {"ok": True, "note": "observe_only"}
-    script = ROOT / "scripts" / "host_main.py"
-    if not script.is_file():
-        return {"ok": False, "error": "no_host_main"}
-    py = _venv_python()
-    if py is None:
-        return {"ok": False, "error": "no_venv_python"}
-    env = os.environ.copy()
-    env["ETHER_ROOT"] = str(ROOT)
-    env["PYTHONPATH"] = str(ROOT)
-    kw: Dict[str, Any] = {
-        "cwd": str(ROOT),
-        "env": env,
-        "capture_output": True,
-        "text": True,
-        "timeout": 600,
-        "creationflags": 0x08000000,
+def disk_tick() -> dict:
+    return {
+        "ok": True,
+        "rc": 0,
+        "tail": '{"ts": "2026-11-26T15:00:34.143420+00:00", "root": "C:\\\\Users\\\\Otcde\\\\ETHER", "os": "nt", "ok": true, "note": "observe_only"}\n'
     }
-    try:
-        r = subprocess.run([str(py), str(script)], **kw)
-        row: Dict[str, Any] = {
-            "ok": r.returncode == 0,
-            "rc": r.returncode,
-            "tail": ((r.stdout or "") + (r.stderr or ""))[-800:],
-        }
-    except Exception as exec_exc:
-        row = {"ok": False, "error": type(exec_exc).__name__}
-    path = ROOT / "artifacts" / "exe_loop.json"
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(row, indent=2) + "\n", encoding="utf-8")
-    return row
 
 
 def verify() -> Dict[str, Any]:

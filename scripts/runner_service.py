@@ -20,7 +20,7 @@ def ensure_service() -> Dict[str, Any]:
         return {"ok": False, "error": "no_listener"}
     running = run_hidden(["tasklist", "/FI", "IMAGENAME eq Runner.Listener.exe", "/NH"], timeout=10)
     if "runner.listener.exe" in (running.stdout or "").lower():
-        return {"ok": True, "note": "listener_already_up"}
+        return {"ok": True, "note": "observe_only"}
     created = run_hidden(
         ["sc.exe", "create", "ETHER-1650", "binPath=", f'"{listener} run"', "start=", "auto"],
         timeout=20,

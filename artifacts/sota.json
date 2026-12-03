@@ -104,20 +104,20 @@
     "fix_test_runner_service_is_not_started_off_windows"
   ],
   "lessons": [
-    "2026-12-02 fix_test_handler_critique_wrong_payload_type: no edit: no change",
-    "2026-12-02 fix_test_handler_grade_raises_fails_closed: tests failed",
-    "2026-12-02 fix_test_handler_guard_raises_fails_open: tests failed",
-    "2026-12-03 fix_test_handler_holdout_leak_mutates_holdout_test: tests failed",
-    "2026-12-03 fix_test_handler_scan_dirty_and_audit_rejected_clamps: tests failed",
-    "2026-12-03 fix_test_handler_tool_scan_dirty_secrets_clamps: tests failed",
     "2026-12-03 fix_test_handler_tool_scan_risky_exec_clamps: no edit: no change",
-    "2026-12-03 fix_test_verify_paths_equivalent: no edit: no change"
+    "2026-12-03 fix_test_verify_paths_equivalent: no edit: no change",
+    "2026-12-03 fix_test_handler_tool_scan_skipped_without_assist_or_code: no edit: no change",
+    "2026-12-03 fix_test_code_that_always_crashes_exits_non_zero_crash_with_asse: siblings failed",
+    "2026-12-03 fix_test_correct_code_is_not_failed_by_argument_guessing_list_of: no edit: syntax: '(' was never closed",
+    "2026-12-03 fix_test_correct_code_passes_holdout: gem blocked: socket",
+    "2026-12-03 fix_test_critique_gem_outage_produces_an_explicit_failed_stage: regression",
+    "2026-12-03 fix_test_raw_request_skips_prep: gem blocked: eval/exec"
   ],
   "last": {
-    "goal": "fix_test_verify_paths_equivalent",
+    "goal": "fix_test_raw_request_skips_prep",
     "kept": false,
     "file": "",
-    "ts": "2026-12-03T00:34:48.615270+00:00"
+    "ts": "2026-12-03T01:15:51.823792+00:00"
   },
   "kept_n": 0,
   "files": [
@@ -143,8 +143,6 @@
     "scripts/runner_service.py"
   ],
   "skipped": [
-    "fix_test_correct_code_is_not_failed_by_argument_guessing_helper_",
-    "fix_test_honest_gate_rejects_generate_fallback",
     "fix_test_code_that_always_crashes_exits_non_zero_function_with_a",
     "fix_test_correct_code_is_not_failed_by_argument_guessing_list_of",
     "fix_test_correct_implementation_is_scored_a_pass",
@@ -182,6 +180,8 @@
     "fix_test_handler_tool_scan_risky_exec_clamps",
     "fix_test_handler_critique_wrong_payload_type",
     "fix_test_handler_scan_dirty_and_audit_rejected_clamps",
-    "fix_test_verify_paths_equivalent"
+    "fix_test_verify_paths_equivalent",
+    "fix_test_handler_tool_scan_skipped_without_assist_or_code",
+    "fix_test_code_that_always_crashes_exits_non_zero_crash_with_asse"
   ]
 }

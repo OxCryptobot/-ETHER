@@ -104,20 +104,20 @@
     "fix_test_runner_service_is_not_started_off_windows"
   ],
   "lessons": [
-    "2026-12-02 fix_test_handler_audit_wrong_payload_type: no edit: syntax: unexpected indent",
-    "2026-12-02 fix_test_handler_compute_reward_kwargs_byte_identical: tests failed",
-    "2026-12-02 fix_test_handler_critique_outage_explicit_stage: no edit: syntax: unexpected indent",
-    "2026-12-02 fix_test_handler_critique_recorded: tests failed",
     "2026-12-02 fix_test_handler_critique_wrong_payload_type: no edit: no change",
     "2026-12-02 fix_test_handler_grade_raises_fails_closed: tests failed",
     "2026-12-02 fix_test_handler_guard_raises_fails_open: tests failed",
-    "2026-12-03 fix_test_handler_holdout_leak_mutates_holdout_test: tests failed"
+    "2026-12-03 fix_test_handler_holdout_leak_mutates_holdout_test: tests failed",
+    "2026-12-03 fix_test_handler_scan_dirty_and_audit_rejected_clamps: tests failed",
+    "2026-12-03 fix_test_handler_tool_scan_dirty_secrets_clamps: tests failed",
+    "2026-12-03 fix_test_handler_tool_scan_risky_exec_clamps: no edit: no change",
+    "2026-12-03 fix_test_verify_paths_equivalent: no edit: no change"
   ],
   "last": {
-    "goal": "fix_test_handler_holdout_leak_mutates_holdout_test",
+    "goal": "fix_test_verify_paths_equivalent",
     "kept": false,
     "file": "",
-    "ts": "2026-12-03T00:04:37.314684+00:00"
+    "ts": "2026-12-03T00:34:48.615270+00:00"
   },
   "kept_n": 0,
   "files": [
@@ -143,8 +143,6 @@
     "scripts/runner_service.py"
   ],
   "skipped": [
-    "fix_test_bench_holdouts_discriminate",
-    "fix_test_promote_needs_three_honest_passes",
     "fix_test_correct_code_is_not_failed_by_argument_guessing_helper_",
     "fix_test_honest_gate_rejects_generate_fallback",
     "fix_test_code_that_always_crashes_exits_non_zero_function_with_a",
@@ -182,6 +180,8 @@
     "fix_test_handler_holdout_leak_mutates_holdout_test",
     "fix_test_handler_tool_scan_dirty_secrets_clamps",
     "fix_test_handler_tool_scan_risky_exec_clamps",
-    "fix_test_handler_critique_wrong_payload_type"
+    "fix_test_handler_critique_wrong_payload_type",
+    "fix_test_handler_scan_dirty_and_audit_rejected_clamps",
+    "fix_test_verify_paths_equivalent"
   ]
 }

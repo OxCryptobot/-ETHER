@@ -1,9 +1,9 @@
 {
-  "ts": "2026-12-02T23:47:07.344736+00:00",
+  "ts": "2026-12-03T00:25:26.596734+00:00",
   "state": "running",
   "pid": 12808,
   "started": "2026-12-02T05:09:12.600157+00:00",
-  "cycle": 72,
+  "cycle": 74,
   "failures": 0,
   "pull_failures": 0,
   "health": "ok",
@@ -11,18 +11,18 @@
   "health_signals": [],
   "note": "supervisor heartbeat only; LIVE is judged from app_alive.json; health = worst signal",
   "last": {
-    "cycle": 72,
+    "cycle": 74,
     "pull": {
       "ok": true,
       "rc": 0,
-      "before": "23aed968f59795e592e4eda98db533779b9c1c89",
-      "after": "6b8dacd25e9d828e50f71305ce102a4d9f140a80",
+      "before": "6b8dacd25e9d828e50f71305ce102a4d9f140a80",
+      "after": "2e0f30ec2338aaa5592c7e35e1d5e1775c838f59",
       "moved": true,
       "cleared_index_lock": false,
       "err": "hint: Diverging branches can't be fast-forwarded, you need to either:\nhint:\nhint: \tgit merge --no-ff\nhint:\nhint: or:\nhint:\nhint: \tgit rebase\nhint:\nhint: Disable this message with \"git config set advice.diverging false\"\nfatal: Not possible to fast-forward, aborting.",
       "recover": {
         "ok": true,
-        "ahead": 29,
+        "ahead": 30,
         "behind": 1,
         "dirty_code": [
           "core/loop/handlers/verify.py",
@@ -34,7 +34,7 @@
         "local_code": [
           "scripts/ether_app.py"
         ],
-        "restored": 41,
+        "restored": 42,
         "note": "merged"
       },
       "note": "recovered:merged",
@@ -61,7 +61,7 @@
     "pass": {
       "rc": 0,
       "ok": true,
-      "secs": 730.0,
+      "secs": 1169.0,
       "err_tail": ""
     },
     "health": "ok"

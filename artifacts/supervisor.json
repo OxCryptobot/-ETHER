@@ -1,24 +1,73 @@
 {
-  "ts": "2026-12-03T12:46:16.775029+00:00",
+  "ts": "2026-12-03T14:16:41.095076+00:00",
   "state": "running",
   "pid": 12808,
   "started": "2026-12-02T05:09:12.600157+00:00",
-  "cycle": 123,
+  "cycle": 134,
   "failures": 0,
-  "pull_failures": 0,
-  "health": "ok",
-  "health_worst": null,
-  "health_signals": [],
+  "pull_failures": 9,
+  "health": "failing",
+  "health_worst": "pull: git pull failed (rc 1), 9 cycle(s) in a row; the host is not receiving updates. Local branch is 51 commit(s) ahead / 0 behind origin/main and the local-only commits touch code (scripts/ether_app.py). Do NOT reset: inspect them (`git log -p origin/main..HEAD`), push or re-apply the code on origin, th",
+  "health_signals": [
+    {
+      "name": "pull",
+      "level": "failing",
+      "detail": "git pull failed (rc 1), 9 cycle(s) in a row; the host is not receiving updates. Local branch is 51 commit(s) ahead / 0 behind origin/main and the local-only commits touch code (scripts/ether_app.py). Do NOT reset: inspect them (`git log -p origin/main..HEAD`), push or re-apply the code on origin, th"
+    }
+  ],
   "note": "supervisor heartbeat only; LIVE is judged from app_alive.json; health = worst signal",
   "last": {
-    "cycle": 123,
+    "cycle": 134,
     "pull": {
-      "ok": true,
-      "rc": 0,
-      "before": "1c24177457fcf4ab781ef453bcf4fd30d13b051a",
-      "after": "1c24177457fcf4ab781ef453bcf4fd30d13b051a",
+      "ok": false,
+      "rc": 1,
+      "before": "4fdab73fd5a1a960f6d9c600cc5406f2c93cce6e",
+      "after": "4fdab73fd5a1a960f6d9c600cc5406f2c93cce6e",
       "moved": false,
-      "cleared_index_lock": false
+      "cleared_index_lock": false,
+      "err": "fatal: unable to access 'https://github.com/OxCryptobot/-ETHER.git/': Could not resolve host: github.com",
+      "recover": {
+        "ok": false,
+        "note": "fetch_failed",
+        "err": "fatal: unable to access 'https://github.com/OxCryptobot/-ETHER.git/': Failed to connect to github.com:443 after 22077 ms: Could not connect to server\n"
+      },
+      "diverged": {
+        "ok": true,
+        "ahead": 51,
+        "behind": 0,
+        "diverged": false,
+        "local_only_commits": [
+          "4fdab73fd5 Merge remote-tracking branch 'origin/main'",
+          "1c24177457 Merge remote-tracking branch 'origin/main'",
+          "6ad273c271 Merge remote-tracking branch 'origin/main'",
+          "d6126c795d Merge remote-tracking branch 'origin/main'",
+          "ca2e5ee6ec Merge remote-tracking branch 'origin/main'",
+          "52f43d31af Merge remote-tracking branch 'origin/main'",
+          "a2c2fa4dbb Merge remote-tracking branch 'origin/main'",
+          "a12a2e2bef Merge remote-tracking branch 'origin/main'",
+          "f828327da0 Merge remote-tracking branch 'origin/main'",
+          "ec909305fe Merge remote-tracking branch 'origin/main'",
+          "feccf8cd04 Merge remote-tracking branch 'origin/main'",
+          "dbdbc4f570 Merge remote-tracking branch 'origin/main'",
+          "eeb7844b5b Merge remote-tracking branch 'origin/main'",
+          "7126a65bfc Merge remote-tracking branch 'origin/main'",
+          "91c38baf5a Merge remote-tracking branch 'origin/main'",
+          "49c4d0b20b Merge remote-tracking branch 'origin/main'",
+          "aad75928ac Merge remote-tracking branch 'origin/main'",
+          "51a6d75627 Merge remote-tracking branch 'origin/main'",
+          "40d4e19928 Merge remote-tracking branch 'origin/main'",
+          "6133061058 Merge remote-tracking branch 'origin/main'"
+        ],
+        "local_only_files": [
+          "artifacts/app_alive.json",
+          "artifacts/git_push.json",
+          "artifacts/host_main.json",
+          "artifacts/supervisor.json",
+          "scripts/ether_app.py"
+        ],
+        "artifacts_only": false,
+        "fix": "Local branch is 51 commit(s) ahead / 0 behind origin/main and the local-only commits touch code (scripts/ether_app.py). Do NOT reset: inspect them (`git log -p origin/main..HEAD`), push or re-apply the code on origin, then reconcile by hand."
+      }
     },
     "ollama": {
       "ok": true
@@ -26,10 +75,10 @@
     "pass": {
       "rc": 0,
       "ok": true,
-      "secs": 1012.1,
+      "secs": 342.2,
       "err_tail": ""
     },
-    "health": "ok"
+    "health": "failing"
   },
   "next_in_s": 60.0,
   "dry_streak": 0

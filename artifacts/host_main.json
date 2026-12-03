@@ -1,5 +1,5 @@
 {
-  "ts": "2026-12-03T18:04:25.821157+00:00",
+  "ts": "2026-12-03T18:43:02.094805+00:00",
   "root": "C:\\Users\\Otcde\\ETHER",
   "os": "nt",
   "config": {
@@ -23,22 +23,22 @@
   },
   "alive": {
     "alive": true,
-    "ts": "2026-12-03T18:04:32.517919+00:00",
+    "ts": "2026-12-03T18:43:09.200294+00:00",
     "root": "C:\\Users\\Otcde\\ETHER",
     "ollama": true,
     "bin": "C:\\Users\\Otcde\\AppData\\Local\\Programs\\Ollama\\ollama.EXE"
   },
   "publish": {
-    "ts": "2026-12-03T18:04:26.957865+00:00",
+    "ts": "2026-12-03T18:43:03.389967+00:00",
     "os": "nt",
     "ok": true,
     "urgent": false,
     "note": "throttled",
-    "last_push_ts": "2026-12-03T17:40:44.734575+00:00",
+    "last_push_ts": "2026-12-03T18:14:16.754346+00:00",
     "fail_streak": 0
   },
   "heal": {
-    "ts": "2026-12-03T18:04:31.294835+00:00",
+    "ts": "2026-12-03T18:43:08.110631+00:00",
     "os": "nt",
     "ok": true,
     "armed": true,
@@ -80,7 +80,7 @@
     "note": "supervisor_owns_loop"
   },
   "keepalive": {
-    "ts": "2026-12-03T18:04:31.743075+00:00",
+    "ts": "2026-12-03T18:43:08.536310+00:00",
     "os": "nt",
     "ok": true,
     "armed": true,
@@ -114,7 +114,7 @@
   },
   "ollama_start": true,
   "attach": {
-    "updated": "2026-12-03T18:04:32.379537+00:00",
+    "updated": "2026-12-03T18:43:09.069068+00:00",
     "ok": true,
     "fast_lane": "matrix-worker",
     "live_lane": "ollama_4b",
@@ -166,43 +166,45 @@
     ]
   },
   "self_drive": {
-    "ts": "2026-12-03T18:04:32+00:00",
-    "selectable_before": 94,
+    "ts": "2026-12-03T18:43:09+00:00",
+    "selectable_before": 93,
     "steps": [],
-    "last_attempt_age_s": 19102,
+    "last_attempt_age_s": 21419,
     "dry_streak": 0,
     "ran": false,
     "why": "selectable",
-    "selectable": 94,
+    "selectable": 93,
     "widened": false
   },
-  "next_goal": "fix_test_pipeline_code_stage_failure",
+  "next_goal": "fix_test_steady_has_phase3_templates",
   "lost_kept": 0,
   "seed_depth": 0,
   "real_queue": {
     "open": 101,
     "done": 13,
-    "dropped": 32,
-    "scan_ts": "2026-12-03T17:43:19.368522+00:00",
-    "selectable": 94,
+    "dropped": 31,
+    "scan_ts": "2026-12-03T18:33:38.776614+00:00",
+    "selectable": 93,
     "blocked": {
-      "exhausted": 7
+      "exhausted": 7,
+      "abort_backoff": 1
     },
     "abort_reasons": {
-      "baseline timeout": 13,
+      "baseline timeout": 14,
       "baseline produced no test results": 2
     },
-    "secs_per_file": 20.485,
-    "gate_timeout_s": 656
+    "secs_per_file": 29.478,
+    "gate_timeout_s": 900,
+    "next_retry": "2026-12-03T18:56:06+00:00"
   },
   "sota": {
     "ok": false,
     "honest": true,
     "infra": true,
-    "goal": "fix_test_pipeline_code_stage_failure",
+    "goal": "fix_test_steady_has_phase3_templates",
     "note": "infra: HTTPError",
     "learn": {
-      "arm": "repair_heavy",
+      "arm": "no_context",
       "bucket": "repair_logic|complex",
       "kind": "infra",
       "reward": null,
@@ -210,26 +212,18 @@
     },
     "batch": [],
     "tried": [
-      "fix_test_pipeline_code_stage_failure"
+      "fix_test_steady_has_phase3_templates"
     ],
     "kept_n": 0,
     "batch_size": 3,
-    "scan": {
-      "ok": true,
-      "files": 8,
-      "failing": 0,
-      "added": 0,
-      "goals": 103,
-      "secs": 240.1
-    },
     "scouts": {
       "ran": false,
-      "selectable": 94,
+      "selectable": 93,
       "why": "enough"
     }
   },
   "learning": {
-    "trajectories": 689,
+    "trajectories": 694,
     "graded": 618,
     "passes": 51,
     "spoiler_share": 0.134,
@@ -244,17 +238,17 @@
   },
   "learning_published": {
     "ok": true,
-    "bytes": 16321,
+    "bytes": 11350,
     "graded": 618
   },
   "env": {
-    "ts": "2026-12-03T18:14:16.489847+00:00",
+    "ts": "2026-12-03T18:46:48.098202+00:00",
     "os": "nt",
     "root": "C:\\Users\\Otcde\\ETHER",
     "disk_free_gb": 130.2,
     "disk_total_gb": 475.3,
     "ollama": true,
-    "alive_ts": "2026-12-03T18:04:32.517919+00:00",
+    "alive_ts": "2026-12-03T18:43:09.200294+00:00",
     "kept": 101,
     "last_goal": "fix_test_status_is_complete_on_a_clean_run",
     "last_kept": false,
@@ -288,7 +282,13 @@
   "unison": {
     "ok": true
   },
-  "health": "ok",
-  "health_worst": null,
-  "health_signals": []
+  "health": "degraded",
+  "health_worst": "sota_stale: no learning attempt recorded for 21637 s (sota.json last.ts)",
+  "health_signals": [
+    {
+      "name": "sota_stale",
+      "level": "degraded",
+      "detail": "no learning attempt recorded for 21637 s (sota.json last.ts)"
+    }
+  ]
 }

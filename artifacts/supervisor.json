@@ -1,9 +1,9 @@
 {
-  "ts": "2026-12-03T14:47:58.037395+00:00",
+  "ts": "2026-12-03T15:23:31.447802+00:00",
   "state": "running",
   "pid": 12808,
   "started": "2026-12-02T05:09:12.600157+00:00",
-  "cycle": 137,
+  "cycle": 142,
   "failures": 0,
   "pull_failures": 0,
   "health": "ok",
@@ -11,50 +11,14 @@
   "health_signals": [],
   "note": "supervisor heartbeat only; LIVE is judged from app_alive.json; health = worst signal",
   "last": {
-    "cycle": 137,
+    "cycle": 142,
     "pull": {
       "ok": true,
       "rc": 0,
-      "before": "4fdab73fd5a1a960f6d9c600cc5406f2c93cce6e",
-      "after": "61a7eb11620f1ae405a32ceb1e586310ba602c99",
-      "moved": true,
-      "cleared_index_lock": false,
-      "err": "hint: Diverging branches can't be fast-forwarded, you need to either:\nhint:\nhint: \tgit merge --no-ff\nhint:\nhint: or:\nhint:\nhint: \tgit rebase\nhint:\nhint: Disable this message with \"git config set advice.diverging false\"\nfatal: Not possible to fast-forward, aborting.",
-      "recover": {
-        "ok": true,
-        "ahead": 51,
-        "behind": 2,
-        "dirty_code": [
-          "core/gem_energy.py",
-          "core/loop/handlers/verify.py",
-          "scripts/ether_app.py",
-          "scripts/runner_watch.py",
-          "scripts/start_runner.py",
-          "scripts/win_quiet.py"
-        ],
-        "local_code": [
-          "scripts/ether_app.py"
-        ],
-        "restored": 43,
-        "note": "merged"
-      },
-      "note": "recovered:merged",
-      "smoke": {
-        "ok": true,
-        "compile": {
-          "ok": true,
-          "files": 60,
-          "bad": []
-        },
-        "imports": {
-          "ok": true,
-          "checked": 238,
-          "modules": 57,
-          "broken": [],
-          "n_broken": 0
-        },
-        "rc": 0
-      }
+      "before": "c23fda131dd646710d7d9906cd051e34fb5af660",
+      "after": "c23fda131dd646710d7d9906cd051e34fb5af660",
+      "moved": false,
+      "cleared_index_lock": false
     },
     "ollama": {
       "ok": true
@@ -62,7 +26,7 @@
     "pass": {
       "rc": 0,
       "ok": true,
-      "secs": 469.3,
+      "secs": 333.2,
       "err_tail": ""
     },
     "health": "ok"

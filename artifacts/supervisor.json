@@ -1,28 +1,28 @@
 {
-  "ts": "2026-12-03T20:46:18.280685+00:00",
+  "ts": "2026-12-03T21:25:01.509981+00:00",
   "state": "running",
   "pid": 12808,
   "started": "2026-12-02T05:09:12.600157+00:00",
-  "cycle": 198,
+  "cycle": 204,
   "failures": 0,
   "pull_failures": 0,
   "health": "degraded",
-  "health_worst": "sota_stale: no learning attempt recorded for 28807 s (sota.json last.ts)",
+  "health_worst": "sota_stale: no learning attempt recorded for 31131 s (sota.json last.ts)",
   "health_signals": [
     {
       "name": "sota_stale",
       "level": "degraded",
-      "detail": "no learning attempt recorded for 28807 s (sota.json last.ts)"
+      "detail": "no learning attempt recorded for 31131 s (sota.json last.ts)"
     }
   ],
   "note": "supervisor heartbeat only; LIVE is judged from app_alive.json; health = worst signal",
   "last": {
-    "cycle": 198,
+    "cycle": 204,
     "pull": {
       "ok": true,
       "rc": 0,
-      "before": "1abe1843af3d57ef2315c5315a420df1c6ef1a51",
-      "after": "1abe1843af3d57ef2315c5315a420df1c6ef1a51",
+      "before": "b659fa44bf187735343792f8cf7b6d2b50ba6b75",
+      "after": "b659fa44bf187735343792f8cf7b6d2b50ba6b75",
       "moved": false,
       "cleared_index_lock": false
     },
@@ -32,7 +32,7 @@
     "pass": {
       "rc": 0,
       "ok": true,
-      "secs": 273.6,
+      "secs": 514.3,
       "err_tail": ""
     },
     "health": "degraded"

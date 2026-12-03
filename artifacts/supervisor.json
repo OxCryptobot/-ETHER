@@ -1,28 +1,22 @@
 {
-  "ts": "2026-12-03T11:28:29.695894+00:00",
-  "state": "backoff",
+  "ts": "2026-12-03T12:12:53.709136+00:00",
+  "state": "running",
   "pid": 12808,
   "started": "2026-12-02T05:09:12.600157+00:00",
-  "cycle": 117,
-  "failures": 1,
+  "cycle": 120,
+  "failures": 0,
   "pull_failures": 0,
-  "health": "failing",
-  "health_worst": "writer_pass: host_main pass rc -9: timeout",
-  "health_signals": [
-    {
-      "name": "writer_pass",
-      "level": "failing",
-      "detail": "host_main pass rc -9: timeout"
-    }
-  ],
+  "health": "ok",
+  "health_worst": null,
+  "health_signals": [],
   "note": "supervisor heartbeat only; LIVE is judged from app_alive.json; health = worst signal",
   "last": {
-    "cycle": 117,
+    "cycle": 120,
     "pull": {
       "ok": true,
       "rc": 0,
-      "before": "d6126c795dd0af4cf50a153631609b2b9de2c907",
-      "after": "d6126c795dd0af4cf50a153631609b2b9de2c907",
+      "before": "6ad273c271e5ccc179fd5633a10d8fc2cb532e5c",
+      "after": "6ad273c271e5ccc179fd5633a10d8fc2cb532e5c",
       "moved": false,
       "cleared_index_lock": false
     },
@@ -30,13 +24,13 @@
       "ok": true
     },
     "pass": {
-      "rc": -9,
-      "ok": false,
-      "secs": 1800.0,
-      "err_tail": "timeout"
+      "rc": 0,
+      "ok": true,
+      "secs": 313.6,
+      "err_tail": ""
     },
-    "health": "failing"
+    "health": "ok"
   },
-  "next_in_s": 15.0,
+  "next_in_s": 60.0,
   "dry_streak": 0
 }

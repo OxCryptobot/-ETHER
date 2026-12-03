@@ -7,7 +7,7 @@
     "watch": 7843,
     "retired": 8787
   },
-  "app_alive_ts": "2026-12-03T14:11:05.384359+00:00",
+  "app_alive_ts": "2026-12-03T14:49:06.240913+00:00",
   "ollama": true,
   "stale": false,
   "goal": "index",
@@ -179,28 +179,8 @@
     "fix_test_runner_service_is_not_started_off_windows"
   ],
   "env_kept": 101,
-  "env_disk": 131.1,
+  "env_disk": 131.0,
   "env_history": [
-    {
-      "ts": "2026-12-03T02:57:06.086244+00:00",
-      "kept": 101,
-      "disk": 157.2
-    },
-    {
-      "ts": "2026-12-03T03:07:23.084850+00:00",
-      "kept": 101,
-      "disk": 154.6
-    },
-    {
-      "ts": "2026-12-03T03:20:46.203322+00:00",
-      "kept": 101,
-      "disk": 157.1
-    },
-    {
-      "ts": "2026-12-03T03:32:32.789394+00:00",
-      "kept": 101,
-      "disk": 154.5
-    },
     {
       "ts": "2026-12-03T03:45:22.188783+00:00",
       "kept": 101,
@@ -420,6 +400,26 @@
       "ts": "2026-12-03T14:16:35.813782+00:00",
       "kept": 101,
       "disk": 131.1
+    },
+    {
+      "ts": "2026-12-03T14:28:26.562946+00:00",
+      "kept": 101,
+      "disk": 131.1
+    },
+    {
+      "ts": "2026-12-03T14:38:56.852152+00:00",
+      "kept": 101,
+      "disk": 131.0
+    },
+    {
+      "ts": "2026-12-03T14:47:52.770882+00:00",
+      "kept": 101,
+      "disk": 131.0
+    },
+    {
+      "ts": "2026-12-03T14:54:45.190647+00:00",
+      "kept": 101,
+      "disk": 131.0
     }
   ],
   "skills": [
@@ -429,7 +429,7 @@
   "learning": {
     "present": true,
     "schema": 2,
-    "generated": "2026-12-03T14:16:35.660512+00:00",
+    "generated": "2026-12-03T14:54:45.045317+00:00",
     "stale": false,
     "attempts": 535,
     "kept": 8,
@@ -523,13 +523,13 @@
     }
   },
   "health": {
-    "health": "failing",
-    "supervisor": "failing",
+    "health": "ok",
+    "supervisor": "ok",
     "host": "ok",
-    "worst": "pull: git pull failed (rc 1), 8 cycle(s) in a row; the host is not receiving updates. Local branch is 51 commit(s) ahead / 0 behind origin/main and the local-only commits touch code (scripts/ether_app.py). Do NOT reset: inspect them (`git log -p origin/main..HEAD`), push or re-apply the code on origin, th",
-    "pull_failures": 8,
-    "pull_fix": "Local branch is 51 commit(s) ahead / 0 behind origin/main and the local-only commits touch code (scripts/ether_app.py). Do NOT reset: inspect them (`git log -p origin/main..HEAD`), push or re-apply the code on origin, then reconcile by hand.",
-    "supervisor_ts": "2026-12-03T14:09:22.619882+00:00",
+    "worst": null,
+    "pull_failures": 0,
+    "pull_fix": null,
+    "supervisor_ts": "2026-12-03T14:47:58.037395+00:00",
     "supervisor_stale": false
   },
   "capabilities": {

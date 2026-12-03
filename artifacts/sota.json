@@ -104,20 +104,20 @@
     "fix_test_runner_service_is_not_started_off_windows"
   ],
   "lessons": [
-    "2026-12-03 fix_test_honest_gate_rejects_generate_fallback: regression",
-    "2026-12-03 fix_test_arm_set_is_small_and_every_arm_has_a_behaviour: regression",
-    "2026-12-03 fix_test_grandidierite_gated: no edit: assignment GRANIDIERITE_STATUS is new and not used by the edit",
-    "2026-12-03 fix_test_ungraded_result_falls_back_to_real_grading: regression",
     "2026-12-03 fix_test_disk_tick_observe: regression",
     "2026-12-03 fix_test_no_packed_self_update: gem blocked: subprocess",
     "2026-12-03 fix_test_flex_replace_exact_and_stripped: regression",
-    "2026-12-03 fix_test_verify_solvable_reports_a_holdout_that_cannot_fail: regression"
+    "2026-12-03 fix_test_verify_solvable_reports_a_holdout_that_cannot_fail: regression",
+    "2026-12-03 fix_test_loop_runner_default_off_backward_compatible: regression",
+    "2026-12-03 fix_test_honest_gate_rejects_generate_fallback: tests failed",
+    "2026-12-03 fix_test_arm_set_is_small_and_every_arm_has_a_behaviour: regression",
+    "2026-12-03 fix_test_new_modules_importable: regression"
   ],
   "last": {
-    "goal": "fix_test_verify_solvable_reports_a_holdout_that_cannot_fail",
+    "goal": "fix_test_new_modules_importable",
     "kept": false,
     "file": "",
-    "ts": "2026-12-03T07:32:06.196272+00:00"
+    "ts": "2026-12-03T08:09:43.404716+00:00"
   },
   "kept_n": 0,
   "files": [
@@ -143,7 +143,6 @@
     "scripts/runner_service.py"
   ],
   "skipped": [
-    "fix_test_code_that_always_crashes_exits_non_zero_private_only_",
     "fix_test_correct_code_is_not_failed_by_argument_guessing_two_dic",
     "fix_test_default_off_lets_the_gate_decide",
     "fix_test_auto_fabricate_success_and_failure_paths_agree",
@@ -182,6 +181,7 @@
     "fix_test_whats_next_signals",
     "lint_F821_verify_VerificationHandler_run",
     "fix_test_loop_runner_default_off_backward_compatible",
-    "fix_test_grandidierite_gated"
+    "fix_test_grandidierite_gated",
+    "fix_test_honest_gate_rejects_generate_fallback"
   ]
 }

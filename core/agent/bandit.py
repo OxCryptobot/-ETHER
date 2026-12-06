@@ -16,6 +16,12 @@ graded pulls a day at best. With that little data the choice of explorer matters
 - ``linucb``: disjoint LinUCB over 7 goal features (Li et al. 2010). Data-hungry;
   kept for comparison, not recommended at 1650 pull rates.
 
+Batch 12 (regression-aware): a refused edit that also broke other tests is worse than a plain
+miss. Each regressing pull adds ``ETHER_BANDIT_REG_PENALTY`` (host 1.0, code 0) extra failures to the arm's Beta
+posterior, and an arm whose regressed tests outnumber its pulls (after ``ETHER_BANDIT_DEMOTE_MIN_N``
+pulls, 20) is demoted: not offered in that bucket while any other arm is (``ETHER_BANDIT_DEMOTE=0`` = off).
+Live counts are backfilled once from trajectories.jsonl (``reg_backfill``). The reward stays 0/1.
+
 Options: ``ETHER_BANDIT_GAMMA`` (default 1.0 = stationary; 0.98 = discounted, for
 drift), ``ETHER_BANDIT_COST=1`` (pick by sampled pass rate per GPU-second; Xia et al.
 2015), ``ETHER_BANDIT_ARMS`` (comma list; default REAL_ARMS), ``ETHER_BANDIT_FACTORED=1``
@@ -81,6 +87,39 @@ def cost_aware() -> bool:
 
 def factored() -> bool:
     return os.getenv("ETHER_BANDIT_FACTORED", "0") == "1"
+
+
+def reg_penalty() -> float:
+    """Batch 12: extra Beta failures per pull that regressed other tests (0 = batch 11)."""
+    try:
+        v = float(os.getenv("ETHER_BANDIT_REG_PENALTY", "0"))
+    except ValueError:
+        v = 0.0
+    return min(5.0, max(0.0, v))
+
+
+def demote_on() -> bool:
+    return os.getenv("ETHER_BANDIT_DEMOTE", "1") != "0"
+
+
+def demote_min_n() -> int:
+    try:
+        return max(1, int(os.getenv("ETHER_BANDIT_DEMOTE_MIN_N", "20")))
+    except ValueError:
+        return 20
+
+
+def demoted(cell: Dict[str, float]) -> bool:
+    """Batch 12: the arm has broken more tests than it has been pulled (and has enough pulls)."""
+    n = int(cell.get("n", 0))
+    return demote_on() and n >= demote_min_n() and float(cell.get("reg", 0.0)) > n
+
+
+def eligible_arms(stats: Dict[str, Dict[str, float]], arm_list: Sequence[str]) -> List[str]:
+    """Arms the selector may pick: demoted arms drop out while at least one other arm remains."""
+    arm_list = list(arm_list)
+    keep = [a for a in arm_list if not demoted(stats.get(a) or {})]
+    return keep or arm_list
 
 
 def arms() -> List[str]:
@@ -188,8 +227,9 @@ def propensity(name: str, stats: Dict[str, Dict[str, float]], arm_list: Sequence
 
 
 def update(stats: Dict[str, Dict[str, float]], arm: str, reward01: int, secs: float = 0.0,
-           g: float = 1.0) -> None:
-    """Discount every arm in the bucket by g (dTS / D-UCB), then add the outcome."""
+           g: float = 1.0, regressions: int = 0, penalty: Optional[float] = None) -> None:
+    """Discount every arm in the bucket by g (dTS / D-UCB), then add the outcome.
+    Batch 12: a failed pull that regressed tests adds `penalty` extra failures (negative evidence)."""
     if g < 1.0:
         for c in stats.values():
             c["s"] = float(c.get("s", 0.0)) * g
@@ -200,6 +240,11 @@ def update(stats: Dict[str, Dict[str, float]], arm: str, reward01: int, secs: fl
         c["passes"] = int(c.get("passes", 0)) + 1
     else:
         c["f"] = float(c["f"]) + 1.0
+    reg = max(0, int(regressions or 0))
+    if reg and not reward01:
+        c["f"] = float(c["f"]) + (reg_penalty() if penalty is None else float(penalty))
+        c["reg"] = float(c.get("reg", 0.0)) + reg
+        c["reg_pulls"] = int(c.get("reg_pulls", 0)) + 1
     c["n"] = int(c.get("n", 0)) + 1
     c["secs"] = float(c.get("secs", 0.0)) + max(0.0, float(secs or 0.0))
 
@@ -331,7 +376,37 @@ def load(root: Path, kind: str) -> Dict[str, Any]:
     data.setdefault("buckets", {})
     data.setdefault("lin", {})
     data.setdefault("fact", {})
+    if not data.get("reg_backfill"):
+        _backfill_regressions(root, kind, data)
     return data
+
+
+def _backfill_regressions(root: Path, kind: str, data: Dict[str, Any]) -> None:
+    """Batch 12, once per state file: replay the regression counts of graded trajectories into the
+    bucket cells (the batch 4-11 posteriors only saw 0/1). Pull and pass counts are left alone."""
+    try:
+        from core.agent.outcome import trajectories
+
+        rows = trajectories(root)
+    except Exception:
+        rows = []
+    pen = reg_penalty()
+    prefix = kind + ":"
+    for r in rows:
+        if r.get("reward01") is None or int(r.get("reward01") or 0):
+            continue
+        reg = int(r.get("regressions") or 0)
+        bucket = str(r.get("bucket") or "")
+        if reg <= 0 or not bucket.startswith(prefix) or str(r.get("arm") or "").startswith("f:"):
+            continue
+        cells = data["buckets"].get(bucket[len(prefix):])
+        if not isinstance(cells, dict) or r.get("arm") not in cells:
+            continue
+        c = cells[r["arm"]]
+        c["reg"] = float(c.get("reg", 0.0)) + reg
+        c["reg_pulls"] = int(c.get("reg_pulls", 0)) + 1
+        c["f"] = float(c.get("f", 0.0)) + pen
+    data["reg_backfill"] = 1
 
 
 def save(root: Path, kind: str, data: Dict[str, Any]) -> None:
@@ -378,6 +453,10 @@ def choose(root: Path, kind: str, bucket: str, goal: Optional[Dict[str, Any]] = 
         arm = rng.choice([a for a in arm_list if scores[a] >= best - 1e-12])
         return arm, 1.0, "linucb", {**trace, "x": [round(v, 3) for v in x]}
     stats = data["buckets"].setdefault(bucket, {})
+    live = eligible_arms(stats, arm_list)
+    if len(live) < len(arm_list):
+        trace["demoted"] = [a for a in arm_list if a not in live]  # batch 12: regression-heavy arms
+        arm_list = live
     arm, reason = select(name, stats, arm_list, rng, cost_aware())
     seed = rng.randrange(1 << 30)
     prop = propensity(name, stats, arm_list, arm, seed=seed, cost=cost_aware())
@@ -387,7 +466,7 @@ def choose(root: Path, kind: str, bucket: str, goal: Optional[Dict[str, Any]] = 
 
 
 def record(root: Path, kind: str, bucket: str, arm: str, reward01: int, secs: float = 0.0,
-           goal: Optional[Dict[str, Any]] = None, tries: int = 0) -> Dict[str, Any]:
+           goal: Optional[Dict[str, Any]] = None, tries: int = 0, regressions: int = 0) -> Dict[str, Any]:
     """Credit one honest-gate outcome. reward01 is 1 only for tests_ok with 0 regressions."""
     if kind not in ("fix_test", "lint"):
         return {"skipped": True}
@@ -395,19 +474,20 @@ def record(root: Path, kind: str, bucket: str, arm: str, reward01: int, secs: fl
     if str(arm).startswith("f:"):
         factored_update(data["fact"].setdefault(bucket, {}), arm, reward01, secs, gamma())
     else:
-        update(data["buckets"].setdefault(bucket, {}), arm, reward01, secs, gamma())
+        update(data["buckets"].setdefault(bucket, {}), arm, reward01, secs, gamma(), regressions=regressions)
         x = features(goal, tries)
         model = data["lin"].get(arm) or lin_new(len(x))
         lin_update(model, x, float(reward01))
         data["lin"][arm] = model
     save(root, kind, data)
-    return {"arm": arm, "reward01": int(reward01)}
+    return {"arm": arm, "reward01": int(reward01), "regressions": int(regressions or 0)}
 
 
 def summary(root: Path, kinds: Iterable[str] = ("fix_test", "lint")) -> Dict[str, Any]:
     """Published view (learning_summary.json): per kind, per bucket, per arm. Numbers only."""
     out: Dict[str, Any] = {"algo": {k: algo(k) for k in kinds}, "gamma": gamma(), "cost_aware": cost_aware(),
-                           "factored": factored(), "arms": arms()}
+                           "factored": factored(), "arms": arms(), "reg_penalty": reg_penalty(),
+                           "demote": demote_on()}
     for kind in kinds:
         data = load(root, kind)
         rows = {}
@@ -417,11 +497,14 @@ def summary(root: Path, kinds: Iterable[str] = ("fix_test", "lint")) -> Dict[str
                 "entropy_bits": entropy(stats, arms()),
                 "arms": {a: {"n": int(c.get("n", 0)), "passes": int(c.get("passes", 0)),
                              "post_mean": round(mean(c), 3),
+                             "regressions": int(float(c.get("reg", 0.0))), "reg_pulls": int(c.get("reg_pulls", 0)),
                              "secs_per_pull": round(float(c.get("secs", 0.0)) / max(1, int(c.get("n", 0))), 1)}
                          for a, c in sorted(stats.items()) if a in arm_list},
             }
             if len(arm_list) > 1:
-                rows[bucket]["p_best"] = {a: round(propensity("thompson", stats, arm_list, a, seed=7, draws=400), 3)
-                                          for a in arm_list}
+                live = eligible_arms(stats, arm_list)  # batch 12: what the selector can actually pick
+                rows[bucket]["p_best"] = {a: (round(propensity("thompson", stats, live, a, seed=7, draws=400), 3)
+                                              if a in live else 0.0) for a in arm_list}
+                rows[bucket]["demoted"] = [a for a in arm_list if a not in live]
         out[kind] = rows
     return out

@@ -130,3 +130,28 @@ set user-wide it emptied the queue; remove it from the Windows user environment.
 | `ETHER_GIT_NET_TIMEOUT_S` | 120 | publish fetch / push / pull timeout (a timeout is a failed step, rc 124) |
 | `ETHER_PUSH_BACKOFF_S` | 120 | failed push -> next heartbeat push waits this x 2^(n-1) (kept edits ignore it) |
 | `ETHER_PUSH_BACKOFF_MAX_S` | 3600 | backoff cap |
+
+## Batch 12: stop the bleed (docs/BATCH12.md)
+
+| Flag | Default | Effect |
+|------|---------|--------|
+| `ETHER_BANDIT_REG_PENALTY` | 0 (host 1.0) | extra Beta failures per bandit pull that regressed other tests (0 = batch 11) |
+| `ETHER_BANDIT_DEMOTE` | 1 | an arm whose regressed tests outnumber its pulls is not offered in that bucket (0 = off) |
+| `ETHER_BANDIT_DEMOTE_MIN_N` | 20 | pulls an arm needs before it can be demoted |
+| `ETHER_ROUTE_CAP_N` | 250 | a goal route (`via`: sbfl, frame, ...) with this many graded attempts and 0 kept is throttled (0 = off) |
+| `ETHER_ROUTE_PROBE_EVERY` | 25 | a throttled route gets one probe attempt after this many graded attempts elsewhere |
+| `ETHER_SOTA_DESCRIBE` | 1 (host 0) | 0 = never seed / requeue `describe_*` filler, even with `ETHER_SOTA_LEGACY=1` |
+| `ETHER_AUTOPILOT_MIN_BASE_GPU_H` | 3 | phase-A window GPU-hours needed before a promotion |
+| `ETHER_AUTOPILOT_MIN_BASE_KEPT` | 1 | phase-A window keeps needed before a promotion (baseline_kpgh > 0) |
+| `ETHER_AUTOPILOT_MIN_B_KEPT` | 1 | phase-B keeps needed to confirm the swarm |
+| `ETHER_AUTOPILOT_ZERO_KEEP_GPU_H` | 3 | phase B with 0 keeps after this many GPU-hours rolls back (judged or not) |
+| `ETHER_EXEMPLAR_SHOW` | 0 (host 1) | every fix_test prompt gets up to `ETHER_EXEMPLAR_K` gate-kept diffs (never the goal's own) |
+| `ETHER_EXEMPLAR_K` | 2 | exemplars shown per prompt (1-2), inside the prompt's char budget |
+| `ETHER_PASS_BUDGET_S` | 0.8 x `ETHER_TICK_TIMEOUT_S` (1440) | a writer pass starts no attempt it cannot finish inside this |
+| `ETHER_PASS_RESERVE_S` | 180 | seconds kept free at the end of a pass (learning summary, publish) |
+| `ETHER_TIMING_TIMEOUT_STEP` | 0 = off (host 1.1) | a timed-out run raises secs_per_file by at most this factor (was up to 2.5x) |
+| `ETHER_GATE_TIMEOUT_MAX_S` | 900 (host 600) | gate / baseline timeout cap |
+| `ETHER_QUARANTINE_K` | 3 | baseline timeouts / empty baselines (summed over goals) that quarantine a test file |
+| `ETHER_QUARANTINE_GOALS` | 2 | distinct goals that must have aborted on the file (one goal alone uses `ETHER_ABORT_MAX`) |
+| `ETHER_QUARANTINE_S` | 259200 | how long a quarantined test file blocks the goals it guards after its last abort |
+| `ETHER_ABORT_MAX` | 6 (host 3) | batch 10 per-goal park after this many baseline aborts; host default lowered by batch 12 |

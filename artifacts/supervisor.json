@@ -1,13 +1,83 @@
 {
-  "ts": "2026-12-06T17:06:26.648902+00:00",
-  "state": "running",
+  "ts": "2026-12-06T17:36:52.972270+00:00",
+  "state": "backoff",
   "pid": 6008,
   "started": "2026-12-06T17:06:26.633276+00:00",
-  "cycle": 0,
-  "failures": 0,
+  "cycle": 1,
+  "failures": 1,
   "pull_failures": 0,
-  "health": "ok",
-  "health_worst": null,
-  "health_signals": [],
-  "note": "supervisor heartbeat only; LIVE is judged from app_alive.json; health = worst signal"
+  "health": "failing",
+  "health_worst": "writer_pass: host_main pass rc -9: timeout",
+  "health_signals": [
+    {
+      "name": "writer_pass",
+      "level": "failing",
+      "detail": "host_main pass rc -9: timeout"
+    },
+    {
+      "name": "host_main_stale",
+      "level": "degraded",
+      "detail": "host_main.json last written 234061 s ago"
+    }
+  ],
+  "note": "supervisor heartbeat only; LIVE is judged from app_alive.json; health = worst signal",
+  "last": {
+    "cycle": 1,
+    "pull": {
+      "ok": true,
+      "rc": 0,
+      "before": "295b240de464a82b70d1cb80ec72e0c98b482de4",
+      "after": "19840cfeaa34af05dbd12f33664864c196435b19",
+      "moved": true,
+      "cleared_index_lock": false,
+      "err": "hint: Diverging branches can't be fast-forwarded, you need to either:\nhint:\nhint: \tgit merge --no-ff\nhint:\nhint: or:\nhint:\nhint: \tgit rebase\nhint:\nhint: Disable this message with \"git config set advice.diverging false\"\nfatal: Not possible to fast-forward, aborting.",
+      "recover": {
+        "ok": true,
+        "ahead": 72,
+        "behind": 10,
+        "dirty_code": [
+          "core/gem_energy.py",
+          "core/loop/handlers/verify.py",
+          "scripts/ether_app.py",
+          "scripts/runner_watch.py",
+          "scripts/start_runner.py",
+          "scripts/win_quiet.py"
+        ],
+        "local_code": [
+          "scripts/ether_app.py"
+        ],
+        "restored": 42,
+        "note": "merged"
+      },
+      "note": "recovered:merged",
+      "smoke": {
+        "ok": true,
+        "compile": {
+          "ok": true,
+          "files": 60,
+          "bad": []
+        },
+        "imports": {
+          "ok": true,
+          "checked": 238,
+          "modules": 57,
+          "broken": [],
+          "n_broken": 0
+        },
+        "rc": 0
+      }
+    },
+    "ollama": {
+      "ok": true
+    },
+    "pass": {
+      "rc": -9,
+      "ok": false,
+      "secs": 1800.1,
+      "err_tail": "timeout"
+    },
+    "health": "failing"
+  },
+  "next_in_s": 15.0,
+  "dry_streak": 0
 }

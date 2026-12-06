@@ -1,47 +1,13 @@
 {
-  "ts": "2026-12-04T00:35:34.792508+00:00",
-  "state": "backoff",
-  "pid": 12808,
-  "started": "2026-12-02T05:09:12.600157+00:00",
-  "cycle": 233,
-  "failures": 1,
+  "ts": "2026-12-06T17:06:26.648902+00:00",
+  "state": "running",
+  "pid": 6008,
+  "started": "2026-12-06T17:06:26.633276+00:00",
+  "cycle": 0,
+  "failures": 0,
   "pull_failures": 0,
-  "health": "failing",
-  "health_worst": "writer_pass: host_main pass rc -9: timeout",
-  "health_signals": [
-    {
-      "name": "writer_pass",
-      "level": "failing",
-      "detail": "host_main pass rc -9: timeout"
-    },
-    {
-      "name": "sota_stale",
-      "level": "degraded",
-      "detail": "no learning attempt recorded for 42564 s (sota.json last.ts)"
-    }
-  ],
-  "note": "supervisor heartbeat only; LIVE is judged from app_alive.json; health = worst signal",
-  "last": {
-    "cycle": 233,
-    "pull": {
-      "ok": true,
-      "rc": 0,
-      "before": "aa2ee07b40a3dce1e56c3f72b6731fa5a3dee6df",
-      "after": "aa2ee07b40a3dce1e56c3f72b6731fa5a3dee6df",
-      "moved": false,
-      "cleared_index_lock": false
-    },
-    "ollama": {
-      "ok": true
-    },
-    "pass": {
-      "rc": -9,
-      "ok": false,
-      "secs": 1800.1,
-      "err_tail": "timeout"
-    },
-    "health": "failing"
-  },
-  "next_in_s": 15.0,
-  "dry_streak": 0
+  "health": "ok",
+  "health_worst": null,
+  "health_signals": [],
+  "note": "supervisor heartbeat only; LIVE is judged from app_alive.json; health = worst signal"
 }

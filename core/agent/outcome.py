@@ -321,6 +321,11 @@ def record(root: Path, pick: Pick, result: Dict[str, Any]) -> Dict[str, Any]:
     if isinstance(pick.trace.get("swarm"), dict):  # batch 10 item 5: ETHER_SWARM=1 model calls / survivors
         row["swarm_k"] = int(pick.trace["swarm"].get("k") or 0)
         row["swarm_valid"] = int(pick.trace["swarm"].get("valid") or 0)
+    if isinstance(pick.trace.get("swarm_gate"), dict):  # batch 12b item 2
+        row["shadow_gate_skipped"] = bool(pick.trace["swarm_gate"].get("skipped"))
+        row["swarm_gate"] = str(pick.trace["swarm_gate"].get("reason") or "")[:40]
+    if isinstance(pick.trace.get("temp_policy"), dict):  # batch 12b item 1
+        row["temp_asked"] = pick.trace["temp_policy"].get("asked")
     if pick.trace.get("dedup_skipped"):
         row["dedup_skipped_from_cache"] = True
     if "exemplar_eligible" in (pick.trace.get("bandit") or {}):

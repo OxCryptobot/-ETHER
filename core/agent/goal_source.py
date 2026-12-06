@@ -1126,6 +1126,21 @@ def route_cap_n() -> int:
     return max(0, int(_env_float("ETHER_ROUTE_CAP_N", 250)))
 
 
+def route_cap_map() -> Dict[str, int]:
+    """Batch 12b item 3: ETHER_ROUTE_CAP_MAP="frame=40,test_import_assign=7" gives a route its own N (the host
+    saw frame 0/40, test_import_assign 0/7, which a flat 250 never reaches). Routes not listed use
+    ETHER_ROUTE_CAP_N. The rule is the same for every route: N graded attempts and 0 kept -> throttled."""
+    out: Dict[str, int] = {}
+    for part in str(os.getenv("ETHER_ROUTE_CAP_MAP", "")).split(","):
+        name, _, val = part.partition("=")
+        try:
+            if name.strip() and int(val) > 0:
+                out[name.strip()] = int(val)
+        except ValueError:
+            continue
+    return out
+
+
 def route_stats(root: Path) -> Dict[str, Dict[str, int]]:
     """Per route: graded real attempts, kept, and graded attempts since the route's last one."""
     try:
@@ -1161,10 +1176,11 @@ def throttled_routes(root: Path) -> set:
     the other sources. One keep lifts the throttle. ETHER_ROUTE_CAP_N=0 = off."""
     n = route_cap_n()
     if n <= 0:
-        return set()
+        return set()  # ETHER_ROUTE_CAP_N=0 switches the whole rule off, map included
+    caps = route_cap_map()
     every = max(1, int(_env_float("ETHER_ROUTE_PROBE_EVERY", 25)))
     return {via for via, c in route_stats(root).items()
-            if c["attempts"] >= n and c["kept"] == 0 and c["since_last"] < every}
+            if c["attempts"] >= caps.get(via, n) and c["kept"] == 0 and c["since_last"] < every}
 
 
 def readmit(root: Path, now: Optional[float] = None, force: bool = False) -> List[str]:

@@ -434,6 +434,38 @@ def _one(root: Path, ask: Callable[..., str], skip: Any = ()) -> Dict[str, Any]:
     return result
 
 
+def _swarm_gate(root: Path, goal: Dict[str, Any], trace: Dict[str, Any]) -> Dict[str, Any]:
+    """Batch 12b item 2: {} unless ETHER_SWARM_GATE=1 and the swarm critics rejected this reply."""
+    try:
+        from core.agent import swarm
+
+        if not swarm.gate_on():
+            return {}
+        sh = trace.get("swarm_shadow")
+        if isinstance(sh, dict):
+            rejected, why = bool(sh.get("would_reject")), str(sh.get("why") or "")
+        elif isinstance(trace.get("swarm"), dict):
+            sw = trace["swarm"]
+            rejected = int(sw.get("k") or 0) > 0 and int(sw.get("valid") or 0) == 0
+            whys = [w for w in (sw.get("why") or []) if w]
+            why = whys[picked_idx(sw)] if whys else "no valid candidate"
+        else:
+            return {}
+        if not rejected:
+            return {}
+        dec = swarm.gate_decision(root, why)
+        trace["swarm_gate"] = dec
+        return dec
+    except Exception as exc:
+        trace["swarm_gate"] = {"skipped": False, "error": type(exc).__name__}
+        return {}
+
+
+def picked_idx(sw: Dict[str, Any]) -> int:
+    whys = sw.get("why") or []
+    return min(max(0, int(sw.get("picked") or 0)), max(0, len(whys) - 1))
+
+
 def _lsp_pregate(root: Path, goal: Dict[str, Any], applied: Dict[str, Any], trace: Dict[str, Any]) -> List[str]:
     """Batch 10 item 4 (ETHER_LSP_PREGATE=1): error diagnostics the edit adds, [] = go to the gate.
     No server / timeout / any failure = [] (the honest gate decides). Default off."""
@@ -555,6 +587,9 @@ def _attempt_real(root: Path, ask: Callable[..., str], goal: Dict[str, Any], pic
             n_reply = gs.reply_tokens(root, goal)
             trace["reply_cap"] = n_reply
             temp = sampling.temp_for(tries_before + i)  # 0.0 unless ETHER_SAMPLE_TEMP is set
+            from core.agent import temp_policy
+
+            temp = temp_policy.apply(root, goal, temp, trace)  # batch 12b: hot only as a bounded probe
             ask_i = sampling.with_temp(ask, temp)
             trace["temp"] = temp if ask_i is not ask else 0.0
             from core.agent import swarm
@@ -594,6 +629,13 @@ def _attempt_real(root: Path, ask: Callable[..., str], goal: Dict[str, Any], pic
             continue
         trace["reply_hash"] = sampling.edit_hash(edit)
         trace["file_hash"] = sampling.file_hash(current, baseline)
+        gate = _swarm_gate(root, goal, trace)
+        if gate.get("skipped"):
+            # batch 12b item 2: the critic would reject, and it has never rejected a kept edit; the expensive
+            # test gate is not run for this candidate (nothing was applied, nothing to revert)
+            feedback = "swarm critic: " + str(gate.get("why") or "rejected")
+            last = {**base, "ok": False, "honest": False, "note": "swarm blocked: " + str(gate.get("why") or "")[:60]}
+            continue
         if sampling.dedup_on() and sampling.reverted_before(root, goal["id"], trace["reply_hash"], trace["file_hash"]):
             # the gate already reverted this exact edit on this exact file: reuse its verdict, skip the run
             trace["dedup_skipped"] = True

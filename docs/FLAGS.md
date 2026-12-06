@@ -155,3 +155,20 @@ set user-wide it emptied the queue; remove it from the Windows user environment.
 | `ETHER_QUARANTINE_GOALS` | 2 | distinct goals that must have aborted on the file (one goal alone uses `ETHER_ABORT_MAX`) |
 | `ETHER_QUARANTINE_S` | 259200 | how long a quarantined test file blocks the goals it guards after its last abort |
 | `ETHER_ABORT_MAX` | 6 (host 3) | batch 10 per-goal park after this many baseline aborts; host default lowered by batch 12 |
+
+## Batch 12b: temperature, swarm gate, route caps (docs/BATCH12B.md)
+
+| Flag | Default | Effect |
+|------|---------|--------|
+| `ETHER_TEMP_POLICY` | 0 (host 1) | fix_test / lint run at T=0.0 unless a bounded exploration draw lets the `ETHER_SAMPLE_TEMP` schedule through; swarm candidate 0 is always T=0.0 |
+| `ETHER_TEMP_PROBE_N` | 30 | graded hot (T>0) attempts of probing before the keeps decide |
+| `ETHER_TEMP_PROBE_SHARE` | 0.10 | hot share while probing |
+| `ETHER_TEMP_MIN_KEPT` | 1 | hot keeps needed after the probe to keep a hot share |
+| `ETHER_TEMP_PARITY` | 0.8 | hot kept/attempt must be >= this x the T=0 rate |
+| `ETHER_TEMP_HOT_SHARE` | 0.30 | hot share once hot has earned it |
+| `ETHER_TEMP_REPROBE_EVERY` | 100 | with a dead hot lane, one hot attempt per this many graded attempts |
+| `ETHER_SWARM_GATE` | 0 (host 1) | a swarm critic rejection skips the test gate for that reply once the critic has no false rejections |
+| `ETHER_SWARM_GATE_MIN` | 30 | gated rejected replies needed before the gate may skip |
+| `ETHER_SWARM_GATE_MAX_KEPT` | 0 | kept edits among them the critic may have rejected |
+| `ETHER_SWARM_GATE_AUDIT` | 0.10 | share of rejected replies gated anyway; one kept audit turns the gate off |
+| `ETHER_ROUTE_CAP_MAP` | (host `frame=40,test_import_assign=7`) | per-route N for the batch 12 zero-yield route throttle |

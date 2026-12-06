@@ -1,5 +1,5 @@
 {
-  "ts": "2026-12-04T00:35:51.397213+00:00",
+  "ts": "2026-12-06T17:58:40.295132+00:00",
   "root": "C:\\Users\\Otcde\\ETHER",
   "os": "nt",
   "config": {
@@ -23,22 +23,22 @@
   },
   "alive": {
     "alive": true,
-    "ts": "2026-12-04T00:36:09.065053+00:00",
+    "ts": "2026-12-06T17:58:47.635009+00:00",
     "root": "C:\\Users\\Otcde\\ETHER",
     "ollama": true,
     "bin": "C:\\Users\\Otcde\\AppData\\Local\\Programs\\Ollama\\ollama.EXE"
   },
   "publish": {
-    "ts": "2026-12-04T00:40:00.706890+00:00",
+    "ts": "2026-12-06T17:58:41.340773+00:00",
     "os": "nt",
     "ok": true,
     "urgent": false,
     "note": "throttled",
-    "last_push_ts": "2026-12-04T00:35:52.754822+00:00",
+    "last_push_ts": "2026-12-06T17:37:21.092318+00:00",
     "fail_streak": 0
   },
   "heal": {
-    "ts": "2026-12-04T00:36:07.817683+00:00",
+    "ts": "2026-12-06T17:58:46.366011+00:00",
     "os": "nt",
     "ok": true,
     "armed": true,
@@ -80,7 +80,7 @@
     "note": "supervisor_owns_loop"
   },
   "keepalive": {
-    "ts": "2026-12-04T00:36:08.332978+00:00",
+    "ts": "2026-12-06T17:58:46.803803+00:00",
     "os": "nt",
     "ok": true,
     "armed": true,
@@ -114,7 +114,7 @@
   },
   "ollama_start": true,
   "attach": {
-    "updated": "2026-12-04T00:36:08.927103+00:00",
+    "updated": "2026-12-06T17:58:47.494078+00:00",
     "ok": true,
     "fast_lane": "matrix-worker",
     "live_lane": "ollama_4b",
@@ -143,11 +143,11 @@
   "autopilot": {
     "phase": "B",
     "swarm": "1",
-    "healthy": false,
+    "healthy": true,
     "healthy_h": 6.17,
     "note": "auto",
     "baseline_kpgh": 0.0,
-    "b_gpu_hours": 19.843,
+    "b_gpu_hours": 20.484,
     "b_kpgh": 0.0,
     "judged": true,
     "events": [
@@ -166,16 +166,15 @@
     ]
   },
   "self_drive": {
-    "ts": "2026-12-04T00:36:09+00:00",
+    "ts": "2026-12-06T17:58:47+00:00",
     "selectable_before": 95,
     "steps": [],
-    "last_attempt_age_s": 42599,
+    "last_attempt_age_s": 83,
     "dry_streak": 0,
     "ran": false,
     "why": "selectable",
     "selectable": 95,
-    "widened": false,
-    "stale": true
+    "widened": false
   },
   "next_goal": "fix_test_publish",
   "lost_kept": 0,
@@ -184,7 +183,7 @@
     "open": 102,
     "done": 13,
     "dropped": 31,
-    "scan_ts": "2026-12-03T23:57:38.287513+00:00",
+    "scan_ts": "2026-12-06T17:38:29.528834+00:00",
     "selectable": 95,
     "blocked": {
       "exhausted": 7
@@ -193,35 +192,40 @@
       "baseline timeout": 12,
       "baseline produced no test results": 10
     },
-    "secs_per_file": 24.452,
-    "gate_timeout_s": 782
+    "secs_per_file": 35.673,
+    "gate_timeout_s": 900
   },
   "sota": {
+    "goal": "fix_test_flag_off_uses_verify_legacy",
+    "kind": "fix_test",
+    "file": "core/failure_graph.py",
     "ok": false,
-    "honest": true,
-    "infra": true,
-    "goal": "fix_test_publish",
-    "note": "infra: HTTPError",
+    "honest": false,
+    "note": "no function",
     "learn": {
-      "arm": "minimal",
-      "bucket": "gen|complex",
-      "kind": "infra",
-      "reward": null,
-      "promote": null
+      "arm": "no_context",
+      "bucket": "repair_logic|complex",
+      "kind": "fail",
+      "reward": -0.9,
+      "promote": {
+        "action": "hold",
+        "arm": "default"
+      }
     },
     "batch": [],
     "tried": [
-      "fix_test_publish"
+      "fix_test_publish",
+      "fix_test_flag_off_uses_verify_legacy"
     ],
     "kept_n": 0,
     "batch_size": 3,
     "scan": {
       "ok": true,
       "files": 8,
-      "failing": 1,
+      "failing": 0,
       "added": 0,
       "goals": 104,
-      "secs": 55.1
+      "secs": 76.5
     },
     "scouts": {
       "ran": false,
@@ -230,10 +234,10 @@
     }
   },
   "learning": {
-    "trajectories": 767,
-    "graded": 618,
+    "trajectories": 772,
+    "graded": 623,
     "passes": 51,
-    "spoiler_share": 0.134,
+    "spoiler_share": 0.133,
     "promoted": {},
     "explore_legacy": false,
     "explore_real": true,
@@ -245,19 +249,19 @@
   },
   "learning_published": {
     "ok": true,
-    "bytes": 16379,
-    "graded": 618
+    "bytes": 11326,
+    "graded": 623
   },
   "env": {
-    "ts": "2026-12-04T00:40:00.464749+00:00",
+    "ts": "2026-12-06T18:16:16.568060+00:00",
     "os": "nt",
     "root": "C:\\Users\\Otcde\\ETHER",
-    "disk_free_gb": 128.6,
+    "disk_free_gb": 154.7,
     "disk_total_gb": 475.3,
     "ollama": true,
-    "alive_ts": "2026-12-04T00:36:09.065053+00:00",
+    "alive_ts": "2026-12-06T17:58:47.635009+00:00",
     "kept": 101,
-    "last_goal": "fix_test_status_is_complete_on_a_clean_run",
+    "last_goal": "fix_test_flag_off_uses_verify_legacy",
     "last_kept": false,
     "batch_size": 0
   },
@@ -268,7 +272,7 @@
   "day_learn": {
     "ok": true,
     "skipped": true,
-    "day": "2026-12-04",
+    "day": "2026-12-06",
     "preserved": {
       "root_cause": "unknown",
       "evidence": "{\"ts\": \"2026-10-02T19:42:55.580534+00:00\", \"model\": \"qwen3.5:4b-q4_K_M\", \"ok\": false, \"honest\": false, \"note\": \"smoke only. generate is not an honest tool-path PASS\", \"response_tail\": \"\"}\n",
@@ -289,13 +293,7 @@
   "unison": {
     "ok": true
   },
-  "health": "degraded",
-  "health_worst": "sota_stale: no learning attempt recorded for 42830 s (sota.json last.ts)",
-  "health_signals": [
-    {
-      "name": "sota_stale",
-      "level": "degraded",
-      "detail": "no learning attempt recorded for 42830 s (sota.json last.ts)"
-    }
-  ]
+  "health": "ok",
+  "health_worst": null,
+  "health_signals": []
 }

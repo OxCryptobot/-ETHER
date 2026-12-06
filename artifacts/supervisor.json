@@ -1,43 +1,33 @@
 {
-  "ts": "2026-12-06T17:36:52.972270+00:00",
-  "state": "backoff",
+  "ts": "2026-12-06T17:57:32.724259+00:00",
+  "state": "running",
   "pid": 6008,
   "started": "2026-12-06T17:06:26.633276+00:00",
-  "cycle": 1,
-  "failures": 1,
+  "cycle": 2,
+  "failures": 0,
   "pull_failures": 0,
-  "health": "failing",
-  "health_worst": "writer_pass: host_main pass rc -9: timeout",
-  "health_signals": [
-    {
-      "name": "writer_pass",
-      "level": "failing",
-      "detail": "host_main pass rc -9: timeout"
-    },
-    {
-      "name": "host_main_stale",
-      "level": "degraded",
-      "detail": "host_main.json last written 234061 s ago"
-    }
-  ],
+  "health": "ok",
+  "health_worst": null,
+  "health_signals": [],
   "note": "supervisor heartbeat only; LIVE is judged from app_alive.json; health = worst signal",
   "last": {
-    "cycle": 1,
+    "cycle": 2,
     "pull": {
       "ok": true,
       "rc": 0,
-      "before": "295b240de464a82b70d1cb80ec72e0c98b482de4",
-      "after": "19840cfeaa34af05dbd12f33664864c196435b19",
+      "before": "19840cfeaa34af05dbd12f33664864c196435b19",
+      "after": "e4caa9f9dd2d761311a5c7eb9cef14fe0871bf0c",
       "moved": true,
       "cleared_index_lock": false,
       "err": "hint: Diverging branches can't be fast-forwarded, you need to either:\nhint:\nhint: \tgit merge --no-ff\nhint:\nhint: or:\nhint:\nhint: \tgit rebase\nhint:\nhint: Disable this message with \"git config set advice.diverging false\"\nfatal: Not possible to fast-forward, aborting.",
       "recover": {
         "ok": true,
-        "ahead": 72,
-        "behind": 10,
+        "ahead": 73,
+        "behind": 1,
         "dirty_code": [
           "core/gem_energy.py",
           "core/loop/handlers/verify.py",
+          "core/registry.py",
           "scripts/ether_app.py",
           "scripts/runner_watch.py",
           "scripts/start_runner.py",
@@ -71,13 +61,13 @@
       "ok": true
     },
     "pass": {
-      "rc": -9,
-      "ok": false,
-      "secs": 1800.1,
-      "err_tail": "timeout"
+      "rc": 0,
+      "ok": true,
+      "secs": 1211.1,
+      "err_tail": ""
     },
-    "health": "failing"
+    "health": "ok"
   },
-  "next_in_s": 15.0,
+  "next_in_s": 60.0,
   "dry_streak": 0
 }

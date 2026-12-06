@@ -1,9 +1,9 @@
 {
-  "ts": "2026-12-06T17:57:32.724259+00:00",
+  "ts": "2026-12-06T18:34:45.153517+00:00",
   "state": "running",
   "pid": 6008,
   "started": "2026-12-06T17:06:26.633276+00:00",
-  "cycle": 2,
+  "cycle": 4,
   "failures": 0,
   "pull_failures": 0,
   "health": "ok",
@@ -11,18 +11,18 @@
   "health_signals": [],
   "note": "supervisor heartbeat only; LIVE is judged from app_alive.json; health = worst signal",
   "last": {
-    "cycle": 2,
+    "cycle": 4,
     "pull": {
       "ok": true,
       "rc": 0,
-      "before": "19840cfeaa34af05dbd12f33664864c196435b19",
-      "after": "e4caa9f9dd2d761311a5c7eb9cef14fe0871bf0c",
+      "before": "4388235a493c4e690302156b3b3676341ed2131e",
+      "after": "b55b74cddd6f32c361131e018ab1e676af513b57",
       "moved": true,
       "cleared_index_lock": false,
       "err": "hint: Diverging branches can't be fast-forwarded, you need to either:\nhint:\nhint: \tgit merge --no-ff\nhint:\nhint: or:\nhint:\nhint: \tgit rebase\nhint:\nhint: Disable this message with \"git config set advice.diverging false\"\nfatal: Not possible to fast-forward, aborting.",
       "recover": {
         "ok": true,
-        "ahead": 73,
+        "ahead": 75,
         "behind": 1,
         "dirty_code": [
           "core/gem_energy.py",
@@ -63,7 +63,7 @@
     "pass": {
       "rc": 0,
       "ok": true,
-      "secs": 1211.1,
+      "secs": 1018.3,
       "err_tail": ""
     },
     "health": "ok"

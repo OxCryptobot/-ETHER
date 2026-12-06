@@ -1,5 +1,5 @@
 {
-  "ts": "2026-12-06T22:45:52.944395+00:00",
+  "ts": "2026-12-06T23:21:54.325419+00:00",
   "root": "C:\\Users\\Otcde\\ETHER",
   "os": "nt",
   "config": {
@@ -23,22 +23,22 @@
   },
   "alive": {
     "alive": true,
-    "ts": "2026-12-06T22:45:59.074841+00:00",
+    "ts": "2026-12-06T23:22:00.502339+00:00",
     "root": "C:\\Users\\Otcde\\ETHER",
     "ollama": true,
     "bin": "C:\\Users\\Otcde\\AppData\\Local\\Programs\\Ollama\\ollama.EXE"
   },
   "publish": {
-    "ts": "2026-12-06T22:45:54.002290+00:00",
+    "ts": "2026-12-06T23:21:55.388449+00:00",
     "os": "nt",
     "ok": true,
     "urgent": false,
     "note": "throttled",
-    "last_push_ts": "2026-12-06T22:16:18.431601+00:00",
+    "last_push_ts": "2026-12-06T22:59:13.652526+00:00",
     "fail_streak": 0
   },
   "heal": {
-    "ts": "2026-12-06T22:45:58.029346+00:00",
+    "ts": "2026-12-06T23:21:59.395333+00:00",
     "os": "nt",
     "ok": true,
     "armed": true,
@@ -80,7 +80,7 @@
     "note": "supervisor_owns_loop"
   },
   "keepalive": {
-    "ts": "2026-12-06T22:45:58.423350+00:00",
+    "ts": "2026-12-06T23:21:59.774821+00:00",
     "os": "nt",
     "ok": true,
     "armed": true,
@@ -114,7 +114,7 @@
   },
   "ollama_start": true,
   "attach": {
-    "updated": "2026-12-06T22:45:58.963005+00:00",
+    "updated": "2026-12-06T23:22:00.363489+00:00",
     "ok": true,
     "fast_lane": "matrix-worker",
     "live_lane": "ollama_4b",
@@ -147,7 +147,7 @@
     "healthy_h": 6.17,
     "note": "auto",
     "baseline_kpgh": 0.0,
-    "b_gpu_hours": 24.219,
+    "b_gpu_hours": 24.736,
     "b_kpgh": 0.0,
     "judged": true,
     "events": [
@@ -166,7 +166,7 @@
     ]
   },
   "self_drive": {
-    "ts": "2026-12-06T22:45:59+00:00",
+    "ts": "2026-12-06T23:22:00+00:00",
     "selectable_before": 106,
     "steps": [],
     "last_attempt_age_s": 74,
@@ -176,42 +176,36 @@
     "selectable": 106,
     "widened": false
   },
-  "next_goal": "fix_test_steady_has_phase3_templates",
+  "next_goal": "fix_test_code_that_always_crashes_exits_non_zero_function_no_arg",
   "lost_kept": 0,
   "seed_depth": 0,
   "real_queue": {
-    "open": 116,
+    "open": 119,
     "done": 13,
     "dropped": 31,
-    "scan_ts": "2026-12-06T22:37:41.662072+00:00",
+    "scan_ts": "2026-12-06T23:01:45.868064+00:00",
     "selectable": 106,
     "blocked": {
-      "exhausted": 9,
-      "abort_backoff": 1
+      "exhausted": 13
     },
     "abort_reasons": {
       "baseline timeout": 13,
       "baseline produced no test results": 10
     },
-    "secs_per_file": 15.504,
-    "gate_timeout_s": 496,
-    "next_retry": "2026-12-06T22:58:08+00:00"
+    "secs_per_file": 13.369,
+    "gate_timeout_s": 428,
+    "next_retry": "2026-12-08T18:13:50+00:00"
   },
   "sota": {
-    "goal": "lint_F821_product_loop_extract_functions",
-    "kind": "lint",
-    "file": "core/kernel/product_loop.py",
+    "goal": "fix_test_correct_code_is_not_failed_by_argument_guessing_helper_",
+    "kind": "fix_test",
+    "file": "gems/clear_quartz/sandbox.py",
     "ok": false,
     "honest": false,
-    "note": "gate aborted: after-run timeout",
-    "regressions": 0,
-    "siblings_failing": 0,
-    "restored": [
-      "core/kernel/product_loop.py"
-    ],
+    "note": "no edit: syntax: '(' was never closed",
     "learn": {
-      "arm": "default",
-      "bucket": "gen|simple",
+      "arm": "minimal",
+      "bucket": "gen|complex",
       "kind": "fail",
       "reward": -0.9,
       "promote": {
@@ -221,11 +215,19 @@
     },
     "batch": [],
     "tried": [
-      "fix_test_steady_has_phase3_templates",
-      "lint_F821_product_loop_extract_functions"
+      "fix_test_code_that_always_crashes_exits_non_zero_function_no_arg",
+      "fix_test_correct_code_is_not_failed_by_argument_guessing_helper_"
     ],
     "kept_n": 0,
     "batch_size": 3,
+    "scan": {
+      "ok": true,
+      "files": 8,
+      "failing": 0,
+      "added": 0,
+      "goals": 121,
+      "secs": 151.4
+    },
     "scouts": {
       "ran": false,
       "selectable": 106,
@@ -233,10 +235,10 @@
     }
   },
   "learning": {
-    "trajectories": 822,
-    "graded": 670,
+    "trajectories": 828,
+    "graded": 676,
     "passes": 51,
-    "spoiler_share": 0.124,
+    "spoiler_share": 0.123,
     "promoted": {},
     "explore_legacy": false,
     "explore_real": true,
@@ -248,19 +250,19 @@
   },
   "learning_published": {
     "ok": true,
-    "bytes": 11882,
-    "graded": 670
+    "bytes": 11905,
+    "graded": 676
   },
   "env": {
-    "ts": "2026-12-06T22:59:13.460032+00:00",
+    "ts": "2026-12-06T23:33:03.649958+00:00",
     "os": "nt",
     "root": "C:\\Users\\Otcde\\ETHER",
-    "disk_free_gb": 154.2,
+    "disk_free_gb": 154.3,
     "disk_total_gb": 475.3,
     "ollama": true,
-    "alive_ts": "2026-12-06T22:50:45.330668+00:00",
+    "alive_ts": "2026-12-06T23:22:00.502339+00:00",
     "kept": 101,
-    "last_goal": "lint_F821_product_loop_extract_functions",
+    "last_goal": "fix_test_correct_code_is_not_failed_by_argument_guessing_helper_",
     "last_kept": false,
     "batch_size": 0
   },

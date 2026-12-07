@@ -102,27 +102,27 @@
     "fix_test_spawn_writer_observe",
     "fix_test_finalize_paths_equivalent",
     "fix_test_runner_service_is_not_started_off_windows",
-    "fix_test_pipeline_plan_failure"
+    "fix_test_pipeline_plan_failure",
+    "fix_test_evolve_cycle_does_not_write_attach"
   ],
   "lessons": [
-    "2026-12-07 fix_test_grandidierite_gated: regression",
-    "2026-12-07 fix_test_honest_gate_rejects_generate_fallback: regression",
     "2026-12-07 fix_test_auto_fabricate_success_and_failure_paths_agree: tests failed",
     "2026-12-07 fix_test_all_protocol_gems_registered: no edit: assignment registry_keys is new and not used by the edit",
     "2026-12-07 fix_test_context_over_budget_without_compress: tests failed",
     "2026-12-07 fix_test_handler_audit_outage_neutral_reward: no edit: stale span",
     "2026-12-07 fix_test_flex_replace_exact_and_stripped: regression",
-    "2026-12-07 fix_test_new_modules_importable: regression"
+    "2026-12-07 fix_test_new_modules_importable: regression",
+    "2026-12-07 fix_test_honest_gate_unchanged: tests failed",
+    "2026-12-07 fix_test_evolve_cycle_does_not_write_attach: tests passed, 0 regressions"
   ],
   "last": {
-    "goal": "fix_test_new_modules_importable",
-    "kept": false,
-    "file": "",
-    "ts": "2026-12-07T16:32:13.030135+00:00"
+    "goal": "fix_test_evolve_cycle_does_not_write_attach",
+    "kept": true,
+    "file": "scripts/ether_evolve.py",
+    "ts": "2026-12-07T16:46:33.249986+00:00"
   },
-  "kept_n": 0,
+  "kept_n": 1,
   "files": [
-    "core/loop/git_tools.py",
     "core/loop/goal.py",
     "core/loop/idle_refill.py",
     "core/loop/job_argv.py",
@@ -141,10 +141,10 @@
     "scripts/ether_app.py",
     "scripts/shadow_runner.py",
     "scripts/runner_service.py",
-    "core/registry.py"
+    "core/registry.py",
+    "scripts/ether_evolve.py"
   ],
   "skipped": [
-    "fix_test_wrong_implementation_is_scored_a_fail",
     "fix_test_correct_code_is_not_failed_by_argument_guessing_list_of",
     "fix_test_handler_critique_wrong_payload_type",
     "fix_test_citrine_is_registered",
@@ -183,6 +183,7 @@
     "fix_test_handler_audit_approved",
     "fix_test_auto_fabricate_success_and_failure_paths_agree",
     "fix_test_context_over_budget_without_compress",
-    "fix_test_handler_audit_outage_neutral_reward"
+    "fix_test_handler_audit_outage_neutral_reward",
+    "fix_test_honest_gate_unchanged"
   ]
 }

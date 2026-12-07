@@ -12,8 +12,10 @@ class GemRegistry:
         self._gems: Dict[str, object] = {}
         self.degraded: List[str] = []  # capabilities that failed to register (A-3)
 
-    def register(self, name: str, gem: object) -> None:
-        self._gems[name] = gem
+    def register(self, name: str, plan: Plan) -> None:
+        if not hasattr(self, '_plans'):
+            self._plans = {}
+        self._plans[name] = plan
 
     def get(self, name: str):
         return self._gems.get(name)

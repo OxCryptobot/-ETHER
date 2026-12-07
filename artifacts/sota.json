@@ -101,27 +101,27 @@
     "fix_test_rewrite_windows_python",
     "fix_test_spawn_writer_observe",
     "fix_test_finalize_paths_equivalent",
-    "fix_test_runner_service_is_not_started_off_windows"
+    "fix_test_runner_service_is_not_started_off_windows",
+    "fix_test_pipeline_plan_failure"
   ],
   "lessons": [
-    "2026-12-07 fix_test_handler_critique_recorded: siblings failed",
-    "2026-12-07 lint_F841_pipeline_Pipeline_run: no function",
-    "2026-12-07 lint_F841_fabricate_sandbox_selftest: no function",
-    "2026-12-07 fix_test_handler_critique_wrong_payload_type: tests failed",
-    "2026-12-07 fix_test_handler_grade_raises_fails_closed: tests failed",
-    "2026-12-07 fix_test_handler_guard_raises_fails_open: tests failed",
-    "2026-12-07 fix_test_learning_disabled_still_short_circuits_to_default: siblings failed",
-    "2026-12-07 fix_test_handler_holdout_leak_mutates_holdout_test: siblings failed"
+    "2026-12-07 fix_test_list_gems_after_register: tests failed",
+    "2026-12-07 fix_test_handler_scan_dirty_and_audit_rejected_clamps: tests failed",
+    "2026-12-07 fix_test_no_critique_stage_when_critique_not_requested: tests failed",
+    "2026-12-07 fix_test_handler_tool_scan_dirty_secrets_clamps: siblings failed",
+    "2026-12-07 fix_test_pipeline_does_not_ask_amethyst_to_learn: tests failed",
+    "2026-12-07 fix_test_handler_tool_scan_risky_exec_clamps: no edit: no change",
+    "2026-12-07 fix_test_pipeline_plan_failure: tests passed, 0 regressions",
+    "2026-12-07 fix_test_registry_routes_to_the_registered_handler_by_target_gem: regression"
   ],
   "last": {
-    "goal": "fix_test_handler_holdout_leak_mutates_holdout_test",
+    "goal": "fix_test_registry_routes_to_the_registered_handler_by_target_gem",
     "kept": false,
     "file": "",
-    "ts": "2026-12-07T06:05:50.273088+00:00"
+    "ts": "2026-12-07T06:45:41.533566+00:00"
   },
-  "kept_n": 0,
+  "kept_n": 1,
   "files": [
-    "core/loop/generate_retry_loop.py",
     "core/loop/git_tools.py",
     "core/loop/goal.py",
     "core/loop/idle_refill.py",
@@ -140,12 +140,10 @@
     "scripts/drain_fast_fifo.py",
     "scripts/ether_app.py",
     "scripts/shadow_runner.py",
-    "scripts/runner_service.py"
+    "scripts/runner_service.py",
+    "core/registry.py"
   ],
   "skipped": [
-    "fix_test_pipeline_reselects_the_arm_on_retry_with_the_observed_f",
-    "fix_test_correct_code_is_not_failed_by_argument_guessing_default",
-    "fix_test_grading_runs_the_code_it_was_given",
     "fix_test_steady_has_phase3_templates",
     "fix_test_correct_code_is_not_failed_by_argument_guessing_helper_",
     "fix_test_handler_audit_approved",
@@ -182,6 +180,9 @@
     "fix_test_downstream_success_gates_agree_with_status_2_False_",
     "fix_test_exception_stage_records_real_elapsed_time",
     "fix_test_build_default_registry_records_citrine_loss",
-    "fix_test_learning_disabled_still_short_circuits_to_default"
+    "fix_test_learning_disabled_still_short_circuits_to_default",
+    "fix_test_list_gems_after_register",
+    "fix_test_no_critique_stage_when_critique_not_requested",
+    "fix_test_pipeline_does_not_ask_amethyst_to_learn"
   ]
 }

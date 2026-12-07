@@ -104,20 +104,20 @@
     "fix_test_runner_service_is_not_started_off_windows"
   ],
   "lessons": [
-    "2026-12-07 fix_test_handler_critique_wrong_payload_type: tests failed",
-    "2026-12-07 fix_test_handler_grade_raises_fails_closed: no edit: no change",
-    "2026-12-07 fix_test_handler_guard_raises_fails_open: no edit: no change",
-    "2026-12-07 fix_test_handler_holdout_leak_mutates_holdout_test: no edit: no change",
-    "2026-12-07 fix_test_handler_scan_dirty_and_audit_rejected_clamps: tests failed",
-    "2026-12-07 fix_test_handler_tool_scan_dirty_secrets_clamps: no edit: no change",
     "2026-12-07 fix_test_handler_tool_scan_risky_exec_clamps: siblings failed",
-    "2026-12-07 fix_test_verify_paths_equivalent: no edit: no change"
+    "2026-12-07 fix_test_verify_paths_equivalent: no edit: no change",
+    "2026-12-07 fix_test_a_policy_without_contextual_update_still_works: siblings failed",
+    "2026-12-07 fix_test_handler_audit_approved: tests failed",
+    "2026-12-07 fix_test_gate_operator_mode_clean_file_passes: gate aborted: after-run timeout",
+    "2026-12-07 fix_test_audit_gem_outage_clamps_confidence: tests failed",
+    "2026-12-07 fix_test_gate_operator_mode_clean_file_passes: regression",
+    "2026-12-07 fix_test_handler_audit_outage_neutral_reward: no edit: syntax: closing parenthesis '}' does not match opening parenthesis '(' on line 126"
   ],
   "last": {
-    "goal": "fix_test_verify_paths_equivalent",
+    "goal": "fix_test_handler_audit_outage_neutral_reward",
     "kept": false,
     "file": "",
-    "ts": "2026-12-07T01:17:06.782052+00:00"
+    "ts": "2026-12-07T01:47:14.800905+00:00"
   },
   "kept_n": 0,
   "files": [
@@ -143,8 +143,6 @@
     "scripts/runner_service.py"
   ],
   "skipped": [
-    "fix_test_code_that_always_crashes_exits_non_zero_crash_with_asse",
-    "fix_test_good_self_assert_still_passes",
     "fix_test_whats_next_signals",
     "lint_F821_verify_VerificationHandler_run",
     "fix_test_loop_runner_default_off_backward_compatible",
@@ -182,6 +180,8 @@
     "fix_test_handler_holdout_leak_mutates_holdout_test",
     "fix_test_handler_tool_scan_dirty_secrets_clamps",
     "fix_test_handler_tool_scan_risky_exec_clamps",
-    "fix_test_verify_paths_equivalent"
+    "fix_test_verify_paths_equivalent",
+    "fix_test_a_policy_without_contextual_update_still_works",
+    "fix_test_audit_gem_outage_clamps_confidence"
   ]
 }

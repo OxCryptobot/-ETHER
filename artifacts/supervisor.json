@@ -1,23 +1,23 @@
 {
-  "ts": "2026-12-07T12:37:32.590825+00:00",
+  "ts": "2026-12-07T13:09:37.408886+00:00",
   "state": "running",
   "pid": 6008,
   "started": "2026-12-06T17:06:26.633276+00:00",
-  "cycle": 133,
+  "cycle": 136,
   "failures": 0,
-  "pull_failures": 53,
+  "pull_failures": 56,
   "health": "failing",
-  "health_worst": "pull: git pull failed (rc 128), 53 cycle(s) in a row; the host is not receiving updates. Local branch is 98 commit(s) ahead / 11 behind origin/main and the local-only commits touch code (scripts/ether_app.py). Do NOT reset: inspect them (`git log -p origin/main..HEAD`), push or re-apply the code on origin",
+  "health_worst": "pull: git pull failed (rc 128), 56 cycle(s) in a row; the host is not receiving updates. Local branch is 98 commit(s) ahead / 12 behind origin/main and the local-only commits touch code (scripts/ether_app.py). Do NOT reset: inspect them (`git log -p origin/main..HEAD`), push or re-apply the code on origin",
   "health_signals": [
     {
       "name": "pull",
       "level": "failing",
-      "detail": "git pull failed (rc 128), 53 cycle(s) in a row; the host is not receiving updates. Local branch is 98 commit(s) ahead / 11 behind origin/main and the local-only commits touch code (scripts/ether_app.py). Do NOT reset: inspect them (`git log -p origin/main..HEAD`), push or re-apply the code on origin"
+      "detail": "git pull failed (rc 128), 56 cycle(s) in a row; the host is not receiving updates. Local branch is 98 commit(s) ahead / 12 behind origin/main and the local-only commits touch code (scripts/ether_app.py). Do NOT reset: inspect them (`git log -p origin/main..HEAD`), push or re-apply the code on origin"
     }
   ],
   "note": "supervisor heartbeat only; LIVE is judged from app_alive.json; health = worst signal",
   "last": {
-    "cycle": 133,
+    "cycle": 136,
     "pull": {
       "ok": false,
       "rc": 128,
@@ -29,15 +29,12 @@
       "recover": {
         "ok": false,
         "ahead": 98,
-        "behind": 11,
+        "behind": 12,
         "dirty_code": [
           "core/gem_energy.py",
           "core/loop/handlers/verify.py",
           "core/registry.py",
-          "scripts/ether_app.py",
-          "scripts/runner_watch.py",
-          "scripts/start_runner.py",
-          "scripts/win_quiet.py"
+          "scripts/ether_app.py"
         ],
         "local_code": [
           "scripts/ether_app.py"
@@ -45,12 +42,12 @@
         "conflicts": [],
         "restored": 43,
         "note": "code_conflict",
-        "err": " the working copy of 'scripts/win_quiet.py', CRLF will be replaced by LF the next time Git touches it\nerror: Your local changes to the following files would be overwritten by merge:\n\tcore/registry.py\nPlease commit your changes or stash them before you merge.\nAborting\nMerge with strategy ort failed.\n"
+        "err": "error: Your local changes to the following files would be overwritten by merge:\n\tcore/registry.py\nPlease commit your changes or stash them before you merge.\nAborting\nMerge with strategy ort failed.\n"
       },
       "diverged": {
         "ok": true,
         "ahead": 98,
-        "behind": 11,
+        "behind": 12,
         "diverged": true,
         "local_only_commits": [
           "ca7d6d4f43 Merge remote-tracking branch 'origin/main'",
@@ -82,7 +79,7 @@
           "scripts/ether_app.py"
         ],
         "artifacts_only": false,
-        "fix": "Local branch is 98 commit(s) ahead / 11 behind origin/main and the local-only commits touch code (scripts/ether_app.py). Do NOT reset: inspect them (`git log -p origin/main..HEAD`), push or re-apply the code on origin, then reconcile by hand."
+        "fix": "Local branch is 98 commit(s) ahead / 12 behind origin/main and the local-only commits touch code (scripts/ether_app.py). Do NOT reset: inspect them (`git log -p origin/main..HEAD`), push or re-apply the code on origin, then reconcile by hand."
       }
     },
     "ollama": {
@@ -91,7 +88,7 @@
     "pass": {
       "rc": 0,
       "ok": true,
-      "secs": 643.2,
+      "secs": 535.5,
       "err_tail": ""
     },
     "health": "failing"

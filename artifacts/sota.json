@@ -105,20 +105,20 @@
     "fix_test_pipeline_plan_failure"
   ],
   "lessons": [
-    "2026-12-07 fix_test_auto_fabricate_on_fail_path_reports_success_when_it_wor: regression",
-    "2026-12-07 fix_test_status_is_not_complete_when_sandbox_never_succeeds: no edit: syntax: unterminated triple-quoted string literal (detected at line 534)",
-    "2026-12-07 fix_test_pipeline_happy_path_mocked: regression",
-    "2026-12-07 fix_test_evolve_cycle_does_not_write_attach: regression",
-    "2026-12-07 fix_test_citrine_is_registered: no edit: no change",
     "2026-12-07 fix_test_default_registry_has_core_gems: regression",
     "2026-12-07 fix_test_list_gems_after_register: regression",
-    "2026-12-07 fix_test_no_context_is_a_real_ablation_and_repo_map_on_is_a_real: regression"
+    "2026-12-07 fix_test_no_context_is_a_real_ablation_and_repo_map_on_is_a_real: regression",
+    "2026-12-07 fix_test_list_gems_after_register: tests failed",
+    "2026-12-07 fix_test_one_experience_row_per_attempt: no edit: no change",
+    "2026-12-07 fix_test_pipeline_does_not_ask_amethyst_to_learn: tests failed",
+    "2026-12-07 fix_test_grading_does_not_synthesize_or_harness: regression",
+    "2026-12-07 fix_test_grading_does_not_write_to_the_host: no edit: stale span"
   ],
   "last": {
-    "goal": "fix_test_no_context_is_a_real_ablation_and_repo_map_on_is_a_real",
+    "goal": "fix_test_grading_does_not_write_to_the_host",
     "kept": false,
     "file": "",
-    "ts": "2026-12-07T09:36:10.229268+00:00"
+    "ts": "2026-12-07T10:06:17.991446+00:00"
   },
   "kept_n": 0,
   "files": [
@@ -144,8 +144,6 @@
     "core/registry.py"
   ],
   "skipped": [
-    "fix_test_handler_critique_outage_explicit_stage",
-    "fix_test_handler_critique_recorded",
     "fix_test_handler_grade_raises_fails_closed",
     "fix_test_handler_guard_raises_fails_open",
     "fix_test_handler_holdout_leak_mutates_holdout_test",
@@ -183,6 +181,8 @@
     "fix_test_ungraded_result_falls_back_to_real_grading",
     "fix_test_disk_tick_observe",
     "fix_test_whats_next_no_dual_dashboard_blocker",
-    "fix_test_status_is_not_complete_when_sandbox_never_succeeds"
+    "fix_test_status_is_not_complete_when_sandbox_never_succeeds",
+    "fix_test_one_experience_row_per_attempt",
+    "fix_test_grading_does_not_write_to_the_host"
   ]
 }

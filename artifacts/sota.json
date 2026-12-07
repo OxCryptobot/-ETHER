@@ -105,20 +105,20 @@
     "fix_test_pipeline_plan_failure"
   ],
   "lessons": [
-    "2026-12-07 fix_test_one_experience_row_per_attempt: no edit: no change",
-    "2026-12-07 fix_test_pipeline_does_not_ask_amethyst_to_learn: tests failed",
-    "2026-12-07 fix_test_grading_does_not_synthesize_or_harness: regression",
-    "2026-12-07 fix_test_grading_does_not_write_to_the_host: no edit: stale span",
     "2026-12-07 fix_test_real_policy_writes_both_tables_once: no edit: stale span",
     "2026-12-07 fix_test_registry_routes_to_the_registered_handler_by_target_gem: duplicate reply",
     "2026-12-07 fix_test_evolve_cycle_does_not_write_attach: tests failed",
-    "2026-12-07 fix_test_citrine_is_registered: regression"
+    "2026-12-07 fix_test_citrine_is_registered: regression",
+    "2026-12-07 fix_test_no_context_is_a_real_ablation_and_repo_map_on_is_a_real: tests failed",
+    "2026-12-07 fix_test_retry_reward_is_credited_to_the_arm_that_produced_it: regression",
+    "2026-12-07 fix_test_auto_fabricate_on_fail_path_reports_gem_error: regression",
+    "2026-12-07 fix_test_grading_runs_the_code_it_was_given: no edit: stale span"
   ],
   "last": {
-    "goal": "fix_test_citrine_is_registered",
+    "goal": "fix_test_grading_runs_the_code_it_was_given",
     "kept": false,
     "file": "",
-    "ts": "2026-12-07T12:09:39.533306+00:00"
+    "ts": "2026-12-07T12:52:39.819166+00:00"
   },
   "kept_n": 0,
   "files": [
@@ -144,8 +144,6 @@
     "core/registry.py"
   ],
   "skipped": [
-    "fix_test_handler_holdout_leak_mutates_holdout_test",
-    "fix_test_handler_tool_scan_dirty_secrets_clamps",
     "fix_test_handler_tool_scan_risky_exec_clamps",
     "fix_test_verify_paths_equivalent",
     "fix_test_a_policy_without_contextual_update_still_works",
@@ -183,6 +181,8 @@
     "fix_test_one_experience_row_per_attempt",
     "fix_test_grading_does_not_write_to_the_host",
     "fix_test_real_policy_writes_both_tables_once",
-    "fix_test_evolve_cycle_does_not_write_attach"
+    "fix_test_evolve_cycle_does_not_write_attach",
+    "fix_test_no_context_is_a_real_ablation_and_repo_map_on_is_a_real",
+    "fix_test_grading_runs_the_code_it_was_given"
   ]
 }

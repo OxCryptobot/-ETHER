@@ -105,22 +105,22 @@
     "fix_test_pipeline_plan_failure"
   ],
   "lessons": [
-    "2026-12-07 fix_test_list_gems_after_register: tests failed",
-    "2026-12-07 fix_test_handler_scan_dirty_and_audit_rejected_clamps: tests failed",
-    "2026-12-07 fix_test_no_critique_stage_when_critique_not_requested: tests failed",
-    "2026-12-07 fix_test_handler_tool_scan_dirty_secrets_clamps: siblings failed",
-    "2026-12-07 fix_test_pipeline_does_not_ask_amethyst_to_learn: tests failed",
     "2026-12-07 fix_test_handler_tool_scan_risky_exec_clamps: no edit: no change",
     "2026-12-07 fix_test_pipeline_plan_failure: tests passed, 0 regressions",
-    "2026-12-07 fix_test_registry_routes_to_the_registered_handler_by_target_gem: regression"
+    "2026-12-07 fix_test_registry_routes_to_the_registered_handler_by_target_gem: regression",
+    "2026-12-07 fix_test_all_protocol_gems_registered: regression",
+    "2026-12-07 fix_test_all_protocol_gems_registered: no edit: assignment T is new and not used by the edit",
+    "2026-12-07 fix_test_handler_tool_scan_skipped_without_assist_or_code: no edit: no change",
+    "2026-12-07 fix_test_auto_fabricate_on_fail_path_reports_gem_error: tests failed",
+    "2026-12-07 fix_test_ungraded_result_falls_back_to_real_grading: tests failed"
   ],
   "last": {
-    "goal": "fix_test_registry_routes_to_the_registered_handler_by_target_gem",
+    "goal": "fix_test_ungraded_result_falls_back_to_real_grading",
     "kept": false,
     "file": "",
-    "ts": "2026-12-07T06:45:41.533566+00:00"
+    "ts": "2026-12-07T07:24:51.412228+00:00"
   },
-  "kept_n": 1,
+  "kept_n": 0,
   "files": [
     "core/loop/git_tools.py",
     "core/loop/goal.py",
@@ -144,10 +144,6 @@
     "core/registry.py"
   ],
   "skipped": [
-    "fix_test_steady_has_phase3_templates",
-    "fix_test_correct_code_is_not_failed_by_argument_guessing_helper_",
-    "fix_test_handler_audit_approved",
-    "fix_test_handler_audit_outage_neutral_reward",
     "fix_test_handler_audit_rejected_clamps_confidence",
     "fix_test_handler_audit_wrong_payload_type",
     "fix_test_handler_compute_reward_kwargs_byte_identical",
@@ -183,6 +179,10 @@
     "fix_test_learning_disabled_still_short_circuits_to_default",
     "fix_test_list_gems_after_register",
     "fix_test_no_critique_stage_when_critique_not_requested",
-    "fix_test_pipeline_does_not_ask_amethyst_to_learn"
+    "fix_test_pipeline_does_not_ask_amethyst_to_learn",
+    "fix_test_all_protocol_gems_registered",
+    "fix_test_handler_tool_scan_skipped_without_assist_or_code",
+    "fix_test_auto_fabricate_on_fail_path_reports_gem_error",
+    "fix_test_ungraded_result_falls_back_to_real_grading"
   ]
 }

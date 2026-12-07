@@ -1,5 +1,5 @@
 {
-  "ts": "2026-12-07T07:48:34.911469+00:00",
+  "ts": "2026-12-07T08:28:16.945783+00:00",
   "root": "C:\\Users\\Otcde\\ETHER",
   "os": "nt",
   "config": {
@@ -23,23 +23,22 @@
   },
   "alive": {
     "alive": true,
-    "ts": "2026-12-07T07:48:41.048599+00:00",
+    "ts": "2026-12-07T08:28:22.968947+00:00",
     "root": "C:\\Users\\Otcde\\ETHER",
     "ollama": true,
     "bin": "C:\\Users\\Otcde\\AppData\\Local\\Programs\\Ollama\\ollama.EXE"
   },
   "publish": {
-    "ts": "2026-12-07T07:48:36.007554+00:00",
+    "ts": "2026-12-07T08:28:18.075914+00:00",
     "os": "nt",
     "ok": true,
     "urgent": false,
     "note": "throttled",
-    "last_push_ts": "2026-12-07T07:24:51.835822+00:00",
-    "fail_streak": 2,
-    "retry_after_ts": "2026-12-07T07:40:50.606769+00:00"
+    "last_push_ts": "2026-12-07T08:00:37.771763+00:00",
+    "fail_streak": 0
   },
   "heal": {
-    "ts": "2026-12-07T07:48:39.907706+00:00",
+    "ts": "2026-12-07T08:28:21.895925+00:00",
     "os": "nt",
     "ok": true,
     "armed": true,
@@ -81,7 +80,7 @@
     "note": "supervisor_owns_loop"
   },
   "keepalive": {
-    "ts": "2026-12-07T07:48:40.285810+00:00",
+    "ts": "2026-12-07T08:28:22.274453+00:00",
     "os": "nt",
     "ok": true,
     "armed": true,
@@ -115,7 +114,7 @@
   },
   "ollama_start": true,
   "attach": {
-    "updated": "2026-12-07T07:48:40.938522+00:00",
+    "updated": "2026-12-07T08:28:22.816873+00:00",
     "ok": true,
     "fast_lane": "matrix-worker",
     "live_lane": "ollama_4b",
@@ -148,7 +147,7 @@
     "healthy_h": 6.17,
     "note": "auto",
     "baseline_kpgh": 0.0,
-    "b_gpu_hours": 31.114,
+    "b_gpu_hours": 31.613,
     "b_kpgh": 0.0,
     "judged": true,
     "events": [
@@ -167,49 +166,44 @@
     ]
   },
   "self_drive": {
-    "ts": "2026-12-07T07:48:41+00:00",
-    "selectable_before": 76,
+    "ts": "2026-12-07T08:28:23+00:00",
+    "selectable_before": 70,
     "steps": [],
     "last_attempt_age_s": 76,
     "dry_streak": 0,
     "ran": false,
     "why": "selectable",
-    "selectable": 76,
+    "selectable": 70,
     "widened": false
   },
-  "next_goal": "fix_test_verify_solvable_reports_a_holdout_that_cannot_fail",
+  "next_goal": "fix_test_vault_is_bounded",
   "lost_kept": 0,
   "seed_depth": 0,
   "real_queue": {
     "open": 125,
     "done": 18,
     "dropped": 50,
-    "scan_ts": "2026-12-07T07:27:08.252277+00:00",
-    "selectable": 76,
+    "scan_ts": "2026-12-07T08:14:16.966697+00:00",
+    "selectable": 70,
     "blocked": {
-      "exhausted": 43,
+      "exhausted": 49,
       "target_exhausted": 6
     },
     "abort_reasons": {
       "baseline timeout": 15,
       "baseline produced no test results": 10
     },
-    "secs_per_file": 24.83,
-    "gate_timeout_s": 795,
+    "secs_per_file": 9.162,
+    "gate_timeout_s": 293,
     "next_retry": "2026-12-08T18:13:50+00:00"
   },
   "sota": {
-    "goal": "fix_test_new_modules_importable",
+    "goal": "fix_test_whats_next_no_dual_dashboard_blocker",
     "kind": "fix_test",
-    "file": "core/loop/__init__.py",
+    "file": "scripts/write_whats_next.py",
     "ok": false,
     "honest": false,
-    "note": "regression",
-    "regressions": 1,
-    "siblings_failing": 0,
-    "restored": [
-      "core/loop/__init__.py"
-    ],
+    "note": "no edit: syntax: '{' was never closed",
     "learn": {
       "arm": "no_context",
       "bucket": "repair_logic|complex",
@@ -222,28 +216,20 @@
     },
     "batch": [],
     "tried": [
-      "fix_test_verify_solvable_reports_a_holdout_that_cannot_fail",
-      "fix_test_new_modules_importable"
+      "fix_test_vault_is_bounded",
+      "fix_test_whats_next_no_dual_dashboard_blocker"
     ],
     "kept_n": 0,
     "batch_size": 3,
-    "scan": {
-      "ok": true,
-      "files": 8,
-      "failing": 1,
-      "added": 0,
-      "goals": 127,
-      "secs": 94.2
-    },
     "scouts": {
       "ran": false,
-      "selectable": 76,
+      "selectable": 70,
       "why": "enough"
     }
   },
   "learning": {
-    "trajectories": 939,
-    "graded": 780,
+    "trajectories": 945,
+    "graded": 786,
     "passes": 52,
     "spoiler_share": 0.106,
     "promoted": {},
@@ -257,19 +243,19 @@
   },
   "learning_published": {
     "ok": true,
-    "bytes": 11663,
-    "graded": 780
+    "bytes": 11785,
+    "graded": 786
   },
   "env": {
-    "ts": "2026-12-07T08:00:37.552556+00:00",
+    "ts": "2026-12-07T08:33:59.953733+00:00",
     "os": "nt",
     "root": "C:\\Users\\Otcde\\ETHER",
-    "disk_free_gb": 152.6,
+    "disk_free_gb": 152.5,
     "disk_total_gb": 475.3,
     "ollama": true,
-    "alive_ts": "2026-12-07T07:48:41.048599+00:00",
+    "alive_ts": "2026-12-07T08:28:22.968947+00:00",
     "kept": 102,
-    "last_goal": "fix_test_new_modules_importable",
+    "last_goal": "fix_test_whats_next_no_dual_dashboard_blocker",
     "last_kept": false,
     "batch_size": 0
   },

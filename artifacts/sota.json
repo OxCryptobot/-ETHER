@@ -105,20 +105,20 @@
     "fix_test_pipeline_plan_failure"
   ],
   "lessons": [
-    "2026-12-07 fix_test_default_registry_has_core_gems: regression",
-    "2026-12-07 fix_test_list_gems_after_register: regression",
-    "2026-12-07 fix_test_no_context_is_a_real_ablation_and_repo_map_on_is_a_real: regression",
-    "2026-12-07 fix_test_list_gems_after_register: tests failed",
     "2026-12-07 fix_test_one_experience_row_per_attempt: no edit: no change",
     "2026-12-07 fix_test_pipeline_does_not_ask_amethyst_to_learn: tests failed",
     "2026-12-07 fix_test_grading_does_not_synthesize_or_harness: regression",
-    "2026-12-07 fix_test_grading_does_not_write_to_the_host: no edit: stale span"
+    "2026-12-07 fix_test_grading_does_not_write_to_the_host: no edit: stale span",
+    "2026-12-07 fix_test_real_policy_writes_both_tables_once: no edit: stale span",
+    "2026-12-07 fix_test_registry_routes_to_the_registered_handler_by_target_gem: duplicate reply",
+    "2026-12-07 fix_test_evolve_cycle_does_not_write_attach: tests failed",
+    "2026-12-07 fix_test_citrine_is_registered: regression"
   ],
   "last": {
-    "goal": "fix_test_grading_does_not_write_to_the_host",
+    "goal": "fix_test_citrine_is_registered",
     "kept": false,
     "file": "",
-    "ts": "2026-12-07T10:06:17.991446+00:00"
+    "ts": "2026-12-07T12:09:39.533306+00:00"
   },
   "kept_n": 0,
   "files": [
@@ -144,8 +144,6 @@
     "core/registry.py"
   ],
   "skipped": [
-    "fix_test_handler_grade_raises_fails_closed",
-    "fix_test_handler_guard_raises_fails_open",
     "fix_test_handler_holdout_leak_mutates_holdout_test",
     "fix_test_handler_tool_scan_dirty_secrets_clamps",
     "fix_test_handler_tool_scan_risky_exec_clamps",
@@ -183,6 +181,8 @@
     "fix_test_whats_next_no_dual_dashboard_blocker",
     "fix_test_status_is_not_complete_when_sandbox_never_succeeds",
     "fix_test_one_experience_row_per_attempt",
-    "fix_test_grading_does_not_write_to_the_host"
+    "fix_test_grading_does_not_write_to_the_host",
+    "fix_test_real_policy_writes_both_tables_once",
+    "fix_test_evolve_cycle_does_not_write_attach"
   ]
 }

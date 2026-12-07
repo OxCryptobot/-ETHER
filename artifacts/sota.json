@@ -104,20 +104,20 @@
     "fix_test_runner_service_is_not_started_off_windows"
   ],
   "lessons": [
-    "2026-12-06 fix_test_correct_code_is_not_failed_by_argument_guessing_helper_: no edit: syntax: '(' was never closed",
-    "2026-12-06 fix_test_infrastructure_outages_are_not_stored_as_code_failures_: tests failed",
-    "2026-12-06 lint_F841_pipeline_Pipeline_run: no function",
-    "2026-12-06 lint_F821_verify_VerificationHandler_run: tests failed",
-    "2026-12-06 lint_F841_fabricate_sandbox_selftest: no function",
-    "2026-12-07 fix_test_handler_audit_approved: tests failed",
     "2026-12-07 fix_test_handler_audit_outage_neutral_reward: no edit: syntax: unexpected indent",
-    "2026-12-07 fix_test_handler_audit_rejected_clamps_confidence: tests failed"
+    "2026-12-07 fix_test_handler_audit_rejected_clamps_confidence: tests failed",
+    "2026-12-07 fix_test_handler_audit_wrong_payload_type: no edit: syntax: unexpected indent",
+    "2026-12-07 fix_test_handler_compute_reward_kwargs_byte_identical: no edit: no change",
+    "2026-12-07 fix_test_phase3_canaries: tests failed",
+    "2026-12-07 fix_test_same_objective_different_code_is_kept: regression",
+    "2026-12-07 fix_test_clean_correct_implementation_passes: regression",
+    "2026-12-07 fix_test_good_self_assert_still_passes: regression"
   ],
   "last": {
-    "goal": "fix_test_handler_audit_rejected_clamps_confidence",
+    "goal": "fix_test_good_self_assert_still_passes",
     "kept": false,
     "file": "",
-    "ts": "2026-12-07T00:06:50.444751+00:00"
+    "ts": "2026-12-07T00:38:19.397175+00:00"
   },
   "kept_n": 0,
   "files": [
@@ -143,8 +143,6 @@
     "scripts/runner_service.py"
   ],
   "skipped": [
-    "fix_test_handler_critique_recorded",
-    "fix_test_handler_grade_raises_fails_closed",
     "fix_test_handler_guard_raises_fails_open",
     "fix_test_handler_holdout_leak_mutates_holdout_test",
     "fix_test_handler_tool_scan_dirty_secrets_clamps",
@@ -182,6 +180,8 @@
     "fix_test_correct_code_is_not_failed_by_argument_guessing_helper_",
     "fix_test_handler_audit_approved",
     "fix_test_handler_audit_outage_neutral_reward",
-    "fix_test_handler_audit_rejected_clamps_confidence"
+    "fix_test_handler_audit_rejected_clamps_confidence",
+    "fix_test_handler_audit_wrong_payload_type",
+    "fix_test_handler_compute_reward_kwargs_byte_identical"
   ]
 }

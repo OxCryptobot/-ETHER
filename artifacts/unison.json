@@ -7,7 +7,7 @@
     "watch": 7843,
     "retired": 8787
   },
-  "app_alive_ts": "2026-12-07T15:11:51.503197+00:00",
+  "app_alive_ts": "2026-12-07T15:42:57.599913+00:00",
   "ollama": true,
   "stale": false,
   "goal": "index",
@@ -73,7 +73,7 @@
     "2026-11-05 ignore: tests passed",
     "2026-11-05 index: tests passed"
   ],
-  "sota_goal": "fix_test_handler_audit_approved",
+  "sota_goal": "fix_test_honest_gate_rejects_generate_fallback",
   "sota_kept": false,
   "sota_goals": [
     "packed_count",
@@ -182,16 +182,6 @@
   "env_kept": 102,
   "env_disk": 152.0,
   "env_history": [
-    {
-      "ts": "2026-12-07T04:46:06.413005+00:00",
-      "kept": 101,
-      "disk": 153.4
-    },
-    {
-      "ts": "2026-12-07T04:52:11.054211+00:00",
-      "kept": 101,
-      "disk": 153.4
-    },
     {
       "ts": "2026-12-07T04:58:23.733978+00:00",
       "kept": 101,
@@ -421,6 +411,16 @@
       "ts": "2026-12-07T15:28:07.710276+00:00",
       "kept": 102,
       "disk": 152.0
+    },
+    {
+      "ts": "2026-12-07T15:41:41.223773+00:00",
+      "kept": 102,
+      "disk": 152.0
+    },
+    {
+      "ts": "2026-12-07T15:58:06.478180+00:00",
+      "kept": 102,
+      "disk": 152.0
     }
   ],
   "skills": [
@@ -430,16 +430,16 @@
   "learning": {
     "present": true,
     "schema": 2,
-    "generated": "2026-12-07T15:28:07.574978+00:00",
+    "generated": "2026-12-07T15:58:06.335412+00:00",
     "stale": false,
-    "attempts": 752,
+    "attempts": 756,
     "kept": 9,
-    "kept_per_attempt": 0.012,
-    "kept_per_gpu_hour": 0.141,
-    "revert_rate": 0.4388,
-    "dup_share": 0.1217,
+    "kept_per_attempt": 0.0119,
+    "kept_per_gpu_hour": 0.14,
+    "revert_rate": 0.4418,
+    "dup_share": 0.1226,
     "filler_rate": 0.8269,
-    "regressions_caught": 196,
+    "regressions_caught": 199,
     "arms": {
       "fix_test": {
         "default": {
@@ -447,11 +447,11 @@
           "pass_rate": 0.0
         },
         "minimal": {
-          "pulls": 144,
+          "pulls": 145,
           "pass_rate": 0.014
         },
         "no_context": {
-          "pulls": 335,
+          "pulls": 338,
           "pass_rate": 0.015
         },
         "repair_heavy": {
@@ -492,7 +492,7 @@
         }
       }
     },
-    "top_arm_share": 0.401,
+    "top_arm_share": 0.403,
     "bandit_algo": {
       "fix_test": "thompson",
       "lint": "thompson"
@@ -514,7 +514,7 @@
       "selectable": 113
     },
     "exemplars": {
-      "kept_per_attempt_other": 0.012,
+      "kept_per_attempt_other": 0.0119,
       "kept_per_attempt_shown": null,
       "kept_when_shown": 0,
       "library": 10,
@@ -527,10 +527,10 @@
     "health": "failing",
     "supervisor": "failing",
     "host": "ok",
-    "worst": "pull: git pull failed (rc 128), 65 cycle(s) in a row; the host is not receiving updates. Local branch is 98 commit(s) ahead / 16 behind origin/main and the local-only commits touch code (scripts/ether_app.py). Do NOT reset: inspect them (`git log -p origin/main..HEAD`), push or re-apply the code on origin",
-    "pull_failures": 65,
-    "pull_fix": "Local branch is 98 commit(s) ahead / 16 behind origin/main and the local-only commits touch code (scripts/ether_app.py). Do NOT reset: inspect them (`git log -p origin/main..HEAD`), push or re-apply the code on origin, then reconcile by hand.",
-    "supervisor_ts": "2026-12-07T15:10:38.340890+00:00",
+    "worst": "pull: git pull failed (rc 128), 67 cycle(s) in a row; the host is not receiving updates. Local branch is 98 commit(s) ahead / 16 behind origin/main and the local-only commits touch code (scripts/ether_app.py). Do NOT reset: inspect them (`git log -p origin/main..HEAD`), push or re-apply the code on origin",
+    "pull_failures": 67,
+    "pull_fix": "Local branch is 98 commit(s) ahead / 17 behind origin/main and the local-only commits touch code (scripts/ether_app.py). Do NOT reset: inspect them (`git log -p origin/main..HEAD`), push or re-apply the code on origin, then reconcile by hand.",
+    "supervisor_ts": "2026-12-07T15:41:45.390468+00:00",
     "supervisor_stale": false
   },
   "capabilities": {

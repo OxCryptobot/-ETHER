@@ -106,20 +106,20 @@
     "fix_test_evolve_cycle_does_not_write_attach"
   ],
   "lessons": [
-    "2026-12-07 fix_test_correct_code_passes_holdout: regression",
-    "2026-12-07 fix_test_list_gems_after_register: tests failed",
-    "2026-12-07 fix_test_real_policy_writes_both_tables_once: no edit: stale span",
-    "2026-12-07 fix_test_identical_runs_are_deduplicated: tests failed",
-    "2026-12-07 fix_test_no_context_is_a_real_ablation_and_repo_map_on_is_a_real: no edit: no change",
     "2026-12-07 fix_test_whats_next_no_dual_dashboard_blocker: no edit: syntax: '{' was never closed",
     "2026-12-07 fix_test_snapshot_shows_learning_health_and_capabilities: tests failed",
-    "2026-12-07 fix_test_status_is_complete_on_a_clean_run: regression"
+    "2026-12-07 fix_test_status_is_complete_on_a_clean_run: regression",
+    "2026-12-07 fix_test_steady_has_phase3_templates: no edit: syntax: '{' was never closed",
+    "2026-12-07 fix_test_steady_has_phase3_templates: no edit: syntax: unterminated string literal (detected at line 156)",
+    "2026-12-07 lint_F821_registry_GemRegistry_register: regression",
+    "2026-12-07 fix_test_steady_has_phase3_templates: regression",
+    "2026-12-07 lint_F821_verify_VerificationHandler_run: tests failed"
   ],
   "last": {
-    "goal": "fix_test_status_is_complete_on_a_clean_run",
+    "goal": "lint_F821_verify_VerificationHandler_run",
     "kept": false,
     "file": "",
-    "ts": "2026-12-07T22:39:35.894163+00:00"
+    "ts": "2026-12-07T23:16:40.488740+00:00"
   },
   "kept_n": 0,
   "files": [
@@ -145,8 +145,6 @@
     "scripts/ether_evolve.py"
   ],
   "skipped": [
-    "fix_test_downstream_success_gates_agree_with_status_0_True_",
-    "fix_test_downstream_success_gates_agree_with_status_1_False_",
     "fix_test_downstream_success_gates_agree_with_status_2_False_",
     "fix_test_exception_stage_records_real_elapsed_time",
     "fix_test_build_default_registry_records_citrine_loss",
@@ -184,6 +182,8 @@
     "fix_test_flag_off_uses_finalize_legacy",
     "fix_test_bench_holdouts_discriminate",
     "fix_test_identical_runs_are_deduplicated",
-    "fix_test_snapshot_shows_learning_health_and_capabilities"
+    "fix_test_snapshot_shows_learning_health_and_capabilities",
+    "fix_test_steady_has_phase3_templates",
+    "lint_F821_verify_VerificationHandler_run"
   ]
 }

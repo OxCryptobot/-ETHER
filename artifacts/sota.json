@@ -105,20 +105,20 @@
     "fix_test_pipeline_plan_failure"
   ],
   "lessons": [
-    "2026-12-07 fix_test_verify_solvable_reports_a_holdout_that_cannot_fail: regression",
-    "2026-12-07 fix_test_new_modules_importable: regression",
-    "2026-12-07 fix_test_honest_gate_unchanged: regression",
-    "2026-12-07 fix_test_all_protocol_gems_registered: no edit: assignment DEFAULT_REGISTRY_PATHS is new and not used by the edit",
-    "2026-12-07 fix_test_raw_request_skips_prep: regression",
     "2026-12-07 fix_test_replace_once_greens_one_merge_bug: regression",
     "2026-12-07 fix_test_vault_is_bounded: no function",
-    "2026-12-07 fix_test_whats_next_no_dual_dashboard_blocker: no edit: syntax: '{' was never closed"
+    "2026-12-07 fix_test_whats_next_no_dual_dashboard_blocker: no edit: syntax: '{' was never closed",
+    "2026-12-07 fix_test_status_is_complete_on_a_clean_run: regression",
+    "2026-12-07 fix_test_audit_gem_outage_does_not_train_the_bandit_to_punish_go: regression",
+    "2026-12-07 fix_test_auto_fabricate_on_fail_path_reports_success_when_it_wor: regression",
+    "2026-12-07 fix_test_status_is_not_complete_when_sandbox_never_succeeds: no edit: syntax: unterminated triple-quoted string literal (detected at line 534)",
+    "2026-12-07 fix_test_pipeline_happy_path_mocked: regression"
   ],
   "last": {
-    "goal": "fix_test_whats_next_no_dual_dashboard_blocker",
+    "goal": "fix_test_audit_gem_outage_does_not_train_the_bandit_to_punish_go",
     "kept": false,
     "file": "",
-    "ts": "2026-12-07T08:33:59.701808+00:00"
+    "ts": "2026-12-07T09:05:59.423382+00:00"
   },
   "kept_n": 0,
   "files": [
@@ -144,7 +144,6 @@
     "core/registry.py"
   ],
   "skipped": [
-    "fix_test_handler_compute_reward_kwargs_byte_identical",
     "fix_test_handler_critique_outage_explicit_stage",
     "fix_test_handler_critique_recorded",
     "fix_test_handler_grade_raises_fails_closed",
@@ -183,6 +182,7 @@
     "fix_test_auto_fabricate_on_fail_path_reports_gem_error",
     "fix_test_ungraded_result_falls_back_to_real_grading",
     "fix_test_disk_tick_observe",
-    "fix_test_whats_next_no_dual_dashboard_blocker"
+    "fix_test_whats_next_no_dual_dashboard_blocker",
+    "fix_test_status_is_not_complete_when_sandbox_never_succeeds"
   ]
 }

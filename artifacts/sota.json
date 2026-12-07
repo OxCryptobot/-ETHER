@@ -104,20 +104,20 @@
     "fix_test_runner_service_is_not_started_off_windows"
   ],
   "lessons": [
-    "2026-12-07 fix_test_handler_tool_scan_risky_exec_clamps: siblings failed",
-    "2026-12-07 fix_test_verify_paths_equivalent: no edit: no change",
-    "2026-12-07 fix_test_a_policy_without_contextual_update_still_works: siblings failed",
-    "2026-12-07 fix_test_handler_audit_approved: tests failed",
-    "2026-12-07 fix_test_gate_operator_mode_clean_file_passes: gate aborted: after-run timeout",
-    "2026-12-07 fix_test_audit_gem_outage_clamps_confidence: tests failed",
-    "2026-12-07 fix_test_gate_operator_mode_clean_file_passes: regression",
-    "2026-12-07 fix_test_handler_audit_outage_neutral_reward: no edit: syntax: closing parenthesis '}' does not match opening parenthesis '(' on line 126"
+    "2026-12-07 fix_test_handler_audit_outage_neutral_reward: no edit: syntax: closing parenthesis '}' does not match opening parenthesis '(' on line 126",
+    "2026-12-07 fix_test_audit_gem_outage_does_not_train_the_bandit_to_punish_go: tests failed",
+    "2026-12-07 fix_test_handler_audit_rejected_clamps_confidence: tests failed",
+    "2026-12-07 fix_test_audit_gem_outage_produces_an_explicit_failed_stage: tests failed",
+    "2026-12-07 fix_test_handler_audit_wrong_payload_type: no edit: syntax: closing parenthesis '}' does not match opening parenthesis '(' on line 126",
+    "2026-12-07 fix_test_audit_rejection_path_is_unchanged: tests failed",
+    "2026-12-07 fix_test_handler_compute_reward_kwargs_byte_identical: tests failed",
+    "2026-12-07 fix_test_bandit_context_multifile_is_objective_sensitive: siblings failed"
   ],
   "last": {
-    "goal": "fix_test_handler_audit_outage_neutral_reward",
+    "goal": "fix_test_bandit_context_multifile_is_objective_sensitive",
     "kept": false,
     "file": "",
-    "ts": "2026-12-07T01:47:14.800905+00:00"
+    "ts": "2026-12-07T02:27:16.073431+00:00"
   },
   "kept_n": 0,
   "files": [
@@ -143,10 +143,6 @@
     "scripts/runner_service.py"
   ],
   "skipped": [
-    "fix_test_whats_next_signals",
-    "lint_F821_verify_VerificationHandler_run",
-    "fix_test_loop_runner_default_off_backward_compatible",
-    "fix_test_grandidierite_gated",
     "fix_test_honest_gate_rejects_generate_fallback",
     "fix_test_honest_gate_unchanged",
     "fix_test_every_arm_produces_a_distinguishable_prompt",
@@ -182,6 +178,10 @@
     "fix_test_handler_tool_scan_risky_exec_clamps",
     "fix_test_verify_paths_equivalent",
     "fix_test_a_policy_without_contextual_update_still_works",
-    "fix_test_audit_gem_outage_clamps_confidence"
+    "fix_test_audit_gem_outage_clamps_confidence",
+    "fix_test_audit_gem_outage_does_not_train_the_bandit_to_punish_go",
+    "fix_test_audit_gem_outage_produces_an_explicit_failed_stage",
+    "fix_test_audit_rejection_path_is_unchanged",
+    "fix_test_bandit_context_multifile_is_objective_sensitive"
   ]
 }

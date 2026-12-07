@@ -105,20 +105,20 @@
     "fix_test_pipeline_plan_failure"
   ],
   "lessons": [
-    "2026-12-07 fix_test_phase3_canaries: tests failed",
-    "2026-12-07 fix_test_whats_next_signals: no edit: syntax: '{' was never closed",
-    "2026-12-07 fix_test_audit_gem_outage_produces_an_explicit_failed_stage: regression",
-    "2026-12-07 fix_test_exception_stage_records_real_elapsed_time: regression",
-    "2026-12-07 fix_test_grading_does_not_write_to_the_host: no edit: stale span",
     "2026-12-07 fix_test_handler_tool_scan_skipped_without_assist_or_code: no edit: syntax: closing parenthesis ')' does not match opening parenthesis '{' on line 88",
     "2026-12-07 lint_F821_registry_GemRegistry_register: no edit: no change",
-    "2026-12-07 fix_test_handler_tool_scan_skipped_without_assist_or_code: no edit: syntax: unexpected indent"
+    "2026-12-07 fix_test_handler_tool_scan_skipped_without_assist_or_code: no edit: syntax: unexpected indent",
+    "2026-12-07 fix_test_correct_code_passes_holdout: regression",
+    "2026-12-07 lint_F821_registry_GemRegistry_register: duplicate reply",
+    "2026-12-07 fix_test_grading_runs_the_code_it_was_given: no edit: stale span",
+    "2026-12-07 fix_test_publish: tests failed",
+    "2026-12-07 fix_test_handler_audit_approved: no edit: stale span"
   ],
   "last": {
-    "goal": "fix_test_handler_tool_scan_skipped_without_assist_or_code",
+    "goal": "fix_test_handler_audit_approved",
     "kept": false,
     "file": "",
-    "ts": "2026-12-07T14:42:59.684508+00:00"
+    "ts": "2026-12-07T15:28:07.483803+00:00"
   },
   "kept_n": 0,
   "files": [
@@ -144,8 +144,6 @@
     "core/registry.py"
   ],
   "skipped": [
-    "fix_test_audit_gem_outage_does_not_train_the_bandit_to_punish_go",
-    "fix_test_audit_gem_outage_produces_an_explicit_failed_stage",
     "fix_test_audit_rejection_path_is_unchanged",
     "fix_test_bandit_context_multifile_is_objective_sensitive",
     "fix_test_bandit_select_receives_context_features",
@@ -183,6 +181,8 @@
     "fix_test_correct_code_is_not_failed_by_argument_guessing_two_dic",
     "fix_test_phase3_canaries",
     "fix_test_whats_next_signals",
-    "lint_F821_registry_GemRegistry_register"
+    "lint_F821_registry_GemRegistry_register",
+    "fix_test_publish",
+    "fix_test_handler_audit_approved"
   ]
 }

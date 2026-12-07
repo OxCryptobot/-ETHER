@@ -1,9 +1,9 @@
 {
-  "ts": "2026-12-07T00:29:24.909413+00:00",
+  "ts": "2026-12-07T01:06:49.434072+00:00",
   "state": "running",
   "pid": 6008,
   "started": "2026-12-06T17:06:26.633276+00:00",
-  "cycle": 37,
+  "cycle": 42,
   "failures": 0,
   "pull_failures": 0,
   "health": "ok",
@@ -11,51 +11,14 @@
   "health_signals": [],
   "note": "supervisor heartbeat only; LIVE is judged from app_alive.json; health = worst signal",
   "last": {
-    "cycle": 37,
+    "cycle": 42,
     "pull": {
       "ok": true,
       "rc": 0,
-      "before": "e74a5fd7979d14336054c02f513fc95cafa86e40",
-      "after": "e3a8531980794dee2de926d08c842e7c8aced8c3",
-      "moved": true,
-      "cleared_index_lock": false,
-      "err": "hint: Diverging branches can't be fast-forwarded, you need to either:\nhint:\nhint: \tgit merge --no-ff\nhint:\nhint: or:\nhint:\nhint: \tgit rebase\nhint:\nhint: Disable this message with \"git config set advice.diverging false\"\nfatal: Not possible to fast-forward, aborting.",
-      "recover": {
-        "ok": true,
-        "ahead": 86,
-        "behind": 1,
-        "dirty_code": [
-          "core/gem_energy.py",
-          "core/loop/handlers/verify.py",
-          "core/registry.py",
-          "scripts/ether_app.py",
-          "scripts/runner_watch.py",
-          "scripts/start_runner.py",
-          "scripts/win_quiet.py"
-        ],
-        "local_code": [
-          "scripts/ether_app.py"
-        ],
-        "restored": 42,
-        "note": "merged"
-      },
-      "note": "recovered:merged",
-      "smoke": {
-        "ok": true,
-        "compile": {
-          "ok": true,
-          "files": 60,
-          "bad": []
-        },
-        "imports": {
-          "ok": true,
-          "checked": 238,
-          "modules": 57,
-          "broken": [],
-          "n_broken": 0
-        },
-        "rc": 0
-      }
+      "before": "827694c7def03d51f9569d0c45c079354dc47143",
+      "after": "827694c7def03d51f9569d0c45c079354dc47143",
+      "moved": false,
+      "cleared_index_lock": false
     },
     "ollama": {
       "ok": true
@@ -63,7 +26,7 @@
     "pass": {
       "rc": 0,
       "ok": true,
-      "secs": 788.6,
+      "secs": 594.1,
       "err_tail": ""
     },
     "health": "ok"

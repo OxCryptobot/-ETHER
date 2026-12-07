@@ -104,20 +104,20 @@
     "fix_test_runner_service_is_not_started_off_windows"
   ],
   "lessons": [
-    "2026-12-07 fix_test_build_default_registry_records_citrine_loss: tests failed",
-    "2026-12-07 fix_test_verify_paths_equivalent: no edit: stale span",
-    "2026-12-07 fix_test_build_default_registry_records_citrine_loss: no edit: no change",
-    "2026-12-07 fix_test_handler_audit_rejected_clamps_confidence: siblings failed",
-    "2026-12-07 fix_test_handler_audit_wrong_payload_type: no edit: syntax: closing parenthesis '}' does not match opening parenthesis '(' on line 126",
-    "2026-12-07 fix_test_handler_compute_reward_kwargs_byte_identical: tests failed",
-    "2026-12-07 fix_test_handler_critique_outage_explicit_stage: tests failed",
-    "2026-12-07 fix_test_handler_critique_recorded: siblings failed"
+    "2026-12-07 fix_test_handler_critique_recorded: siblings failed",
+    "2026-12-07 lint_F841_pipeline_Pipeline_run: no function",
+    "2026-12-07 lint_F841_fabricate_sandbox_selftest: no function",
+    "2026-12-07 fix_test_handler_critique_wrong_payload_type: tests failed",
+    "2026-12-07 fix_test_handler_grade_raises_fails_closed: tests failed",
+    "2026-12-07 fix_test_handler_guard_raises_fails_open: tests failed",
+    "2026-12-07 fix_test_learning_disabled_still_short_circuits_to_default: siblings failed",
+    "2026-12-07 fix_test_handler_holdout_leak_mutates_holdout_test: siblings failed"
   ],
   "last": {
-    "goal": "fix_test_handler_critique_recorded",
+    "goal": "fix_test_handler_holdout_leak_mutates_holdout_test",
     "kept": false,
     "file": "",
-    "ts": "2026-12-07T05:34:49.323147+00:00"
+    "ts": "2026-12-07T06:05:50.273088+00:00"
   },
   "kept_n": 0,
   "files": [
@@ -143,7 +143,6 @@
     "scripts/runner_service.py"
   ],
   "skipped": [
-    "fix_test_whats_next_no_dual_dashboard_blocker",
     "fix_test_pipeline_reselects_the_arm_on_retry_with_the_observed_f",
     "fix_test_correct_code_is_not_failed_by_argument_guessing_default",
     "fix_test_grading_runs_the_code_it_was_given",
@@ -182,6 +181,7 @@
     "fix_test_downstream_success_gates_agree_with_status_1_False_",
     "fix_test_downstream_success_gates_agree_with_status_2_False_",
     "fix_test_exception_stage_records_real_elapsed_time",
-    "fix_test_build_default_registry_records_citrine_loss"
+    "fix_test_build_default_registry_records_citrine_loss",
+    "fix_test_learning_disabled_still_short_circuits_to_default"
   ]
 }

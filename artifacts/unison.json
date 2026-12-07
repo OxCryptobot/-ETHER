@@ -7,7 +7,7 @@
     "watch": 7843,
     "retired": 8787
   },
-  "app_alive_ts": "2026-12-07T18:00:37.668118+00:00",
+  "app_alive_ts": "2026-12-07T18:24:52.083855+00:00",
   "ollama": true,
   "stale": false,
   "goal": "index",
@@ -73,7 +73,7 @@
     "2026-11-05 ignore: tests passed",
     "2026-11-05 index: tests passed"
   ],
-  "sota_goal": "fix_test_citrine_is_registered",
+  "sota_goal": "fix_test_handler_audit_outage_neutral_reward",
   "sota_kept": false,
   "sota_goals": [
     "packed_count",
@@ -183,16 +183,6 @@
   "env_kept": 103,
   "env_disk": 152.0,
   "env_history": [
-    {
-      "ts": "2026-12-07T06:32:31.715398+00:00",
-      "kept": 101,
-      "disk": 152.6
-    },
-    {
-      "ts": "2026-12-07T06:45:41.747254+00:00",
-      "kept": 102,
-      "disk": 152.5
-    },
     {
       "ts": "2026-12-07T07:01:46.235083+00:00",
       "kept": 102,
@@ -422,6 +412,16 @@
       "ts": "2026-12-07T18:09:30.029841+00:00",
       "kept": 103,
       "disk": 152.0
+    },
+    {
+      "ts": "2026-12-07T18:23:35.179648+00:00",
+      "kept": 103,
+      "disk": 152.0
+    },
+    {
+      "ts": "2026-12-07T18:38:57.542669+00:00",
+      "kept": 103,
+      "disk": 152.0
     }
   ],
   "skills": [
@@ -431,16 +431,16 @@
   "learning": {
     "present": true,
     "schema": 2,
-    "generated": "2026-12-07T18:09:29.878943+00:00",
+    "generated": "2026-12-07T18:38:57.391545+00:00",
     "stale": false,
-    "attempts": 777,
+    "attempts": 781,
     "kept": 10,
-    "kept_per_attempt": 0.0129,
-    "kept_per_gpu_hour": 0.151,
-    "revert_rate": 0.4479,
-    "dup_share": 0.1234,
+    "kept_per_attempt": 0.0128,
+    "kept_per_gpu_hour": 0.15,
+    "revert_rate": 0.4494,
+    "dup_share": 0.1243,
     "filler_rate": 0.8113,
-    "regressions_caught": 207,
+    "regressions_caught": 209,
     "arms": {
       "fix_test": {
         "default": {
@@ -448,15 +448,15 @@
           "pass_rate": 0.0
         },
         "minimal": {
-          "pulls": 148,
-          "pass_rate": 0.014
+          "pulls": 149,
+          "pass_rate": 0.013
         },
         "no_context": {
-          "pulls": 353,
+          "pulls": 355,
           "pass_rate": 0.017
         },
         "repair_heavy": {
-          "pulls": 142,
+          "pulls": 143,
           "pass_rate": 0.007
         },
         "repo_map_on": {
@@ -493,7 +493,7 @@
         }
       }
     },
-    "top_arm_share": 0.41,
+    "top_arm_share": 0.411,
     "bandit_algo": {
       "fix_test": "thompson",
       "lint": "thompson"
@@ -515,7 +515,7 @@
       "selectable": 111
     },
     "exemplars": {
-      "kept_per_attempt_other": 0.0129,
+      "kept_per_attempt_other": 0.0128,
       "kept_per_attempt_shown": null,
       "kept_when_shown": 0,
       "library": 11,
@@ -528,10 +528,10 @@
     "health": "failing",
     "supervisor": "failing",
     "host": "ok",
-    "worst": "pull: git pull failed (rc 128), 78 cycle(s) in a row; the host is not receiving updates. Local branch is 98 commit(s) ahead / 22 behind origin/main and the local-only commits touch code (scripts/ether_app.py). Do NOT reset: inspect them (`git log -p origin/main..HEAD`), push or re-apply the code on origin",
-    "pull_failures": 78,
-    "pull_fix": "Local branch is 98 commit(s) ahead / 22 behind origin/main and the local-only commits touch code (scripts/ether_app.py). Do NOT reset: inspect them (`git log -p origin/main..HEAD`), push or re-apply the code on origin, then reconcile by hand.",
-    "supervisor_ts": "2026-12-07T17:59:26.363730+00:00",
+    "worst": "pull: git pull failed (rc 128), 80 cycle(s) in a row; the host is not receiving updates. Local branch is 98 commit(s) ahead / 23 behind origin/main and the local-only commits touch code (scripts/ether_app.py). Do NOT reset: inspect them (`git log -p origin/main..HEAD`), push or re-apply the code on origin",
+    "pull_failures": 80,
+    "pull_fix": "Local branch is 98 commit(s) ahead / 23 behind origin/main and the local-only commits touch code (scripts/ether_app.py). Do NOT reset: inspect them (`git log -p origin/main..HEAD`), push or re-apply the code on origin, then reconcile by hand.",
+    "supervisor_ts": "2026-12-07T18:23:39.937130+00:00",
     "supervisor_stale": false
   },
   "capabilities": {

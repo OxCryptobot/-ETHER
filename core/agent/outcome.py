@@ -321,6 +321,12 @@ def record(root: Path, pick: Pick, result: Dict[str, Any]) -> Dict[str, Any]:
     if isinstance(pick.trace.get("swarm"), dict):  # batch 10 item 5: ETHER_SWARM=1 model calls / survivors
         row["swarm_k"] = int(pick.trace["swarm"].get("k") or 0)
         row["swarm_valid"] = int(pick.trace["swarm"].get("valid") or 0)
+    if pick.trace.get("keep_struct"):
+        row["keep_struct"] = str(pick.trace["keep_struct"][0])[:80]  # batch 12c: blocked before the gate
+    if isinstance(pick.trace.get("keep_guard"), dict):
+        kg = pick.trace["keep_guard"]
+        row["keep_guard"] = "ok" if kg.get("ok") else str(kg.get("why") or "rejected")[:80]
+        row["keep_guard_new"] = int(kg.get("n_new") or 0)
     if isinstance(pick.trace.get("swarm_gate"), dict):  # batch 12b item 2
         row["shadow_gate_skipped"] = bool(pick.trace["swarm_gate"].get("skipped"))
         row["swarm_gate"] = str(pick.trace["swarm_gate"].get("reason") or "")[:40]
@@ -684,6 +690,12 @@ def summary_doc(root: Path) -> Dict[str, Any]:
             doc["exemplars"] = {k: _safe(v) for k, v in exemplars.summary(root, rows).items()}
     except Exception as exc:
         doc["exemplars"] = {"error": type(exc).__name__}
+    try:
+        from core.agent import keep_guard
+
+        doc["keep_audit"] = keep_guard.summary(root)  # batch 12c: pre-keep rejects, audits, auto-reverts
+    except Exception as exc:
+        doc["keep_audit"] = {"error": type(exc).__name__}
     try:
         from core.agent import goal_source
 

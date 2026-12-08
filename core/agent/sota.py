@@ -483,6 +483,64 @@ def _lsp_pregate(root: Path, goal: Dict[str, Any], applied: Dict[str, Any], trac
         return []
 
 
+def _keep_struct(root: Path, goal: Dict[str, Any], originals: Dict[str, str], trace: Dict[str, Any]) -> str:
+    """Batch 12c fix 2: '' or why the edit is a deletion / stub / state break (ETHER_KEEP_STRUCT)."""
+    from core.agent import keep_guard
+
+    if not keep_guard.struct_on():
+        return ""
+    whys: List[str] = []
+    for rel, original in originals.items():
+        try:
+            after = (Path(root) / rel).read_text(encoding="utf-8", errors="ignore")
+        except OSError:
+            continue
+        res = keep_guard.structural(original, after, goal, rel=rel)
+        if res.get("asked") and res.get("reasons"):
+            trace["keep_struct_asked"] = res["reasons"][:3]
+        if not res["ok"]:
+            whys += res["reasons"]
+    if whys:
+        trace["keep_struct"] = whys[:5]
+        keep_guard.note_reject(root, "struct", str(goal.get("id") or ""), "; ".join(whys))
+    return "; ".join(whys)
+
+
+def _keep_check(root: Path, goal: Dict[str, Any], originals: Dict[str, str], verdict: Dict[str, Any],
+                trace: Dict[str, Any]) -> Dict[str, Any]:
+    """Batch 12c fix 1: dependents + smoke, parent vs edit, clean env (ETHER_KEEP_GUARD). Returns the
+    verdict, turned into a reject on any new failing test id, a timeout or missing results."""
+    from core.agent import keep_guard
+
+    if not verdict.get("ok") or not keep_guard.guard_on():
+        return verdict
+    try:
+        kg = keep_guard.check(root, goal, originals)
+    except Exception as exc:  # a guard that cannot run is a reject, never a silent pass
+        kg = {"ok": False, "why": f"keep guard error: {type(exc).__name__}", "new": [], "n_new": 0}
+    trace["keep_guard"] = {k: kg.get(k) for k in ("ok", "why", "n_new", "suite_n_files", "n_tests", "secs")}
+    if kg["ok"]:
+        trace["_keep_guard_full"] = kg  # suite + parent failures for the ledger; popped by _keep_record
+        return verdict
+    keep_guard.note_reject(root, "dependents", str(goal.get("id") or ""), kg.get("why") or "")
+    return {**verdict, "ok": False, "keep_guard": kg.get("why") or "rejected", "regressions": list(kg.get("new") or []),
+            "n_regressions": int(kg.get("n_new") or 0), "tail": kg.get("why") or ""}
+
+
+def _keep_record(root: Path, goal: Dict[str, Any], originals: Dict[str, str], pick: Any,
+                 trace: Dict[str, Any]) -> None:
+    """Batch 12c fix 3: the kept edit goes to the ledger the next pass audits (ETHER_KEEP_AUDIT)."""
+    from core.agent import keep_guard
+
+    if not keep_guard.audit_on():
+        trace.pop("_keep_guard_full", None)
+        return
+    try:
+        keep_guard.record_keep(root, goal, originals, pick, trace.pop("_keep_guard_full", None))
+    except Exception as exc:
+        trace["keep_ledger_error"] = type(exc).__name__
+
+
 def _attempt_real(root: Path, ask: Callable[..., str], goal: Dict[str, Any], pick: Any,
                   seen: Dict[str, str]) -> Dict[str, Any]:
     """Failing test / lint goal. Unspoiled prompt, tool edit, target + regression gate."""
@@ -668,12 +726,22 @@ def _attempt_real(root: Path, ask: Callable[..., str], goal: Dict[str, Any], pic
             feedback = "the edit adds errors: " + "; ".join(lsp_block) + ". Fix the function without them"
             last = {**base, "ok": False, "honest": False, "note": "lsp blocked: " + "; ".join(lsp_block)[:160]}
             continue
+        originals = {goal["file"]: applied.get("original") or ""}
+        struct_block = _keep_struct(root, goal, originals, trace)
+        if struct_block:
+            # batch 12c fix 2: a deletion / stub / dropped state write is rejected before a gate run
+            tree.restore()
+            feedback = "the edit " + struct_block[:200] + ". Fix the function; do not delete or stub code"
+            last = {**base, "ok": False, "honest": False, "note": "structure blocked: " + struct_block[:160]}
+            continue
         verdict = gs.gate(root, goal, baseline, suite, base_tamper=before.get("tamper"), aborts=n_aborts)
         touched = tree.violations([goal["file"]])
         if touched:
             # batch 9 (W1): a diff outside the goal file (tests/ always) is never kept, whatever the tests say
             verdict = {**verdict, "ok": False, "outside": touched}
+        verdict = _keep_check(root, goal, originals, verdict, trace)
         if verdict["ok"]:
+            _keep_record(root, goal, originals, pick, trace)
             try:
                 from core.agent import exemplars
 
@@ -703,6 +771,8 @@ def _attempt_real(root: Path, ask: Callable[..., str], goal: Dict[str, Any], pic
             feedback = "edit only the target function in " + goal["file"]
         elif verdict.get("abort"):
             note = "gate aborted: " + str(verdict["abort"])
+        elif verdict.get("keep_guard"):
+            note = "keep guard: " + str(verdict["keep_guard"])[:160]
         last = {**base, "ok": False, "honest": False, "note": note,
                 "regressions": verdict["n_regressions"], "siblings_failing": len(verdict.get("siblings_failing") or [])}
         if restored:
@@ -791,11 +861,25 @@ def _attempt_multi(root: Path, ask: Callable[..., str], goal: Dict[str, Any], pi
             last = {**base, "ok": False, "honest": False, "note": "no edit: " + feedback}
             continue
         tx = applied["tx"]
+        originals = {rel: (tx.saved.get(rel) or b"").decode("utf-8", errors="ignore")
+                     for rel in applied["files"] if tx.saved.get(rel) is not None}
+        struct_block = _keep_struct(root, goal, originals, trace)
+        if struct_block:
+            tx.revert()
+            tree.restore()
+            feedback = "the edit " + struct_block[:200] + ". Fix the code; do not delete or stub it"
+            last = {**base, "ok": False, "honest": False, "note": "structure blocked: " + struct_block[:160],
+                    "reverted": sorted(applied["files"])}
+            continue
         verdict = gs.gate(root, goal, baseline, suite, base_tamper=before.get("tamper"), aborts=n_aborts)
         touched = tree.violations(applied["files"])
         if touched:
             verdict = {**verdict, "ok": False, "outside": touched}
+        if originals:
+            verdict = _keep_check(root, goal, originals, verdict, trace)
         if verdict["ok"]:
+            if originals:
+                _keep_record(root, goal, originals, pick, trace)
             tx.commit()
             gs.mark(root, goal["id"], kept=True)
             for sib in [g for g in gs.load_index(root)["goals"].values()
@@ -816,6 +900,8 @@ def _attempt_multi(root: Path, ask: Callable[..., str], goal: Dict[str, Any], pi
             note = "rejected: touched " + ", ".join(verdict["outside"][:3])
         elif verdict.get("abort"):
             note = "gate aborted: " + str(verdict["abort"])
+        elif verdict.get("keep_guard"):
+            note = "keep guard: " + str(verdict["keep_guard"])[:160]
         last = {**base, "ok": False, "honest": False, "note": note, "regressions": verdict["n_regressions"],
                 "reverted": sorted(set(applied["files"]) | set(restored))}
     gs.mark(root, goal["id"], kept=False)
@@ -972,6 +1058,14 @@ def run(root: Path, ask: Callable[..., str]) -> Dict[str, Any]:
     scan_ok = pass_budget.remaining() >= 240 + pass_budget.reserve_s() + pass_budget.est_attempt_s(root) \
         if pass_budget.T0 is not None else True
     scanned = _maybe_scan(root) if scan_ok else {"ran": False, "why": "pass budget"}
+    audited = None
+    try:
+        from core.agent import keep_guard
+
+        if keep_guard.audit_on():
+            audited = keep_guard.audit(root)  # batch 12c fix 3: last K keeps, inside the pass budget
+    except Exception as exc:
+        audited = {"ran": False, "error": type(exc).__name__}
     scouted = None
     try:
         from core.agent import scouts
@@ -1021,6 +1115,8 @@ def run(root: Path, ask: Callable[..., str]) -> Dict[str, Any]:
         last["scan"] = scanned
     if scouted:
         last["scouts"] = scouted
+    if audited and audited.get("ran"):
+        last["keep_audit"] = {k: audited.get(k) for k in ("audited", "reverted", "why")}
     state = load(root)
     state["kept_n"] = len(kept)
     try:  # batch 12: report legacy describe_* keeps apart from real ones (they are never selected again)

@@ -85,11 +85,18 @@ def _enclosing_assign(path: Path, line: int) -> str:
 
 # ---------------------------------------------------------------- pytest runner
 
-def test_env(root: Path, state: Optional[Path] = None) -> Dict[str, str]:
-    """Batch 9: credentials and proxies are scrubbed from every gate / scan run (audit W35)."""
+def test_env(root: Path, state: Optional[Path] = None, clean: bool = False) -> Dict[str, str]:
+    """Batch 9: credentials and proxies are scrubbed from every gate / scan run (audit W35).
+
+    Batch 12c: clean=True also drops every ETHER_* flag (except ETHER_TEST_*), so the run sees what a
+    plain `pytest` on a clean machine sees. tests/conftest.py skips its own ETHER_* scrub when
+    ETHER_TEST_STATE_ROOT is set, so without this the host's user-wide flags reach the tests."""
     from core.agent.gate_sandbox import scrub_env
 
     env = scrub_env()
+    if clean:
+        for k in [k for k in env if k.startswith("ETHER_") and k.split("_", 2)[:2] != ["ETHER", "TEST"]]:
+            env.pop(k, None)
     env["PYTHONPATH"] = str(root)
     env["ETHER_TEST_STATE_ROOT"] = str(state or Path(tempfile.mkdtemp(prefix="ether_state_")))
     env.pop("ETHER_SUPERVISOR", None)
@@ -230,7 +237,7 @@ def gate_timeout(root: Path, n_files: int, aborts: int = 0) -> int:
 
 
 def run_pytest(root: Path, args: List[str], timeout: Optional[int] = None, sbfl: bool = False,
-               sandbox: Optional[bool] = None, aborts: int = 0) -> Dict[str, Any]:
+               sandbox: Optional[bool] = None, aborts: int = 0, clean_env: bool = False) -> Dict[str, Any]:
     """Run pytest, return {nodeid: status} plus failure texts. Never writes the repo.
 
     sbfl=True also records which repo functions each test entered (core/agent/fault_loc.py).
@@ -263,7 +270,7 @@ def run_pytest(root: Path, args: List[str], timeout: Optional[int] = None, sbfl:
     xml = tmp / "r.xml"
     argv = [sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider", "--tb=short",
             "-o", "junit_family=xunit1", f"--junitxml={xml}", "--continue-on-collection-errors"]
-    env = test_env(root, tmp / "state")
+    env = test_env(root, tmp / "state", clean=clean_env)
     spectra_path = tmp / "sbfl.json"
     if sbfl:
         shutil.copyfile(Path(__file__).with_name("fault_loc.py"), tmp / "ether_sbfl.py")

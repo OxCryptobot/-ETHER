@@ -172,3 +172,21 @@ set user-wide it emptied the queue; remove it from the Windows user environment.
 | `ETHER_SWARM_GATE_MAX_KEPT` | 0 | kept edits among them the critic may have rejected |
 | `ETHER_SWARM_GATE_AUDIT` | 0.10 | share of rejected replies gated anyway; one kept audit turns the gate off |
 | `ETHER_ROUTE_CAP_MAP` | (host `frame=40,test_import_assign=7`) | per-route N for the batch 12 zero-yield route throttle |
+
+## Batch 12c: keep guard (docs/BATCH12C.md)
+
+| Flag | Default | Effect |
+|------|---------|--------|
+| `ETHER_KEEP_STRUCT` | 0 (host 1) | before the gate: reject a big deletion, a removed public def / class / method, a function turned into a constant return / pass / `...`, a gutted function, a dropped attribute update, a new undefined name |
+| `ETHER_KEEP_MAX_DELETE` | 0.30 | largest share of a file's lines an edit may delete (net) |
+| `ETHER_KEEP_MIN_LINES` | 20 | files shorter than this skip the deletion check |
+| `ETHER_KEEP_STUB_MIN_STMTS` | 3 | a function with at least this many statements may not become a stub |
+| `ETHER_KEEP_MAX_FN_SHRINK` | 0.60 | largest share of a function's lines an edit may remove |
+| `ETHER_KEEP_FN_MIN_LINES` | 25 | functions shorter than this skip the shrink check |
+| `ETHER_KEEP_F821` | 1 | 0 = skip the ruff "new undefined name" check |
+| `ETHER_RUFF` | (PATH) | ruff executable for the F821 check; none found = check skipped |
+| `ETHER_KEEP_GUARD` | 0 (host 1) | after the gate passes: dependents + smoke run at the parent and with the edit in a clean env (no ETHER_*); any new failing / vanished test id, a timeout or missing results rejects |
+| `ETHER_KEEP_SMOKE` | ladder, goal_source, registry, evolve tests | comma list of the fixed smoke files |
+| `ETHER_KEEP_DEPS_MAX` | 60 | more dependent test files than this = reject (cannot verify inside the pass) |
+| `ETHER_KEEP_AUDIT` | 0 (host 1) | ledger every keep; next pass re-runs the last K keeps' dependents and reverts (new commit) a keep its own edit broke |
+| `ETHER_KEEP_AUDIT_K` | 3 | unaudited keeps re-run per pass (each once), inside the pass budget |

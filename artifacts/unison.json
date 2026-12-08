@@ -7,7 +7,7 @@
     "watch": 7843,
     "retired": 8787
   },
-  "app_alive_ts": "2026-12-08T12:34:22.430174+00:00",
+  "app_alive_ts": "2026-12-08T13:10:10.156324+00:00",
   "ollama": true,
   "stale": false,
   "goal": "index",
@@ -73,7 +73,7 @@
     "2026-11-05 ignore: tests passed",
     "2026-11-05 index: tests passed"
   ],
-  "sota_goal": "fix_test_handler_scan_dirty_and_audit_rejected_clamps",
+  "sota_goal": "fix_test_handler_guard_raises_fails_open",
   "sota_kept": false,
   "sota_goals": [
     "packed_count",
@@ -182,33 +182,8 @@
     "lint_F821_verify_VerificationHandler_run"
   ],
   "env_kept": 104,
-  "env_disk": 136.4,
+  "env_disk": 135.5,
   "env_history": [
-    {
-      "ts": "2026-12-08T01:20:33.473311+00:00",
-      "kept": 103,
-      "disk": 151.9
-    },
-    {
-      "ts": "2026-12-08T01:39:32.176169+00:00",
-      "kept": 103,
-      "disk": 151.9
-    },
-    {
-      "ts": "2026-12-08T01:58:06.701406+00:00",
-      "kept": 103,
-      "disk": 151.9
-    },
-    {
-      "ts": "2026-12-08T02:13:32.594715+00:00",
-      "kept": 103,
-      "disk": 151.9
-    },
-    {
-      "ts": "2026-12-08T02:33:44.834306+00:00",
-      "kept": 103,
-      "disk": 151.9
-    },
     {
       "ts": "2026-12-08T02:44:19.599605+00:00",
       "kept": 103,
@@ -423,6 +398,31 @@
       "ts": "2026-12-08T12:40:22.049004+00:00",
       "kept": 104,
       "disk": 136.4
+    },
+    {
+      "ts": "2026-12-08T12:48:24.496388+00:00",
+      "kept": 104,
+      "disk": 136.0
+    },
+    {
+      "ts": "2026-12-08T12:54:24.084257+00:00",
+      "kept": 104,
+      "disk": 136.0
+    },
+    {
+      "ts": "2026-12-08T13:03:02.346919+00:00",
+      "kept": 104,
+      "disk": 135.5
+    },
+    {
+      "ts": "2026-12-08T13:08:50.361501+00:00",
+      "kept": 104,
+      "disk": 135.5
+    },
+    {
+      "ts": "2026-12-08T13:16:10.857537+00:00",
+      "kept": 104,
+      "disk": 135.5
     }
   ],
   "skills": [
@@ -432,14 +432,14 @@
   "learning": {
     "present": true,
     "schema": 2,
-    "generated": "2026-12-08T12:40:21.902823+00:00",
+    "generated": "2026-12-08T13:16:10.720091+00:00",
     "stale": false,
-    "attempts": 925,
+    "attempts": 935,
     "kept": 11,
-    "kept_per_attempt": 0.0119,
+    "kept_per_attempt": 0.0118,
     "kept_per_gpu_hour": 0.136,
-    "revert_rate": 0.4692,
-    "dup_share": 0.1281,
+    "revert_rate": 0.4642,
+    "dup_share": 0.1277,
     "filler_rate": 0.7963,
     "regressions_caught": 267,
     "arms": {
@@ -449,7 +449,7 @@
           "pass_rate": 0.0
         },
         "minimal": {
-          "pulls": 175,
+          "pulls": 185,
           "pass_rate": 0.011
         },
         "no_context": {
@@ -494,7 +494,7 @@
         }
       }
     },
-    "top_arm_share": 0.438,
+    "top_arm_share": 0.434,
     "bandit_algo": {
       "fix_test": "thompson",
       "lint": "thompson"
@@ -517,7 +517,7 @@
       "selectable": 71
     },
     "exemplars": {
-      "kept_per_attempt_other": 0.0119,
+      "kept_per_attempt_other": 0.0118,
       "kept_per_attempt_shown": null,
       "kept_when_shown": 0,
       "library": 12,
@@ -530,10 +530,10 @@
     "health": "failing",
     "supervisor": "failing",
     "host": "ok",
-    "worst": "pull: git pull failed (rc 128), 156 cycle(s) in a row; the host is not receiving updates. Local branch is 98 commit(s) ahead / 52 behind origin/main and the local-only commits touch code (scripts/ether_app.py). Do NOT reset: inspect them (`git log -p origin/main..HEAD`), push or re-apply the code on origi",
-    "pull_failures": 156,
-    "pull_fix": "Local branch is 98 commit(s) ahead / 52 behind origin/main and the local-only commits touch code (scripts/ether_app.py). Do NOT reset: inspect them (`git log -p origin/main..HEAD`), push or re-apply the code on origin, then reconcile by hand.",
-    "supervisor_ts": "2026-12-08T12:33:09.028439+00:00",
+    "worst": "pull: git pull failed (rc 128), 161 cycle(s) in a row; the host is not receiving updates. Local branch is 98 commit(s) ahead / 53 behind origin/main and the local-only commits touch code (scripts/ether_app.py). Do NOT reset: inspect them (`git log -p origin/main..HEAD`), push or re-apply the code on origi",
+    "pull_failures": 161,
+    "pull_fix": "Local branch is 98 commit(s) ahead / 53 behind origin/main and the local-only commits touch code (scripts/ether_app.py). Do NOT reset: inspect them (`git log -p origin/main..HEAD`), push or re-apply the code on origin, then reconcile by hand.",
+    "supervisor_ts": "2026-12-08T13:08:55.707194+00:00",
     "supervisor_stale": false
   },
   "capabilities": {

@@ -107,20 +107,20 @@
     "lint_F821_verify_VerificationHandler_run"
   ],
   "lessons": [
-    "2026-12-08 fix_test_flag_off_uses_finalize_legacy: tests failed",
-    "2026-12-08 fix_test_bench_holdouts_discriminate: no function",
-    "2026-12-08 fix_test_correct_code_passes_the_gate: regression",
-    "2026-12-08 lint_F841_fabricate_sandbox_selftest: no function",
-    "2026-12-08 lint_F841_pipeline_Pipeline_run: no function",
-    "2026-12-08 lint_F821_registry_GemRegistry_register: tests failed",
-    "2026-12-08 fix_test_handler_holdout_leak_mutates_holdout_test: no edit: stale span",
-    "2026-12-08 fix_test_handler_scan_dirty_and_audit_rejected_clamps: no edit: stale span"
+    "2026-12-08 fix_test_handler_audit_rejected_clamps_confidence: no edit: stale span",
+    "2026-12-08 fix_test_handler_audit_wrong_payload_type: no edit: stale span",
+    "2026-12-08 fix_test_handler_compute_reward_kwargs_byte_identical: duplicate reply",
+    "2026-12-08 fix_test_handler_critique_outage_explicit_stage: no edit: stale span",
+    "2026-12-08 fix_test_handler_critique_recorded: no edit: stale span",
+    "2026-12-08 fix_test_handler_critique_wrong_payload_type: no edit: stale span",
+    "2026-12-08 fix_test_handler_grade_raises_fails_closed: no edit: stale span",
+    "2026-12-08 fix_test_handler_guard_raises_fails_open: no edit: stale span"
   ],
   "last": {
-    "goal": "fix_test_handler_scan_dirty_and_audit_rejected_clamps",
+    "goal": "fix_test_handler_guard_raises_fails_open",
     "kept": false,
     "file": "",
-    "ts": "2026-12-08T12:40:21.674616+00:00"
+    "ts": "2026-12-08T13:16:10.535083+00:00"
   },
   "kept_n": 0,
   "files": [
@@ -146,8 +146,6 @@
     "core/loop/handlers/verify.py"
   ],
   "skipped": [
-    "fix_test_honest_gate_unchanged",
-    "fix_test_loop_runner_default_off_backward_compatible",
     "fix_test_new_modules_importable",
     "fix_test_gate_operator_mode_clean_file_passes",
     "fix_test_every_arm_produces_a_distinguishable_prompt",
@@ -185,6 +183,8 @@
     "fix_test_handler_guard_raises_fails_open",
     "lint_F821_registry_GemRegistry_register",
     "fix_test_handler_holdout_leak_mutates_holdout_test",
-    "fix_test_handler_scan_dirty_and_audit_rejected_clamps"
+    "fix_test_handler_scan_dirty_and_audit_rejected_clamps",
+    "fix_test_handler_tool_scan_dirty_secrets_clamps",
+    "fix_test_handler_tool_scan_risky_exec_clamps"
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "ts": "2026-12-08T12:34:16.237481+00:00",
+  "ts": "2026-12-08T13:10:03.607938+00:00",
   "root": "C:\\Users\\Otcde\\ETHER",
   "os": "nt",
   "config": {
@@ -23,22 +23,22 @@
   },
   "alive": {
     "alive": true,
-    "ts": "2026-12-08T12:34:22.430174+00:00",
+    "ts": "2026-12-08T13:10:10.156324+00:00",
     "root": "C:\\Users\\Otcde\\ETHER",
     "ollama": true,
     "bin": "C:\\Users\\Otcde\\AppData\\Local\\Programs\\Ollama\\ollama.EXE"
   },
   "publish": {
-    "ts": "2026-12-08T12:34:17.392171+00:00",
+    "ts": "2026-12-08T13:10:04.924418+00:00",
     "os": "nt",
     "ok": true,
     "urgent": false,
     "note": "throttled",
-    "last_push_ts": "2026-12-08T12:10:03.594307+00:00",
+    "last_push_ts": "2026-12-08T12:40:22.272310+00:00",
     "fail_streak": 0
   },
   "heal": {
-    "ts": "2026-12-08T12:34:21.321858+00:00",
+    "ts": "2026-12-08T13:10:09.004339+00:00",
     "os": "nt",
     "ok": true,
     "armed": true,
@@ -80,7 +80,7 @@
     "note": "supervisor_owns_loop"
   },
   "keepalive": {
-    "ts": "2026-12-08T12:34:21.720984+00:00",
+    "ts": "2026-12-08T13:10:09.404969+00:00",
     "os": "nt",
     "ok": true,
     "armed": true,
@@ -114,7 +114,7 @@
   },
   "ollama_start": true,
   "attach": {
-    "updated": "2026-12-08T12:34:22.294728+00:00",
+    "updated": "2026-12-08T13:10:10.015498+00:00",
     "ok": true,
     "fast_lane": "matrix-worker",
     "live_lane": "ollama_4b",
@@ -147,7 +147,7 @@
     "healthy_h": 6.17,
     "note": "auto",
     "baseline_kpgh": 0.0,
-    "b_gpu_hours": 52.138,
+    "b_gpu_hours": 52.56,
     "b_kpgh": 0.0,
     "judged": true,
     "events": [
@@ -166,24 +166,24 @@
     ]
   },
   "self_drive": {
-    "ts": "2026-12-08T12:34:22+00:00",
+    "ts": "2026-12-08T13:10:10+00:00",
     "selectable_before": 71,
     "steps": [],
-    "last_attempt_age_s": 79,
+    "last_attempt_age_s": 80,
     "dry_streak": 0,
     "ran": false,
     "why": "selectable",
     "selectable": 71,
     "widened": false
   },
-  "next_goal": "fix_test_handler_holdout_leak_mutates_holdout_test",
+  "next_goal": "fix_test_handler_grade_raises_fails_closed",
   "lost_kept": 0,
   "seed_depth": 0,
   "real_queue": {
     "open": 112,
     "done": 24,
     "dropped": 52,
-    "scan_ts": "2026-12-08T12:14:40.860867+00:00",
+    "scan_ts": "2026-12-08T12:57:57.639321+00:00",
     "selectable": 71,
     "blocked": {
       "exhausted": 30,
@@ -193,12 +193,12 @@
       "baseline timeout": 17,
       "baseline produced no test results": 9
     },
-    "secs_per_file": 11.547,
-    "gate_timeout_s": 370,
+    "secs_per_file": 8.104,
+    "gate_timeout_s": 259,
     "next_retry": "2026-12-11T17:10:59+00:00"
   },
   "sota": {
-    "goal": "fix_test_handler_scan_dirty_and_audit_rejected_clamps",
+    "goal": "fix_test_handler_guard_raises_fails_open",
     "kind": "fix_test",
     "file": "core/loop/handlers/verify.py",
     "ok": false,
@@ -216,19 +216,11 @@
     },
     "batch": [],
     "tried": [
-      "fix_test_handler_holdout_leak_mutates_holdout_test",
-      "fix_test_handler_scan_dirty_and_audit_rejected_clamps"
+      "fix_test_handler_grade_raises_fails_closed",
+      "fix_test_handler_guard_raises_fails_open"
     ],
     "kept_n": 0,
     "batch_size": 3,
-    "scan": {
-      "ok": true,
-      "files": 8,
-      "failing": 0,
-      "added": 0,
-      "goals": 113,
-      "secs": 76.7
-    },
     "scouts": {
       "ran": false,
       "selectable": 71,
@@ -236,8 +228,8 @@
     }
   },
   "learning": {
-    "trajectories": 1181,
-    "graded": 1008,
+    "trajectories": 1191,
+    "graded": 1018,
     "passes": 54,
     "spoiler_share": 0.082,
     "promoted": {},
@@ -251,19 +243,19 @@
   },
   "learning_published": {
     "ok": true,
-    "bytes": 11626,
-    "graded": 1008
+    "bytes": 11865,
+    "graded": 1018
   },
   "env": {
-    "ts": "2026-12-08T12:40:22.049004+00:00",
+    "ts": "2026-12-08T13:16:10.857537+00:00",
     "os": "nt",
     "root": "C:\\Users\\Otcde\\ETHER",
-    "disk_free_gb": 136.4,
+    "disk_free_gb": 135.5,
     "disk_total_gb": 475.3,
     "ollama": true,
-    "alive_ts": "2026-12-08T12:34:22.430174+00:00",
+    "alive_ts": "2026-12-08T13:10:10.156324+00:00",
     "kept": 104,
-    "last_goal": "fix_test_handler_scan_dirty_and_audit_rejected_clamps",
+    "last_goal": "fix_test_handler_guard_raises_fails_open",
     "last_kept": false,
     "batch_size": 0
   },

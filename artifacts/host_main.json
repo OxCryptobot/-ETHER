@@ -1,5 +1,5 @@
 {
-  "ts": "2026-12-08T02:35:01.557680+00:00",
+  "ts": "2026-12-08T02:59:38.283504+00:00",
   "root": "C:\\Users\\Otcde\\ETHER",
   "os": "nt",
   "config": {
@@ -23,22 +23,22 @@
   },
   "alive": {
     "alive": true,
-    "ts": "2026-12-08T02:35:08.908184+00:00",
+    "ts": "2026-12-08T02:59:45.639432+00:00",
     "root": "C:\\Users\\Otcde\\ETHER",
     "ollama": true,
     "bin": "C:\\Users\\Otcde\\AppData\\Local\\Programs\\Ollama\\ollama.EXE"
   },
   "publish": {
-    "ts": "2026-12-08T02:35:03.760394+00:00",
+    "ts": "2026-12-08T02:59:39.553400+00:00",
     "os": "nt",
     "ok": true,
     "urgent": false,
     "note": "throttled",
-    "last_push_ts": "2026-12-08T02:13:32.813764+00:00",
+    "last_push_ts": "2026-12-08T02:44:19.828039+00:00",
     "fail_streak": 0
   },
   "heal": {
-    "ts": "2026-12-08T02:35:07.789976+00:00",
+    "ts": "2026-12-08T02:59:44.385724+00:00",
     "os": "nt",
     "ok": true,
     "armed": true,
@@ -80,7 +80,7 @@
     "note": "supervisor_owns_loop"
   },
   "keepalive": {
-    "ts": "2026-12-08T02:35:08.178721+00:00",
+    "ts": "2026-12-08T02:59:44.823687+00:00",
     "os": "nt",
     "ok": true,
     "armed": true,
@@ -114,7 +114,7 @@
   },
   "ollama_start": true,
   "attach": {
-    "updated": "2026-12-08T02:35:08.769839+00:00",
+    "updated": "2026-12-08T02:59:45.484006+00:00",
     "ok": true,
     "fast_lane": "matrix-worker",
     "live_lane": "ollama_4b",
@@ -147,7 +147,7 @@
     "healthy_h": 6.17,
     "note": "auto",
     "baseline_kpgh": 0.0,
-    "b_gpu_hours": 44.267,
+    "b_gpu_hours": 44.565,
     "b_kpgh": 0.0,
     "judged": true,
     "events": [
@@ -166,24 +166,24 @@
     ]
   },
   "self_drive": {
-    "ts": "2026-12-08T02:35:08+00:00",
+    "ts": "2026-12-08T02:59:45+00:00",
     "selectable_before": 102,
     "steps": [],
-    "last_attempt_age_s": 84,
+    "last_attempt_age_s": 81,
     "dry_streak": 0,
     "ran": false,
     "why": "selectable",
     "selectable": 102,
     "widened": false
   },
-  "next_goal": "fix_test_scripted_replace_once_fixes_ledger",
+  "next_goal": "fix_test_pipeline_happy_path_mocked",
   "lost_kept": 0,
   "seed_depth": 0,
   "real_queue": {
     "open": 113,
     "done": 23,
     "dropped": 52,
-    "scan_ts": "2026-12-08T02:20:09.388255+00:00",
+    "scan_ts": "2026-12-08T02:49:41.998376+00:00",
     "selectable": 102,
     "blocked": {
       "exhausted": 11
@@ -192,21 +192,21 @@
       "baseline timeout": 17,
       "baseline produced no test results": 10
     },
-    "secs_per_file": 12.109,
-    "gate_timeout_s": 387,
+    "secs_per_file": 8.153,
+    "gate_timeout_s": 261,
     "next_retry": "2026-12-11T17:10:59+00:00"
   },
   "sota": {
-    "goal": "fix_test_retry_reward_is_credited_to_the_arm_that_produced_it",
+    "goal": "fix_test_bad_self_assert_does_not_fail_a_correct_implementation",
     "kind": "fix_test",
-    "file": "core/pipeline_select.py",
+    "file": "core/pipeline_prep.py",
     "ok": false,
     "honest": false,
     "note": "regression",
-    "regressions": 5,
-    "siblings_failing": 1,
+    "regressions": 4,
+    "siblings_failing": 0,
     "restored": [
-      "core/pipeline_select.py"
+      "core/pipeline_prep.py"
     ],
     "learn": {
       "arm": "no_context",
@@ -220,8 +220,8 @@
     },
     "batch": [],
     "tried": [
-      "fix_test_scripted_replace_once_fixes_ledger",
-      "fix_test_retry_reward_is_credited_to_the_arm_that_produced_it"
+      "fix_test_pipeline_happy_path_mocked",
+      "fix_test_bad_self_assert_does_not_fail_a_correct_implementation"
     ],
     "kept_n": 0,
     "batch_size": 3,
@@ -232,10 +232,10 @@
     }
   },
   "learning": {
-    "trajectories": 1097,
-    "graded": 927,
+    "trajectories": 1101,
+    "graded": 931,
     "passes": 53,
-    "spoiler_share": 0.09,
+    "spoiler_share": 0.089,
     "promoted": {},
     "explore_legacy": false,
     "explore_real": true,
@@ -247,19 +247,19 @@
   },
   "learning_published": {
     "ok": true,
-    "bytes": 11886,
-    "graded": 927
+    "bytes": 11889,
+    "graded": 931
   },
   "env": {
-    "ts": "2026-12-08T02:44:19.599605+00:00",
+    "ts": "2026-12-08T03:24:41.444504+00:00",
     "os": "nt",
     "root": "C:\\Users\\Otcde\\ETHER",
     "disk_free_gb": 151.9,
     "disk_total_gb": 475.3,
     "ollama": true,
-    "alive_ts": "2026-12-08T02:35:08.908184+00:00",
+    "alive_ts": "2026-12-08T02:59:45.639432+00:00",
     "kept": 103,
-    "last_goal": "fix_test_retry_reward_is_credited_to_the_arm_that_produced_it",
+    "last_goal": "fix_test_bad_self_assert_does_not_fail_a_correct_implementation",
     "last_kept": false,
     "batch_size": 0
   },

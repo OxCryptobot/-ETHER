@@ -12,15 +12,15 @@
     "mean_reward": -0.88,
     "pass_rate": 0.012,
     "passes": 2,
-    "pulls": 161,
-    "regressions": 86
+    "pulls": 162,
+    "regressions": 89
    },
    "no_context": {
-    "mean_reward": -0.876,
+    "mean_reward": -0.877,
     "pass_rate": 0.014,
     "passes": 6,
-    "pulls": 421,
-    "regressions": 999
+    "pulls": 424,
+    "regressions": 1009
    },
    "repair_heavy": {
     "mean_reward": -0.89,
@@ -108,10 +108,10 @@
       "secs_per_pull": 284.4
      },
      "minimal": {
-      "n": 135,
+      "n": 136,
       "passes": 2,
       "post_mean": 0.022,
-      "secs_per_pull": 285.1
+      "secs_per_pull": 287.0
      },
      "no_context": {
       "n": 19,
@@ -132,7 +132,7 @@
       "secs_per_pull": 238.8
      }
     },
-    "entropy_bits": 1.5982,
+    "entropy_bits": 1.5933,
     "p_best": {
      "default": 0.037,
      "minimal": 0.87,
@@ -156,10 +156,10 @@
       "secs_per_pull": 308.4
      },
      "no_context": {
-      "n": 402,
+      "n": 405,
       "passes": 6,
       "post_mean": 0.017,
-      "secs_per_pull": 326.3
+      "secs_per_pull": 326.2
      },
      "repair_heavy": {
       "n": 143,
@@ -174,12 +174,12 @@
       "secs_per_pull": 249.9
      }
     },
-    "entropy_bits": 1.4739,
+    "entropy_bits": 1.4699,
     "p_best": {
      "default": 0.013,
      "minimal": 0.018,
-     "no_context": 0.745,
-     "repair_heavy": 0.188,
+     "no_context": 0.743,
+     "repair_heavy": 0.19,
      "repo_map_on": 0.037
     }
    }
@@ -231,7 +231,7 @@
   }
  },
  "exemplars": {
-  "kept_per_attempt_other": 0.0114,
+  "kept_per_attempt_other": 0.0113,
   "kept_per_attempt_shown": null,
   "kept_when_shown": 0,
   "library": 11,
@@ -243,20 +243,20 @@
   "legacy": false,
   "real": true
  },
- "generated": "2026-12-08T07:51:20.477995+00:00",
+ "generated": "2026-12-08T08:21:08.956575+00:00",
  "metrics": {
   "arm_entropy_bits": {
-   "fix_test": 1.8593,
+   "fix_test": 1.8567,
    "lint": 1.8163
   },
-  "attempts": 880,
+  "attempts": 884,
   "by_temp": {
    "0.0": {
     "attempts": 360,
     "kept": 10
    },
    "0.7": {
-    "attempts": 359,
+    "attempts": 363,
     "kept": 0
    }
   },
@@ -274,7 +274,7 @@
     "kept": 1
    },
    "sbfl": {
-    "attempts": 448,
+    "attempts": 452,
     "kept": 0
    },
    "test_import": {
@@ -287,21 +287,21 @@
    }
   },
   "demotions": 0,
-  "dup_share": 0.1298,
+  "dup_share": 0.129,
   "filler_rate": 0.8113,
   "filler_rate_real": 0.0,
-  "gpu_hours": 76.89,
+  "gpu_hours": 77.295,
   "kept": 10,
-  "kept_per_attempt": 0.0114,
-  "kept_per_gpu_hour": 0.13,
+  "kept_per_attempt": 0.0113,
+  "kept_per_gpu_hour": 0.129,
   "kept_per_session": 0.909,
   "planted_attempts": 0,
   "planted_kept": 0,
   "promotions": 0,
-  "real_attempts": 880,
+  "real_attempts": 884,
   "real_kept": 10,
-  "regressions_caught": 251,
-  "revert_rate": 0.4705,
+  "regressions_caught": 254,
+  "revert_rate": 0.4717,
   "sessions": {
    "2026-11-30": {
     "attempts": 12,
@@ -328,14 +328,14 @@
     "kept": 2
    },
    "2026-12-08": {
-    "attempts": 58,
+    "attempts": 62,
     "kept": 0
    }
   },
   "swarm": {
-   "attempts": 536,
-   "model_calls": 1072,
-   "valid": 721
+   "attempts": 540,
+   "model_calls": 1080,
+   "valid": 727
   },
   "swarm_shadow": {
    "n": 80,
@@ -347,7 +347,7 @@
  "promoted": {},
  "real_queue": {
   "blocked": {
-   "exhausted": 13
+   "exhausted": 14
   },
   "done": 23,
   "dropped": {
@@ -359,85 +359,9 @@
   },
   "next_retry": "2026-12-11T17:10:59+00:00",
   "open": 113,
-  "selectable": 100
+  "selectable": 99
  },
  "recent": [
-  {
-   "algo": "thompson",
-   "arm": "repair_heavy",
-   "dup": false,
-   "goal": "fix_test_pipeline_reselects_the_arm_on_retry_with_the_observed_f",
-   "goal_kind": "fix_test",
-   "kind": "fail",
-   "note": "regression",
-   "prompt_chars": 2788,
-   "regressions": 5,
-   "reward": -0.9,
-   "reward01": 0,
-   "secs": 775.3,
-   "spoiler": false,
-   "temp": 0.7,
-   "tests_ok": false,
-   "ts": "2026-12-08T06:26:34.043786_00:00",
-   "via": "sbfl"
-  },
-  {
-   "algo": "thompson",
-   "arm": "no_context",
-   "dup": false,
-   "goal": "fix_test_wrong_implementation_is_scored_a_fail",
-   "goal_kind": "fix_test",
-   "kind": "fail",
-   "note": "no_edit:_assignment_BAD_is_new_and_not_used_by_the_edit",
-   "prompt_chars": 1341,
-   "regressions": null,
-   "reward": -0.9,
-   "reward01": 0,
-   "secs": 370.5,
-   "spoiler": false,
-   "temp": 0.0,
-   "tests_ok": false,
-   "ts": "2026-12-08T06:32:44.650392_00:00",
-   "via": "sbfl"
-  },
-  {
-   "algo": "thompson",
-   "arm": "no_context",
-   "dup": false,
-   "goal": "fix_test_scripted_replace_once_fixes_ledger",
-   "goal_kind": "fix_test",
-   "kind": "fail",
-   "note": "no_edit:_stale_span",
-   "prompt_chars": 2059,
-   "regressions": null,
-   "reward": -0.9,
-   "reward01": 0,
-   "secs": 148.7,
-   "spoiler": false,
-   "temp": 0.7,
-   "tests_ok": false,
-   "ts": "2026-12-08T06:39:14.894383_00:00",
-   "via": "sbfl"
-  },
-  {
-   "algo": "thompson",
-   "arm": "minimal",
-   "dup": false,
-   "goal": "fix_test_list_gems_after_register",
-   "goal_kind": "fix_test",
-   "kind": "fail",
-   "note": "tests_failed",
-   "prompt_chars": 1104,
-   "regressions": 0,
-   "reward": -0.9,
-   "reward01": 0,
-   "secs": 340.0,
-   "spoiler": false,
-   "temp": 0.7,
-   "tests_ok": false,
-   "ts": "2026-12-08T06:44:55.000405_00:00",
-   "via": "sbfl"
-  },
   {
    "algo": "thompson",
    "arm": "no_context",
@@ -589,16 +513,92 @@
    "tests_ok": false,
    "ts": "2026-12-08T07:51:20.343129_00:00",
    "via": "sbfl"
+  },
+  {
+   "algo": "thompson",
+   "arm": "minimal",
+   "dup": false,
+   "goal": "fix_test_every_arm_produces_a_distinguishable_prompt",
+   "goal_kind": "fix_test",
+   "kind": "fail",
+   "note": "regression",
+   "prompt_chars": 2303,
+   "regressions": 3,
+   "reward": -0.9,
+   "reward01": 0,
+   "secs": 547.6,
+   "spoiler": false,
+   "temp": 0.7,
+   "tests_ok": false,
+   "ts": "2026-12-08T08:03:12.005263_00:00",
+   "via": "sbfl"
+  },
+  {
+   "algo": "thompson",
+   "arm": "no_context",
+   "dup": false,
+   "goal": "fix_test_identical_runs_are_deduplicated",
+   "goal_kind": "fix_test",
+   "kind": "fail",
+   "note": "regression",
+   "prompt_chars": 1167,
+   "regressions": 5,
+   "reward": -0.9,
+   "reward01": 0,
+   "secs": 354.2,
+   "spoiler": false,
+   "temp": 0.7,
+   "tests_ok": false,
+   "ts": "2026-12-08T08:09:06.316585_00:00",
+   "via": "sbfl"
+  },
+  {
+   "algo": "thompson",
+   "arm": "no_context",
+   "dup": false,
+   "goal": "fix_test_whats_next_signals",
+   "goal_kind": "fix_test",
+   "kind": "fail",
+   "note": "no_edit:_syntax:_closing_parenthesis_]_does_not_match_open",
+   "prompt_chars": 2845,
+   "regressions": null,
+   "reward": -0.9,
+   "reward01": 0,
+   "secs": 304.2,
+   "spoiler": false,
+   "temp": 0.7,
+   "tests_ok": false,
+   "ts": "2026-12-08T08:16:56.478194_00:00",
+   "via": "sbfl"
+  },
+  {
+   "algo": "thompson",
+   "arm": "no_context",
+   "dup": false,
+   "goal": "fix_test_snapshot_shows_learning_health_and_capabilities",
+   "goal_kind": "fix_test",
+   "kind": "fail",
+   "note": "regression",
+   "prompt_chars": 1830,
+   "regressions": 5,
+   "reward": -0.9,
+   "reward01": 0,
+   "secs": 252.2,
+   "spoiler": false,
+   "temp": 0.7,
+   "tests_ok": false,
+   "ts": "2026-12-08T08:21:08.819110_00:00",
+   "via": "sbfl"
   }
  ],
  "schema": 2,
  "totals": {
-  "graded": 963,
+  "graded": 967,
   "passes": 53,
-  "real_graded": 880,
+  "real_graded": 884,
   "real_passes": 10,
-  "regressions_reverted": 251,
+  "regressions_reverted": 254,
   "spoiler_share": 0.086,
-  "trajectories": 1135
+  "trajectories": 1139
  }
 }

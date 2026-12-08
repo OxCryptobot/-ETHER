@@ -184,6 +184,9 @@ def _env_float(name: str, default: float) -> float:
 
 
 def load_timing(root: Path) -> Dict[str, Any]:
+    from core.agent.attempt_tree import live_root
+
+    root = live_root(root)  # batch 13: a scratch attempt tree reads / writes the live timings
     try:
         data = json.loads((Path(root) / TIMING).read_text(encoding="utf-8"))
         return data if isinstance(data, dict) else {}
@@ -195,6 +198,9 @@ def record_timing(root: Path, n_files: int, secs: float, timed_out: bool = False
     """EWMA of seconds per test file over gate/baseline runs. A timeout is a lower bound."""
     if n_files <= 0 or secs <= 0:
         return {}
+    from core.agent.attempt_tree import live_root
+
+    root = live_root(root)
     data = load_timing(root)
     per = float(secs) / n_files
     cur = float(data.get("secs_per_file") or 0.0)

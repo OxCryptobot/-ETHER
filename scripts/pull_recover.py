@@ -120,3 +120,183 @@ def recover(base: Path, run: Runner, git: str) -> Dict[str, object]:
     if not row["ok"]:
         row["err"] = ((step.stderr or "") + (step.stdout or ""))[-300:]
     return row
+
+
+# ---------------------------------------------------------------- batch 13 (b): self-reconciling pull
+#
+# reconcile() replaces "ff-only, then recover()" when ETHER_PULL_RECONCILE=1 (host default). It never
+# resets the live branch:
+#   1. abort a half-finished merge / rebase / cherry-pick / revert;
+#   2. dirty host-owned files (artifacts/**, incl. the chat outbox, and code files whose content is exactly
+#      what the host last wrote, per core/agent/attempt_tree's journal) go to a timestamped patch under
+#      artifacts/recovered/ (gitignored), then are restored to HEAD; artifacts get the host's newest bytes
+#      back after the merge (they are host state, regenerated every pass);
+#   3. any other dirty tracked file is a human edit: `git stash push -m "ether-quarantine <ts> ..."` keeps it
+#      (reported as `quarantined` in supervisor.json) and the pull proceeds;
+#   4. fetch, then fast-forward or merge origin/main: artifact conflicts take origin's copy, a code conflict
+#      aborts the merge and is reported (`code_conflict`); untracked files the merge would overwrite are
+#      moved into the recovered archive first;
+#   5. push local-only commits (HEAD:main, fast-forward only) unless pinned or ETHER_PULL_PUSH=0.
+
+import json as _json  # noqa: E402
+import os as _os  # noqa: E402
+import shutil as _shutil  # noqa: E402
+from datetime import datetime as _dt, timezone as _tz  # noqa: E402
+from typing import Any, Optional  # noqa: E402
+
+RECOVERED = "artifacts/recovered"
+IDENT = ["-c", "user.email=ether@local", "-c", "user.name=ether-host"]
+
+
+def _gitdir(base: Path, run: Runner, git: str) -> Path:
+    p = run([git, "rev-parse", "--git-dir"])
+    d = Path((p.stdout or ".git").strip() or ".git")
+    return d if d.is_absolute() else Path(base) / d
+
+
+def abort_half(base: Path, run: Runner, git: str) -> List[str]:
+    """Abort whatever git operation a killed process left half done."""
+    d = _gitdir(base, run, git)
+    out = []
+    for marker, argv in (("rebase-merge", ["rebase", "--abort"]), ("rebase-apply", ["rebase", "--abort"]),
+                         ("MERGE_HEAD", ["merge", "--abort"]), ("CHERRY_PICK_HEAD", ["cherry-pick", "--abort"]),
+                         ("REVERT_HEAD", ["revert", "--abort"])):
+        if (d / marker).exists():
+            run([git, *argv])
+            out.append(marker)
+    return out
+
+
+def _owned(base: Path, rel: str) -> bool:
+    if rel.startswith(ART):
+        return True
+    try:
+        from core.agent.attempt_tree import host_owned
+
+        return host_owned(base, rel)
+    except Exception:
+        return False
+
+
+def _untracked(run: Runner, git: str) -> List[str]:
+    return [x for x in (run([git, "ls-files", "--others", "--exclude-standard", "-z"]).stdout or "").split("\0") if x]
+
+
+def _stamp() -> str:
+    return _dt.now(_tz.utc).strftime("%Y%m%dT%H%M%SZ")
+
+
+def reconcile(base: Path, run: Runner, git: str, push: Optional[Runner] = None,
+              before_merge: Optional[Callable[[Dict[str, Any]], Any]] = None,
+              allow_push: bool = True) -> Dict[str, Any]:
+    base = Path(base)
+    ts = _stamp()
+    row: Dict[str, Any] = {"ok": False, "mode": "reconcile", "ts": ts}
+    row["aborted"] = abort_half(base, run, git)
+    head0 = (run([git, "rev-parse", "HEAD"]).stdout or "").strip()
+    row["before"] = head0
+    fetch = (push or run)([git, "fetch", "--quiet", "origin", "main"])
+    if fetch.returncode != 0:
+        row.update({"note": "fetch_failed", "err": ((fetch.stderr or "") + (fetch.stdout or ""))[-200:]})
+        return row
+    dirty = _dirty(run, git)
+    host = [d for d in dirty if _owned(base, d)]
+    human = [d for d in dirty if d not in host]
+    rec_dir = base / RECOVERED
+    saved_art: Dict[str, bytes] = {}
+    if host:
+        rec_dir.mkdir(parents=True, exist_ok=True)
+        patch = run([git, "diff", "--binary", "HEAD", "--", *host])
+        (rec_dir / f"{ts}.patch").write_text(patch.stdout or "", encoding="utf-8")
+        row["patch"] = f"{RECOVERED}/{ts}.patch"
+        saved_art = _park(base, host)
+        run([git, "checkout", "HEAD", "--", *host])
+        row["host_restored"] = host[:30]
+    if human:
+        msg = f"ether-quarantine {ts} ({len(human)} files: {', '.join(human[:5])})"
+        st = run([git, "stash", "push", "-m", msg, "--", *human])
+        if st.returncode == 0:
+            row["quarantined"] = human[:30]
+            row["stash"] = msg
+            row["stash_sha"] = (run([git, "rev-parse", "stash@{0}"]).stdout or "").strip()[:12]
+        else:
+            row.update({"note": "quarantine_failed", "err": (st.stderr or "")[-200:]})
+            _restore(base, saved_art)
+            return row
+    ahead = _count(run([git, "rev-list", "--count", "origin/main..HEAD"]))
+    behind = _count(run([git, "rev-list", "--count", "HEAD..origin/main"]))
+    row.update({"ahead": ahead, "behind": behind})
+    step = subprocess.CompletedProcess([], 0, "", "")
+    note = "not_behind"
+    if behind:
+        incoming = run([git, "diff", "--quiet", "HEAD", "origin/main", "--", ".", ":(exclude)artifacts"])
+        row["code_incoming"] = incoming.returncode == 1
+        if before_merge is not None:
+            try:
+                row["baseline"] = before_merge(row)
+            except Exception as exc:
+                row["baseline"] = {"error": type(exc).__name__}
+        added = set(_lines(run([git, "diff", "--name-only", "--diff-filter=A", "HEAD...origin/main"])))
+        blocking = [u for u in _untracked(run, git) if u in added]
+        if blocking:
+            arch = rec_dir / f"{ts}-untracked"
+            for rel in blocking:
+                dst = arch / rel
+                dst.parent.mkdir(parents=True, exist_ok=True)
+                _shutil.move(str(base / rel), str(dst))
+            row["untracked_moved"] = blocking[:20]
+        if ahead == 0:
+            step = run([git, "merge", "--ff-only", "--quiet", "origin/main"])
+            note = "fast_forward"
+        else:
+            step = run([git, *IDENT, "merge", "--no-edit", "origin/main"])
+            note = "merged"
+            if step.returncode != 0:
+                conflicts = _lines(run([git, "diff", "--name-only", "--diff-filter=U"]))
+                row["conflicts"] = conflicts[:20]
+                if conflicts and all(c.startswith(ART) for c in conflicts):
+                    for c in conflicts:
+                        if run([git, "checkout", "--theirs", "--", c]).returncode != 0:
+                            run([git, "rm", "-f", "--quiet", "--", c])
+                        else:
+                            run([git, "add", "--", c])
+                    step = run([git, *IDENT, "-c", "core.editor=true", "commit", "--no-edit"])
+                    note = "merged_artifacts_theirs"
+                else:
+                    run([git, "merge", "--abort"])
+                    note = "code_conflict"
+    row["restored"] = _restore(base, saved_art)
+    host_code = [h for h in host if not h.startswith(ART)]
+    if host_code and row.get("patch"):
+        # the host's own uncommitted edits go back on top of the new HEAD when they still apply
+        # (plain apply: all or nothing, no conflict markers; a patch that no longer applies stays archived)
+        args = [git, "apply"] + [f"--include={h}" for h in host_code] + [str(base / row["patch"])]
+        back = run(args)
+        row["host_reapplied"] = back.returncode == 0
+    row["note"] = note
+    row["after"] = (run([git, "rev-parse", "HEAD"]).stdout or "").strip()
+    row["moved"] = bool(head0 and row["after"] and head0 != row["after"])
+    row["ok"] = step.returncode == 0 and note != "code_conflict"
+    if not row["ok"]:
+        row["err"] = ((step.stderr or "") + (step.stdout or ""))[-300:]
+        return row
+    left = _count(run([git, "rev-list", "--count", "origin/main..HEAD"]))
+    row["local_only"] = left
+    if left and allow_push and _os.environ.get("ETHER_PULL_PUSH", "1") != "0":
+        pushed = (push or run)([git, "push", "--quiet", "origin", "HEAD:main"])
+        row["pushed"] = pushed.returncode == 0
+        if pushed.returncode != 0:
+            row["push_err"] = ((pushed.stderr or "") + (pushed.stdout or ""))[-200:]
+        else:
+            run([git, "fetch", "--quiet", "origin", "main"])
+    return row
+
+
+def write_report(base: Path, row: Dict[str, Any]) -> None:
+    """artifacts/recovered/last_sync.json: what the last reconcile did (also in supervisor.json)."""
+    try:
+        d = Path(base) / RECOVERED
+        d.mkdir(parents=True, exist_ok=True)
+        (d / "last_sync.json").write_text(_json.dumps(row, indent=1, default=str) + "\n", encoding="utf-8")
+    except OSError:
+        pass

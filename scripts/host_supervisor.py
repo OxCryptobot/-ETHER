@@ -186,12 +186,98 @@ def _git_run(base: Path) -> Callable[[List[str]], subprocess.CompletedProcess]:
     return run
 
 
+def _flag(base: Path, name: str, default: str) -> str:
+    """The owner's env first, then config/host_defaults.json (the supervisor never applies them to itself)."""
+    if name in os.environ:
+        return os.environ[name]
+    try:
+        from scripts.host_config import load
+
+        return load(base).get(name, default)
+    except Exception:
+        return default
+
+
+def _push_runner(base: Path) -> Callable[[List[str]], subprocess.CompletedProcess]:
+    """fetch / push with the gh token when there is one (scripts/origin_publish), else plain git."""
+    try:
+        from scripts.origin_publish import make_runner
+
+        _, authed, _ = make_runner(base)
+        return authed
+    except Exception:
+        return _git_run(base)
+
+
+SYNC_KEYS = ("note", "quarantined", "stash", "stash_sha", "patch", "host_restored", "host_reapplied", "untracked_moved",
+             "aborted", "pushed", "push_err", "local_only", "conflicts", "rollback", "pinned", "unrevert", "canary")
+
+
+def git_sync(base: Path, smoke: Optional[Callable[[Path], Dict[str, Any]]] = None,
+             tests: Optional[Callable[[Path], Dict[str, Any]]] = None,
+             push: Optional[Callable[[List[str]], subprocess.CompletedProcess]] = None) -> Dict[str, Any]:
+    """Batch 13 (ETHER_PULL_RECONCILE=1): reconcile (scripts/pull_recover.reconcile), then the canary
+    (scripts/pull_canary) when the pull changed code. Never a reset; rollback is a revert commit + pin."""
+    from scripts.host_main import _git
+    from scripts import host_pin, pull_canary, pull_recover
+
+    if not (Path(base) / ".git").exists():
+        return {"ok": False, "note": "no_git"}
+    cleared = clear_stale_git_lock(base)
+    run, git = _git_run(base), _git()
+    push = push or _push_runner(base)
+    smoke = smoke or run_smoke
+    tests = tests or pull_canary.run_tests
+    before = git_head(base)
+    row: Dict[str, Any] = {"mode": "reconcile", "before": before, "cleared_index_lock": cleared}
+    pin = host_pin.pin(base)
+    good = before
+    pre: Optional[Dict[str, Any]] = None
+    if pin.get("bad"):
+        push([git, "fetch", "--quiet", "origin", "main"])
+        if not host_pin.code_moved_since(run, git, str(pin["bad"])):
+            row.update({"ok": True, "note": "pinned", "after": before, "moved": False, "pinned": pin})
+            return row
+        if pull_canary.enabled():
+            pre = pull_canary.baseline(base, run, git, before, tests)  # the good code, before the unrevert
+        row["unrevert"] = pull_canary.unrevert(base, run, git, pin)
+        if not row["unrevert"].get("ok"):
+            row.update({"ok": False, "note": "unrevert_failed", "after": git_head(base), "moved": False})
+            return row
+
+    def hook(r: Dict[str, Any]) -> Any:
+        if not r.get("code_incoming") or not pull_canary.enabled():
+            return None
+        return pre if pre is not None else pull_canary.baseline(base, run, git, good, tests)
+
+    rec = pull_recover.reconcile(base, run, git, push=push, before_merge=hook)
+    row.update({k: rec[k] for k in SYNC_KEYS if k in rec})
+    row["ok"] = bool(rec.get("ok"))
+    if not rec.get("ok"):
+        row["err"] = rec.get("err")
+    after = git_head(base)
+    row.update({"after": after, "moved": bool(before and after and before != after)})
+    if rec.get("ok") and row["moved"] and pull_canary.enabled() and pull_canary.code_changed(run, git, good, after):
+        b = rec.get("baseline")
+        b = b if isinstance(b, dict) and (b.get("cached") or b.get("ok")) else None
+        c = pull_canary.canary(base, run, git, good, after, smoke, tests, base_row=b)
+        row["canary"] = c
+        if (c.get("rollback") or {}).get("ok"):
+            row["rollback"] = c["rollback"]
+            row["pinned"] = c.get("pinned")
+            row["after"] = git_head(base)
+    pull_recover.write_report(base, row)
+    return row
+
+
 def git_pull(base: Path) -> Dict[str, Any]:
     """Fast-forward only. A diverged tree is left for host_main's publish sync.
 
     Batch 5: while a rollback pin is set, a tip whose code equals the pinned bad commit
     (artifact-only commits on top) is not pulled again; a new code change clears the pin
     and goes through the post-pull smoke like any other pull."""
+    if _flag(base, "ETHER_PULL_RECONCILE", "0") == "1":
+        return git_sync(base)  # batch 13: reconcile + canary, no reset ever
     from scripts.host_main import _git
     from scripts import host_pin
     if not (Path(base) / ".git").exists():
@@ -415,6 +501,8 @@ class Supervisor:
             "health": self.health.get("health"),
             "health_worst": self.health.get("worst"),
             "health_signals": self.health.get("signals") or [],
+            "sync": getattr(self, "sync", None) or {},
+            "quarantined": (getattr(self, "sync", None) or {}).get("quarantined") or [],
             "note": "supervisor heartbeat only; LIVE is judged from app_alive.json; health = worst signal",
         }
         if extra:
@@ -475,7 +563,11 @@ class Supervisor:
         self.cycle += 1
         pull = self.pull(self.base)
         self._pull_health(pull)
-        if pull.get("moved") and os.environ.get("ETHER_SMOKE", "1") != "0":
+        if pull.get("mode") == "reconcile":  # batch 13: what the self-sync did, top level in supervisor.json
+            self.sync = {k: pull.get(k) for k in SYNC_KEYS if pull.get(k) not in (None, [], "")}
+            self.sync.update({"ok": pull.get("ok"), "before": pull.get("before"), "after": pull.get("after"),
+                              "ts": datetime.now(timezone.utc).isoformat()})
+        if pull.get("moved") and os.environ.get("ETHER_SMOKE", "1") != "0" and pull.get("mode") != "reconcile":
             pull.update(after_pull(self.base, pull, self.smoke))
             if (pull.get("rollback") or {}).get("ok"):
                 pull["after"] = str(pull["rollback"].get("good") or pull.get("before") or "")

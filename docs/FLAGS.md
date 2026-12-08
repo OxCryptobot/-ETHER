@@ -190,3 +190,15 @@ set user-wide it emptied the queue; remove it from the Windows user environment.
 | `ETHER_KEEP_DEPS_MAX` | 60 | more dependent test files than this = reject (cannot verify inside the pass) |
 | `ETHER_KEEP_AUDIT` | 0 (host 1) | ledger every keep; next pass re-runs the last K keeps' dependents and reverts (new commit) a keep its own edit broke |
 | `ETHER_KEEP_AUDIT_K` | 3 | unaudited keeps re-run per pass (each once), inside the pass budget |
+
+## Batch 13: self-sync (docs/BATCH13.md)
+
+| Flag | Default | Effect |
+|------|---------|--------|
+| `ETHER_ATTEMPT_WORKTREE` | 0 (host 1) | real-goal attempts edit and gate a scratch git worktree; a keep becomes one `ether keep: <goal>` commit in the live checkout |
+| `ETHER_ATTEMPT_DIR` | `<tmp>/ether_attempt` | where the scratch worktree lives (one per live root; stale ones are removed at pass start) |
+| `ETHER_PULL_RECONCILE` | 0 (host 1) | supervisor pull = abort half operations, archive + restore host files, quarantine human edits in a named stash, merge origin/main (artifact conflicts theirs), push local-only commits, canary. Never a reset |
+| `ETHER_PULL_PUSH` | 1 | 0 = reconcile does not push local-only commits |
+| `ETHER_CANARY` | 1 | 0 = no canary after a reconciled pull that changed code |
+| `ETHER_CANARY_TESTS` | batch 11 / 12 / 12b / 12c / 13 + host_supervisor tests | comma list of globs the canary runs (clean env, gate sandbox) |
+| `ETHER_CANARY_TIMEOUT_S` | 900 | one canary test-set run |

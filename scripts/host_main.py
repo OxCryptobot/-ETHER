@@ -266,6 +266,13 @@ def _tick_pass(root: Path) -> Dict[str, Any]:
             row["config_error"] = _e(exc)
     _selfcheck(root, row)
     _stage(root, row, "selfcheck")
+    try:  # batch 13 (a): a killed attempt's scratch worktree is reset / removed before anything runs
+        from core.agent import attempt_tree
+
+        if attempt_tree.enabled():
+            row["attempt_tree"] = attempt_tree.cleanup(root)
+    except Exception as exc:
+        row["attempt_tree_error"] = _e(exc)
     if os.name == "nt":
         try:
             from scripts.origin_publish import silence_git

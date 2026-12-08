@@ -1,5 +1,5 @@
 {
-  "_doc": "Batch 11: committed host defaults. The 1650 reads these at every pass (scripts/host_config.py), so no ETHER_* flag has to be set by hand. A variable already in the environment wins. Tests never read this file (tests/conftest.py scrubs ETHER_*). Batch 12 adds the learning-repair keys (docs/BATCH12.md). Batch 12b adds the temperature policy, swarm shadow gate and per-route caps (docs/BATCH12B.md). Batch 12c adds the keep guard: structural guard, dependents check in a clean env, post-keep audit (docs/BATCH12C.md).",
+  "_doc": "Batch 11: committed host defaults. The 1650 reads these at every pass (scripts/host_config.py), so no ETHER_* flag has to be set by hand. A variable already in the environment wins. Tests never read this file (tests/conftest.py scrubs ETHER_*). Batch 12 adds the learning-repair keys (docs/BATCH12.md). Batch 12b adds the temperature policy, swarm shadow gate and per-route caps (docs/BATCH12B.md). Batch 12c adds the keep guard: structural guard, dependents check in a clean env, post-keep audit (docs/BATCH12C.md). Batch 13 adds scratch-worktree attempts and the self-reconciling pull with canary (docs/BATCH13.md).",
   "defaults": {
     "ETHER_SELF_DRIVE": "1",
     "ETHER_PLANTED_GOALS": "1",
@@ -28,6 +28,8 @@
     "ETHER_ROUTE_CAP_MAP": "frame=40,test_import_assign=7",
     "ETHER_KEEP_STRUCT": "1",
     "ETHER_KEEP_GUARD": "1",
-    "ETHER_KEEP_AUDIT": "1"
+    "ETHER_KEEP_AUDIT": "1",
+    "ETHER_ATTEMPT_WORKTREE": "1",
+    "ETHER_PULL_RECONCILE": "1"
   }
 }

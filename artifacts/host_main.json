@@ -1,5 +1,5 @@
 {
-  "ts": "2026-12-08T00:25:34.812388+00:00",
+  "ts": "2026-12-08T01:01:30.104000+00:00",
   "root": "C:\\Users\\Otcde\\ETHER",
   "os": "nt",
   "config": {
@@ -23,22 +23,22 @@
   },
   "alive": {
     "alive": true,
-    "ts": "2026-12-08T00:25:41.931263+00:00",
+    "ts": "2026-12-08T01:01:37.086695+00:00",
     "root": "C:\\Users\\Otcde\\ETHER",
     "ollama": true,
     "bin": "C:\\Users\\Otcde\\AppData\\Local\\Programs\\Ollama\\ollama.EXE"
   },
   "publish": {
-    "ts": "2026-12-08T00:25:36.274893+00:00",
+    "ts": "2026-12-08T01:01:32.258688+00:00",
     "os": "nt",
     "ok": true,
     "urgent": false,
     "note": "throttled",
-    "last_push_ts": "2026-12-08T00:00:27.680024+00:00",
+    "last_push_ts": "2026-12-08T00:36:52.633587+00:00",
     "fail_streak": 0
   },
   "heal": {
-    "ts": "2026-12-08T00:25:40.713639+00:00",
+    "ts": "2026-12-08T01:01:36.014144+00:00",
     "os": "nt",
     "ok": true,
     "armed": true,
@@ -80,7 +80,7 @@
     "note": "supervisor_owns_loop"
   },
   "keepalive": {
-    "ts": "2026-12-08T00:25:41.158628+00:00",
+    "ts": "2026-12-08T01:01:36.432762+00:00",
     "os": "nt",
     "ok": true,
     "armed": true,
@@ -114,7 +114,7 @@
   },
   "ollama_start": true,
   "attach": {
-    "updated": "2026-12-08T00:25:41.763997+00:00",
+    "updated": "2026-12-08T01:01:36.967081+00:00",
     "ok": true,
     "fast_lane": "matrix-worker",
     "live_lane": "ollama_4b",
@@ -147,7 +147,7 @@
     "healthy_h": 6.17,
     "note": "auto",
     "baseline_kpgh": 0.0,
-    "b_gpu_hours": 42.621,
+    "b_gpu_hours": 43.133,
     "b_kpgh": 0.0,
     "judged": true,
     "events": [
@@ -166,7 +166,7 @@
     ]
   },
   "self_drive": {
-    "ts": "2026-12-08T00:25:41+00:00",
+    "ts": "2026-12-08T01:01:37+00:00",
     "selectable_before": 102,
     "steps": [],
     "last_attempt_age_s": 80,
@@ -176,14 +176,14 @@
     "selectable": 102,
     "widened": false
   },
-  "next_goal": "fix_test_doctor_mentions_hygiene",
+  "next_goal": "fix_test_list_gems_after_register",
   "lost_kept": 0,
   "seed_depth": 0,
   "real_queue": {
     "open": 113,
     "done": 23,
     "dropped": 50,
-    "scan_ts": "2026-12-08T00:03:38.960283+00:00",
+    "scan_ts": "2026-12-08T00:27:59.790395+00:00",
     "selectable": 102,
     "blocked": {
       "exhausted": 11
@@ -192,24 +192,24 @@
       "baseline timeout": 17,
       "baseline produced no test results": 10
     },
-    "secs_per_file": 15.225,
-    "gate_timeout_s": 487,
+    "secs_per_file": 18.067,
+    "gate_timeout_s": 578,
     "next_retry": "2026-12-11T17:10:59+00:00"
   },
   "sota": {
-    "goal": "fix_test_audit_gem_outage_does_not_train_the_bandit_to_punish_go",
+    "goal": "fix_test_pipeline_code_stage_failure",
     "kind": "fix_test",
-    "file": "core/learning.py",
+    "file": "core/registry.py",
     "ok": false,
     "honest": false,
     "note": "regression",
-    "regressions": 18,
+    "regressions": 2,
     "siblings_failing": 0,
     "restored": [
-      "core/learning.py"
+      "core/registry.py"
     ],
     "learn": {
-      "arm": "repair_heavy",
+      "arm": "no_context",
       "bucket": "repair_logic|complex",
       "kind": "fail",
       "reward": -0.9,
@@ -220,18 +220,18 @@
     },
     "batch": [],
     "tried": [
-      "fix_test_doctor_mentions_hygiene",
-      "fix_test_audit_gem_outage_does_not_train_the_bandit_to_punish_go"
+      "fix_test_list_gems_after_register",
+      "fix_test_pipeline_code_stage_failure"
     ],
     "kept_n": 0,
     "batch_size": 3,
     "scan": {
       "ok": true,
       "files": 8,
-      "failing": 2,
+      "failing": 9,
       "added": 0,
       "goals": 114,
-      "secs": 128.6
+      "secs": 142.9
     },
     "scouts": {
       "ran": false,
@@ -240,8 +240,8 @@
     }
   },
   "learning": {
-    "trajectories": 1081,
-    "graded": 912,
+    "trajectories": 1085,
+    "graded": 916,
     "passes": 53,
     "spoiler_share": 0.091,
     "promoted": {},
@@ -255,19 +255,19 @@
   },
   "learning_published": {
     "ok": true,
-    "bytes": 11759,
-    "graded": 912
+    "bytes": 11715,
+    "graded": 916
   },
   "env": {
-    "ts": "2026-12-08T00:36:52.405093+00:00",
+    "ts": "2026-12-08T01:11:06.527585+00:00",
     "os": "nt",
     "root": "C:\\Users\\Otcde\\ETHER",
     "disk_free_gb": 151.9,
     "disk_total_gb": 475.3,
     "ollama": true,
-    "alive_ts": "2026-12-08T00:25:41.931263+00:00",
+    "alive_ts": "2026-12-08T01:01:37.086695+00:00",
     "kept": 103,
-    "last_goal": "fix_test_audit_gem_outage_does_not_train_the_bandit_to_punish_go",
+    "last_goal": "fix_test_pipeline_code_stage_failure",
     "last_kept": false,
     "batch_size": 0
   },

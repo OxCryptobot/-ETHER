@@ -103,27 +103,27 @@
     "fix_test_finalize_paths_equivalent",
     "fix_test_runner_service_is_not_started_off_windows",
     "fix_test_pipeline_plan_failure",
-    "fix_test_evolve_cycle_does_not_write_attach"
+    "fix_test_evolve_cycle_does_not_write_attach",
+    "lint_F821_verify_VerificationHandler_run"
   ],
   "lessons": [
-    "2026-12-08 fix_test_critique_happy_path_is_unchanged: regression",
-    "2026-12-08 fix_test_run_on_a_local_llama_model_is_not_flagged_as_burst: no edit: syntax: unterminated triple-quoted string literal (detected at line 521)",
-    "2026-12-08 fix_test_infrastructure_outages_are_not_stored_as_code_failures_: regression",
-    "2026-12-08 fix_test_no_context_is_a_real_ablation_and_repo_map_on_is_a_real: regression",
     "2026-12-08 fix_test_dry_run_reports_the_same_counts_as_a_real_run: no edit: no change",
     "2026-12-08 fix_test_phase3_canaries: tests failed",
     "2026-12-08 fix_test_scripted_replace_once_fixes_ledger: no edit: stale span",
-    "2026-12-08 fix_test_retry_reward_is_credited_to_the_arm_that_produced_it: tests failed"
+    "2026-12-08 fix_test_retry_reward_is_credited_to_the_arm_that_produced_it: tests failed",
+    "2026-12-08 fix_test_same_objective_different_code_is_kept: regression",
+    "2026-12-08 fix_test_pipeline_happy_path_mocked: regression",
+    "2026-12-08 lint_F821_verify_VerificationHandler_run: tests passed, 0 regressions",
+    "2026-12-08 lint_F841_fabricate_sandbox_selftest: no function"
   ],
   "last": {
-    "goal": "fix_test_retry_reward_is_credited_to_the_arm_that_produced_it",
+    "goal": "lint_F841_fabricate_sandbox_selftest",
     "kept": false,
     "file": "",
-    "ts": "2026-12-08T10:01:37.056004+00:00"
+    "ts": "2026-12-08T10:25:37.357735+00:00"
   },
-  "kept_n": 0,
+  "kept_n": 1,
   "files": [
-    "core/loop/goal.py",
     "core/loop/idle_refill.py",
     "core/loop/job_argv.py",
     "core/loop/medic.py",
@@ -142,7 +142,8 @@
     "scripts/shadow_runner.py",
     "scripts/runner_service.py",
     "core/registry.py",
-    "scripts/ether_evolve.py"
+    "scripts/ether_evolve.py",
+    "core/loop/handlers/verify.py"
   ],
   "skipped": [
     "fix_test_evolve_cycle_does_not_write_attach",

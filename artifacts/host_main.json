@@ -1,5 +1,5 @@
 {
-  "ts": "2026-12-08T01:59:42.175143+00:00",
+  "ts": "2026-12-08T02:35:01.557680+00:00",
   "root": "C:\\Users\\Otcde\\ETHER",
   "os": "nt",
   "config": {
@@ -23,23 +23,22 @@
   },
   "alive": {
     "alive": true,
-    "ts": "2026-12-08T01:59:50.246232+00:00",
+    "ts": "2026-12-08T02:35:08.908184+00:00",
     "root": "C:\\Users\\Otcde\\ETHER",
     "ollama": true,
     "bin": "C:\\Users\\Otcde\\AppData\\Local\\Programs\\Ollama\\ollama.EXE"
   },
   "publish": {
-    "ts": "2026-12-08T01:59:43.811659+00:00",
+    "ts": "2026-12-08T02:35:03.760394+00:00",
     "os": "nt",
     "ok": true,
     "urgent": false,
-    "note": "backoff",
-    "last_push_ts": "2026-12-08T01:11:06.769688+00:00",
-    "fail_streak": 1,
-    "retry_after_ts": "2026-12-08T02:00:32.700343+00:00"
+    "note": "throttled",
+    "last_push_ts": "2026-12-08T02:13:32.813764+00:00",
+    "fail_streak": 0
   },
   "heal": {
-    "ts": "2026-12-08T01:59:48.973273+00:00",
+    "ts": "2026-12-08T02:35:07.789976+00:00",
     "os": "nt",
     "ok": true,
     "armed": true,
@@ -81,7 +80,7 @@
     "note": "supervisor_owns_loop"
   },
   "keepalive": {
-    "ts": "2026-12-08T01:59:49.434142+00:00",
+    "ts": "2026-12-08T02:35:08.178721+00:00",
     "os": "nt",
     "ok": true,
     "armed": true,
@@ -115,7 +114,7 @@
   },
   "ollama_start": true,
   "attach": {
-    "updated": "2026-12-08T01:59:50.117675+00:00",
+    "updated": "2026-12-08T02:35:08.769839+00:00",
     "ok": true,
     "fast_lane": "matrix-worker",
     "live_lane": "ollama_4b",
@@ -148,7 +147,7 @@
     "healthy_h": 6.17,
     "note": "auto",
     "baseline_kpgh": 0.0,
-    "b_gpu_hours": 43.812,
+    "b_gpu_hours": 44.267,
     "b_kpgh": 0.0,
     "judged": true,
     "events": [
@@ -167,24 +166,24 @@
     ]
   },
   "self_drive": {
-    "ts": "2026-12-08T01:59:50+00:00",
+    "ts": "2026-12-08T02:35:08+00:00",
     "selectable_before": 102,
     "steps": [],
-    "last_attempt_age_s": 104,
+    "last_attempt_age_s": 84,
     "dry_streak": 0,
     "ran": false,
     "why": "selectable",
     "selectable": 102,
     "widened": false
   },
-  "next_goal": "fix_test_correct_implementation_is_scored_a_pass",
+  "next_goal": "fix_test_scripted_replace_once_fixes_ledger",
   "lost_kept": 0,
   "seed_depth": 0,
   "real_queue": {
     "open": 113,
     "done": 23,
-    "dropped": 50,
-    "scan_ts": "2026-12-08T01:44:54.167169+00:00",
+    "dropped": 52,
+    "scan_ts": "2026-12-08T02:20:09.388255+00:00",
     "selectable": 102,
     "blocked": {
       "exhausted": 11
@@ -193,19 +192,24 @@
       "baseline timeout": 17,
       "baseline produced no test results": 10
     },
-    "secs_per_file": 12.305,
-    "gate_timeout_s": 394,
+    "secs_per_file": 12.109,
+    "gate_timeout_s": 387,
     "next_retry": "2026-12-11T17:10:59+00:00"
   },
   "sota": {
-    "goal": "fix_test_grading_does_not_write_to_the_host",
+    "goal": "fix_test_retry_reward_is_credited_to_the_arm_that_produced_it",
     "kind": "fix_test",
-    "file": "gems/clear_quartz/sandbox.py",
+    "file": "core/pipeline_select.py",
     "ok": false,
     "honest": false,
-    "note": "no edit: stale span",
+    "note": "regression",
+    "regressions": 5,
+    "siblings_failing": 1,
+    "restored": [
+      "core/pipeline_select.py"
+    ],
     "learn": {
-      "arm": "minimal",
+      "arm": "no_context",
       "bucket": "repair_logic|complex",
       "kind": "fail",
       "reward": -0.9,
@@ -216,8 +220,8 @@
     },
     "batch": [],
     "tried": [
-      "fix_test_correct_implementation_is_scored_a_pass",
-      "fix_test_grading_does_not_write_to_the_host"
+      "fix_test_scripted_replace_once_fixes_ledger",
+      "fix_test_retry_reward_is_credited_to_the_arm_that_produced_it"
     ],
     "kept_n": 0,
     "batch_size": 3,
@@ -228,8 +232,8 @@
     }
   },
   "learning": {
-    "trajectories": 1093,
-    "graded": 923,
+    "trajectories": 1097,
+    "graded": 927,
     "passes": 53,
     "spoiler_share": 0.09,
     "promoted": {},
@@ -243,19 +247,19 @@
   },
   "learning_published": {
     "ok": true,
-    "bytes": 11770,
-    "graded": 923
+    "bytes": 11886,
+    "graded": 927
   },
   "env": {
-    "ts": "2026-12-08T02:13:32.594715+00:00",
+    "ts": "2026-12-08T02:44:19.599605+00:00",
     "os": "nt",
     "root": "C:\\Users\\Otcde\\ETHER",
     "disk_free_gb": 151.9,
     "disk_total_gb": 475.3,
     "ollama": true,
-    "alive_ts": "2026-12-08T01:59:50.246232+00:00",
+    "alive_ts": "2026-12-08T02:35:08.908184+00:00",
     "kept": 103,
-    "last_goal": "fix_test_grading_does_not_write_to_the_host",
+    "last_goal": "fix_test_retry_reward_is_credited_to_the_arm_that_produced_it",
     "last_kept": false,
     "batch_size": 0
   },

@@ -1,23 +1,23 @@
 {
-  "ts": "2026-12-08T10:17:34.843409+00:00",
+  "ts": "2026-12-08T10:54:25.128742+00:00",
   "state": "running",
   "pid": 6008,
   "started": "2026-12-06T17:06:26.633276+00:00",
-  "cycle": 223,
+  "cycle": 227,
   "failures": 0,
-  "pull_failures": 143,
+  "pull_failures": 147,
   "health": "failing",
-  "health_worst": "pull: git pull failed (rc 128), 143 cycle(s) in a row; the host is not receiving updates. Local branch is 98 commit(s) ahead / 48 behind origin/main and the local-only commits touch code (scripts/ether_app.py). Do NOT reset: inspect them (`git log -p origin/main..HEAD`), push or re-apply the code on origi",
+  "health_worst": "pull: git pull failed (rc 128), 147 cycle(s) in a row; the host is not receiving updates. Local branch is 98 commit(s) ahead / 49 behind origin/main and the local-only commits touch code (scripts/ether_app.py). Do NOT reset: inspect them (`git log -p origin/main..HEAD`), push or re-apply the code on origi",
   "health_signals": [
     {
       "name": "pull",
       "level": "failing",
-      "detail": "git pull failed (rc 128), 143 cycle(s) in a row; the host is not receiving updates. Local branch is 98 commit(s) ahead / 48 behind origin/main and the local-only commits touch code (scripts/ether_app.py). Do NOT reset: inspect them (`git log -p origin/main..HEAD`), push or re-apply the code on origi"
+      "detail": "git pull failed (rc 128), 147 cycle(s) in a row; the host is not receiving updates. Local branch is 98 commit(s) ahead / 49 behind origin/main and the local-only commits touch code (scripts/ether_app.py). Do NOT reset: inspect them (`git log -p origin/main..HEAD`), push or re-apply the code on origi"
     }
   ],
   "note": "supervisor heartbeat only; LIVE is judged from app_alive.json; health = worst signal",
   "last": {
-    "cycle": 223,
+    "cycle": 227,
     "pull": {
       "ok": false,
       "rc": 128,
@@ -29,16 +29,13 @@
       "recover": {
         "ok": false,
         "ahead": 98,
-        "behind": 48,
+        "behind": 49,
         "dirty_code": [
           "core/gem_energy.py",
           "core/loop/handlers/verify.py",
           "core/registry.py",
           "scripts/ether_app.py",
-          "scripts/ether_evolve.py",
-          "scripts/runner_watch.py",
-          "scripts/start_runner.py",
-          "scripts/win_quiet.py"
+          "scripts/ether_evolve.py"
         ],
         "local_code": [
           "scripts/ether_app.py"
@@ -46,12 +43,12 @@
         "conflicts": [],
         "restored": 44,
         "note": "code_conflict",
-        "err": "ipts/win_quiet.py', CRLF will be replaced by LF the next time Git touches it\nerror: Your local changes to the following files would be overwritten by merge:\n\tcore/registry.py\n\tscripts/ether_evolve.py\nPlease commit your changes or stash them before you merge.\nAborting\nMerge with strategy ort failed.\n"
+        "err": "error: Your local changes to the following files would be overwritten by merge:\n\tcore/loop/handlers/verify.py\n\tcore/registry.py\n\tscripts/ether_evolve.py\nPlease commit your changes or stash them before you merge.\nAborting\nMerge with strategy ort failed.\n"
       },
       "diverged": {
         "ok": true,
         "ahead": 98,
-        "behind": 48,
+        "behind": 49,
         "diverged": true,
         "local_only_commits": [
           "ca7d6d4f43 Merge remote-tracking branch 'origin/main'",
@@ -83,7 +80,7 @@
           "scripts/ether_app.py"
         ],
         "artifacts_only": false,
-        "fix": "Local branch is 98 commit(s) ahead / 48 behind origin/main and the local-only commits touch code (scripts/ether_app.py). Do NOT reset: inspect them (`git log -p origin/main..HEAD`), push or re-apply the code on origin, then reconcile by hand."
+        "fix": "Local branch is 98 commit(s) ahead / 49 behind origin/main and the local-only commits touch code (scripts/ether_app.py). Do NOT reset: inspect them (`git log -p origin/main..HEAD`), push or re-apply the code on origin, then reconcile by hand."
       }
     },
     "ollama": {
@@ -92,7 +89,7 @@
     "pass": {
       "rc": 0,
       "ok": true,
-      "secs": 870.5,
+      "secs": 304.2,
       "err_tail": ""
     },
     "health": "failing"

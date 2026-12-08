@@ -124,8 +124,17 @@ def describe_goal(rel_dir: str, prefix: str, name: str) -> Dict[str, str]:
     }
 
 
+def describe_allowed() -> bool:
+    """Batch 12: describe_* seeding is filler (a constant test, 76 of the 101 ids in sota.json).
+    ETHER_SOTA_DESCRIBE=0 (the host default, config/host_defaults.json) keeps it off even when
+    ETHER_SOTA_LEGACY=1 brings the legacy ladder back; unset = the batch 1-11 legacy behaviour."""
+    return os.getenv("ETHER_SOTA_DESCRIBE", "1") != "0"
+
+
 def generate(root: Path, done: set, failed: set) -> Dict[str, str] | None:
     """When the fixed list and the ladder are done, pick the next module with no describe."""
+    if not describe_allowed():
+        return None
     for rel_dir, prefix in SEED_DIRS:
         pkg = Path(root) / rel_dir
         if not pkg.is_dir():
@@ -144,7 +153,7 @@ def generate(root: Path, done: set, failed: set) -> Dict[str, str] | None:
 
 def seed_depth(root: Path) -> int:
     """How many repo-state goals generate() can still hand out (for host_main.json)."""
-    if not legacy_allowed():
+    if not legacy_allowed() or not describe_allowed():
         return 0
     state = load(root)
     done = {str(item) for item in (state.get("goals") or [])}
@@ -219,7 +228,7 @@ def _requeue(root: Path, goal_id: str) -> Dict[str, str] | None:
         if item["id"] == goal_id:
             return item
     site = _describe_site(goal_id)
-    if site is not None:
+    if site is not None and describe_allowed():
         return {**describe_goal(*site), "requeued": "lost_kept"}
     return None
 
@@ -425,6 +434,38 @@ def _one(root: Path, ask: Callable[..., str], skip: Any = ()) -> Dict[str, Any]:
     return result
 
 
+def _swarm_gate(root: Path, goal: Dict[str, Any], trace: Dict[str, Any]) -> Dict[str, Any]:
+    """Batch 12b item 2: {} unless ETHER_SWARM_GATE=1 and the swarm critics rejected this reply."""
+    try:
+        from core.agent import swarm
+
+        if not swarm.gate_on():
+            return {}
+        sh = trace.get("swarm_shadow")
+        if isinstance(sh, dict):
+            rejected, why = bool(sh.get("would_reject")), str(sh.get("why") or "")
+        elif isinstance(trace.get("swarm"), dict):
+            sw = trace["swarm"]
+            rejected = int(sw.get("k") or 0) > 0 and int(sw.get("valid") or 0) == 0
+            whys = [w for w in (sw.get("why") or []) if w]
+            why = whys[picked_idx(sw)] if whys else "no valid candidate"
+        else:
+            return {}
+        if not rejected:
+            return {}
+        dec = swarm.gate_decision(root, why)
+        trace["swarm_gate"] = dec
+        return dec
+    except Exception as exc:
+        trace["swarm_gate"] = {"skipped": False, "error": type(exc).__name__}
+        return {}
+
+
+def picked_idx(sw: Dict[str, Any]) -> int:
+    whys = sw.get("why") or []
+    return min(max(0, int(sw.get("picked") or 0)), max(0, len(whys) - 1))
+
+
 def _lsp_pregate(root: Path, goal: Dict[str, Any], applied: Dict[str, Any], trace: Dict[str, Any]) -> List[str]:
     """Batch 10 item 4 (ETHER_LSP_PREGATE=1): error diagnostics the edit adds, [] = go to the gate.
     No server / timeout / any failure = [] (the honest gate decides). Default off."""
@@ -476,6 +517,8 @@ def _attempt_real(root: Path, ask: Callable[..., str], goal: Dict[str, Any], pic
         # batch 9 (W6): an empty or timed-out baseline used to switch the regression check off
         # (regressions({}, after) == []). Abort instead: nothing kept, no model call.
         # batch 10 item 0: not a model attempt -> no try spent, backoff + longer timeout + trimmed suite next time.
+        if aborted == gs.DEADLINE_ABORT:  # batch 12: the pass ran out of time; the goal is not to blame
+            return {**base, "ok": False, "honest": True, "note": "gate aborted: " + aborted, "gate_abort": aborted}
         row = gs.mark_abort(root, goal["id"], aborted, before)
         return {**base, "ok": False, "honest": True, "note": "gate aborted: " + aborted, "gate_abort": aborted,
                 "abort_n": row["n"], "timeout_s": before.get("timeout_s"), "suite_n_files": len(suite)}
@@ -497,13 +540,16 @@ def _attempt_real(root: Path, ask: Callable[..., str], goal: Dict[str, Any], pic
     except Exception:
         behaviour = None
     shown: List[Dict[str, Any]] = []
-    if getattr(behaviour, "use_exemplars", False):
-        try:
-            from core.agent import exemplars
+    try:
+        from core.agent import exemplars
 
+        if getattr(behaviour, "use_exemplars", False):
             shown = exemplars.retrieve(root, goal, k=1)
-        except Exception:
-            shown = []
+        elif exemplars.show_on(goal):
+            # batch 12: every fix_test prompt gets up to ETHER_EXEMPLAR_K gate-kept diffs (never this goal's)
+            shown = exemplars.retrieve(root, goal, k=exemplars.show_k())
+    except Exception:
+        shown = []
     try:
         from core.agent.bandit import tries_for
 
@@ -524,6 +570,7 @@ def _attempt_real(root: Path, ask: Callable[..., str], goal: Dict[str, Any], pic
         prompt = gs.build_prompt(root, goal, behaviour, feedback=feedback, exemplar=shown)
         if shown and gs.EXEMPLAR_HEAD in prompt:
             trace["exemplar"] = shown[0].get("id")
+            trace["exemplar_n"] = prompt.count(gs.EXEMPLAR_HEAD)
         try:
             current = (root / goal["file"]).read_text(encoding="utf-8", errors="ignore")
         except Exception:
@@ -540,6 +587,9 @@ def _attempt_real(root: Path, ask: Callable[..., str], goal: Dict[str, Any], pic
             n_reply = gs.reply_tokens(root, goal)
             trace["reply_cap"] = n_reply
             temp = sampling.temp_for(tries_before + i)  # 0.0 unless ETHER_SAMPLE_TEMP is set
+            from core.agent import temp_policy
+
+            temp = temp_policy.apply(root, goal, temp, trace)  # batch 12b: hot only as a bounded probe
             ask_i = sampling.with_temp(ask, temp)
             trace["temp"] = temp if ask_i is not ask else 0.0
             from core.agent import swarm
@@ -579,6 +629,13 @@ def _attempt_real(root: Path, ask: Callable[..., str], goal: Dict[str, Any], pic
             continue
         trace["reply_hash"] = sampling.edit_hash(edit)
         trace["file_hash"] = sampling.file_hash(current, baseline)
+        gate = _swarm_gate(root, goal, trace)
+        if gate.get("skipped"):
+            # batch 12b item 2: the critic would reject, and it has never rejected a kept edit; the expensive
+            # test gate is not run for this candidate (nothing was applied, nothing to revert)
+            feedback = "swarm critic: " + str(gate.get("why") or "rejected")
+            last = {**base, "ok": False, "honest": False, "note": "swarm blocked: " + str(gate.get("why") or "")[:60]}
+            continue
         if sampling.dedup_on() and sampling.reverted_before(root, goal["id"], trace["reply_hash"], trace["file_hash"]):
             # the gate already reverted this exact edit on this exact file: reuse its verdict, skip the run
             trace["dedup_skipped"] = True
@@ -672,6 +729,8 @@ def _attempt_multi(root: Path, ask: Callable[..., str], goal: Dict[str, Any], pi
     baseline = before["status"]
     aborted = gs.baseline_abort(before)
     if aborted:
+        if aborted == gs.DEADLINE_ABORT:  # batch 12: the pass ran out of time; the goal is not to blame
+            return {**base, "ok": False, "honest": True, "note": "gate aborted: " + aborted, "gate_abort": aborted}
         row = gs.mark_abort(root, goal["id"], aborted, before)
         return {**base, "ok": False, "honest": True, "note": "gate aborted: " + aborted, "gate_abort": aborted,
                 "abort_n": row["n"], "timeout_s": before.get("timeout_s"), "suite_n_files": len(suite)}
@@ -907,7 +966,12 @@ def run(root: Path, ask: Callable[..., str]) -> Dict[str, Any]:
     from core.agent.learn import batch_size
 
     root = Path(root)
-    scanned = _maybe_scan(root)
+    from core.agent import pass_budget
+
+    # batch 12: a scan shard (up to 240 s) only when the pass can still afford it and an attempt after it
+    scan_ok = pass_budget.remaining() >= 240 + pass_budget.reserve_s() + pass_budget.est_attempt_s(root) \
+        if pass_budget.T0 is not None else True
+    scanned = _maybe_scan(root) if scan_ok else {"ran": False, "why": "pass budget"}
     scouted = None
     try:
         from core.agent import scouts
@@ -922,7 +986,14 @@ def run(root: Path, ask: Callable[..., str]) -> Dict[str, Any]:
     tried: List[str] = []
     real = 0
     last: Dict[str, Any] = {"ok": False, "honest": True, "note": "none"}
+    budget_log: List[Dict[str, Any]] = []
     for _ in range(size):
+        ok_start, why = pass_budget.can_start(root)  # batch 12: never start an attempt the 1800 s kill would cut
+        if not ok_start:
+            budget_log.append(why)
+            if not tried:
+                last = {"ok": False, "honest": True, "note": "pass budget: no attempt started", "budget": why}
+            break
         row = _one(root, ask, skip=tried)
         if row.get("note") == "queue empty" and tried:
             break  # keep the last real attempt as the tick's result
@@ -940,6 +1011,8 @@ def run(root: Path, ask: Callable[..., str]) -> Dict[str, Any]:
             continue
         if last.get("infra") or last.get("note") == "queue empty" or not last.get("kind") or real >= real_cap:
             break
+    if budget_log:
+        last["budget_stop"] = budget_log[-1]
     last["batch"] = kept
     last["tried"] = tried
     last["kept_n"] = len(kept)
@@ -950,6 +1023,14 @@ def run(root: Path, ask: Callable[..., str]) -> Dict[str, Any]:
         last["scouts"] = scouted
     state = load(root)
     state["kept_n"] = len(kept)
+    try:  # batch 12: report legacy describe_* keeps apart from real ones (they are never selected again)
+        from core.agent.goal_quality import filler_id
+
+        ids = [str(g) for g in (state.get("goals") or [])]
+        state["filler_retired"] = sum(1 for g in ids if filler_id(g))
+        state["goals_real"] = [g for g in ids if not filler_id(g)]
+    except Exception:
+        pass
     save(root, state)
     return last
 

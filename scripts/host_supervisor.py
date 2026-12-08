@@ -273,7 +273,22 @@ def run_pass(base: Path, timeout: int = TICK_TIMEOUT_S) -> Dict[str, Any]:
         rc, tail = -9, "timeout"
     except Exception as exc:
         rc, tail = -1, type(exc).__name__
-    return {"rc": rc, "ok": rc == 0, "secs": round(time.monotonic() - t0, 1), "err_tail": tail if rc else ""}
+    row = {"rc": rc, "ok": rc == 0, "secs": round(time.monotonic() - t0, 1), "err_tail": tail if rc else ""}
+    if rc:
+        row.update(_last_stage(base))
+    return row
+
+
+def _last_stage(base: Path) -> Dict[str, Any]:
+    """Batch 12: where a failed / killed pass was (artifacts/host_pass.json, written by host_main._stage)."""
+    try:
+        data = json.loads((Path(base) / "artifacts" / "host_pass.json").read_text(encoding="utf-8"))
+        stages = data.get("stages") if isinstance(data.get("stages"), dict) else {}
+        return {"stage": str(data.get("stage") or "")[:40], "stage_elapsed_s": data.get("elapsed_s"),
+                "stage_ts": str(data.get("ts") or "")[:40],
+                "stages": {str(k)[:40]: v for k, v in list(stages.items())[:16]}}
+    except Exception:
+        return {}
 
 
 SMOKE_TIMEOUT_S = int(os.environ.get("ETHER_SMOKE_TIMEOUT_S", "300"))

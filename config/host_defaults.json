@@ -1,5 +1,5 @@
 {
-  "_doc": "Batch 11: committed host defaults. The 1650 reads these at every pass (scripts/host_config.py), so no ETHER_* flag has to be set by hand. A variable already in the environment wins. Tests never read this file (tests/conftest.py scrubs ETHER_*).",
+  "_doc": "Batch 11: committed host defaults. The 1650 reads these at every pass (scripts/host_config.py), so no ETHER_* flag has to be set by hand. A variable already in the environment wins. Tests never read this file (tests/conftest.py scrubs ETHER_*). Batch 12 adds the learning-repair keys (docs/BATCH12.md). Batch 12b adds the temperature policy, swarm shadow gate and per-route caps (docs/BATCH12B.md).",
   "defaults": {
     "ETHER_SELF_DRIVE": "1",
     "ETHER_PLANTED_GOALS": "1",
@@ -10,6 +10,21 @@
     "ETHER_SAMPLE_TEMP": "0,0.7",
     "ETHER_DEDUP_REPLY": "1",
     "ETHER_SWARM": "record",
-    "ETHER_AUTOPILOT": "1"
+    "ETHER_AUTOPILOT": "1",
+    "ETHER_EXEMPLARS": "record",
+    "ETHER_EXEMPLAR_SHOW": "1",
+    "ETHER_EXEMPLAR_K": "2",
+    "ETHER_BANDIT_REG_PENALTY": "1.0",
+    "ETHER_BANDIT_DEMOTE": "1",
+    "ETHER_ROUTE_CAP_N": "250",
+    "ETHER_ROUTE_PROBE_EVERY": "25",
+    "ETHER_GATE_TIMEOUT_MAX_S": "600",
+    "ETHER_QUARANTINE_K": "3",
+    "ETHER_ABORT_MAX": "3",
+    "ETHER_TIMING_TIMEOUT_STEP": "1.1",
+    "ETHER_SOTA_DESCRIBE": "0",
+    "ETHER_TEMP_POLICY": "1",
+    "ETHER_SWARM_GATE": "1",
+    "ETHER_ROUTE_CAP_MAP": "frame=40,test_import_assign=7"
   }
 }

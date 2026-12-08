@@ -193,6 +193,11 @@ def record_timing(root: Path, n_files: int, secs: float, timed_out: bool = False
     cur = float(data.get("secs_per_file") or 0.0)
     if timed_out:
         new = max(cur, per * 1.25)  # it needed more than `secs`; never lower the estimate on a timeout
+        step = _env_float("ETHER_TIMING_TIMEOUT_STEP", 0.0)
+        if cur > 0 and step >= 1.0:
+            # batch 12: the timeout was itself margin x cur x files, so per*1.25 ratcheted the estimate
+            # up 2.5x per timeout (secs_per_file 15.3 -> 24.5, gate timeout 491 -> 782 s). Host: max +10 %.
+            new = min(new, cur * step)
         data["timeouts"] = int(data.get("timeouts") or 0) + 1
     else:
         new = per if cur <= 0 else 0.7 * cur + 0.3 * per
@@ -216,7 +221,7 @@ def gate_timeout(root: Path, n_files: int, aborts: int = 0) -> int:
     base = GATE_TIMEOUT_S
     if os.getenv("ETHER_GATE_TIMEOUT_SCALE", "1") == "0":
         return base
-    cap = max(base, int(_env_float("ETHER_GATE_TIMEOUT_MAX_S", 900)))
+    cap = max(base, int(_env_float("ETHER_GATE_TIMEOUT_MAX_S", 900)))  # batch 12: host default 600
     margin = max(1.0, _env_float("ETHER_GATE_TIMEOUT_MARGIN", 2.0))
     per = float(load_timing(root).get("secs_per_file") or 0.0)
     want = max(float(base), margin * per * max(1, n_files))
@@ -238,6 +243,9 @@ def run_pytest(root: Path, args: List[str], timeout: Optional[int] = None, sbfl:
     measured = timeout is None and list(args) != ["tests"]
     if timeout is None:
         timeout = gate_timeout(real_root, len(args), aborts) if measured else GATE_TIMEOUT_S
+    from core.agent import pass_budget
+
+    timeout, clipped = pass_budget.clip(timeout)  # batch 12: never outlive the writer pass budget
     use_box = gate_sandbox.enabled() if sandbox is None else bool(sandbox)
     drop_recent_bytecode(real_root)
     box: Dict[str, Any] = {}
@@ -273,10 +281,11 @@ def run_pytest(root: Path, args: List[str], timeout: Optional[int] = None, sbfl:
     if proc.timed_out:
         shutil.rmtree(tmp, ignore_errors=True)
         secs = round(time.monotonic() - t0, 1)
-        if measured:
+        if measured and not clipped:  # a deadline cut says nothing about the suite's speed
             record_timing(real_root, len(args), max(secs, float(timeout)), timed_out=True)
         return {"ok": False, "rc": -9, "status": {}, "fail": {}, "secs": secs,
-                "timeout": True, "timeout_s": timeout, "spectra": {}, "jail": proc.jail}
+                "timeout": True, "timeout_s": timeout, "spectra": {}, "jail": proc.jail,
+                **({"deadline": True} if clipped else {})}
     if rc == -7 and proc.jail == "refused":
         shutil.rmtree(tmp, ignore_errors=True)
         return {"ok": False, "rc": -7, "status": {}, "fail": {}, "secs": 0.0, "spectra": {}, "jail": proc.jail,
@@ -319,8 +328,15 @@ def run_pytest(root: Path, args: List[str], timeout: Optional[int] = None, sbfl:
     return row
 
 
+DEADLINE_ABORT = "pass deadline"
+# batch 12: baseline failures that are a property of the test file, not of one goal
+QUARANTINE_REASONS = ("baseline timeout", "baseline produced no test results")
+
+
 def baseline_abort(res: Dict[str, Any]) -> str:
     """Batch 9 (audit W6): why a baseline run cannot be compared against, or ''."""
+    if res.get("deadline"):
+        return DEADLINE_ABORT  # batch 12: cut by the pass budget, not the goal's fault
     if res.get("timeout") or res.get("rc") == -9:
         return "baseline timeout"
     if res.get("sandbox_error"):
@@ -1051,11 +1067,120 @@ def _blocked(root: Path, g: Dict[str, Any], data: Dict[str, Any], now: float) ->
     n = int(aborts.get("n") or 0)
     if n >= abort_max():
         return "abort_parked"
+    tf = g.get("test_file")
+    if tf and tf in _quarantined_files(data, now):
+        return "file_quarantined"
+    if route_of(g) in throttled_routes(root):
+        return "route_throttled"
     if n:
         last = _ts(aborts.get("ts"))
         if last is not None and now - last < abort_backoff_s(n):
             return "abort_backoff"
     return ""
+
+
+def quarantine_k() -> int:
+    return max(1, int(_env_float("ETHER_QUARANTINE_K", 3)))
+
+
+def _quarantined_files(data: Dict[str, Any], now: float) -> Dict[str, Dict[str, Any]]:
+    """Batch 12: a test file whose baselines timed out or produced no results ETHER_QUARANTINE_K (3)
+    times, summed over at least ETHER_QUARANTINE_GOALS (2) different goals that use it, is quarantined
+    for ETHER_QUARANTINE_S (3 days) after the last such abort: every goal guarded by that file waits
+    (the host showed 12 baseline timeouts + 10 empty baselines). One goal alone keeps the batch 10
+    per-goal backoff / park (ETHER_ABORT_MAX; the host default is 3, config/host_defaults.json)."""
+    goals = data.get("goals") or {}
+    per: Dict[str, Dict[str, Any]] = {}
+    for gid, a in (data.get("aborts") or {}).items():
+        if not isinstance(a, dict) or str(a.get("reason") or "") not in QUARANTINE_REASONS:
+            continue
+        tf = a.get("test_file") or (goals.get(gid) or {}).get("test_file")
+        if not tf:
+            continue
+        cell = per.setdefault(str(tf), {"n": 0, "last": 0.0, "goals": 0})
+        cell["n"] += int(a.get("n") or 0)
+        cell["goals"] += 1 if int(a.get("n") or 0) > 0 else 0
+        cell["last"] = max(cell["last"], _ts(a.get("ts")) or 0.0)
+    span = max(0.0, _env_float("ETHER_QUARANTINE_S", 3 * 86400))
+    k = quarantine_k()
+    k_goals = max(1, int(_env_float("ETHER_QUARANTINE_GOALS", 2)))
+    return {tf: c for tf, c in per.items() if c["n"] >= k and c["goals"] >= k_goals and now - c["last"] < span}
+
+
+def quarantine_report(root: Path, now: Optional[float] = None) -> Dict[str, int]:
+    now = time.time() if now is None else now
+    return {tf: int(c["n"]) for tf, c in _quarantined_files(load_index(root), now).items()}
+
+
+def route_of(g: Dict[str, Any]) -> str:
+    """Same source names as core/agent/scouts.source and learning_summary metrics.by_via."""
+    if g.get("kind") == "lint":
+        return "lint"
+    return str(g.get("via") or g.get("kind") or "other")
+
+
+_ROUTE_CACHE: Dict[str, Any] = {}
+
+
+def route_cap_n() -> int:
+    return max(0, int(_env_float("ETHER_ROUTE_CAP_N", 250)))
+
+
+def route_cap_map() -> Dict[str, int]:
+    """Batch 12b item 3: ETHER_ROUTE_CAP_MAP="frame=40,test_import_assign=7" gives a route its own N (the host
+    saw frame 0/40, test_import_assign 0/7, which a flat 250 never reaches). Routes not listed use
+    ETHER_ROUTE_CAP_N. The rule is the same for every route: N graded attempts and 0 kept -> throttled."""
+    out: Dict[str, int] = {}
+    for part in str(os.getenv("ETHER_ROUTE_CAP_MAP", "")).split(","):
+        name, _, val = part.partition("=")
+        try:
+            if name.strip() and int(val) > 0:
+                out[name.strip()] = int(val)
+        except ValueError:
+            continue
+    return out
+
+
+def route_stats(root: Path) -> Dict[str, Dict[str, int]]:
+    """Per route: graded real attempts, kept, and graded attempts since the route's last one."""
+    try:
+        from core.agent.outcome import traj_path, trajectories
+
+        p = traj_path(root)
+        st = p.stat() if p.is_file() else None
+        key = f"{p}:{st.st_mtime_ns if st else 0}:{st.st_size if st else 0}"
+        if _ROUTE_CACHE.get("key") == key:
+            return _ROUTE_CACHE["stats"]
+        rows = trajectories(root) if st else []
+    except Exception:
+        return {}
+    graded = [r for r in rows if r.get("kind") in ("pass", "fail") and (r.get("goal_kind") or "legacy") != "legacy"]
+    out: Dict[str, Dict[str, int]] = {}
+    for i, r in enumerate(graded):
+        via = str(r.get("via") or r.get("goal_kind") or "other")
+        cell = out.setdefault(via, {"attempts": 0, "kept": 0, "last_i": -1})
+        cell["attempts"] += 1
+        if r.get("kind") == "pass" and r.get("tests_ok") and not int(r.get("regressions") or 0):
+            cell["kept"] += 1
+        cell["last_i"] = i
+    for cell in out.values():
+        cell["since_last"] = len(graded) - 1 - cell.pop("last_i")
+    _ROUTE_CACHE.update({"key": key, "stats": out})
+    return out
+
+
+def throttled_routes(root: Path) -> set:
+    """Batch 12: a route (sbfl, frame, ...) with >= ETHER_ROUTE_CAP_N graded attempts and 0 kept
+    (sbfl was 0 for 274 while test_import kept 6 of 172) only gets a probe: one attempt after
+    ETHER_ROUTE_PROBE_EVERY (25) graded attempts on other routes. The rest of its budget goes to
+    the other sources. One keep lifts the throttle. ETHER_ROUTE_CAP_N=0 = off."""
+    n = route_cap_n()
+    if n <= 0:
+        return set()  # ETHER_ROUTE_CAP_N=0 switches the whole rule off, map included
+    caps = route_cap_map()
+    every = max(1, int(_env_float("ETHER_ROUTE_PROBE_EVERY", 25)))
+    return {via for via, c in route_stats(root).items()
+            if c["attempts"] >= caps.get(via, n) and c["kept"] == 0 and c["since_last"] < every}
 
 
 def readmit(root: Path, now: Optional[float] = None, force: bool = False) -> List[str]:
@@ -1152,6 +1277,12 @@ def why_blocked(root: Path, skip: Iterable[str] = ()) -> Dict[str, Any]:
         reasons[key] = reasons.get(key, 0) + 1
     out: Dict[str, Any] = {"open": len(rows), "selectable": selectable, "blocked": counts,
                            "abort_reasons": reasons, "secs_per_file": load_timing(root).get("secs_per_file")}
+    q = _quarantined_files(data, now)
+    if q:
+        out["quarantined_files"] = {tf: int(c["n"]) for tf, c in sorted(q.items())[:20]}
+    thr = throttled_routes(root)
+    if thr:
+        out["throttled_routes"] = sorted(thr)
     if soonest is not None:
         out["next_retry"] = datetime.fromtimestamp(soonest, timezone.utc).isoformat(timespec="seconds")
     return out
@@ -1180,7 +1311,8 @@ def mark_abort(root: Path, goal_id: str, reason: str, res: Optional[Dict[str, An
     aborts = data.setdefault("aborts", {})
     row = aborts.get(goal_id) or {}
     row = {"n": int(row.get("n") or 0) + 1, "ts": _now(), "reason": str(reason)[:120],
-           "timeout_s": (res or {}).get("timeout_s"), "secs": (res or {}).get("secs")}
+           "timeout_s": (res or {}).get("timeout_s"), "secs": (res or {}).get("secs"),
+           "test_file": ((data.get("goals") or {}).get(goal_id) or {}).get("test_file")}
     aborts[goal_id] = row
     save_index(root, data)
     return row
@@ -1282,12 +1414,13 @@ def build_prompt(root: Path, goal: Dict[str, Any], behaviour: Any = None, feedba
         parts.append(f"Test:\n{test}\n")
     if feedback:
         parts.append(f"Your last try failed:\n{feedback[-400:]}\n")
-    if exemplar and getattr(behaviour, "use_exemplars", False):
-        from core.agent import exemplars as _ex  # batch 7: one gate-kept diff, never this goal's
+    from core.agent import exemplars as _ex  # batch 7: gate-kept diffs, never this goal's
 
+    if exemplar and (getattr(behaviour, "use_exemplars", False) or _ex.show_on(goal)):
         # The code context (span window / target function) keeps its room; the hint takes what is left.
         keep = min(len(current or ""), budget // 2) if (use_ctx or goal.get("span")) else 0
-        hint = _ex.block(exemplar, budget - sum(len(p) for p in parts) - len(tail) - len(addon) - keep - 40)
+        room = budget - sum(len(p) for p in parts) - len(tail) - len(addon) - keep - 40
+        hint = _ex.block(exemplar, room) if getattr(behaviour, "use_exemplars", False) else _ex.blocks(exemplar, room)
         if hint:
             parts.append(hint)
     fixed = sum(len(p) for p in parts) + len(tail) + len(addon) + 40

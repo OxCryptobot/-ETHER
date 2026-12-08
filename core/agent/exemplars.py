@@ -56,6 +56,22 @@ def arm_on() -> bool:
     return mode() == "1"
 
 
+def show_on(goal: Optional[Dict[str, Any]] = None) -> bool:
+    """Batch 12: ETHER_EXEMPLAR_SHOW=1 puts retrieved kept diffs into EVERY fix_test prompt (not only
+    the 'exemplar' arm). The library had 9 kept edits and 0 shows on the host. Default off in code
+    (tests stay byte-identical); on via config/host_defaults.json."""
+    if os.getenv("ETHER_EXEMPLAR_SHOW", "0") != "1":
+        return False
+    return goal is None or str(goal.get("kind") or "") == "fix_test"
+
+
+def show_k() -> int:
+    try:
+        return min(2, max(1, int(os.getenv("ETHER_EXEMPLAR_K", "2"))))
+    except ValueError:
+        return 2
+
+
 @dataclass(frozen=True)
 class ExemplarBehaviour(ArmBehaviour):
     """The default arm plus one retrieved kept-edit diff."""
@@ -254,6 +270,19 @@ def block(rows: List[Dict[str, Any]], room: int) -> str:
     if len(body) > room_left:
         body = body[:room_left].rsplit("\n", 1)[0] + "\n..."
     return head + body + "\n"
+
+
+def blocks(rows: List[Dict[str, Any]], room: int) -> str:
+    """Batch 12: up to len(rows) hint blocks inside one shared cap (2 x BLOCK_CAP max, never over room).
+    The best-scoring row goes first; a second one is added only if it still fits whole enough."""
+    cap = min(BLOCK_CAP * 2, max(0, room))
+    out = ""
+    for r in rows[:2]:
+        part = block([r], min(BLOCK_CAP, cap - len(out)))
+        if not part:
+            break
+        out += part
+    return out
 
 
 def note_use(root: Path, exemplar_id: str) -> None:

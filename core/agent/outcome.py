@@ -321,6 +321,11 @@ def record(root: Path, pick: Pick, result: Dict[str, Any]) -> Dict[str, Any]:
     if isinstance(pick.trace.get("swarm"), dict):  # batch 10 item 5: ETHER_SWARM=1 model calls / survivors
         row["swarm_k"] = int(pick.trace["swarm"].get("k") or 0)
         row["swarm_valid"] = int(pick.trace["swarm"].get("valid") or 0)
+    if isinstance(pick.trace.get("swarm_gate"), dict):  # batch 12b item 2
+        row["shadow_gate_skipped"] = bool(pick.trace["swarm_gate"].get("skipped"))
+        row["swarm_gate"] = str(pick.trace["swarm_gate"].get("reason") or "")[:40]
+    if isinstance(pick.trace.get("temp_policy"), dict):  # batch 12b item 1
+        row["temp_asked"] = pick.trace["temp_policy"].get("asked")
     if pick.trace.get("dedup_skipped"):
         row["dedup_skipped_from_cache"] = True
     if "exemplar_eligible" in (pick.trace.get("bandit") or {}):
@@ -334,7 +339,8 @@ def record(root: Path, pick: Pick, result: Dict[str, Any]) -> Dict[str, Any]:
             from core.agent import bandit
 
             row["bandit4"] = bandit.record(root, pick.kind, pick.bucket, pick.arm, r01,
-                                           secs=float(pick.trace.get("secs") or 0.0), goal=pick.trace.get("goal"))
+                                           secs=float(pick.trace.get("secs") or 0.0), goal=pick.trace.get("goal"),
+                                           regressions=int(result.get("regressions") or 0))
         except Exception as exc:
             row["bandit4_error"] = type(exc).__name__
     if reward is not None and not pick.arm.startswith("f:"):
@@ -551,9 +557,31 @@ def metrics(root: Path, rows: Optional[List[Dict[str, Any]]] = None) -> Dict[str
         "dup_share": (round(sum(1 for r in graded if r.get("dup")) / len([r for r in graded if "dup" in r]), 4)
                       if any("dup" in r for r in graded) else None),
         "by_temp": _by_temp(graded, kept),
+        "last_24h": _window(graded, kept, reverted, 86400.0),  # batch 12: the docs/BATCH12.md targets
         **_swarm_metrics(graded, kept),
         **_real_vs_planted(graded, kept, filler_id),
     }
+
+
+def _window(graded: List[Dict[str, Any]], kept: List[Dict[str, Any]], reverted: List[Dict[str, Any]],
+            secs: float, now: Optional[float] = None) -> Dict[str, Any]:
+    """Batch 12: kept / attempt and revert rate over the last `secs` (UTC ts in each trajectory)."""
+    now = datetime.now(timezone.utc).timestamp() if now is None else now
+
+    def recent(r: Dict[str, Any]) -> bool:
+        try:
+            ts = datetime.fromisoformat(str(r.get("ts")))
+            if ts.tzinfo is None:
+                ts = ts.replace(tzinfo=timezone.utc)
+            return now - ts.timestamp() <= secs
+        except Exception:
+            return False
+
+    g = [r for r in graded if recent(r)]
+    k = sum(1 for r in kept if recent(r))
+    v = sum(1 for r in reverted if recent(r))
+    return {"attempts": len(g), "kept": k, "kept_per_attempt": round(k / len(g), 4) if g else None,
+            "revert_rate": round(v / len(g), 4) if g else None}
 
 
 def _is_planted(r: Dict[str, Any]) -> bool:

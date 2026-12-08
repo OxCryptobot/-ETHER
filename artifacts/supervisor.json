@@ -1,23 +1,23 @@
 {
-  "ts": "2026-12-08T08:21:13.893092+00:00",
+  "ts": "2026-12-08T08:50:18.728159+00:00",
   "state": "running",
   "pid": 6008,
   "started": "2026-12-06T17:06:26.633276+00:00",
-  "cycle": 216,
+  "cycle": 218,
   "failures": 0,
-  "pull_failures": 136,
+  "pull_failures": 138,
   "health": "failing",
-  "health_worst": "pull: git pull failed (rc 128), 136 cycle(s) in a row; the host is not receiving updates. Local branch is 98 commit(s) ahead / 45 behind origin/main and the local-only commits touch code (scripts/ether_app.py). Do NOT reset: inspect them (`git log -p origin/main..HEAD`), push or re-apply the code on origi",
+  "health_worst": "pull: git pull failed (rc 128), 138 cycle(s) in a row; the host is not receiving updates. Local branch is 98 commit(s) ahead / 46 behind origin/main and the local-only commits touch code (scripts/ether_app.py). Do NOT reset: inspect them (`git log -p origin/main..HEAD`), push or re-apply the code on origi",
   "health_signals": [
     {
       "name": "pull",
       "level": "failing",
-      "detail": "git pull failed (rc 128), 136 cycle(s) in a row; the host is not receiving updates. Local branch is 98 commit(s) ahead / 45 behind origin/main and the local-only commits touch code (scripts/ether_app.py). Do NOT reset: inspect them (`git log -p origin/main..HEAD`), push or re-apply the code on origi"
+      "detail": "git pull failed (rc 128), 138 cycle(s) in a row; the host is not receiving updates. Local branch is 98 commit(s) ahead / 46 behind origin/main and the local-only commits touch code (scripts/ether_app.py). Do NOT reset: inspect them (`git log -p origin/main..HEAD`), push or re-apply the code on origi"
     }
   ],
   "note": "supervisor heartbeat only; LIVE is judged from app_alive.json; health = worst signal",
   "last": {
-    "cycle": 216,
+    "cycle": 218,
     "pull": {
       "ok": false,
       "rc": 128,
@@ -29,7 +29,7 @@
       "recover": {
         "ok": false,
         "ahead": 98,
-        "behind": 45,
+        "behind": 46,
         "dirty_code": [
           "core/gem_energy.py",
           "core/loop/handlers/verify.py",
@@ -48,7 +48,7 @@
       "diverged": {
         "ok": true,
         "ahead": 98,
-        "behind": 45,
+        "behind": 46,
         "diverged": true,
         "local_only_commits": [
           "ca7d6d4f43 Merge remote-tracking branch 'origin/main'",
@@ -80,7 +80,7 @@
           "scripts/ether_app.py"
         ],
         "artifacts_only": false,
-        "fix": "Local branch is 98 commit(s) ahead / 45 behind origin/main and the local-only commits touch code (scripts/ether_app.py). Do NOT reset: inspect them (`git log -p origin/main..HEAD`), push or re-apply the code on origin, then reconcile by hand."
+        "fix": "Local branch is 98 commit(s) ahead / 46 behind origin/main and the local-only commits touch code (scripts/ether_app.py). Do NOT reset: inspect them (`git log -p origin/main..HEAD`), push or re-apply the code on origin, then reconcile by hand."
       }
     },
     "ollama": {
@@ -89,7 +89,7 @@
     "pass": {
       "rc": 0,
       "ok": true,
-      "secs": 654.3,
+      "secs": 961.4,
       "err_tail": ""
     },
     "health": "failing"

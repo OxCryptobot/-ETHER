@@ -175,6 +175,7 @@ def record_kept(root: Path, goal: Dict[str, Any], before_file: str, after_file: 
         "ts": datetime.now(timezone.utc).isoformat(),
         "id": str(goal.get("id") or ""),
         "kind": goal.get("kind"),
+        "via": goal.get("via") or goal.get("kind"),  # batch 20: route, for memory v2 retrieval
         "file": goal.get("file"),
         "symbol": symbol,
         "nodeid": goal.get("nodeid"),

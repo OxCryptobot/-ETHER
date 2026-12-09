@@ -107,20 +107,20 @@
     "lint_F821_verify_VerificationHandler_run"
   ],
   "lessons": [
-    "2026-12-09 lint_F841_fabricate_sandbox_selftest: no function",
-    "2026-12-09 lint_F841_pipeline_Pipeline_run: no function",
-    "2026-12-09 fix_test_framing_diagnostics_definition_references: no edit: no change",
-    "2026-12-09 fix_test_framing_diagnostics_definition_references: swarm blocked: reverted before",
-    "2026-12-09 lint_F841_pipeline_Pipeline_run: structure blocked: deletes 38% of core/pipeline.py (518 -> 321 lines); Pipeline.run() shrinks 222 -> 25 lines; adds undefined name RunResult, Tool",
     "2026-12-09 lint_F841_pipeline_Pipeline_run: structure blocked: deletes 36% of core/pipeline.py (518 -> 330 lines); Pipeline.run() shrinks 222 -> 34 lines; adds undefined name _Result",
     "2026-12-09 fix_test_retry_reward_is_credited_to_the_arm_that_produced_it: tests failed",
-    "2026-12-09 fix_test_lsp_skill_ops_and_confinement: tests failed"
+    "2026-12-09 fix_test_lsp_skill_ops_and_confinement: tests failed",
+    "2026-12-09 fix_test_pipeline_happy_path_mocked: swarm blocked: no change",
+    "2026-12-09 fix_test_steady_has_phase3_templates: tests failed",
+    "2026-12-09 lint_F841_fabricate_sandbox_selftest: no function",
+    "2026-12-09 fix_test_framing_diagnostics_definition_references: no edit: no change",
+    "2026-12-09 lint_F841_pipeline_Pipeline_run: swarm blocked: no edit"
   ],
   "last": {
-    "goal": "fix_test_lsp_skill_ops_and_confinement",
+    "goal": "lint_F841_pipeline_Pipeline_run",
     "kept": false,
     "file": "",
-    "ts": "2026-12-09T21:46:36.193565+00:00"
+    "ts": "2026-12-09T22:23:57.276970+00:00"
   },
   "kept_n": 0,
   "files": [
@@ -146,7 +146,6 @@
     "core/loop/handlers/verify.py"
   ],
   "skipped": [
-    "fix_test_audit_rejection_path_is_unchanged",
     "fix_test_code_that_always_crashes_exits_non_zero_class_only_",
     "fix_test_correct_code_is_not_failed_by_argument_guessing_ctor_ar",
     "fix_test_status_is_complete_on_a_clean_run",
@@ -185,7 +184,8 @@
     "fix_test_honest_gate_rejects_generate_fallback",
     "fix_test_steady_has_phase3_templates",
     "fix_test_framing_diagnostics_definition_references",
-    "fix_test_lsp_skill_ops_and_confinement"
+    "fix_test_lsp_skill_ops_and_confinement",
+    "lint_F841_pipeline_Pipeline_run"
   ],
   "filler_retired": 80,
   "goals_real": [

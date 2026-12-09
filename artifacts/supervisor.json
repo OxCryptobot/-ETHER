@@ -1,17 +1,17 @@
 {
-  "ts": "2026-12-09T21:46:39.043636+00:00",
+  "ts": "2026-12-09T22:05:06.350609+00:00",
   "state": "running",
   "pid": 9380,
   "started": "2026-12-09T16:11:22.960009+00:00",
-  "cycle": 24,
+  "cycle": 26,
   "failures": 0,
   "pull_failures": 0,
   "health": "ok",
   "health_worst": null,
   "health_signals": [],
   "sync": {
-    "note": "fast_forward",
-    "patch": "artifacts/recovered/20261209T212302Z.patch",
+    "note": "not_behind",
+    "patch": "artifacts/recovered/20261209T215146Z.patch",
     "host_restored": [
       "artifacts/app_alive.json",
       "artifacts/ast_edit_kpi.json",
@@ -45,33 +45,21 @@
       "artifacts/scoreboard_latest.json"
     ],
     "local_only": 0,
-    "canary": {
-      "before": "c953ae6b3841f9ade6db293b4bb9710a6cef3301",
-      "after": "9446b45a72e5acc2da3a5b3ba333f4c344c79165",
-      "smoke_ok": true,
-      "tests": {
-        "n": 122,
-        "failing": 0,
-        "ran": true
-      },
-      "new_failing": [],
-      "ok": true
-    },
     "ok": true,
-    "before": "c953ae6b3841f9ade6db293b4bb9710a6cef3301",
-    "after": "9446b45a72e5acc2da3a5b3ba333f4c344c79165",
-    "ts": "2026-12-09T21:31:31.833284+00:00"
+    "before": "6918e9bbadee01b9262782c86aa623767f97cf73",
+    "after": "6918e9bbadee01b9262782c86aa623767f97cf73",
+    "ts": "2026-12-09T21:51:49.306187+00:00"
   },
   "quarantined": [],
   "note": "supervisor heartbeat only; LIVE is judged from app_alive.json; health = worst signal",
   "last": {
-    "cycle": 24,
+    "cycle": 26,
     "pull": {
       "mode": "reconcile",
-      "before": "c953ae6b3841f9ade6db293b4bb9710a6cef3301",
+      "before": "6918e9bbadee01b9262782c86aa623767f97cf73",
       "cleared_index_lock": false,
-      "note": "fast_forward",
-      "patch": "artifacts/recovered/20261209T212302Z.patch",
+      "note": "not_behind",
+      "patch": "artifacts/recovered/20261209T215146Z.patch",
       "host_restored": [
         "artifacts/app_alive.json",
         "artifacts/ast_edit_kpi.json",
@@ -107,20 +95,8 @@
       "aborted": [],
       "local_only": 0,
       "ok": true,
-      "after": "9446b45a72e5acc2da3a5b3ba333f4c344c79165",
-      "moved": true,
-      "canary": {
-        "before": "c953ae6b3841f9ade6db293b4bb9710a6cef3301",
-        "after": "9446b45a72e5acc2da3a5b3ba333f4c344c79165",
-        "smoke_ok": true,
-        "tests": {
-          "n": 122,
-          "failing": 0,
-          "ran": true
-        },
-        "new_failing": [],
-        "ok": true
-      }
+      "after": "6918e9bbadee01b9262782c86aa623767f97cf73",
+      "moved": false
     },
     "ollama": {
       "ok": true
@@ -128,7 +104,7 @@
     "pass": {
       "rc": 0,
       "ok": true,
-      "secs": 906.9,
+      "secs": 796.8,
       "err_tail": ""
     },
     "health": "ok"

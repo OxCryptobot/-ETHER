@@ -107,20 +107,20 @@
     "lint_F821_verify_VerificationHandler_run"
   ],
   "lessons": [
-    "2026-12-09 fix_test_framing_diagnostics_definition_references: swarm blocked: reverted before",
-    "2026-12-09 lint_F841_fabricate_sandbox_selftest: swarm blocked: no edit",
-    "2026-12-09 fix_test_framing_diagnostics_definition_references__alt_winhide_enabled: swarm blocked: no change",
-    "2026-12-09 fix_test_framing_diagnostics_definition_references__alt_winhide_hidden_kwargs: no edit: no change",
-    "2026-12-09 fix_test_framing_diagnostics_definition_references__alt_winhide_enabled: swarm blocked: reverted before",
-    "2026-12-09 fix_test_framing_diagnostics_definition_references__alt_winhide_hidden_kwargs: swarm blocked: reverted before",
     "2026-12-09 fix_test_grading_does_not_write_to_the_host: no edit: reply longer than twice the window",
-    "2026-12-09 fix_test_arm_set_is_small_and_every_arm_has_a_behaviour: tests failed"
+    "2026-12-09 fix_test_arm_set_is_small_and_every_arm_has_a_behaviour: tests failed",
+    "2026-12-09 fix_test_handler_audit_approved: tests failed",
+    "2026-12-09 fix_test_new_modules_importable: regression",
+    "2026-12-09 fix_test_grandidierite_gated: regression",
+    "2026-12-09 fix_test_whats_next_no_dual_dashboard_blocker: tests failed",
+    "2026-12-09 fix_test_whats_next_signals: tests failed",
+    "2026-12-09 fix_test_honest_gate_unchanged: tests failed"
   ],
   "last": {
-    "goal": "fix_test_arm_set_is_small_and_every_arm_has_a_behaviour",
+    "goal": "fix_test_honest_gate_unchanged",
     "kept": false,
     "file": "",
-    "ts": "2026-12-09T22:55:44.939930+00:00"
+    "ts": "2026-12-09T23:37:42.758449+00:00"
   },
   "kept_n": 0,
   "files": [
@@ -146,7 +146,6 @@
     "core/loop/handlers/verify.py"
   ],
   "skipped": [
-    "fix_test_status_is_complete_on_a_clean_run",
     "fix_test_wrong_implementation_is_scored_a_fail",
     "fix_test_list_gems_after_register",
     "fix_test_correct_code_is_not_failed_by_argument_guessing_default",
@@ -185,7 +184,8 @@
     "fix_test_lsp_skill_ops_and_confinement",
     "lint_F841_pipeline_Pipeline_run",
     "lint_F841_fabricate_sandbox_selftest",
-    "fix_test_framing_diagnostics_definition_references__alt_winhide_hidden_kwargs"
+    "fix_test_framing_diagnostics_definition_references__alt_winhide_hidden_kwargs",
+    "fix_test_honest_gate_unchanged"
   ],
   "filler_retired": 80,
   "goals_real": [

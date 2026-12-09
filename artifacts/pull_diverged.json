@@ -1,45 +1,17 @@
 {
-  "ts": "2026-12-08T14:09:50.116155+00:00",
+  "ts": "2026-12-09T18:36:19.352367+00:00",
   "pull": {
-    "rc": 128,
-    "err": "hint: Diverging branches can't be fast-forwarded, you need to either:\nhint:\nhint: \tgit merge --no-ff\nhint:\nhint: or:\nhint:\nhint: \tgit rebase\nhint:\nhint: Disable this message with \"git config set advice.diverging false\"\nfatal: Not possible to fast-forward, aborting.",
+    "rc": null,
+    "err": "next time Git touches it\nwarning: in the working copy of 'scripts/win_quiet.py', CRLF will be replaced by LF the next time Git touches it\nerror: No valid patches in input (allow with \"--allow-empty\")\n",
     "error": null,
-    "before": "ca7d6d4f43913fc34d3c21a31a679145f903cfb6"
+    "before": "e7f3f1d6bb58a15ad4930a3638c3ac6b965dcb88"
   },
-  "streak": 170,
+  "streak": 1,
   "ok": true,
-  "ahead": 98,
-  "behind": 55,
-  "diverged": true,
-  "local_only_commits": [
-    "ca7d6d4f43 Merge remote-tracking branch 'origin/main'",
-    "8948cf9a06 Merge remote-tracking branch 'origin/main'",
-    "e56aa3cd1e Merge remote-tracking branch 'origin/main'",
-    "e034e31cfb Merge remote-tracking branch 'origin/main'",
-    "0edb55aa11 Merge remote-tracking branch 'origin/main'",
-    "5f656d4c82 Merge remote-tracking branch 'origin/main'",
-    "840ba392ce Merge remote-tracking branch 'origin/main'",
-    "2d60d7593f Merge remote-tracking branch 'origin/main'",
-    "b8be8eeea0 Merge remote-tracking branch 'origin/main'",
-    "902926d936 Merge remote-tracking branch 'origin/main'",
-    "827694c7de Merge remote-tracking branch 'origin/main'",
-    "e3a8531980 Merge remote-tracking branch 'origin/main'",
-    "e74a5fd797 Merge remote-tracking branch 'origin/main'",
-    "2628f219a4 Merge remote-tracking branch 'origin/main'",
-    "dd5a848860 Merge remote-tracking branch 'origin/main'",
-    "72685a2734 Merge remote-tracking branch 'origin/main'",
-    "ace256e362 Merge remote-tracking branch 'origin/main'",
-    "5a38ba7eae Merge remote-tracking branch 'origin/main'",
-    "243f42c5f0 Merge remote-tracking branch 'origin/main'",
-    "102a14418d Merge remote-tracking branch 'origin/main'"
-  ],
-  "local_only_files": [
-    "artifacts/app_alive.json",
-    "artifacts/git_push.json",
-    "artifacts/host_main.json",
-    "artifacts/supervisor.json",
-    "scripts/ether_app.py"
-  ],
-  "artifacts_only": false,
-  "fix": "Local branch is 98 commit(s) ahead / 55 behind origin/main and the local-only commits touch code (scripts/ether_app.py). Do NOT reset: inspect them (`git log -p origin/main..HEAD`), push or re-apply the code on origin, then reconcile by hand."
+  "ahead": 0,
+  "behind": 0,
+  "diverged": false,
+  "local_only_commits": [],
+  "local_only_files": [],
+  "artifacts_only": false
 }

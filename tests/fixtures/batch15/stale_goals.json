@@ -1,0 +1,698 @@
+{
+ "base": "a54b650c71",
+ "goals": {
+  "fix_test_correct_implementation_is_scored_a_pass": {
+   "nodeid": "tests/test_ablation.py::test_correct_implementation_is_scored_a_pass",
+   "scan": null,
+   "scan_tree": null,
+   "seed": null,
+   "status": "pass"
+  },
+  "fix_test_grading_does_not_write_to_the_host": {
+   "nodeid": "tests/test_sandbox_prep.py::test_grading_does_not_write_to_the_host",
+   "scan": {
+    "error_kind": "AssertionError",
+    "file": "core/holdout.py",
+    "id": "fix_test_grading_does_not_write_to_the_host",
+    "kind": "fix_test",
+    "missing": false,
+    "nodeid": "tests/test_sandbox_prep.py::test_grading_does_not_write_to_the_host",
+    "span": {
+     "anchor": 79,
+     "anchor_via": "assert_literal",
+     "end": 98,
+     "func_end": 170,
+     "func_start": 53,
+     "sha": "d6153d114f260865",
+     "start": 69
+    },
+    "symbol": "grade_against_holdout",
+    "test_file": "tests/test_sandbox_prep.py",
+    "test_import": true,
+    "via": "test_import"
+   },
+   "scan_tree": "base",
+   "seed": {
+    "error": "AssertionError: holdout assertions failed\nassert False is True\ntests/test_sandbox_prep.py:305: in test_grading_does_not_write_to_the_host\n    assert result[\"ok\"] is True, result[\"reason\"]\nE   AssertionError: holdout assertions failed\nE   assert False is True",
+    "error_kind": "AssertionError",
+    "file": "core/holdout.py",
+    "id": "fix_test_grading_does_not_write_to_the_host",
+    "kind": "fix_test",
+    "missing": false,
+    "nodeid": "tests/test_sandbox_prep.py::test_grading_does_not_write_to_the_host",
+    "span": {
+     "anchor": 79,
+     "anchor_via": "assert_literal",
+     "end": 98,
+     "func_end": 170,
+     "func_start": 53,
+     "sha": "d6153d114f260865",
+     "start": 69
+    },
+    "symbol": "grade_against_holdout",
+    "test_file": "tests/test_sandbox_prep.py",
+    "test_import": true,
+    "tractability": 0.265,
+    "via": "test_import"
+   },
+   "status": "fail"
+  },
+  "fix_test_grading_runs_the_code_it_was_given": {
+   "nodeid": "tests/test_sandbox_prep.py::test_grading_runs_the_code_it_was_given",
+   "scan": {
+    "error_kind": "AssertionError",
+    "file": "core/holdout.py",
+    "id": "fix_test_grading_runs_the_code_it_was_given",
+    "kind": "fix_test",
+    "missing": false,
+    "nodeid": "tests/test_sandbox_prep.py::test_grading_runs_the_code_it_was_given",
+    "span": {
+     "anchor": 157,
+     "anchor_via": "assert_literal",
+     "end": 170,
+     "func_end": 170,
+     "func_start": 53,
+     "sha": "6c96b4bef92167aa",
+     "start": 141
+    },
+    "symbol": "grade_against_holdout",
+    "test_file": "tests/test_sandbox_prep.py",
+    "test_import": true,
+    "via": "test_import"
+   },
+   "scan_tree": "base",
+   "seed": {
+    "error": "AssertionError: assert 'AssertionError' in ' default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixture...nings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))\\nERROR: file or directory not found: tests\\n\\n'\ntests/test_sandbox_prep.py:317: in test_grading_runs_the_code_it_was_given\n    assert \"AssertionError\" in result[\"stderr\"]\nE   AssertionError: assert 'AssertionError' in ' default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixture...nings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))\\nERROR: file or directory not found: tests\\n\\n'",
+    "error_kind": "AssertionError",
+    "file": "core/holdout.py",
+    "id": "fix_test_grading_runs_the_code_it_was_given",
+    "kind": "fix_test",
+    "missing": false,
+    "nodeid": "tests/test_sandbox_prep.py::test_grading_runs_the_code_it_was_given",
+    "span": {
+     "anchor": 157,
+     "anchor_via": "assert_literal",
+     "end": 170,
+     "func_end": 170,
+     "func_start": 53,
+     "sha": "6c96b4bef92167aa",
+     "start": 141
+    },
+    "symbol": "grade_against_holdout",
+    "test_file": "tests/test_sandbox_prep.py",
+    "test_import": true,
+    "tractability": 0.215,
+    "via": "test_import"
+   },
+   "status": "fail"
+  },
+  "fix_test_handler_audit_approved": {
+   "nodeid": "tests/test_loop_verify.py::test_handler_audit_approved",
+   "scan": {
+    "error_kind": "AssertionError",
+    "file": "core/learning.py",
+    "id": "fix_test_handler_audit_approved",
+    "kind": "fix_test",
+    "missing": false,
+    "nodeid": "tests/test_loop_verify.py::test_handler_audit_approved",
+    "symbol": "compute_reward",
+    "test_file": "tests/test_loop_verify.py",
+    "test_import": true,
+    "via": "test_import"
+   },
+   "scan_tree": "base",
+   "seed": {
+    "error": "AssertionError: assert ['tool_scan',...', 'critique'] == ['tool_scan', 'audit']\n  \n  Left contains one more item: 'critique'\n  Use -v to get more diff\ntests/test_loop_verify.py:169: in test_handler_audit_approved\n    assert [s[\"stage\"] for s in out.stages] == [\"tool_scan\", \"audit\"]\nE   AssertionError: assert ['tool_scan',...', 'critique'] == ['tool_scan', 'audit']\nE     \nE     Left contains one more item: 'critique'\nE     Use -v to get more diff",
+    "error_kind": "AssertionError",
+    "file": "core/learning.py",
+    "id": "fix_test_handler_audit_approved",
+    "kind": "fix_test",
+    "missing": false,
+    "nodeid": "tests/test_loop_verify.py::test_handler_audit_approved",
+    "symbol": "compute_reward",
+    "test_file": "tests/test_loop_verify.py",
+    "test_import": true,
+    "tractability": 0.157,
+    "via": "test_import"
+   },
+   "status": "fail"
+  },
+  "fix_test_handler_audit_outage_neutral_reward": {
+   "nodeid": "tests/test_loop_verify.py::test_handler_audit_outage_neutral_reward",
+   "prior": {
+    "file": "core/loop/handlers/verify.py",
+    "span": {
+     "anchor": 136,
+     "anchor_via": "evidence",
+     "end": 155,
+     "func_end": 281,
+     "func_start": 67,
+     "sha": "10d65bd632dfcbce",
+     "start": 126
+    },
+    "symbol": "VerificationHandler.run"
+   },
+   "prior_reconstructed": true,
+   "scan": {
+    "error_kind": "AttributeError",
+    "file": "core/loop/handlers/verify.py",
+    "id": "fix_test_handler_audit_outage_neutral_reward",
+    "kind": "fix_test",
+    "missing": false,
+    "nodeid": "tests/test_loop_verify.py::test_handler_audit_outage_neutral_reward",
+    "symbol": "VerificationHandler.run",
+    "test_file": "tests/test_loop_verify.py",
+    "test_import": false,
+    "via": "frame"
+   },
+   "scan_tree": "2a76c5a6a9",
+   "seed": null,
+   "status": "pass",
+   "status_host": "fail"
+  },
+  "fix_test_handler_audit_rejected_clamps_confidence": {
+   "nodeid": "tests/test_loop_verify.py::test_handler_audit_rejected_clamps_confidence",
+   "prior": {
+    "file": "core/loop/handlers/verify.py",
+    "span": {
+     "anchor": 121,
+     "anchor_via": "evidence",
+     "end": 140,
+     "func_end": 281,
+     "func_start": 67,
+     "sha": "25ea6f8149c57c94",
+     "start": 111
+    },
+    "symbol": "VerificationHandler.run"
+   },
+   "prior_reconstructed": true,
+   "scan": {
+    "error_kind": "AttributeError",
+    "file": "core/loop/handlers/verify.py",
+    "id": "fix_test_handler_audit_rejected_clamps_confidence",
+    "kind": "fix_test",
+    "missing": false,
+    "nodeid": "tests/test_loop_verify.py::test_handler_audit_rejected_clamps_confidence",
+    "symbol": "VerificationHandler.run",
+    "test_file": "tests/test_loop_verify.py",
+    "test_import": false,
+    "via": "frame"
+   },
+   "scan_tree": "68a5ce003f",
+   "seed": null,
+   "status": "pass",
+   "status_host": "fail"
+  },
+  "fix_test_handler_audit_wrong_payload_type": {
+   "nodeid": "tests/test_loop_verify.py::test_handler_audit_wrong_payload_type",
+   "prior": {
+    "file": "core/loop/handlers/verify.py",
+    "span": {
+     "anchor": 136,
+     "anchor_via": "evidence",
+     "end": 155,
+     "func_end": 281,
+     "func_start": 67,
+     "sha": "10d65bd632dfcbce",
+     "start": 126
+    },
+    "symbol": "VerificationHandler.run"
+   },
+   "prior_reconstructed": true,
+   "scan": {
+    "error_kind": "AttributeError",
+    "file": "core/loop/handlers/verify.py",
+    "id": "fix_test_handler_audit_wrong_payload_type",
+    "kind": "fix_test",
+    "missing": false,
+    "nodeid": "tests/test_loop_verify.py::test_handler_audit_wrong_payload_type",
+    "symbol": "VerificationHandler.run",
+    "test_file": "tests/test_loop_verify.py",
+    "test_import": false,
+    "via": "frame"
+   },
+   "scan_tree": "68a5ce003f",
+   "seed": null,
+   "status": "pass",
+   "status_host": "fail"
+  },
+  "fix_test_handler_compute_reward_kwargs_byte_identical": {
+   "nodeid": "tests/test_loop_verify.py::test_handler_compute_reward_kwargs_byte_identical",
+   "prior": {
+    "file": "core/loop/handlers/verify.py",
+    "span": {
+     "anchor": 71,
+     "anchor_via": "evidence",
+     "end": 97,
+     "func_end": 281,
+     "func_start": 67,
+     "sha": "709a1ffd5698ed27",
+     "start": 68
+    },
+    "symbol": "VerificationHandler.run"
+   },
+   "prior_reconstructed": true,
+   "scan": {
+    "error_kind": "AttributeError",
+    "file": "core/loop/handlers/verify.py",
+    "id": "fix_test_handler_compute_reward_kwargs_byte_identical",
+    "kind": "fix_test",
+    "missing": false,
+    "nodeid": "tests/test_loop_verify.py::test_handler_compute_reward_kwargs_byte_identical",
+    "symbol": "VerificationHandler.run",
+    "test_file": "tests/test_loop_verify.py",
+    "test_import": false,
+    "via": "frame"
+   },
+   "scan_tree": "68a5ce003f",
+   "seed": null,
+   "status": "pass",
+   "status_host": "fail"
+  },
+  "fix_test_handler_critique_outage_explicit_stage": {
+   "nodeid": "tests/test_loop_verify.py::test_handler_critique_outage_explicit_stage",
+   "prior": {
+    "file": "core/loop/handlers/verify.py",
+    "span": {
+     "anchor": 193,
+     "anchor_via": "evidence",
+     "end": 212,
+     "func_end": 281,
+     "func_start": 67,
+     "sha": "321ea756d565a934",
+     "start": 183
+    },
+    "symbol": "VerificationHandler.run"
+   },
+   "prior_reconstructed": true,
+   "scan": {
+    "error_kind": "AttributeError",
+    "file": "core/loop/handlers/verify.py",
+    "id": "fix_test_handler_critique_outage_explicit_stage",
+    "kind": "fix_test",
+    "missing": false,
+    "nodeid": "tests/test_loop_verify.py::test_handler_critique_outage_explicit_stage",
+    "symbol": "VerificationHandler.run",
+    "test_file": "tests/test_loop_verify.py",
+    "test_import": false,
+    "via": "frame"
+   },
+   "scan_tree": "68a5ce003f",
+   "seed": null,
+   "status": "pass",
+   "status_host": "fail"
+  },
+  "fix_test_handler_critique_recorded": {
+   "nodeid": "tests/test_loop_verify.py::test_handler_critique_recorded",
+   "prior": {
+    "file": "core/loop/handlers/verify.py",
+    "span": {
+     "anchor": 158,
+     "anchor_via": "evidence",
+     "end": 177,
+     "func_end": 281,
+     "func_start": 67,
+     "sha": "af372f6d99acdcf0",
+     "start": 148
+    },
+    "symbol": "VerificationHandler.run"
+   },
+   "prior_reconstructed": true,
+   "scan": {
+    "error_kind": "AttributeError",
+    "file": "core/loop/handlers/verify.py",
+    "id": "fix_test_handler_critique_recorded",
+    "kind": "fix_test",
+    "missing": false,
+    "nodeid": "tests/test_loop_verify.py::test_handler_critique_recorded",
+    "symbol": "VerificationHandler.run",
+    "test_file": "tests/test_loop_verify.py",
+    "test_import": false,
+    "via": "frame"
+   },
+   "scan_tree": "2a76c5a6a9",
+   "seed": null,
+   "status": "pass",
+   "status_host": "fail"
+  },
+  "fix_test_handler_critique_wrong_payload_type": {
+   "nodeid": "tests/test_loop_verify.py::test_handler_critique_wrong_payload_type",
+   "scan": {
+    "error_kind": "AssertionError",
+    "file": "core/loop/handlers/verify.py",
+    "id": "fix_test_handler_critique_wrong_payload_type",
+    "kind": "fix_test",
+    "missing": false,
+    "nodeid": "tests/test_loop_verify.py::test_handler_critique_wrong_payload_type",
+    "span": {
+     "anchor": 158,
+     "anchor_via": "evidence",
+     "end": 177,
+     "func_end": 281,
+     "func_start": 67,
+     "sha": "af372f6d99acdcf0",
+     "start": 148
+    },
+    "suspicion": 0.7178,
+    "symbol": "VerificationHandler.run",
+    "test_file": "tests/test_loop_verify.py",
+    "test_import": false,
+    "via": "sbfl"
+   },
+   "scan_tree": "base",
+   "seed": {
+    "error": "AssertionError: assert 'critique una...returned dict' == 'critique una...oriteResponse'\n  \n  Skipping 33 identical leading characters in diff, use -v to show\n  - turned dict, expected LabradoriteResponse\n  + turned dict\ntests/test_loop_verify.py:297: in test_handler_critique_wrong_payload_type\n    assert crit_stage[\"detail\"] == (\nE   AssertionError: assert 'critique una...returned dict' == 'critique una...oriteResponse'\nE     \nE     Skipping 33 identical leading characters in diff, use -v to show\nE     - turned dict, expected LabradoriteResponse\nE     + turned dict",
+    "error_kind": "AssertionError",
+    "file": "core/loop/handlers/verify.py",
+    "id": "fix_test_handler_critique_wrong_payload_type",
+    "kind": "fix_test",
+    "missing": false,
+    "nodeid": "tests/test_loop_verify.py::test_handler_critique_wrong_payload_type",
+    "span": {
+     "anchor": 158,
+     "anchor_via": "evidence",
+     "end": 177,
+     "func_end": 281,
+     "func_start": 67,
+     "sha": "af372f6d99acdcf0",
+     "start": 148
+    },
+    "suspicion": 0.635,
+    "symbol": "VerificationHandler.run",
+    "test_file": "tests/test_loop_verify.py",
+    "test_import": false,
+    "tractability": 0.109,
+    "via": "sbfl"
+   },
+   "status": "fail"
+  },
+  "fix_test_handler_grade_raises_fails_closed": {
+   "nodeid": "tests/test_loop_verify.py::test_handler_grade_raises_fails_closed",
+   "prior": {
+    "file": "core/loop/handlers/verify.py",
+    "span": {
+     "anchor": 252,
+     "anchor_via": "evidence",
+     "end": 271,
+     "func_end": 281,
+     "func_start": 67,
+     "sha": "a53ae7c6f25f23f8",
+     "start": 242
+    },
+    "symbol": "VerificationHandler.run"
+   },
+   "prior_reconstructed": true,
+   "scan": {
+    "error_kind": "AttributeError",
+    "file": "core/loop/handlers/verify.py",
+    "id": "fix_test_handler_grade_raises_fails_closed",
+    "kind": "fix_test",
+    "missing": false,
+    "nodeid": "tests/test_loop_verify.py::test_handler_grade_raises_fails_closed",
+    "symbol": "VerificationHandler.run",
+    "test_file": "tests/test_loop_verify.py",
+    "test_import": false,
+    "via": "frame"
+   },
+   "scan_tree": "2a76c5a6a9",
+   "seed": null,
+   "status": "pass",
+   "status_host": "fail"
+  },
+  "fix_test_handler_guard_raises_fails_open": {
+   "nodeid": "tests/test_loop_verify.py::test_handler_guard_raises_fails_open",
+   "prior": {
+    "file": "core/loop/handlers/verify.py",
+    "span": {
+     "anchor": 239,
+     "anchor_via": "evidence",
+     "end": 258,
+     "func_end": 281,
+     "func_start": 67,
+     "sha": "d7d2e392e505c077",
+     "start": 229
+    },
+    "symbol": "VerificationHandler.run"
+   },
+   "prior_reconstructed": true,
+   "scan": {
+    "error_kind": "AttributeError",
+    "file": "core/loop/handlers/verify.py",
+    "id": "fix_test_handler_guard_raises_fails_open",
+    "kind": "fix_test",
+    "missing": false,
+    "nodeid": "tests/test_loop_verify.py::test_handler_guard_raises_fails_open",
+    "symbol": "VerificationHandler.run",
+    "test_file": "tests/test_loop_verify.py",
+    "test_import": false,
+    "via": "frame"
+   },
+   "scan_tree": "2a76c5a6a9",
+   "seed": null,
+   "status": "pass",
+   "status_host": "fail"
+  },
+  "fix_test_handler_holdout_leak_mutates_holdout_test": {
+   "nodeid": "tests/test_loop_verify.py::test_handler_holdout_leak_mutates_holdout_test",
+   "prior": {
+    "file": "core/loop/handlers/verify.py",
+    "span": {
+     "anchor": 225,
+     "anchor_via": "evidence",
+     "end": 244,
+     "func_end": 281,
+     "func_start": 67,
+     "sha": "b65da4138c29df02",
+     "start": 215
+    },
+    "symbol": "VerificationHandler.run"
+   },
+   "prior_reconstructed": true,
+   "scan": {
+    "error_kind": "AttributeError",
+    "file": "core/loop/handlers/verify.py",
+    "id": "fix_test_handler_holdout_leak_mutates_holdout_test",
+    "kind": "fix_test",
+    "missing": false,
+    "nodeid": "tests/test_loop_verify.py::test_handler_holdout_leak_mutates_holdout_test",
+    "symbol": "VerificationHandler.run",
+    "test_file": "tests/test_loop_verify.py",
+    "test_import": false,
+    "via": "frame"
+   },
+   "scan_tree": "2a76c5a6a9",
+   "seed": null,
+   "status": "pass",
+   "status_host": "fail"
+  },
+  "fix_test_handler_scan_dirty_and_audit_rejected_clamps": {
+   "nodeid": "tests/test_loop_verify.py::test_handler_scan_dirty_and_audit_rejected_clamps",
+   "scan": {
+    "error_kind": "AssertionError",
+    "file": "core/loop/handlers/verify.py",
+    "id": "fix_test_handler_scan_dirty_and_audit_rejected_clamps",
+    "kind": "fix_test",
+    "missing": false,
+    "nodeid": "tests/test_loop_verify.py::test_handler_scan_dirty_and_audit_rejected_clamps",
+    "span": {
+     "anchor": 89,
+     "anchor_via": "evidence",
+     "end": 108,
+     "func_end": 281,
+     "func_start": 67,
+     "sha": "f3c0a6fe71585326",
+     "start": 79
+    },
+    "suspicion": 0.7178,
+    "symbol": "VerificationHandler.run",
+    "test_file": "tests/test_loop_verify.py",
+    "test_import": false,
+    "via": "sbfl"
+   },
+   "scan_tree": "base",
+   "seed": {
+    "error": "AssertionError: assert ['tool_scan',...', 'critique'] == ['tool_scan', 'audit']\n  \n  Left contains one more item: 'critique'\n  Use -v to get more diff\ntests/test_loop_verify.py:264: in test_handler_scan_dirty_and_audit_rejected_clamps\n    assert [s[\"stage\"] for s in out.stages] == [\"tool_scan\", \"audit\"]\nE   AssertionError: assert ['tool_scan',...', 'critique'] == ['tool_scan', 'audit']\nE     \nE     Left contains one more item: 'critique'\nE     Use -v to get more diff",
+    "error_kind": "AssertionError",
+    "file": "core/loop/handlers/verify.py",
+    "id": "fix_test_handler_scan_dirty_and_audit_rejected_clamps",
+    "kind": "fix_test",
+    "missing": false,
+    "nodeid": "tests/test_loop_verify.py::test_handler_scan_dirty_and_audit_rejected_clamps",
+    "span": {
+     "anchor": 89,
+     "anchor_via": "evidence",
+     "end": 108,
+     "func_end": 281,
+     "func_start": 67,
+     "sha": "f3c0a6fe71585326",
+     "start": 79
+    },
+    "suspicion": 0.635,
+    "symbol": "VerificationHandler.run",
+    "test_file": "tests/test_loop_verify.py",
+    "test_import": false,
+    "tractability": 0.109,
+    "via": "sbfl"
+   },
+   "status": "fail"
+  },
+  "fix_test_handler_tool_scan_dirty_secrets_clamps": {
+   "nodeid": "tests/test_loop_verify.py::test_handler_tool_scan_dirty_secrets_clamps",
+   "prior": {
+    "file": "core/loop/handlers/verify.py",
+    "span": {
+     "anchor": 91,
+     "anchor_via": "evidence",
+     "end": 110,
+     "func_end": 281,
+     "func_start": 67,
+     "sha": "e39f735dc7c3f090",
+     "start": 81
+    },
+    "symbol": "VerificationHandler.run"
+   },
+   "prior_reconstructed": true,
+   "scan": {
+    "error_kind": "AttributeError",
+    "file": "core/loop/handlers/verify.py",
+    "id": "fix_test_handler_tool_scan_dirty_secrets_clamps",
+    "kind": "fix_test",
+    "missing": false,
+    "nodeid": "tests/test_loop_verify.py::test_handler_tool_scan_dirty_secrets_clamps",
+    "symbol": "VerificationHandler.run",
+    "test_file": "tests/test_loop_verify.py",
+    "test_import": false,
+    "via": "frame"
+   },
+   "scan_tree": "68a5ce003f",
+   "seed": null,
+   "status": "pass",
+   "status_host": "fail"
+  },
+  "fix_test_handler_tool_scan_risky_exec_clamps": {
+   "nodeid": "tests/test_loop_verify.py::test_handler_tool_scan_risky_exec_clamps",
+   "prior": {
+    "file": "core/loop/handlers/verify.py",
+    "span": {
+     "anchor": 91,
+     "anchor_via": "evidence",
+     "end": 110,
+     "func_end": 281,
+     "func_start": 67,
+     "sha": "e39f735dc7c3f090",
+     "start": 81
+    },
+    "symbol": "VerificationHandler.run"
+   },
+   "prior_reconstructed": true,
+   "scan": {
+    "error_kind": "AttributeError",
+    "file": "core/loop/handlers/verify.py",
+    "id": "fix_test_handler_tool_scan_risky_exec_clamps",
+    "kind": "fix_test",
+    "missing": false,
+    "nodeid": "tests/test_loop_verify.py::test_handler_tool_scan_risky_exec_clamps",
+    "symbol": "VerificationHandler.run",
+    "test_file": "tests/test_loop_verify.py",
+    "test_import": false,
+    "via": "frame"
+   },
+   "scan_tree": "68a5ce003f",
+   "seed": null,
+   "status": "pass",
+   "status_host": "fail"
+  },
+  "fix_test_real_policy_writes_both_tables_once": {
+   "nodeid": "tests/test_bandit_design.py::test_real_policy_writes_both_tables_once",
+   "scan": {
+    "error_kind": "AssertionError",
+    "file": "core/pipeline.py",
+    "id": "fix_test_real_policy_writes_both_tables_once",
+    "kind": "fix_test",
+    "missing": false,
+    "nodeid": "tests/test_bandit_design.py::test_real_policy_writes_both_tables_once",
+    "suspicion": 0.7616,
+    "symbol": "Pipeline._credit_attempts",
+    "test_file": "tests/test_bandit_design.py",
+    "test_import": false,
+    "via": "sbfl"
+   },
+   "scan_tree": "base",
+   "seed": {
+    "error": "assert 1 == 2\n +  where 1 = sum(<generator object test_real_policy_writes_both_tables_once.<locals>.<genexpr> at 0x7ff5ef51c580>)\ntests/test_bandit_design.py:634: in test_real_policy_writes_both_tables_once\n    assert sum(a.pulls for a in reloaded.arms.values()) == 2\nE   assert 1 == 2\nE    +  where 1 = sum(<generator object test_real_policy_writes_both_tables_once.<locals>.<genexpr> at 0x7ff5ef51c580>)",
+    "error_kind": "AssertionError",
+    "file": "core/pipeline.py",
+    "id": "fix_test_real_policy_writes_both_tables_once",
+    "kind": "fix_test",
+    "missing": false,
+    "nodeid": "tests/test_bandit_design.py::test_real_policy_writes_both_tables_once",
+    "span": {
+     "anchor": 199,
+     "anchor_via": "evidence",
+     "end": 218,
+     "func_end": 380,
+     "func_start": 159,
+     "sha": "57a614e5902f7042",
+     "start": 189
+    },
+    "suspicion": 0.6575,
+    "symbol": "Pipeline.run",
+    "test_file": "tests/test_bandit_design.py",
+    "test_import": false,
+    "tractability": 0.0,
+    "via": "sbfl"
+   },
+   "status": "fail"
+  },
+  "fix_test_scripted_replace_once_fixes_ledger": {
+   "nodeid": "tests/test_hard_live_tools.py::test_scripted_replace_once_fixes_ledger",
+   "scan": {
+    "error_kind": "AssertionError",
+    "file": "core/checkpoint.py",
+    "id": "fix_test_scripted_replace_once_fixes_ledger",
+    "kind": "fix_test",
+    "missing": false,
+    "nodeid": "tests/test_hard_live_tools.py::test_scripted_replace_once_fixes_ledger",
+    "suspicion": 0.6965,
+    "symbol": "checkpoint_step",
+    "test_file": "tests/test_hard_live_tools.py",
+    "test_import": false,
+    "via": "sbfl"
+   },
+   "scan_tree": "base",
+   "seed": null,
+   "status": "fail"
+  },
+  "fix_test_verify_paths_equivalent": {
+   "nodeid": "tests/test_loop_verify.py::test_verify_paths_equivalent",
+   "scan": {
+    "error_kind": "AssertionError",
+    "file": "scripts/shadow_runner.py",
+    "id": "fix_test_verify_paths_equivalent",
+    "kind": "fix_test",
+    "missing": false,
+    "nodeid": "tests/test_loop_verify.py::test_verify_paths_equivalent",
+    "symbol": "run_verify_selftest",
+    "test_file": "tests/test_loop_verify.py",
+    "test_import": true,
+    "via": "test_import"
+   },
+   "scan_tree": "base",
+   "seed": {
+    "error": "assert False is True\n +  where False = run_verify_selftest()\ntests/test_loop_verify.py:432: in test_verify_paths_equivalent\n    assert run_verify_selftest() is True\nE   assert False is True\nE    +  where False = run_verify_selftest()",
+    "error_kind": "AssertionError",
+    "file": "scripts/shadow_runner.py",
+    "id": "fix_test_verify_paths_equivalent",
+    "kind": "fix_test",
+    "missing": false,
+    "nodeid": "tests/test_loop_verify.py::test_verify_paths_equivalent",
+    "symbol": "run_verify_selftest",
+    "test_file": "tests/test_loop_verify.py",
+    "test_import": true,
+    "tractability": 0.05,
+    "via": "test_import"
+   },
+   "status": "fail"
+  }
+ }
+}

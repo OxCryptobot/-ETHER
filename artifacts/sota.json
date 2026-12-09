@@ -1,5 +1,5 @@
 {
-  "day": "2026-12-08",
+  "day": "2026-12-09",
   "goals": [
     "packed_count",
     "fits_empty",
@@ -107,20 +107,20 @@
     "lint_F821_verify_VerificationHandler_run"
   ],
   "lessons": [
-    "2026-12-08 fix_test_handler_critique_outage_explicit_stage: no edit: stale span",
-    "2026-12-08 fix_test_handler_critique_recorded: no edit: stale span",
-    "2026-12-08 fix_test_handler_critique_wrong_payload_type: no edit: stale span",
     "2026-12-08 fix_test_handler_grade_raises_fails_closed: no edit: stale span",
     "2026-12-08 fix_test_handler_guard_raises_fails_open: no edit: stale span",
     "2026-12-08 fix_test_handler_holdout_leak_mutates_holdout_test: no edit: stale span",
     "2026-12-08 fix_test_handler_scan_dirty_and_audit_rejected_clamps: no edit: stale span",
-    "2026-12-08 fix_test_handler_audit_outage_neutral_reward: no edit: stale span"
+    "2026-12-08 fix_test_handler_audit_outage_neutral_reward: no edit: stale span",
+    "2026-12-09 fix_test_loop_runner_default_off_backward_compatible: regression",
+    "2026-12-09 fix_test_grandidierite_gated: no function",
+    "2026-12-09 fix_test_honest_gate_rejects_generate_fallback: gate aborted: after-run timeout"
   ],
   "last": {
-    "goal": "fix_test_handler_audit_outage_neutral_reward",
+    "goal": "fix_test_honest_gate_rejects_generate_fallback",
     "kept": false,
     "file": "",
-    "ts": "2026-12-08T14:17:58.553188+00:00"
+    "ts": "2026-12-09T16:32:27.737896+00:00"
   },
   "kept_n": 0,
   "files": [
@@ -186,5 +186,44 @@
     "fix_test_handler_tool_scan_dirty_secrets_clamps",
     "fix_test_handler_tool_scan_risky_exec_clamps",
     "fix_test_handler_audit_outage_neutral_reward"
-  ]
+  ],
+  "filler_retired": 80,
+  "goals_real": [
+    "packed_count",
+    "fits_empty",
+    "file_count",
+    "is_over",
+    "budget_of",
+    "same_count",
+    "within_budget",
+    "count_diff",
+    "room_left",
+    "budget_status",
+    "fix_add",
+    "fix_clamp",
+    "fix_test_dispatch_walked_marks_run_tests",
+    "fix_test_offbox_register_does_not_stamp_alive",
+    "lint_F821_repo_fail__fixture_stamp",
+    "fix_test_eligible_rates_separates_raw_and_eligible",
+    "fix_test_list_tree",
+    "fix_test_rewrite_windows_python",
+    "fix_test_spawn_writer_observe",
+    "fix_test_finalize_paths_equivalent",
+    "fix_test_runner_service_is_not_started_off_windows",
+    "fix_test_pipeline_plan_failure",
+    "fix_test_evolve_cycle_does_not_write_attach",
+    "lint_F821_verify_VerificationHandler_run"
+  ],
+  "score": {
+    "ids": 104,
+    "filler": 80,
+    "ladder": 12,
+    "real": 7,
+    "reverted": 5,
+    "share_cap": 0.2,
+    "nonreal_allowed": 1,
+    "nonreal_counted": 1,
+    "score": 8,
+    "real_share": 0.875
+  }
 }

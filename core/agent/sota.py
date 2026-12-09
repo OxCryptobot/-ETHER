@@ -616,6 +616,11 @@ def _attempt_real(root: Path, ask: Callable[..., str], goal: Dict[str, Any], pic
         return _attempt_real_in(Path(root), Path(croot), ask, goal, pick, seen)
 
 
+def _one_more_try(i: int, tries: int) -> int:
+    """Batch 18: the reply-retry gets one try beyond the planned ones only when this was the last planned try."""
+    return tries + 1 if i + 1 >= tries else tries
+
+
 def _attempt_real_in(root: Path, croot: Path, ask: Callable[..., str], goal: Dict[str, Any], pick: Any,
                      seen: Dict[str, str]) -> Dict[str, Any]:
     """Unspoiled prompt, tool edit, target + regression gate. Code is read / edited / gated in croot,
@@ -644,6 +649,10 @@ def _attempt_real_in(root: Path, croot: Path, ask: Callable[..., str], goal: Dic
     suite = gs.trim_suite(croot, goal, full, n_aborts)
     if len(suite) < len(full):
         trace["suite_trimmed"] = [len(full), len(suite)]
+    if goal["kind"] == "lint" and gs.lint_clear(croot, goal):
+        # batch 18: the lint check needs no baseline (it cost a full guard-suite run before; 345 s on the host)
+        gs.mark(root, goal["id"], kept=True)
+        return {**base, "ok": True, "honest": True, "note": "already present", "resolved": "lint_clear"}
     from core.agent import gate_stages
 
     lazy = None
@@ -716,6 +725,10 @@ def _attempt_real_in(root: Path, croot: Path, ask: Callable[..., str], goal: Dic
 
     reprompted = False
     regression_retried = False
+    trunc_retried = False  # batch 18: one bigger-cap retry after a cut-off / unparseable reply
+    cap_mult = 1.0
+    from core.agent import reply_repair
+
     i = -1
     while i + 1 < tries:
         i += 1
@@ -738,10 +751,13 @@ def _attempt_real_in(root: Path, croot: Path, ask: Callable[..., str], goal: Dic
             gs.mark(root, goal["id"], kept=False)
             return {**base, "ok": False, "honest": True, "note": "rejected: " + ",".join(q["reasons"])}
         t_model = time.monotonic()
+        t_model_wall = time.time()
         try:
             from core.agent.react import react
 
             n_reply = gs.reply_tokens(croot, goal)
+            if cap_mult > 1.0:
+                n_reply = max(n_reply, min(reply_repair.retry_max(), int(n_reply * cap_mult)))
             trace["reply_cap"] = n_reply
             temp = sampling.temp_for(tries_before + i)  # 0.0 unless ETHER_SAMPLE_TEMP is set
             from core.agent import temp_policy
@@ -774,16 +790,30 @@ def _attempt_real_in(root: Path, croot: Path, ask: Callable[..., str], goal: Dic
                 return _infra(goal, seen)
             return {**base, "ok": False, "honest": False, "error": str(exc)[:200]}
         trace["t_model_s"] = round(float(trace.get("t_model_s") or 0.0) + time.monotonic() - t_model, 2)
+        cut = reply_repair.truncated_since(t_model_wall)
+        if cut is not None:
+            trace["reply_truncated"] = bool(trace.get("reply_truncated")) or cut
         if seen and not text.strip():
             return _infra(goal, seen)
         trace["reply"] = text[-200:]
-        edit = gs.extract_edit(text, goal)
+        edit = gs.extract_edit(text, goal, repair=reply_repair.enabled())
+        if gs.LAST_REPAIR.get("kind"):
+            trace["reply_repair"] = gs.LAST_REPAIR["kind"]  # batch 18: a repaired function reply
         if not edit["function"] and not edit["assigns"] and not edit.get("span"):
             want = ("`%s = ...`" if goal.get("symbol_kind") == "assign" else "complete function `def %s`")
             feedback = "no " + want % goal["symbol"].split(".")[-1] + " in the reply"
             if goal.get("span"):
                 feedback = "no replacement lines for the marked window in the reply"
             last = {**base, "ok": False, "honest": False, "note": "no function"}
+            started = ("def " + goal["symbol"].split(".")[-1] + "(") in text
+            if not trunc_retried and reply_repair.retry_on() and (cut or started):
+                # batch 18: the reply began the function but it never parsed (or Ollama said it hit num_predict):
+                # one retry with a bigger reply cap, still one model call at a time
+                trunc_retried, cap_mult = True, reply_repair.retry_mult()
+                tries = _one_more_try(i, tries)
+                trace["reply_retry"] = "cut" if cut else "unparseable"
+                feedback = ("your reply was cut off or did not parse; reply again with the COMPLETE code, "
+                            "nothing else")
             continue
         trace["reply_hash"] = sampling.edit_hash(edit)
         trace["file_hash"] = sampling.file_hash(current, baseline)
@@ -802,7 +832,11 @@ def _attempt_real_in(root: Path, croot: Path, ask: Callable[..., str], goal: Dic
             continue
         if lazy is not None:
             lazy.snapshot([goal["file"]])  # batch 17: exact pre-edit bytes, for a baseline run after the target stage
-        applied = gs.apply_edit(croot, goal, edit)
+        # batch 18: span repair is opted into by keyword only for span goals (a wrapped apply_edit keeps working)
+        span_repair = {"repair": True} if goal.get("span") and reply_repair.enabled() else {}
+        applied = gs.apply_edit(croot, goal, edit, **span_repair)
+        if applied.get("repair"):
+            trace["reply_repair"] = applied["repair"]  # batch 18: a repaired span window
         trace["edit_assigns"] = len(applied.get("assigns") or [])
         if applied.get("relocated"):
             trace["span_relocated"] = applied["relocated"]
@@ -816,6 +850,13 @@ def _attempt_real_in(root: Path, croot: Path, ask: Callable[..., str], goal: Dic
                 tries += 1
                 trace["stale_reprompt"] = True
                 feedback = "the code changed while you answered; here is the current code, edit it"
+            elif (feedback.startswith("syntax:") and not trunc_retried and reply_repair.retry_on()
+                  and (cut or reply_repair.is_trunc_msg(feedback))):
+                # batch 18: a cut-off reply that no repair could close: one retry with a bigger reply cap
+                trunc_retried, cap_mult = True, reply_repair.retry_mult()
+                tries = _one_more_try(i, tries)
+                trace["reply_retry"] = "cut" if cut else "syntax"
+                feedback = feedback + ": your reply was cut off; reply again with the complete code"
             continue
         if pillars.pregate_on():
             try:
@@ -1208,6 +1249,14 @@ def run(root: Path, ask: Callable[..., str]) -> Dict[str, Any]:
     scan_ok = pass_budget.remaining() >= 240 + pass_budget.reserve_s() + pass_budget.est_attempt_s(root) \
         if pass_budget.T0 is not None else True
     scanned = _maybe_scan(root) if scan_ok else {"ran": False, "why": "pass budget"}
+    pruned = None
+    try:
+        from core.agent import goal_source as _gs
+
+        if _gs.enabled() and scan_ok:
+            pruned = _gs.prune_resolved(root)  # batch 18: drop goals whose target passes, no model call
+    except Exception as exc:
+        pruned = {"ran": False, "error": type(exc).__name__}
     audited = None
     try:
         from core.agent import keep_guard
@@ -1263,6 +1312,8 @@ def run(root: Path, ask: Callable[..., str]) -> Dict[str, Any]:
     last["batch_size"] = size
     if scanned:
         last["scan"] = scanned
+    if pruned and pruned.get("ran"):
+        last["prune"] = pruned
     if scouted:
         last["scouts"] = scouted
     if audited and audited.get("ran"):

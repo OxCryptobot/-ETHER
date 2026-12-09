@@ -1030,6 +1030,60 @@ def scan(root: Path, n_files: int = 8, timeout: int = 240, files: Optional[Itera
             "goals": len(goals), "secs": res["secs"]}
 
 
+
+# ---------------------------------------------------------------- batch 18: prune resolved goals
+
+def prune_on() -> bool:
+    return os.getenv("ETHER_PRUNE_RESOLVED", "1").strip().lower() not in ("0", "off", "false", "no")
+
+
+def prune_every_s() -> float:
+    return max(0.0, _env_float("ETHER_PRUNE_EVERY_S", 1800))
+
+
+def prune_resolved(root: Path, now: Optional[float] = None, force: bool = False) -> Dict[str, Any]:
+    """Drop open goals whose target already passes, without a model call or a guard-suite baseline.
+
+    Recorded host data: 15 "already present" rows, median 127 s each (a full baseline, and since batch 17 a model
+    call too), on goals fixed by an earlier keep, a pull or a sibling's edit. scan() already drops a goal when
+    its test file passes, but it walks the suite 8 files at a time, so a stale goal can wait many passes.
+
+    Every ETHER_PRUNE_EVERY_S (30 min): ONE pytest run of the open fix_test goals' node ids together, and the
+    lint check for open lint goals. A goal whose node passes (or whose lint finding is gone) leaves the index
+    exactly as scan() would drop it; if it still fails in its file, the next scan finds it again. An infra
+    failure (timeout, sandbox error, no results) drops nothing. Not a keep, not graded, no reward."""
+    root = Path(root)
+    now = time.time() if now is None else now
+    data = load_index(root)
+    last = _ts(data.get("prune_ts"))
+    if not prune_on():
+        return {"ran": False, "why": "off"}
+    if not force and last is not None and now - last < prune_every_s():
+        return {"ran": False, "why": "recent"}
+    open_ = [g for gid, g in (data.get("goals") or {}).items() if gid not in set(data.get("done") or [])]
+    nodes = sorted({g["nodeid"] for g in open_ if g.get("kind") == "fix_test" and g.get("nodeid")})
+    passing: set = set()
+    row: Dict[str, Any] = {"ran": True, "nodes": len(nodes)}
+    if nodes:
+        files = sorted({n.split("::", 1)[0] for n in nodes})
+        res = run_pytest(root, nodes, timeout=gate_timeout(root, len(files), files=files))
+        row["secs"] = res.get("secs")
+        if res.get("timeout") or res.get("sandbox_error") or not res.get("status"):
+            row["infra"] = True
+        else:
+            passing = {n for n in nodes if res["status"].get(n) == "pass"}
+    lint_gone = [g["id"] for g in open_ if g.get("kind") == "lint" and lint_clear(root, g)]
+    data = load_index(root)  # fresh copy: nothing else writes while the single writer runs this
+    dropped = [gid for gid, g in list(data["goals"].items())
+               if (g.get("kind") == "fix_test" and g.get("nodeid") in passing) or gid in lint_gone]
+    for gid in dropped:
+        data["goals"].pop(gid, None)
+    data["prune_ts"] = datetime.fromtimestamp(now, timezone.utc).isoformat()
+    data["pruned_total"] = int(data.get("pruned_total") or 0) + len(dropped)
+    save_index(root, data)
+    row.update({"n_dropped": len(dropped), "dropped": sorted(dropped)[:20]})
+    return row
+
 # Batch 15: keys that describe WHERE / HOW a goal edits. A re-scan that re-targets a goal (e.g. sbfl now
 # points at another function, or the function shrank and fits a whole-function reply) must not inherit
 # the old target's span: the stale sha made every later attempt end "no edit: stale span".
@@ -1105,8 +1159,11 @@ def retry_after_s(rounds: int) -> float:
     return max(0.0, _env_float("ETHER_GOAL_RETRY_S", 172800)) * 2 ** max(0, int(rounds))
 
 
-def _blocked(root: Path, g: Dict[str, Any], data: Dict[str, Any], now: float) -> str:
-    """Why next_real would not pick g ('' = selectable). One reason, the first that applies."""
+def _blocked(root: Path, g: Dict[str, Any], data: Dict[str, Any], now: float,
+             thr: Optional[set] = None) -> str:
+    """Why next_real would not pick g ('' = selectable). One reason, the first that applies.
+    thr: the throttled routes, when the caller already computed them (batch 18: they depend on which routes
+    still have runnable goals)."""
     tries = data.get("tries") or {}
     aborts = (data.get("aborts") or {}).get(g["id"]) or {}
     if int(tries.get(g["id"], 0)) >= MAX_TRIES:
@@ -1124,7 +1181,7 @@ def _blocked(root: Path, g: Dict[str, Any], data: Dict[str, Any], now: float) ->
     tf = g.get("test_file")
     if tf and tf in _quarantined_files(data, now):
         return "file_quarantined"
-    if route_of(g) in throttled_routes(root):
+    if route_of(g) in (throttled_routes(root) if thr is None else thr):
         return "route_throttled"
     if n:
         last = _ts(aborts.get("ts"))
@@ -1237,11 +1294,51 @@ def route_stats(root: Path) -> Dict[str, Dict[str, int]]:
     return out
 
 
-def throttled_routes(root: Path) -> set:
+def _graded_rows(root: Path) -> List[Dict[str, Any]]:
+    """Graded real trajectory rows, cached on the trajectory file's (mtime, size)."""
+    try:
+        from core.agent.outcome import traj_path, trajectories
+        from core.agent import route_share
+
+        p = traj_path(root)
+        st = p.stat() if p.is_file() else None
+        key = f"{p}:{st.st_mtime_ns if st else 0}:{st.st_size if st else 0}"
+        if _ROUTE_CACHE.get("rows_key") == key:
+            return _ROUTE_CACHE["rows"]
+        rows = route_share.graded_real(trajectories(root)) if st else []
+    except Exception:
+        return []
+    _ROUTE_CACHE.update({"rows_key": key, "rows": rows})
+    return rows
+
+
+def route_thr(root: Path, rows: List[Dict[str, Any]], data: Dict[str, Any], now: float,
+              skip: Iterable[str] = ()) -> set:
+    """Batch 18: the throttled routes for this selection. With ETHER_ROUTE_SHARE=1 the shares are computed over
+    the routes that still have a goal runnable for every other reason, so a route without goals never holds
+    budget the others need. Otherwise the batch 12 / 14 rule (throttled_routes)."""
+    from core.agent import route_share
+
+    if not route_share.enabled():
+        return throttled_routes(root)
+    skip = set(skip)
+    avail = {route_of(g) for g in rows if g["id"] not in skip and not _blocked(root, g, data, now, thr=set())}
+    return throttled_routes(root, available=avail) if avail else set()
+
+
+def throttled_routes(root: Path, available: Optional[Iterable[str]] = None) -> set:
     """Batch 12: a route (sbfl, frame, ...) with >= ETHER_ROUTE_CAP_N graded attempts and 0 kept
     (sbfl was 0 for 274 while test_import kept 6 of 172) only gets a probe: one attempt after
     ETHER_ROUTE_PROBE_EVERY (25) graded attempts on other routes. The rest of its budget goes to
-    the other sources. One keep lifts the throttle. ETHER_ROUTE_CAP_N=0 = off."""
+    the other sources. One keep lifts the throttle. ETHER_ROUTE_CAP_N=0 = off.
+
+    Batch 18: ETHER_ROUTE_SHARE=1 replaces this rule with budgeted shares (core/agent/route_share.py)."""
+    from core.agent import route_share
+
+    if route_share.enabled():
+        graded = _graded_rows(root)
+        routes = set(available) if available is not None else {route_share.via_of(r) for r in graded}
+        return route_share.throttled(graded, routes) if routes else set()
     n = route_cap_n()
     if n <= 0:
         return set()  # ETHER_ROUTE_CAP_N=0 switches the whole rule off, map included
@@ -1316,8 +1413,10 @@ def next_real(root: Path, skip: Iterable[str] = ()) -> Optional[Dict[str, Any]]:
     for attempt in (0, 1):
         data = load_index(root)
         now = time.time()
-        for g in ranked(root):
-            if g["id"] in skip or _blocked(root, g, data, now):
+        rows = ranked(root)
+        thr = route_thr(root, rows, data, now, skip)
+        for g in rows:
+            if g["id"] in skip or _blocked(root, g, data, now, thr=thr):
                 continue
             g.pop("_rank", None)
             g.pop("_target_tries", None)
@@ -1336,8 +1435,9 @@ def why_blocked(root: Path, skip: Iterable[str] = ()) -> Dict[str, Any]:
     soonest: Optional[float] = None
     skip = set(skip)
     rows = ranked(root)
+    thr = route_thr(root, rows, data, now, skip)
     for g in rows:
-        why = "skipped_this_tick" if g["id"] in skip else _blocked(root, g, data, now)
+        why = "skipped_this_tick" if g["id"] in skip else _blocked(root, g, data, now, thr=thr)
         if not why:
             selectable += 1
             continue
@@ -1361,9 +1461,13 @@ def why_blocked(root: Path, skip: Iterable[str] = ()) -> Dict[str, Any]:
     q = _quarantined_files(data, now)
     if q:
         out["quarantined_files"] = {tf: int(c["n"]) for tf, c in sorted(q.items())[:20]}
-    thr = throttled_routes(root)
     if thr:
         out["throttled_routes"] = sorted(thr)
+    from core.agent import route_share
+
+    if route_share.enabled():  # batch 18: the budget each route gets, and what it used in the last window
+        avail = {route_of(g) for g in rows if g["id"] not in skip and not _blocked(root, g, data, now, thr=set())}
+        out["route_share"] = route_share.report(_graded_rows(root), avail) if avail else {}
     if soonest is not None:
         out["next_retry"] = datetime.fromtimestamp(soonest, timezone.utc).isoformat(timespec="seconds")
     return out
@@ -1530,8 +1634,9 @@ def build_prompt(root: Path, goal: Dict[str, Any], behaviour: Any = None, feedba
     return prompt[:budget]
 
 
-def extract_function(reply: str, symbol: str) -> str:
+def extract_function(reply: str, symbol: str, repair: bool = False) -> str:
     name = symbol.split(".")[-1]
+    LAST_REPAIR.clear()
     text = (reply or "").replace("\r\n", "\n")
     text = re.sub(r"```(?:python)?", "", text)
     m = re.search(rf"^([ \t]*)(?:async\s+)?def {re.escape(name)}\s*\(", text, re.M)
@@ -1548,10 +1653,46 @@ def extract_function(reply: str, symbol: str) -> str:
     try:
         tree = ast.parse(fn)
     except SyntaxError:
+        tree = None
+    if tree is None and not repair:
         return ""
+    if tree is None:
+        fixed = _repair_function(text[m.start():].split("\n"), indent, fn, name)
+        if not fixed:
+            return ""
+        fn, tree = fixed
     if not tree.body or not isinstance(tree.body[0], (ast.FunctionDef, ast.AsyncFunctionDef)):
         return ""
     return fn
+
+
+LAST_REPAIR: Dict[str, str] = {}
+
+
+def _repair_function(lines: List[str], indent: int, fn: str, name: str) -> Any:
+    """Batch 18 (ETHER_REPLY_REPAIR): an unparseable function reply. First the reply from the def to the end (the
+    loop above stops at any line at or left of the def's indent, e.g. a closing bracket or a docstring line at
+    column 0), then the deterministic repairs of core/agent/reply_repair. Returns (fn, tree) or None. The kind
+    of repair is left in LAST_REPAIR["kind"] for the trace."""
+    from core.agent import reply_repair
+
+    LAST_REPAIR.clear()
+    if not reply_repair.enabled():
+        return None
+    whole = "\n".join((x[indent:] if len(x) >= indent and not x[:indent].strip() else x.lstrip())
+                      for x in lines).rstrip() + "\n"
+    cands = [("to_end", whole)] if whole != fn else []
+    cands += reply_repair.candidates(fn) + [("to_end+" + k, t) for k, t in reply_repair.candidates(whole)]
+    for kind, cand in cands[: 2 * reply_repair.MAX_CANDIDATES]:
+        try:
+            tree = ast.parse(cand)
+        except SyntaxError:
+            continue
+        if tree.body and isinstance(tree.body[0], (ast.FunctionDef, ast.AsyncFunctionDef)) \
+                and tree.body[0].name == name and len(tree.body) == 1:
+            LAST_REPAIR["kind"] = kind
+            return cand, tree
+    return None
 
 
 def apply_function(root: Path, goal: Dict[str, Any], fn: str, write: bool = True,
@@ -1635,8 +1776,11 @@ def extract_assigns(reply: str) -> Dict[str, str]:
     return out
 
 
-def extract_edit(reply: str, goal: Dict[str, Any]) -> Dict[str, Any]:
-    """{"function": src or "", "assigns": {name: src}} from a model reply. Empty = nothing usable."""
+def extract_edit(reply: str, goal: Dict[str, Any], repair: bool = False) -> Dict[str, Any]:
+    """{"function": src or "", "assigns": {name: src}} from a model reply. Empty = nothing usable.
+
+    repair=True (batch 18, the sota attempt path only) lets an unparseable function be repaired."""
+    LAST_REPAIR.clear()
     if goal.get("span"):
         from core.agent import span_edit
 
@@ -1646,7 +1790,7 @@ def extract_edit(reply: str, goal: Dict[str, Any]) -> Dict[str, Any]:
         if goal["symbol"] not in assigns:
             return {"function": "", "assigns": {}}
         return {"function": "", "assigns": assigns}
-    fn = extract_function(reply, goal["symbol"])
+    fn = extract_function(reply, goal["symbol"], repair=repair)
     if not fn:
         return {"function": "", "assigns": {}}
     assigns = extract_assigns(reply) if constants_enabled() and "." not in goal["symbol"] else {}
@@ -1654,7 +1798,7 @@ def extract_edit(reply: str, goal: Dict[str, Any]) -> Dict[str, Any]:
     return {"function": fn, "assigns": assigns}
 
 
-def apply_edit(root: Path, goal: Dict[str, Any], edit: Dict[str, Any]) -> Dict[str, Any]:
+def apply_edit(root: Path, goal: Dict[str, Any], edit: Dict[str, Any], repair: bool = False) -> Dict[str, Any]:
     """Function replace/add plus module-level assignment replace/add, in one compiled write.
 
     Allowed assignments: names already bound at module level in the target file, or
@@ -1667,7 +1811,7 @@ def apply_edit(root: Path, goal: Dict[str, Any], edit: Dict[str, Any]) -> Dict[s
     if goal.get("span"):
         from core.agent import span_edit
 
-        return span_edit.apply(root, goal, edit.get("span") or "")
+        return span_edit.apply(root, goal, edit.get("span") or "", repair=repair)
     path = Path(root) / goal["file"]
     original = path.read_text(encoding="utf-8")
     assigns = dict(edit.get("assigns") or {})

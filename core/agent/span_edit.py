@@ -314,7 +314,28 @@ def _indent(s: str) -> int:
     return len(s) - len(s.lstrip())
 
 
-def apply(root: Path, goal: Dict[str, Any], block: str) -> Dict[str, Any]:
+def _align(new_lines: List[str], old: List[str]) -> List[str]:
+    """Shift the reply so its minimum indent equals the window's."""
+    old_ind = min((_indent(x) for x in old if x.strip()), default=0)
+    new_ind = min((_indent(x) for x in new_lines if x.strip()), default=0)
+    if new_ind == old_ind:
+        return new_lines
+    shift = old_ind - new_ind
+    return [(" " * shift + x if shift > 0 else x[min(-shift, _indent(x)):]) if x.strip() else x for x in new_lines]
+
+
+def _splice(lines: List[str], lo: int, hi: int, new_lines: List[str], path: Path) -> tuple:
+    """(new text, tree, '') or ('', None, syntax error message)."""
+    new = "\n".join(lines[: lo - 1] + new_lines + lines[hi:]) + "\n"
+    try:
+        tree = ast.parse(new)
+        compile(new, str(path), "exec")
+    except SyntaxError as exc:
+        return "", None, str(exc.msg)
+    return new, tree, ""
+
+
+def apply(root: Path, goal: Dict[str, Any], block: str, repair: bool = False) -> Dict[str, Any]:
     """Replace the window. Returns {"ok", "original"} like goal_source.apply_edit."""
     from core.agent.goal_quality import protected
 
@@ -339,27 +360,38 @@ def apply(root: Path, goal: Dict[str, Any], block: str) -> Dict[str, Any]:
             return {"ok": False, "reason": "stale span"}
         lo, hi, moved = loc
         old = lines[lo - 1: hi]
-    new_lines = block.split("\n")
-    old_ind = min((_indent(x) for x in old if x.strip()), default=0)
-    new_ind = min((_indent(x) for x in new_lines if x.strip()), default=0)
-    if new_ind != old_ind:
-        shift = old_ind - new_ind
-        new_lines = [(" " * shift + x if shift > 0 else x[min(-shift, _indent(x)):]) if x.strip() else x
-                     for x in new_lines]
+    new_lines = _align(block.split("\n"), old)
     if len(new_lines) > 2 * SPAN_LINES:
         return {"ok": False, "reason": "reply longer than twice the window"}
     if new_lines == old:
         return {"ok": False, "reason": "no change"}
-    new = "\n".join(lines[: lo - 1] + new_lines + lines[hi:]) + "\n"
-    try:
-        tree = ast.parse(new)
-        compile(new, str(path), "exec")
-    except SyntaxError as exc:
-        return {"ok": False, "reason": f"syntax: {exc.msg}"}
+    new, tree, err = _splice(lines, lo, hi, new_lines, path)
+    repaired = ""
+    if err:
+        # batch 18: deterministic repairs (other alignments, close what a cut-off reply left open); the
+        # repaired window still goes through every pre-gate and the unchanged honest gate
+        from core.agent import reply_repair
+
+        if not (repair and reply_repair.enabled()):
+            return {"ok": False, "reason": f"syntax: {err}"}
+        tries = [(k, _align(v, old) if k in ("tabs", "stray") else v)
+                 for k, v in reply_repair.indent_variants(block.split("\n"), old)]
+        tries += [(k, _align(t.rstrip("\n").split("\n"), old)) for k, t in reply_repair.candidates(block)]
+        for kind, cand in tries:
+            if not cand or cand == old or len(cand) > 2 * SPAN_LINES:
+                continue
+            new2, tree2, err2 = _splice(lines, lo, hi, cand, path)
+            if not err2:
+                new, tree, err, repaired = new2, tree2, "", kind
+                break
+        if err:
+            return {"ok": False, "reason": f"syntax: {err}"}
     if _range(tree, goal) is None:
         return {"ok": False, "reason": "edit removed the target"}
     path.write_text(new, encoding="utf-8")
     out = {"ok": True, "original": original, "span": True}
+    if repaired:
+        out["repair"] = repaired
     if moved:
         out["relocated"] = moved
     return out

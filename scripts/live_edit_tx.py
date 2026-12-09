@@ -53,6 +53,12 @@ def _ask(prompt: str, temperature: float = 0, n: int = 220, edit: bool = False) 
     message = payload.get("message") if isinstance(payload, dict) else None
     if not isinstance(message, dict):
         raise RuntimeError(raw[:180])
+    try:  # batch 18: stop reason + tokens, so a reply cut by num_predict is known (trace "reply_truncated")
+        from core.agent import reply_repair
+
+        reply_repair.note_call(payload.get("done_reason"), payload.get("eval_count"), n)
+    except Exception:
+        pass
     return str(message.get("content") or "")
 
 

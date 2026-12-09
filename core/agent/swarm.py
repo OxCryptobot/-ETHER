@@ -59,6 +59,55 @@ def shadow(root: Path, goal: Dict[str, Any], text: str, current: str, baseline: 
     return {"would_reject": not v["ok"], "why": v["why"], "secs": round(time.monotonic() - t0, 2)}
 
 
+def gate_on() -> bool:
+    """Batch 12b item 2: ETHER_SWARM_GATE=1 (host default; code default 0) lets the critics' verdict skip the
+    test gate. Reversible: unset / 0 = every reply is gated as in batch 10-12."""
+    return os.getenv("ETHER_SWARM_GATE", "0") == "1"
+
+
+def gate_evidence(root: Path, rows: Optional[list] = None) -> Dict[str, int]:
+    """Rejected replies whose test gate DID run (no skip, so audits and record-mode history) and how many of
+    them the gate kept. A skipped reply says nothing about the critic and is never counted."""
+    if rows is None:
+        try:
+            from core.agent.outcome import trajectories
+
+            rows = trajectories(root)
+        except Exception:
+            rows = []
+    rej = [r for r in rows if r.get("shadow_would_reject") is True and not r.get("shadow_gate_skipped")
+           and r.get("reward01") is not None]
+    return {"rejected_gated": len(rej), "rejected_kept": sum(1 for r in rej if int(r.get("reward01") or 0)),
+            "skipped": sum(1 for r in rows if r.get("shadow_gate_skipped"))}
+
+
+def gate_decision(root: Path, why: str, rng: Optional[Any] = None, rows: Optional[list] = None) -> Dict[str, Any]:
+    """Skip the test gate for a rejected candidate when ETHER_SWARM_GATE_MIN (30) rejected replies were gated
+    and the critic was wrong on more than ETHER_SWARM_GATE_MAX_KEPT (0) of them. ETHER_SWARM_GATE_AUDIT
+    (0.10) of rejected replies are gated anyway (an audit): one kept audit turns the gate off by itself."""
+    import random
+
+    ev = gate_evidence(root, rows)
+    need = _int("ETHER_SWARM_GATE_MIN", 30, 1, 100000)
+    try:
+        max_kept = max(0, int(os.getenv("ETHER_SWARM_GATE_MAX_KEPT", "0")))
+        audit = max(0.0, min(1.0, float(os.getenv("ETHER_SWARM_GATE_AUDIT", "0.10"))))
+    except ValueError:
+        max_kept, audit = 0, 0.10
+    out: Dict[str, Any] = {"why": why[:60], **ev, "skipped": False}
+    if ev["rejected_gated"] < need:
+        out["reason"] = "not enough evidence"
+    elif ev["rejected_kept"] > max_kept:
+        out["reason"] = "critic wrongly rejected a kept edit"
+    elif (rng or random).random() < audit:
+        out["reason"] = "audit: gated anyway"
+        out["audit"] = True
+    else:
+        out["skipped"] = True
+        out["reason"] = "critic never rejected a kept edit"
+    return out
+
+
 def _int(name: str, default: int, lo: int, hi: int) -> int:
     try:
         return max(lo, min(hi, int(os.getenv(name, str(default)))))
@@ -241,6 +290,25 @@ def lsp_check(root: Path, goal: Dict[str, Any], current: str, new: str) -> str:
         return ""
 
 
+def plan_temps(root: Path, goal: Dict[str, Any], base_temp: float, kk: int) -> List[float]:
+    """Temperatures of the K candidates. Without ETHER_TEMP_POLICY: [base, swarm_temp, ...] as in batch 10.
+    Batch 12b item 1: candidate 0 is always T=0.0; a hot candidate (the attempt's own hot draw, then swarm_temp)
+    is generated only where core/agent/temp_policy allows it, so a dead hot lane costs no model call."""
+    from core.agent import temp_policy
+
+    if not temp_policy.applies(goal):
+        return [base_temp if j == 0 else swarm_temp() for j in range(kk)]
+    temps = [0.0]
+    if base_temp > 0:
+        temps.append(base_temp)  # the attempt drew a hot probe: it rides next to the greedy candidate
+    st = temp_policy.stats(root)
+    while len(temps) < kk:
+        if not temp_policy.allow_hot(root, goal, st=st):
+            break
+        temps.append(swarm_temp())
+    return temps[:max(kk, 2 if base_temp > 0 else 1)]
+
+
 def propose(root: Path, goal: Dict[str, Any], ask: Callable[..., str], prompt: str, n: int,
             base_temp: float, current: str, baseline: Dict[str, str],
             generate: Optional[Callable[[Callable[..., str], str, int], str]] = None) -> Dict[str, Any]:
@@ -251,12 +319,14 @@ def propose(root: Path, goal: Dict[str, Any], ask: Callable[..., str], prompt: s
     lock_root = Path(root) if os.getenv("ETHER_SWARM_LOCKFILE", "1") == "1" else None
     can_temp = sampling.accepts_temperature(ask)
     kk = k() if can_temp else 1
+    temps = plan_temps(root, goal, base_temp, kk)
+    kk = len(temps)
     t0 = time.monotonic()
     texts: List[str] = []
     futures: List[cf.Future] = []
     with cf.ThreadPoolExecutor(max_workers=workers(), thread_name_prefix="ether-swarm") as pool:
         for j in range(kk):
-            temp = base_temp if j == 0 else swarm_temp()
+            temp = temps[j]
             ask_j = serialized(sampling.with_temp(ask, temp), lock_root)
             try:
                 text = gen(ask_j, prompt, n) or ""
@@ -275,7 +345,7 @@ def propose(root: Path, goal: Dict[str, Any], ask: Callable[..., str], prompt: s
         if v["hash"]:
             seen.add(v["hash"])
     chosen = 0 if pick is None else pick
-    trace = {"k": len(texts), "valid": sum(1 for v in verdicts if v["ok"]),
+    trace = {"temps": temps[:len(texts)], "k": len(texts), "valid": sum(1 for v in verdicts if v["ok"]),
              "distinct": len({v["hash"] for v in verdicts if v["hash"]}), "picked": chosen,
              "why": [v["why"] for v in verdicts], "secs": round(time.monotonic() - t0, 1)}
     return {"text": texts[chosen] if texts else "", "trace": trace}

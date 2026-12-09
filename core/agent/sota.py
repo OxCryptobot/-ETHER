@@ -8,7 +8,7 @@ import sys
 import time
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any, Callable, Dict, List
+from typing import Any, Callable, Dict, List, Optional
 
 STATE = "artifacts/sota.json"
 
@@ -124,8 +124,17 @@ def describe_goal(rel_dir: str, prefix: str, name: str) -> Dict[str, str]:
     }
 
 
+def describe_allowed() -> bool:
+    """Batch 12: describe_* seeding is filler (a constant test, 76 of the 101 ids in sota.json).
+    ETHER_SOTA_DESCRIBE=0 (the host default, config/host_defaults.json) keeps it off even when
+    ETHER_SOTA_LEGACY=1 brings the legacy ladder back; unset = the batch 1-11 legacy behaviour."""
+    return os.getenv("ETHER_SOTA_DESCRIBE", "1") != "0"
+
+
 def generate(root: Path, done: set, failed: set) -> Dict[str, str] | None:
     """When the fixed list and the ladder are done, pick the next module with no describe."""
+    if not describe_allowed():
+        return None
     for rel_dir, prefix in SEED_DIRS:
         pkg = Path(root) / rel_dir
         if not pkg.is_dir():
@@ -144,7 +153,7 @@ def generate(root: Path, done: set, failed: set) -> Dict[str, str] | None:
 
 def seed_depth(root: Path) -> int:
     """How many repo-state goals generate() can still hand out (for host_main.json)."""
-    if not legacy_allowed():
+    if not legacy_allowed() or not describe_allowed():
         return 0
     state = load(root)
     done = {str(item) for item in (state.get("goals") or [])}
@@ -219,7 +228,7 @@ def _requeue(root: Path, goal_id: str) -> Dict[str, str] | None:
         if item["id"] == goal_id:
             return item
     site = _describe_site(goal_id)
-    if site is not None:
+    if site is not None and describe_allowed():
         return {**describe_goal(*site), "requeued": "lost_kept"}
     return None
 
@@ -425,6 +434,38 @@ def _one(root: Path, ask: Callable[..., str], skip: Any = ()) -> Dict[str, Any]:
     return result
 
 
+def _swarm_gate(root: Path, goal: Dict[str, Any], trace: Dict[str, Any]) -> Dict[str, Any]:
+    """Batch 12b item 2: {} unless ETHER_SWARM_GATE=1 and the swarm critics rejected this reply."""
+    try:
+        from core.agent import swarm
+
+        if not swarm.gate_on():
+            return {}
+        sh = trace.get("swarm_shadow")
+        if isinstance(sh, dict):
+            rejected, why = bool(sh.get("would_reject")), str(sh.get("why") or "")
+        elif isinstance(trace.get("swarm"), dict):
+            sw = trace["swarm"]
+            rejected = int(sw.get("k") or 0) > 0 and int(sw.get("valid") or 0) == 0
+            whys = [w for w in (sw.get("why") or []) if w]
+            why = whys[picked_idx(sw)] if whys else "no valid candidate"
+        else:
+            return {}
+        if not rejected:
+            return {}
+        dec = swarm.gate_decision(root, why)
+        trace["swarm_gate"] = dec
+        return dec
+    except Exception as exc:
+        trace["swarm_gate"] = {"skipped": False, "error": type(exc).__name__}
+        return {}
+
+
+def picked_idx(sw: Dict[str, Any]) -> int:
+    whys = sw.get("why") or []
+    return min(max(0, int(sw.get("picked") or 0)), max(0, len(whys) - 1))
+
+
 def _lsp_pregate(root: Path, goal: Dict[str, Any], applied: Dict[str, Any], trace: Dict[str, Any]) -> List[str]:
     """Batch 10 item 4 (ETHER_LSP_PREGATE=1): error diagnostics the edit adds, [] = go to the gate.
     No server / timeout / any failure = [] (the honest gate decides). Default off."""
@@ -442,9 +483,89 @@ def _lsp_pregate(root: Path, goal: Dict[str, Any], applied: Dict[str, Any], trac
         return []
 
 
+def _keep_struct(root: Path, goal: Dict[str, Any], originals: Dict[str, str], trace: Dict[str, Any],
+                 croot: Optional[Path] = None) -> str:
+    """Batch 12c fix 2: '' or why the edit is a deletion / stub / state break (ETHER_KEEP_STRUCT)."""
+    from core.agent import keep_guard
+
+    if not keep_guard.struct_on():
+        return ""
+    whys: List[str] = []
+    for rel, original in originals.items():
+        try:
+            after = (Path(croot or root) / rel).read_text(encoding="utf-8", errors="ignore")
+        except OSError:
+            continue
+        res = keep_guard.structural(original, after, goal, rel=rel)
+        if res.get("asked") and res.get("reasons"):
+            trace["keep_struct_asked"] = res["reasons"][:3]
+        if not res["ok"]:
+            whys += res["reasons"]
+    if whys:
+        trace["keep_struct"] = whys[:5]
+        keep_guard.note_reject(root, "struct", str(goal.get("id") or ""), "; ".join(whys))
+    return "; ".join(whys)
+
+
+def _keep_check(root: Path, goal: Dict[str, Any], originals: Dict[str, str], verdict: Dict[str, Any],
+                trace: Dict[str, Any], croot: Optional[Path] = None) -> Dict[str, Any]:
+    """Batch 12c fix 1: dependents + smoke, parent vs edit, clean env (ETHER_KEEP_GUARD). Returns the
+    verdict, turned into a reject on any new failing test id, a timeout or missing results."""
+    from core.agent import keep_guard
+
+    if not verdict.get("ok") or not keep_guard.guard_on():
+        return verdict
+    try:
+        kg = keep_guard.check(Path(croot or root), goal, originals)
+    except Exception as exc:  # a guard that cannot run is a reject, never a silent pass
+        kg = {"ok": False, "why": f"keep guard error: {type(exc).__name__}", "new": [], "n_new": 0}
+    trace["keep_guard"] = {k: kg.get(k) for k in ("ok", "why", "n_new", "suite_n_files", "n_tests", "secs")}
+    if kg["ok"]:
+        trace["_keep_guard_full"] = kg  # suite + parent failures for the ledger; popped by _keep_record
+        return verdict
+    keep_guard.note_reject(root, "dependents", str(goal.get("id") or ""), kg.get("why") or "")
+    return {**verdict, "ok": False, "keep_guard": kg.get("why") or "rejected", "regressions": list(kg.get("new") or []),
+            "n_regressions": int(kg.get("n_new") or 0), "tail": kg.get("why") or ""}
+
+
+def _promote(root: Path, croot: Path, rels: List[str], goal: Dict[str, Any]) -> Dict[str, Any]:
+    """Batch 13: a kept scratch-tree edit becomes one host commit in the live checkout (journaled)."""
+    from core.agent import attempt_tree
+
+    try:
+        return attempt_tree.promote(root, croot, rels, str(goal.get("id") or ""))
+    except Exception as exc:
+        return {"ok": False, "error": type(exc).__name__}
+
+
+def _keep_record(root: Path, goal: Dict[str, Any], originals: Dict[str, str], pick: Any,
+                 trace: Dict[str, Any]) -> None:
+    """Batch 12c fix 3: the kept edit goes to the ledger the next pass audits (ETHER_KEEP_AUDIT)."""
+    from core.agent import keep_guard
+
+    if not keep_guard.audit_on():
+        trace.pop("_keep_guard_full", None)
+        return
+    try:
+        keep_guard.record_keep(root, goal, originals, pick, trace.pop("_keep_guard_full", None))
+    except Exception as exc:
+        trace["keep_ledger_error"] = type(exc).__name__
+
+
 def _attempt_real(root: Path, ask: Callable[..., str], goal: Dict[str, Any], pick: Any,
                   seen: Dict[str, str]) -> Dict[str, Any]:
-    """Failing test / lint goal. Unspoiled prompt, tool edit, target + regression gate."""
+    """Failing test / lint goal. Batch 13: edited and gated in a scratch worktree (ETHER_ATTEMPT_WORKTREE)."""
+    from core.agent import attempt_tree
+
+    trace: Dict[str, Any] = pick.trace if pick is not None else {}
+    with attempt_tree.scratch(Path(root), trace) as croot:
+        return _attempt_real_in(Path(root), Path(croot), ask, goal, pick, seen)
+
+
+def _attempt_real_in(root: Path, croot: Path, ask: Callable[..., str], goal: Dict[str, Any], pick: Any,
+                     seen: Dict[str, str]) -> Dict[str, Any]:
+    """Unspoiled prompt, tool edit, target + regression gate. Code is read / edited / gated in croot,
+    host state lives in root (they are the same path for an in-place attempt)."""
     from core.agent import goal_source as gs
     from core.agent.goal_quality import check
 
@@ -458,31 +579,33 @@ def _attempt_real(root: Path, ask: Callable[..., str], goal: Dict[str, Any], pic
             tries_so_far = int((gs.load_index(root).get("tries") or {}).get(goal["id"], 0))
             places = multi_edit.trim_to_fit(root, goal, multi_edit.targets_of(goal, tries_so_far))
             if places:
-                return _attempt_multi(root, ask, goal, pick, seen, places)
+                return _attempt_multi(root, ask, goal, pick, seen, places, croot=croot)
             if goal.get("targets"):
                 gs.mark(root, goal["id"], kept=False)
                 return {**base, "ok": False, "honest": True, "note": "rejected: places exceed the reply cap"}
         elif goal.get("targets"):
             return {**base, "ok": False, "honest": True, "note": "multi goal: ETHER_MULTI_EDIT off"}
     n_aborts = gs.aborts_of(root, goal["id"])
-    full = gs.guard_suite(root, goal)
-    suite = gs.trim_suite(root, goal, full, n_aborts)
+    full = gs.guard_suite(croot, goal)
+    suite = gs.trim_suite(croot, goal, full, n_aborts)
     if len(suite) < len(full):
         trace["suite_trimmed"] = [len(full), len(suite)]
-    before = gs.run_pytest(root, suite, aborts=n_aborts)
+    before = gs.run_pytest(croot, suite, aborts=n_aborts)
     baseline = before["status"]
     aborted = gs.baseline_abort(before)
     if aborted:
         # batch 9 (W6): an empty or timed-out baseline used to switch the regression check off
         # (regressions({}, after) == []). Abort instead: nothing kept, no model call.
         # batch 10 item 0: not a model attempt -> no try spent, backoff + longer timeout + trimmed suite next time.
+        if aborted == gs.DEADLINE_ABORT:  # batch 12: the pass ran out of time; the goal is not to blame
+            return {**base, "ok": False, "honest": True, "note": "gate aborted: " + aborted, "gate_abort": aborted}
         row = gs.mark_abort(root, goal["id"], aborted, before)
         return {**base, "ok": False, "honest": True, "note": "gate aborted: " + aborted, "gate_abort": aborted,
                 "abort_n": row["n"], "timeout_s": before.get("timeout_s"), "suite_n_files": len(suite)}
     if goal["kind"] == "fix_test" and baseline.get(goal["nodeid"]) == "pass":
         gs.mark(root, goal["id"], kept=True)
         return {**base, "ok": True, "honest": True, "note": "already present", "resolved": "already_passing"}
-    if goal["kind"] == "lint" and gs.lint_clear(root, goal):
+    if goal["kind"] == "lint" and gs.lint_clear(croot, goal):
         gs.mark(root, goal["id"], kept=True)
         return {**base, "ok": True, "honest": True, "note": "already present", "resolved": "lint_clear"}
     try:
@@ -497,13 +620,16 @@ def _attempt_real(root: Path, ask: Callable[..., str], goal: Dict[str, Any], pic
     except Exception:
         behaviour = None
     shown: List[Dict[str, Any]] = []
-    if getattr(behaviour, "use_exemplars", False):
-        try:
-            from core.agent import exemplars
+    try:
+        from core.agent import exemplars
 
+        if getattr(behaviour, "use_exemplars", False):
             shown = exemplars.retrieve(root, goal, k=1)
-        except Exception:
-            shown = []
+        elif exemplars.show_on(goal):
+            # batch 12: every fix_test prompt gets up to ETHER_EXEMPLAR_K gate-kept diffs (never this goal's)
+            shown = exemplars.retrieve(root, goal, k=exemplars.show_k())
+    except Exception:
+        shown = []
     try:
         from core.agent.bandit import tries_for
 
@@ -519,13 +645,14 @@ def _attempt_real(root: Path, ask: Callable[..., str], goal: Dict[str, Any], pic
     from core.agent.tree_guard import TreeGuard
     from core.agent import pillars
 
-    tree = TreeGuard(root).begin()  # batch 9: every path the attempt touches is checked and restored
+    tree = TreeGuard(croot).begin()  # batch 9: every path the attempt touches is checked and restored
     for i in range(tries):
         prompt = gs.build_prompt(root, goal, behaviour, feedback=feedback, exemplar=shown)
         if shown and gs.EXEMPLAR_HEAD in prompt:
             trace["exemplar"] = shown[0].get("id")
+            trace["exemplar_n"] = prompt.count(gs.EXEMPLAR_HEAD)
         try:
-            current = (root / goal["file"]).read_text(encoding="utf-8", errors="ignore")
+            current = (croot / goal["file"]).read_text(encoding="utf-8", errors="ignore")
         except Exception:
             current = ""
         q = check(goal, prompt, current)
@@ -540,6 +667,9 @@ def _attempt_real(root: Path, ask: Callable[..., str], goal: Dict[str, Any], pic
             n_reply = gs.reply_tokens(root, goal)
             trace["reply_cap"] = n_reply
             temp = sampling.temp_for(tries_before + i)  # 0.0 unless ETHER_SAMPLE_TEMP is set
+            from core.agent import temp_policy
+
+            temp = temp_policy.apply(root, goal, temp, trace)  # batch 12b: hot only as a bounded probe
             ask_i = sampling.with_temp(ask, temp)
             trace["temp"] = temp if ask_i is not ask else 0.0
             from core.agent import swarm
@@ -579,13 +709,20 @@ def _attempt_real(root: Path, ask: Callable[..., str], goal: Dict[str, Any], pic
             continue
         trace["reply_hash"] = sampling.edit_hash(edit)
         trace["file_hash"] = sampling.file_hash(current, baseline)
+        gate = _swarm_gate(root, goal, trace)
+        if gate.get("skipped"):
+            # batch 12b item 2: the critic would reject, and it has never rejected a kept edit; the expensive
+            # test gate is not run for this candidate (nothing was applied, nothing to revert)
+            feedback = "swarm critic: " + str(gate.get("why") or "rejected")
+            last = {**base, "ok": False, "honest": False, "note": "swarm blocked: " + str(gate.get("why") or "")[:60]}
+            continue
         if sampling.dedup_on() and sampling.reverted_before(root, goal["id"], trace["reply_hash"], trace["file_hash"]):
             # the gate already reverted this exact edit on this exact file: reuse its verdict, skip the run
             trace["dedup_skipped"] = True
             feedback = "your reply repeated an edit that already failed the tests; write a different fix"
             last = {**base, "ok": False, "honest": False, "note": "duplicate reply"}
             continue
-        applied = gs.apply_edit(root, goal, edit)
+        applied = gs.apply_edit(croot, goal, edit)
         trace["edit_assigns"] = len(applied.get("assigns") or [])
         if not applied.get("ok"):
             feedback = str(applied.get("reason"))
@@ -593,7 +730,7 @@ def _attempt_real(root: Path, ask: Callable[..., str], goal: Dict[str, Any], pic
             continue
         if pillars.pregate_on():
             try:
-                after_text = (root / goal["file"]).read_text(encoding="utf-8")
+                after_text = (croot / goal["file"]).read_text(encoding="utf-8")
             except OSError:
                 after_text = ""
             pg = pillars.pregate(applied.get("original") or "", after_text)
@@ -604,24 +741,35 @@ def _attempt_real(root: Path, ask: Callable[..., str], goal: Dict[str, Any], pic
                 feedback = "the edit adds " + ", ".join(pg["added"]) + "; fix the function without it"
                 last = {**base, "ok": False, "honest": False, "note": "gem blocked: " + ", ".join(pg["added"])}
                 continue
-        lsp_block = _lsp_pregate(root, goal, applied, trace)
+        lsp_block = _lsp_pregate(croot, goal, applied, trace)
         if lsp_block:
             # batch 10 item 4: the edit adds error diagnostics; rejected before a gate run is spent
             tree.restore()
             feedback = "the edit adds errors: " + "; ".join(lsp_block) + ". Fix the function without them"
             last = {**base, "ok": False, "honest": False, "note": "lsp blocked: " + "; ".join(lsp_block)[:160]}
             continue
-        verdict = gs.gate(root, goal, baseline, suite, base_tamper=before.get("tamper"), aborts=n_aborts)
+        originals = {goal["file"]: applied.get("original") or ""}
+        struct_block = _keep_struct(root, goal, originals, trace, croot=croot)
+        if struct_block:
+            # batch 12c fix 2: a deletion / stub / dropped state write is rejected before a gate run
+            tree.restore()
+            feedback = "the edit " + struct_block[:200] + ". Fix the function; do not delete or stub code"
+            last = {**base, "ok": False, "honest": False, "note": "structure blocked: " + struct_block[:160]}
+            continue
+        verdict = gs.gate(croot, goal, baseline, suite, base_tamper=before.get("tamper"), aborts=n_aborts)
         touched = tree.violations([goal["file"]])
         if touched:
             # batch 9 (W1): a diff outside the goal file (tests/ always) is never kept, whatever the tests say
             verdict = {**verdict, "ok": False, "outside": touched}
+        verdict = _keep_check(root, goal, originals, verdict, trace, croot=croot)
         if verdict["ok"]:
+            trace["promote"] = _promote(root, croot, [goal["file"]], goal)
+            _keep_record(root, goal, originals, pick, trace)
             try:
                 from core.agent import exemplars
 
                 if exemplars.recording():
-                    after = (root / goal["file"]).read_text(encoding="utf-8", errors="ignore")
+                    after = (croot / goal["file"]).read_text(encoding="utf-8", errors="ignore")
                     exemplars.record_kept(root, goal, applied["original"], after, verdict)
                     if trace.get("exemplar"):
                         exemplars.note_use(root, str(trace["exemplar"]))
@@ -636,7 +784,7 @@ def _attempt_real(root: Path, ask: Callable[..., str], goal: Dict[str, Any], pic
             return {**base, "ok": True, "honest": True, "tests_ok": True, "regressions": 0,
                     "tx": ["read", "edit", "test", "guard", "promote"], "attempt": i + 1,
                     "suite_n": verdict["suite_n"], "checked": True}
-        revert(root, goal["file"], applied["original"])
+        revert(croot, goal["file"], applied["original"])
         restored = tree.restore()  # batch 9: ALL touched paths, not only goal['file']
         feedback = ("regressed: " + ", ".join(verdict["regressions"][:3])) if verdict["n_regressions"] else verdict["tail"]
         note = "regression" if verdict["n_regressions"] else (
@@ -646,6 +794,8 @@ def _attempt_real(root: Path, ask: Callable[..., str], goal: Dict[str, Any], pic
             feedback = "edit only the target function in " + goal["file"]
         elif verdict.get("abort"):
             note = "gate aborted: " + str(verdict["abort"])
+        elif verdict.get("keep_guard"):
+            note = "keep guard: " + str(verdict["keep_guard"])[:160]
         last = {**base, "ok": False, "honest": False, "note": note,
                 "regressions": verdict["n_regressions"], "siblings_failing": len(verdict.get("siblings_failing") or [])}
         if restored:
@@ -658,7 +808,7 @@ def _attempt_real(root: Path, ask: Callable[..., str], goal: Dict[str, Any], pic
 
 
 def _attempt_multi(root: Path, ask: Callable[..., str], goal: Dict[str, Any], pick: Any,
-                   seen: Dict[str, str], places: List[Dict[str, Any]]) -> Dict[str, Any]:
+                   seen: Dict[str, str], places: List[Dict[str, Any]], croot: Optional[Path] = None) -> Dict[str, Any]:
     """Batch 5 (ETHER_MULTI_EDIT=1): 2-3 places in one FileTx; target + siblings + regression gate."""
     from core.agent import goal_source as gs
     from core.agent import multi_edit
@@ -667,11 +817,14 @@ def _attempt_multi(root: Path, ask: Callable[..., str], goal: Dict[str, Any], pi
     trace: Dict[str, Any] = pick.trace if pick is not None else {}
     base = {"goal": goal["id"], "kind": goal["kind"], "file": goal["file"], "multi": len(places)}
     n_aborts = gs.aborts_of(root, goal["id"])
-    suite = gs.trim_suite(root, goal, multi_edit.guard_suite(root, goal, places), n_aborts)
-    before = gs.run_pytest(root, suite, aborts=n_aborts)
+    croot = Path(croot) if croot is not None else Path(root)
+    suite = gs.trim_suite(croot, goal, multi_edit.guard_suite(croot, goal, places), n_aborts)
+    before = gs.run_pytest(croot, suite, aborts=n_aborts)
     baseline = before["status"]
     aborted = gs.baseline_abort(before)
     if aborted:
+        if aborted == gs.DEADLINE_ABORT:  # batch 12: the pass ran out of time; the goal is not to blame
+            return {**base, "ok": False, "honest": True, "note": "gate aborted: " + aborted, "gate_abort": aborted}
         row = gs.mark_abort(root, goal["id"], aborted, before)
         return {**base, "ok": False, "honest": True, "note": "gate aborted: " + aborted, "gate_abort": aborted,
                 "abort_n": row["n"], "timeout_s": before.get("timeout_s"), "suite_n_files": len(suite)}
@@ -692,14 +845,14 @@ def _attempt_multi(root: Path, ask: Callable[..., str], goal: Dict[str, Any], pi
     trace["multi"] = len(places)
     from core.agent.tree_guard import TreeGuard
 
-    tree = TreeGuard(root).begin()  # batch 9
+    tree = TreeGuard(croot).begin()  # batch 9
     for i in range(tries):
         prompt, kept_places = multi_edit.build_prompt(root, goal, places, behaviour, feedback=feedback)
         if not prompt:
             gs.mark(root, goal["id"], kept=False)
             return {**base, "ok": False, "honest": True, "note": "rejected: places do not fit the context"}
-        current = "\n".join((root / t["file"]).read_text(encoding="utf-8", errors="ignore")
-                            for t in kept_places if (root / t["file"]).is_file())
+        current = "\n".join((croot / t["file"]).read_text(encoding="utf-8", errors="ignore")
+                            for t in kept_places if (croot / t["file"]).is_file())
         q = check(goal, prompt, current)
         trace["spoiler"] = trace["spoiler"] or "spoiler" in q["reasons"]
         trace["prompt_chars"] = len(prompt)
@@ -726,18 +879,33 @@ def _attempt_multi(root: Path, ask: Callable[..., str], goal: Dict[str, Any], pi
             feedback = why
             last = {**base, "ok": False, "honest": False, "note": "no edit: " + why}
             continue
-        applied = multi_edit.apply(root, edits)
+        applied = multi_edit.apply(croot, edits)
         if not applied.get("ok"):
             feedback = str(applied.get("reason"))
             last = {**base, "ok": False, "honest": False, "note": "no edit: " + feedback}
             continue
         tx = applied["tx"]
-        verdict = gs.gate(root, goal, baseline, suite, base_tamper=before.get("tamper"), aborts=n_aborts)
+        originals = {rel: (tx.saved.get(rel) or b"").decode("utf-8", errors="ignore")
+                     for rel in applied["files"] if tx.saved.get(rel) is not None}
+        struct_block = _keep_struct(root, goal, originals, trace, croot=croot)
+        if struct_block:
+            tx.revert()
+            tree.restore()
+            feedback = "the edit " + struct_block[:200] + ". Fix the code; do not delete or stub it"
+            last = {**base, "ok": False, "honest": False, "note": "structure blocked: " + struct_block[:160],
+                    "reverted": sorted(applied["files"])}
+            continue
+        verdict = gs.gate(croot, goal, baseline, suite, base_tamper=before.get("tamper"), aborts=n_aborts)
         touched = tree.violations(applied["files"])
         if touched:
             verdict = {**verdict, "ok": False, "outside": touched}
+        if originals:
+            verdict = _keep_check(root, goal, originals, verdict, trace, croot=croot)
         if verdict["ok"]:
             tx.commit()
+            trace["promote"] = _promote(root, croot, applied["files"], goal)
+            if originals:
+                _keep_record(root, goal, originals, pick, trace)
             gs.mark(root, goal["id"], kept=True)
             for sib in [g for g in gs.load_index(root)["goals"].values()
                         if g.get("nodeid") in set(gs.siblings(root, goal))]:
@@ -757,6 +925,8 @@ def _attempt_multi(root: Path, ask: Callable[..., str], goal: Dict[str, Any], pi
             note = "rejected: touched " + ", ".join(verdict["outside"][:3])
         elif verdict.get("abort"):
             note = "gate aborted: " + str(verdict["abort"])
+        elif verdict.get("keep_guard"):
+            note = "keep guard: " + str(verdict["keep_guard"])[:160]
         last = {**base, "ok": False, "honest": False, "note": note, "regressions": verdict["n_regressions"],
                 "reverted": sorted(set(applied["files"]) | set(restored))}
     gs.mark(root, goal["id"], kept=False)
@@ -907,7 +1077,20 @@ def run(root: Path, ask: Callable[..., str]) -> Dict[str, Any]:
     from core.agent.learn import batch_size
 
     root = Path(root)
-    scanned = _maybe_scan(root)
+    from core.agent import pass_budget
+
+    # batch 12: a scan shard (up to 240 s) only when the pass can still afford it and an attempt after it
+    scan_ok = pass_budget.remaining() >= 240 + pass_budget.reserve_s() + pass_budget.est_attempt_s(root) \
+        if pass_budget.T0 is not None else True
+    scanned = _maybe_scan(root) if scan_ok else {"ran": False, "why": "pass budget"}
+    audited = None
+    try:
+        from core.agent import keep_guard
+
+        if keep_guard.audit_on():
+            audited = keep_guard.audit(root)  # batch 12c fix 3: last K keeps, inside the pass budget
+    except Exception as exc:
+        audited = {"ran": False, "error": type(exc).__name__}
     scouted = None
     try:
         from core.agent import scouts
@@ -922,7 +1105,14 @@ def run(root: Path, ask: Callable[..., str]) -> Dict[str, Any]:
     tried: List[str] = []
     real = 0
     last: Dict[str, Any] = {"ok": False, "honest": True, "note": "none"}
+    budget_log: List[Dict[str, Any]] = []
     for _ in range(size):
+        ok_start, why = pass_budget.can_start(root)  # batch 12: never start an attempt the 1800 s kill would cut
+        if not ok_start:
+            budget_log.append(why)
+            if not tried:
+                last = {"ok": False, "honest": True, "note": "pass budget: no attempt started", "budget": why}
+            break
         row = _one(root, ask, skip=tried)
         if row.get("note") == "queue empty" and tried:
             break  # keep the last real attempt as the tick's result
@@ -940,6 +1130,8 @@ def run(root: Path, ask: Callable[..., str]) -> Dict[str, Any]:
             continue
         if last.get("infra") or last.get("note") == "queue empty" or not last.get("kind") or real >= real_cap:
             break
+    if budget_log:
+        last["budget_stop"] = budget_log[-1]
     last["batch"] = kept
     last["tried"] = tried
     last["kept_n"] = len(kept)
@@ -948,8 +1140,18 @@ def run(root: Path, ask: Callable[..., str]) -> Dict[str, Any]:
         last["scan"] = scanned
     if scouted:
         last["scouts"] = scouted
+    if audited and audited.get("ran"):
+        last["keep_audit"] = {k: audited.get(k) for k in ("audited", "reverted", "why")}
     state = load(root)
     state["kept_n"] = len(kept)
+    try:  # batch 12: report legacy describe_* keeps apart from real ones (they are never selected again)
+        from core.agent.goal_quality import filler_id
+
+        ids = [str(g) for g in (state.get("goals") or [])]
+        state["filler_retired"] = sum(1 for g in ids if filler_id(g))
+        state["goals_real"] = [g for g in ids if not filler_id(g)]
+    except Exception:
+        pass
     save(root, state)
     return last
 

@@ -130,3 +130,75 @@ set user-wide it emptied the queue; remove it from the Windows user environment.
 | `ETHER_GIT_NET_TIMEOUT_S` | 120 | publish fetch / push / pull timeout (a timeout is a failed step, rc 124) |
 | `ETHER_PUSH_BACKOFF_S` | 120 | failed push -> next heartbeat push waits this x 2^(n-1) (kept edits ignore it) |
 | `ETHER_PUSH_BACKOFF_MAX_S` | 3600 | backoff cap |
+
+## Batch 12: stop the bleed (docs/BATCH12.md)
+
+| Flag | Default | Effect |
+|------|---------|--------|
+| `ETHER_BANDIT_REG_PENALTY` | 0 (host 1.0) | extra Beta failures per bandit pull that regressed other tests (0 = batch 11) |
+| `ETHER_BANDIT_DEMOTE` | 1 | an arm whose regressed tests outnumber its pulls is not offered in that bucket (0 = off) |
+| `ETHER_BANDIT_DEMOTE_MIN_N` | 20 | pulls an arm needs before it can be demoted |
+| `ETHER_ROUTE_CAP_N` | 250 | a goal route (`via`: sbfl, frame, ...) with this many graded attempts and 0 kept is throttled (0 = off) |
+| `ETHER_ROUTE_PROBE_EVERY` | 25 | a throttled route gets one probe attempt after this many graded attempts elsewhere |
+| `ETHER_SOTA_DESCRIBE` | 1 (host 0) | 0 = never seed / requeue `describe_*` filler, even with `ETHER_SOTA_LEGACY=1` |
+| `ETHER_AUTOPILOT_MIN_BASE_GPU_H` | 3 | phase-A window GPU-hours needed before a promotion |
+| `ETHER_AUTOPILOT_MIN_BASE_KEPT` | 1 | phase-A window keeps needed before a promotion (baseline_kpgh > 0) |
+| `ETHER_AUTOPILOT_MIN_B_KEPT` | 1 | phase-B keeps needed to confirm the swarm |
+| `ETHER_AUTOPILOT_ZERO_KEEP_GPU_H` | 3 | phase B with 0 keeps after this many GPU-hours rolls back (judged or not) |
+| `ETHER_EXEMPLAR_SHOW` | 0 (host 1) | every fix_test prompt gets up to `ETHER_EXEMPLAR_K` gate-kept diffs (never the goal's own) |
+| `ETHER_EXEMPLAR_K` | 2 | exemplars shown per prompt (1-2), inside the prompt's char budget |
+| `ETHER_PASS_BUDGET_S` | 0.8 x `ETHER_TICK_TIMEOUT_S` (1440) | a writer pass starts no attempt it cannot finish inside this |
+| `ETHER_PASS_RESERVE_S` | 180 | seconds kept free at the end of a pass (learning summary, publish) |
+| `ETHER_TIMING_TIMEOUT_STEP` | 0 = off (host 1.1) | a timed-out run raises secs_per_file by at most this factor (was up to 2.5x) |
+| `ETHER_GATE_TIMEOUT_MAX_S` | 900 (host 600) | gate / baseline timeout cap |
+| `ETHER_QUARANTINE_K` | 3 | baseline timeouts / empty baselines (summed over goals) that quarantine a test file |
+| `ETHER_QUARANTINE_GOALS` | 2 | distinct goals that must have aborted on the file (one goal alone uses `ETHER_ABORT_MAX`) |
+| `ETHER_QUARANTINE_S` | 259200 | how long a quarantined test file blocks the goals it guards after its last abort |
+| `ETHER_ABORT_MAX` | 6 (host 3) | batch 10 per-goal park after this many baseline aborts; host default lowered by batch 12 |
+
+## Batch 12b: temperature, swarm gate, route caps (docs/BATCH12B.md)
+
+| Flag | Default | Effect |
+|------|---------|--------|
+| `ETHER_TEMP_POLICY` | 0 (host 1) | fix_test / lint run at T=0.0 unless a bounded exploration draw lets the `ETHER_SAMPLE_TEMP` schedule through; swarm candidate 0 is always T=0.0 |
+| `ETHER_TEMP_PROBE_N` | 30 | graded hot (T>0) attempts of probing before the keeps decide |
+| `ETHER_TEMP_PROBE_SHARE` | 0.10 | hot share while probing |
+| `ETHER_TEMP_MIN_KEPT` | 1 | hot keeps needed after the probe to keep a hot share |
+| `ETHER_TEMP_PARITY` | 0.8 | hot kept/attempt must be >= this x the T=0 rate |
+| `ETHER_TEMP_HOT_SHARE` | 0.30 | hot share once hot has earned it |
+| `ETHER_TEMP_REPROBE_EVERY` | 100 | with a dead hot lane, one hot attempt per this many graded attempts |
+| `ETHER_SWARM_GATE` | 0 (host 1) | a swarm critic rejection skips the test gate for that reply once the critic has no false rejections |
+| `ETHER_SWARM_GATE_MIN` | 30 | gated rejected replies needed before the gate may skip |
+| `ETHER_SWARM_GATE_MAX_KEPT` | 0 | kept edits among them the critic may have rejected |
+| `ETHER_SWARM_GATE_AUDIT` | 0.10 | share of rejected replies gated anyway; one kept audit turns the gate off |
+| `ETHER_ROUTE_CAP_MAP` | (host `frame=40,test_import_assign=7`) | per-route N for the batch 12 zero-yield route throttle |
+
+## Batch 12c: keep guard (docs/BATCH12C.md)
+
+| Flag | Default | Effect |
+|------|---------|--------|
+| `ETHER_KEEP_STRUCT` | 0 (host 1) | before the gate: reject a big deletion, a removed public def / class / method, a function turned into a constant return / pass / `...`, a gutted function, a dropped attribute update, a new undefined name |
+| `ETHER_KEEP_MAX_DELETE` | 0.30 | largest share of a file's lines an edit may delete (net) |
+| `ETHER_KEEP_MIN_LINES` | 20 | files shorter than this skip the deletion check |
+| `ETHER_KEEP_STUB_MIN_STMTS` | 3 | a function with at least this many statements may not become a stub |
+| `ETHER_KEEP_MAX_FN_SHRINK` | 0.60 | largest share of a function's lines an edit may remove |
+| `ETHER_KEEP_FN_MIN_LINES` | 25 | functions shorter than this skip the shrink check |
+| `ETHER_KEEP_F821` | 1 | 0 = skip the ruff "new undefined name" check |
+| `ETHER_RUFF` | (PATH) | ruff executable for the F821 check; none found = check skipped |
+| `ETHER_KEEP_GUARD` | 0 (host 1) | after the gate passes: dependents + smoke run at the parent and with the edit in a clean env (no ETHER_*); any new failing / vanished test id, a timeout or missing results rejects |
+| `ETHER_KEEP_SMOKE` | ladder, goal_source, registry, evolve tests | comma list of the fixed smoke files |
+| `ETHER_KEEP_DEPS_MAX` | 60 | more dependent test files than this = reject (cannot verify inside the pass) |
+| `ETHER_KEEP_AUDIT` | 0 (host 1) | ledger every keep; next pass re-runs the last K keeps' dependents and reverts (new commit) a keep its own edit broke |
+| `ETHER_KEEP_AUDIT_K` | 3 | unaudited keeps re-run per pass (each once), inside the pass budget |
+
+## Batch 13: self-sync (docs/BATCH13.md)
+
+| Flag | Default | Effect |
+|------|---------|--------|
+| `ETHER_ATTEMPT_WORKTREE` | 0 (host 1) | real-goal attempts edit and gate a scratch git worktree; a keep becomes one `ether keep: <goal>` commit in the live checkout |
+| `ETHER_ATTEMPT_DIR` | `<tmp>/ether_attempt` | where the scratch worktree lives (one per live root; stale ones are removed at pass start) |
+| `ETHER_PULL_RECONCILE` | 0 (host 1) | supervisor pull = abort half operations, archive + restore host files, quarantine human edits in a named stash, merge origin/main (artifact conflicts theirs), push local-only commits, canary. Never a reset |
+| `ETHER_PULL_PUSH` | 1 | 0 = reconcile does not push local-only commits |
+| `ETHER_CANARY` | 1 | 0 = no canary after a reconciled pull that changed code |
+| `ETHER_CANARY_TESTS` | batch 11 / 12 / 12b / 12c / 13 + host_supervisor tests | comma list of globs the canary runs (clean env, gate sandbox) |
+| `ETHER_CANARY_TIMEOUT_S` | 900 | one canary test-set run |

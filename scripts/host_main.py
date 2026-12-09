@@ -44,6 +44,26 @@ def _e(exc: BaseException) -> str:
     return f"{type(exc).__name__}: {str(exc)[:160]}"
 
 
+def _stage(root: Path, row: Dict[str, Any], name: str) -> None:
+    """Batch 12: breadcrumb of the pass (local artifacts/host_pass.json). When the supervisor kills a
+    pass at ETHER_TICK_TIMEOUT_S it copies the last stage into supervisor.json (published), so a
+    killed pass says where its time went instead of leaving host_main.json stale for days."""
+    try:
+        from core.agent import pass_budget
+
+        el = round(pass_budget.budget_s() - pass_budget.remaining(), 1) if pass_budget.T0 is not None else None
+        stages = row.setdefault("stages", {})
+        stages[name] = el
+        art = root / "artifacts"
+        art.mkdir(parents=True, exist_ok=True)
+        tmp = art / "host_pass.json.tmp"
+        tmp.write_text(json.dumps({"ts": datetime.now(timezone.utc).isoformat(), "pid": os.getpid(), "stage": name,
+                                   "elapsed_s": el, "stages": stages}, default=str) + "\n", encoding="utf-8")
+        os.replace(tmp, art / "host_pass.json")
+    except Exception:
+        pass
+
+
 def _selfcheck(root: Path, row: Dict[str, Any]) -> None:
     """Batch 5: every lazy import on the writer path resolves, or host_main.json says which does not."""
     try:
@@ -140,11 +160,13 @@ def _learn(root: Path, row: Dict[str, Any]) -> None:
         row["autopilot"]["events"] = (ap.get("events") or [])[-3:]
     except Exception as exc:
         row["autopilot_error"] = _e(exc)
+    _stage(root, row, "autopilot")
     try:  # batch 11: the queue refills itself before next_goal (artifacts/self_drive.json)
         from core.agent.refill import ensure as refill_ensure
         row["self_drive"] = refill_ensure(root)
     except Exception as exc:
         row["self_drive_error"] = _e(exc)
+    _stage(root, row, "refill")
     try:
         from core.agent.sota import lost_kept, next_goal as sota_next_goal
         nxt = sota_next_goal(root)
@@ -168,6 +190,7 @@ def _learn(root: Path, row: Dict[str, Any]) -> None:
             row["real_queue"]["next_retry"] = why["next_retry"]
     except Exception as exc:
         row["real_queue_error"] = _e(exc)
+    _stage(root, row, "queue")
     try:
         from core.agent.sota import run as sota_run
         from scripts.live_edit_tx import _ask
@@ -177,6 +200,7 @@ def _learn(root: Path, row: Dict[str, Any]) -> None:
             return _ask(prompt, n=n, edit=True, temperature=temperature)
 
         row["sota"] = sota_run(root, _code)
+        _stage(root, row, "sota")
         try:
             from core.agent.outcome import publish_summary, summary as learn_summary
             row["learning"] = learn_summary(root)
@@ -189,6 +213,7 @@ def _learn(root: Path, row: Dict[str, Any]) -> None:
     except Exception as exc:
         row["runtime_error"] = _e(exc)
     row["agent"] = {"ok": True, "note": "runtime owns the edit"}
+    _stage(root, row, "learn_done")
 
 
 def tick() -> Dict[str, Any]:
@@ -211,8 +236,28 @@ def tick() -> Dict[str, Any]:
 
 
 def _tick(root: Path) -> Dict[str, Any]:
+    try:
+        return _tick_pass(root)
+    finally:
+        try:  # batch 12: the pass clock never outlives its pass (in-process callers, tests)
+            from core.agent import pass_budget
+
+            pass_budget.stop()
+        except Exception:
+            pass
+
+
+def _tick_pass(root: Path) -> Dict[str, Any]:
     os.environ["ETHER_ROOT"] = str(root)
     row: Dict[str, Any] = {"ts": datetime.now(timezone.utc).isoformat(), "root": str(root), "os": os.name}
+    try:  # batch 12: the pass stops starting attempts before the supervisor's 1800 s kill
+        from core.agent import pass_budget
+
+        pass_budget.start()
+        row["pass_budget_s"] = pass_budget.budget_s()
+    except Exception as exc:
+        row["pass_budget_error"] = _e(exc)
+    _stage(root, row, "start")
     if os.name == "nt" or os.environ.get("ETHER_HOST_DEFAULTS") == "1":
         try:  # batch 11: committed defaults (config/host_defaults.json); the owner's env still wins
             from scripts.host_config import apply as apply_defaults
@@ -220,6 +265,14 @@ def _tick(root: Path) -> Dict[str, Any]:
         except Exception as exc:
             row["config_error"] = _e(exc)
     _selfcheck(root, row)
+    _stage(root, row, "selfcheck")
+    try:  # batch 13 (a): a killed attempt's scratch worktree is reset / removed before anything runs
+        from core.agent import attempt_tree
+
+        if attempt_tree.enabled():
+            row["attempt_tree"] = attempt_tree.cleanup(root)
+    except Exception as exc:
+        row["attempt_tree_error"] = _e(exc)
     if os.name == "nt":
         try:
             from scripts.origin_publish import silence_git
@@ -236,6 +289,7 @@ def _tick(root: Path) -> Dict[str, Any]:
             row["publish"] = publish(root, message="1650 host_main")
         except Exception as exc:
             row["publish_error"] = _e(exc)
+        _stage(root, row, "publish_start")
         if os.environ.get("GITHUB_ACTIONS") == "true":
             _pull(root)
             # No hard reset: sync_writer (in _pull) rebases and never discards a kept
@@ -262,6 +316,7 @@ def _tick(root: Path) -> Dict[str, Any]:
                 row["runner"] = start_runner()
             except Exception as exc:
                 row["runner_error"] = _e(exc)
+            _stage(root, row, "runner")
             row["daemon"] = _ensure_daemon(root)
             try:
                 from scripts.app_keepalive import ensure_keepalive
@@ -275,6 +330,7 @@ def _tick(root: Path) -> Dict[str, Any]:
                 row["ollama"] = ollama_up()
             except Exception as exc:
                 row["attach_error"] = _e(exc)
+            _stage(root, row, "ollama_attach")
             try:
                 from core.kernel.plan import heartbeat_plan
                 row["plan"] = heartbeat_plan(stale=False, ollama=bool(row.get("ollama")))
@@ -291,6 +347,7 @@ def _tick(root: Path) -> Dict[str, Any]:
                 row["live"] = drain_live(max_jobs=1)
             except Exception as exc:
                 row["live_error"] = _e(exc)
+            _stage(root, row, "live_drain")
             _learn(root, row)
         try:
             from core.kernel.day_learn import learn
@@ -302,6 +359,7 @@ def _tick(root: Path) -> Dict[str, Any]:
             row["proactive"] = act(root)
         except Exception as exc:
             row["proactive_error"] = _e(exc)
+        _stage(root, row, "day_learn_proactive")
         if os.environ.get("GITHUB_ACTIONS") != "true":
             try:
                 from scripts.runner_service import ensure_service
@@ -314,6 +372,7 @@ def _tick(root: Path) -> Dict[str, Any]:
             row["unison"] = {"ok": True}
         except Exception as exc:
             row["unison_error"] = _e(exc)
+        _stage(root, row, "service_unison")
         # Batch 5: write the row before the final publish so origin shows this tick, not the last one.
         _write_row(root, row)
         try:
@@ -348,6 +407,13 @@ def _worst(root: Path, row: Dict[str, Any]) -> None:
 
 
 def _write_row(root: Path, row: Dict[str, Any]) -> None:
+    try:  # batch 12: how long this pass has run so far (the supervisor kills at ETHER_TICK_TIMEOUT_S)
+        from core.agent import pass_budget
+
+        if pass_budget.T0 is not None:
+            row["pass_secs"] = round(pass_budget.budget_s() - pass_budget.remaining(), 1)
+    except Exception:
+        pass
     if "health_signals" not in row:
         _worst(root, row)
     art = root / "artifacts"

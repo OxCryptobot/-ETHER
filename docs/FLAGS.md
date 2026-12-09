@@ -268,3 +268,16 @@ set user-wide it emptied the queue; remove it from the Windows user environment.
 | `ETHER_SUPPLY_EVERY_S` | 1800 | seconds between supply runs |
 | `ETHER_SUPPLY_LINT_RULES` | F823,F632,F601,F602,F631,F702,F704,F706,B006,PLE | ruff rules of the lint_ext source (empty = source off) |
 | `ETHER_WORK_NAP_S` | unset (host 10) | supervisor nap after a pass that had work (unset = the 60 s idle poll) |
+
+## Batch 20: experience memory v2 + A/B, reply format lock, lint reply fit, route floor (docs/BATCH20.md)
+
+| Flag | Default | Effect |
+|------|---------|--------|
+| `ETHER_MEMORY_V2` | 0 (host 1) | experience memory v2 (core/agent/experience.py): up to K gate-kept edits ranked by token overlap + route + file + error kind, plus "avoid" rules from this goal's earlier failures, in one compact block; replaces the v1 exemplar show |
+| `ETHER_MEMORY_AB` | 1 | deterministic per-attempt A/B (sha1 of goal id + prior tries): "mem" gets the block, "ctl" gets no memory; arm in every row (mem_ab) and learning_summary memory_ab; 0 = always "mem" |
+| `ETHER_MEMORY_K` | 2 | kept edits per block (max 3) |
+| `ETHER_MEMORY_CHARS` | 900 | block size cap in characters (about 270 tokens), never more than the room the code context leaves |
+| `ETHER_MEMORY_AVOID` | 3 | avoid rules per block (max 5; 0 = none) |
+| `ETHER_REPLY_FORMAT` | off (host contract) | reply format lock (core/agent/reply_format.py): contract = stricter prompt contract + Ollama stop sequences at prose after the code; json = Ollama structured output {"code": ...}, parsed back with fallback to the raw reply |
+| `ETHER_LINT_REPLY_FIT` | 1 | lint goals get a reply cap that fits their function (was 240 tokens for every lint goal); a function too large for any reply becomes an edit window on the finding's line |
+| `ETHER_ROUTE_MIN_RUNNABLE` | 0 (host 4) | route floor: while fewer goals than this are selectable, release the throttled route closest to its share budget (learning_summary real_queue.released_routes) |

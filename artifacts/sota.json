@@ -107,20 +107,20 @@
     "lint_F821_verify_VerificationHandler_run"
   ],
   "lessons": [
-    "2026-12-08 fix_test_handler_scan_dirty_and_audit_rejected_clamps: no edit: stale span",
-    "2026-12-08 fix_test_handler_audit_outage_neutral_reward: no edit: stale span",
-    "2026-12-09 fix_test_loop_runner_default_off_backward_compatible: regression",
     "2026-12-09 fix_test_grandidierite_gated: no function",
     "2026-12-09 fix_test_honest_gate_rejects_generate_fallback: gate aborted: after-run timeout",
     "2026-12-09 fix_test_auto_fabricate_success_and_failure_paths_agree: tests failed",
     "2026-12-09 fix_test_context_over_budget_without_compress: no edit: no change",
-    "2026-12-09 fix_test_flex_replace_exact_and_stripped: tests failed"
+    "2026-12-09 fix_test_flex_replace_exact_and_stripped: tests failed",
+    "2026-12-09 fix_test_grading_does_not_write_to_the_host: no edit: syntax: '(' was never closed",
+    "2026-12-09 fix_test_new_modules_importable: tests failed",
+    "2026-12-09 fix_test_whats_next_signals: tests failed"
   ],
   "last": {
-    "goal": "fix_test_flex_replace_exact_and_stripped",
+    "goal": "fix_test_whats_next_signals",
     "kept": false,
     "file": "",
-    "ts": "2026-12-09T17:03:27.741116+00:00"
+    "ts": "2026-12-09T17:34:32.019185+00:00"
   },
   "kept_n": 0,
   "files": [
@@ -146,9 +146,6 @@
     "core/loop/handlers/verify.py"
   ],
   "skipped": [
-    "fix_test_bench_holdouts_discriminate",
-    "fix_test_identical_runs_are_deduplicated",
-    "fix_test_snapshot_shows_learning_health_and_capabilities",
     "fix_test_steady_has_phase3_templates",
     "lint_F821_verify_VerificationHandler_run",
     "fix_test_flag_off_uses_verify_legacy",
@@ -185,7 +182,10 @@
     "fix_test_handler_audit_outage_neutral_reward",
     "fix_test_auto_fabricate_success_and_failure_paths_agree",
     "fix_test_context_over_budget_without_compress",
-    "fix_test_flex_replace_exact_and_stripped"
+    "fix_test_flex_replace_exact_and_stripped",
+    "fix_test_grading_does_not_write_to_the_host",
+    "fix_test_new_modules_importable",
+    "fix_test_whats_next_signals"
   ],
   "filler_retired": 80,
   "goals_real": [

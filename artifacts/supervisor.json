@@ -1,9 +1,9 @@
 {
-  "ts": "2026-12-09T22:05:06.350609+00:00",
+  "ts": "2026-12-09T22:50:42.655523+00:00",
   "state": "running",
-  "pid": 9380,
-  "started": "2026-12-09T16:11:22.960009+00:00",
-  "cycle": 26,
+  "pid": 7908,
+  "started": "2026-12-09T22:43:16.668062+00:00",
+  "cycle": 3,
   "failures": 0,
   "pull_failures": 0,
   "health": "ok",
@@ -11,7 +11,7 @@
   "health_signals": [],
   "sync": {
     "note": "not_behind",
-    "patch": "artifacts/recovered/20261209T215146Z.patch",
+    "patch": "artifacts/recovered/20261209T224958Z.patch",
     "host_restored": [
       "artifacts/app_alive.json",
       "artifacts/ast_edit_kpi.json",
@@ -46,20 +46,20 @@
     ],
     "local_only": 0,
     "ok": true,
-    "before": "6918e9bbadee01b9262782c86aa623767f97cf73",
-    "after": "6918e9bbadee01b9262782c86aa623767f97cf73",
-    "ts": "2026-12-09T21:51:49.306187+00:00"
+    "before": "2b34cee57bb6e2c151abfec34a972d18cdf4dbec",
+    "after": "2b34cee57bb6e2c151abfec34a972d18cdf4dbec",
+    "ts": "2026-12-09T22:50:01.602571+00:00"
   },
   "quarantined": [],
   "note": "supervisor heartbeat only; LIVE is judged from app_alive.json; health = worst signal",
   "last": {
-    "cycle": 26,
+    "cycle": 3,
     "pull": {
       "mode": "reconcile",
-      "before": "6918e9bbadee01b9262782c86aa623767f97cf73",
+      "before": "2b34cee57bb6e2c151abfec34a972d18cdf4dbec",
       "cleared_index_lock": false,
       "note": "not_behind",
-      "patch": "artifacts/recovered/20261209T215146Z.patch",
+      "patch": "artifacts/recovered/20261209T224958Z.patch",
       "host_restored": [
         "artifacts/app_alive.json",
         "artifacts/ast_edit_kpi.json",
@@ -95,7 +95,7 @@
       "aborted": [],
       "local_only": 0,
       "ok": true,
-      "after": "6918e9bbadee01b9262782c86aa623767f97cf73",
+      "after": "2b34cee57bb6e2c151abfec34a972d18cdf4dbec",
       "moved": false
     },
     "ollama": {
@@ -104,11 +104,11 @@
     "pass": {
       "rc": 0,
       "ok": true,
-      "secs": 796.8,
+      "secs": 40.9,
       "err_tail": ""
     },
     "health": "ok"
   },
-  "next_in_s": 60.0,
+  "next_in_s": 10.0,
   "dry_streak": 0
 }

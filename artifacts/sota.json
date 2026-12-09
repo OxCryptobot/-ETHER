@@ -107,20 +107,20 @@
     "lint_F821_verify_VerificationHandler_run"
   ],
   "lessons": [
-    "2026-12-09 fix_test_arm_set_is_small_and_every_arm_has_a_behaviour: tests failed",
-    "2026-12-09 fix_test_handler_audit_approved: tests failed",
-    "2026-12-09 fix_test_grandidierite_gated: swarm blocked: lint: F821:Undefined name `Gem`",
-    "2026-12-09 fix_test_whats_next_no_dual_dashboard_blocker: no edit: syntax: '{' was never closed",
     "2026-12-09 fix_test_auto_fabricate_success_and_failure_paths_agree: tests failed",
     "2026-12-09 fix_test_no_packed_self_update: no function",
     "2026-12-09 fix_test_grading_runs_the_code_it_was_given: tests failed",
-    "2026-12-09 fix_test_context_over_budget_without_compress: structure blocked: adds undefined name compress"
+    "2026-12-09 fix_test_context_over_budget_without_compress: structure blocked: adds undefined name compress",
+    "2026-12-09 fix_test_ungraded_result_falls_back_to_real_grading: no edit: no change",
+    "2026-12-09 fix_test_flex_replace_exact_and_stripped: tests failed",
+    "2026-12-09 fix_test_verify_paths_equivalent: tests failed",
+    "2026-12-09 fix_test_loop_runner_default_off_backward_compatible: regression"
   ],
   "last": {
-    "goal": "fix_test_context_over_budget_without_compress",
+    "goal": "fix_test_loop_runner_default_off_backward_compatible",
     "kept": false,
     "file": "",
-    "ts": "2026-12-09T18:49:41.346861+00:00"
+    "ts": "2026-12-09T19:23:50.709723+00:00"
   },
   "kept_n": 0,
   "files": [
@@ -146,7 +146,6 @@
     "core/loop/handlers/verify.py"
   ],
   "skipped": [
-    "fix_test_correct_code_is_not_failed_by_argument_guessing_annotat",
     "fix_test_raw_request_skips_prep",
     "fix_test_run_on_a_local_llama_model_is_not_flagged_as_burst",
     "fix_test_scripted_replace_once_fixes_ledger",
@@ -185,7 +184,8 @@
     "fix_test_arm_set_is_small_and_every_arm_has_a_behaviour",
     "fix_test_handler_audit_approved",
     "fix_test_whats_next_no_dual_dashboard_blocker",
-    "fix_test_grading_runs_the_code_it_was_given"
+    "fix_test_grading_runs_the_code_it_was_given",
+    "fix_test_ungraded_result_falls_back_to_real_grading"
   ],
   "filler_retired": 80,
   "goals_real": [

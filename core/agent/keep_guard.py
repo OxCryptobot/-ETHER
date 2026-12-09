@@ -260,7 +260,7 @@ def undefined_names(text: str, rel: str = "x.py") -> Optional[List[str]]:
     try:
         proc = subprocess.run(cmd + ["check", "--isolated", "--select", "F821", "--output-format", "json",
                                      "--stdin-filename", rel, "-"], input=text, capture_output=True,
-                              text=True, timeout=30)
+                              text=True, encoding="utf-8", errors="replace", timeout=30)
         rows = json.loads(proc.stdout or "[]")
     except Exception:
         return None

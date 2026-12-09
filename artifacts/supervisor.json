@@ -1,17 +1,17 @@
 {
-  "ts": "2026-12-09T20:30:27.794429+00:00",
+  "ts": "2026-12-09T21:07:46.852357+00:00",
   "state": "running",
   "pid": 9380,
   "started": "2026-12-09T16:11:22.960009+00:00",
-  "cycle": 17,
+  "cycle": 20,
   "failures": 0,
   "pull_failures": 0,
   "health": "ok",
   "health_worst": null,
   "health_signals": [],
   "sync": {
-    "note": "fast_forward",
-    "patch": "artifacts/recovered/20261209T201744Z.patch",
+    "note": "not_behind",
+    "patch": "artifacts/recovered/20261209T205821Z.patch",
     "host_restored": [
       "artifacts/app_alive.json",
       "artifacts/ast_edit_kpi.json",
@@ -46,20 +46,20 @@
     ],
     "local_only": 0,
     "ok": true,
-    "before": "531d41580b5b039606904c986d2b0c1b85413f92",
-    "after": "8376a4b4a1e9a10121539bf975de4b74f6aca463",
-    "ts": "2026-12-09T20:17:48.677090+00:00"
+    "before": "cb3fb01d9d6ec8d936088ffd05e7edf013bc6156",
+    "after": "cb3fb01d9d6ec8d936088ffd05e7edf013bc6156",
+    "ts": "2026-12-09T20:58:23.942804+00:00"
   },
   "quarantined": [],
   "note": "supervisor heartbeat only; LIVE is judged from app_alive.json; health = worst signal",
   "last": {
-    "cycle": 17,
+    "cycle": 20,
     "pull": {
       "mode": "reconcile",
-      "before": "531d41580b5b039606904c986d2b0c1b85413f92",
+      "before": "cb3fb01d9d6ec8d936088ffd05e7edf013bc6156",
       "cleared_index_lock": false,
-      "note": "fast_forward",
-      "patch": "artifacts/recovered/20261209T201744Z.patch",
+      "note": "not_behind",
+      "patch": "artifacts/recovered/20261209T205821Z.patch",
       "host_restored": [
         "artifacts/app_alive.json",
         "artifacts/ast_edit_kpi.json",
@@ -95,8 +95,8 @@
       "aborted": [],
       "local_only": 0,
       "ok": true,
-      "after": "8376a4b4a1e9a10121539bf975de4b74f6aca463",
-      "moved": true
+      "after": "cb3fb01d9d6ec8d936088ffd05e7edf013bc6156",
+      "moved": false
     },
     "ollama": {
       "ok": true
@@ -104,7 +104,7 @@
     "pass": {
       "rc": 0,
       "ok": true,
-      "secs": 758.9,
+      "secs": 562.7,
       "err_tail": ""
     },
     "health": "ok"

@@ -1154,14 +1154,21 @@ def route_cap_map() -> Dict[str, int]:
     return out
 
 
+def route_cool_n() -> int:
+    """Batch 14: ETHER_ROUTE_COOL_N (code 0 = off, host 60). A route whose last N graded attempts kept nothing
+    is throttled like a capped route, even if it kept something long ago (a lifetime count never re-cools)."""
+    return max(0, int(_env_float("ETHER_ROUTE_COOL_N", 0)))
+
+
 def route_stats(root: Path) -> Dict[str, Dict[str, int]]:
-    """Per route: graded real attempts, kept, and graded attempts since the route's last one."""
+    """Per route: graded real attempts, kept, graded attempts since the route's last one, and (batch 14)
+    kept among its last route_cool_n() attempts."""
     try:
         from core.agent.outcome import traj_path, trajectories
 
         p = traj_path(root)
         st = p.stat() if p.is_file() else None
-        key = f"{p}:{st.st_mtime_ns if st else 0}:{st.st_size if st else 0}"
+        key = f"{p}:{st.st_mtime_ns if st else 0}:{st.st_size if st else 0}:{route_cool_n()}"
         if _ROUTE_CACHE.get("key") == key:
             return _ROUTE_CACHE["stats"]
         rows = trajectories(root) if st else []
@@ -1169,15 +1176,22 @@ def route_stats(root: Path) -> Dict[str, Dict[str, int]]:
         return {}
     graded = [r for r in rows if r.get("kind") in ("pass", "fail") and (r.get("goal_kind") or "legacy") != "legacy"]
     out: Dict[str, Dict[str, int]] = {}
+    window = route_cool_n()
+    tails: Dict[str, List[int]] = {}
     for i, r in enumerate(graded):
         via = str(r.get("via") or r.get("goal_kind") or "other")
         cell = out.setdefault(via, {"attempts": 0, "kept": 0, "last_i": -1})
         cell["attempts"] += 1
-        if r.get("kind") == "pass" and r.get("tests_ok") and not int(r.get("regressions") or 0):
-            cell["kept"] += 1
+        hit = 1 if r.get("kind") == "pass" and r.get("tests_ok") and not int(r.get("regressions") or 0) else 0
+        cell["kept"] += hit
         cell["last_i"] = i
-    for cell in out.values():
+        if window:
+            tails.setdefault(via, []).append(hit)
+    for via, cell in out.items():
         cell["since_last"] = len(graded) - 1 - cell.pop("last_i")
+        if window:
+            tail = tails.get(via, [])[-window:]
+            cell["recent_n"], cell["recent_kept"] = len(tail), sum(tail)
     _ROUTE_CACHE.update({"key": key, "stats": out})
     return out
 
@@ -1192,8 +1206,21 @@ def throttled_routes(root: Path) -> set:
         return set()  # ETHER_ROUTE_CAP_N=0 switches the whole rule off, map included
     caps = route_cap_map()
     every = max(1, int(_env_float("ETHER_ROUTE_PROBE_EVERY", 25)))
-    return {via for via, c in route_stats(root).items()
-            if c["attempts"] >= caps.get(via, n) and c["kept"] == 0 and c["since_last"] < every}
+    cool = route_cool_n()
+    out = set()
+    stats = route_stats(root)
+    for via, c in stats.items():
+        if c["since_last"] >= every:
+            continue  # probe due
+        if c["attempts"] >= caps.get(via, n) and c["kept"] == 0:
+            out.add(via)
+        elif cool and c.get("recent_n", 0) >= cool and c.get("recent_kept", 0) == 0:
+            out.add(via)  # batch 14: cooled - nothing kept in its last ETHER_ROUTE_COOL_N attempts
+    if out and cool and out >= set(stats):
+        # batch 14: every known route throttled means no attempt runs, so no probe ever comes due.
+        # Release the route that ran least recently (one route at a time keeps the budget honest).
+        out.discard(max(out, key=lambda v: (stats[v]["since_last"], v)))
+    return out
 
 
 def readmit(root: Path, now: Optional[float] = None, force: bool = False) -> List[str]:

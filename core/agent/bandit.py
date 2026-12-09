@@ -22,6 +22,14 @@ posterior, and an arm whose regressed tests outnumber its pulls (after ``ETHER_B
 pulls, 20) is demoted: not offered in that bucket while any other arm is (``ETHER_BANDIT_DEMOTE=0`` = off).
 Live counts are backfilled once from trajectories.jsonl (``reg_backfill``). The reward stays 0/1.
 
+Batch 14 (per-route suspension, ``ETHER_BANDIT_ROUTE_SUSPEND``, code 0, host 1): the same arm behaves very
+differently per goal route (live: no_context broke 2.68 tests per pull on sbfl and kept 0 of 288, but kept 6 of
+131 on test_import). Each route (sbfl, frame, test_import, lint, ...) keeps its own per-arm counts. An arm is
+suspended on a route once it has ``ETHER_BANDIT_ROUTE_MIN_N`` (20) pulls there, breaks more than
+``ETHER_BANDIT_ROUTE_REG_RATE`` (1.0) tests per pull, and keeps no more often than the route's pooled rate
+(so the route's best keeper is never suspended). A suspended arm gets one probe pull every
+``ETHER_BANDIT_ROUTE_PROBE`` (30) pulls on that route. Measured by scripts/learning_replay.py (docs/BATCH14.md).
+
 Options: ``ETHER_BANDIT_GAMMA`` (default 1.0 = stationary; 0.98 = discounted, for
 drift), ``ETHER_BANDIT_COST=1`` (pick by sampled pass rate per GPU-second; Xia et al.
 2015), ``ETHER_BANDIT_ARMS`` (comma list; default REAL_ARMS), ``ETHER_BANDIT_FACTORED=1``
@@ -120,6 +128,79 @@ def eligible_arms(stats: Dict[str, Dict[str, float]], arm_list: Sequence[str]) -
     arm_list = list(arm_list)
     keep = [a for a in arm_list if not demoted(stats.get(a) or {})]
     return keep or arm_list
+
+
+def _env_num(name: str, default: float, lo: float) -> float:
+    try:
+        return max(lo, float(os.getenv(name, str(default))))
+    except ValueError:
+        return default
+
+
+def route_suspend_on() -> bool:
+    return os.getenv("ETHER_BANDIT_ROUTE_SUSPEND", "0") == "1"
+
+
+def route_min_n() -> int:
+    return int(_env_num("ETHER_BANDIT_ROUTE_MIN_N", 20, 1))
+
+
+def route_reg_rate() -> float:
+    return _env_num("ETHER_BANDIT_ROUTE_REG_RATE", 1.0, 0.0)
+
+
+def route_probe_every() -> int:
+    return int(_env_num("ETHER_BANDIT_ROUTE_PROBE", 30, 1))
+
+
+def route_key(kind: str, goal: Optional[Dict[str, Any]] = None) -> str:
+    """Same names as goal_source.route_of / learning_summary metrics.by_via."""
+    if kind == "lint" or (goal or {}).get("kind") == "lint":
+        return "lint"
+    return str((goal or {}).get("via") or (goal or {}).get("kind") or kind or "other")
+
+
+def route_suspended(cells: Dict[str, Dict[str, float]], arm_list: Sequence[str],
+                    min_n: Optional[int] = None, rate: Optional[float] = None) -> List[str]:
+    """Batch 14 (pure): arms of one route that break tests faster than `rate` per pull after `min_n` pulls
+    and keep no better than the route's pooled pass rate."""
+    min_n = route_min_n() if min_n is None else min_n
+    rate = route_reg_rate() if rate is None else rate
+    pool_n = sum(int((cells.get(a) or {}).get("n", 0)) for a in arm_list)
+    pool_p = sum(int((cells.get(a) or {}).get("passes", 0)) for a in arm_list)
+    out = []
+    for a in arm_list:
+        c = cells.get(a) or {}
+        n = int(c.get("n", 0))
+        if n < min_n or float(c.get("reg", 0.0)) / n <= rate:
+            continue
+        if pool_n and int(c.get("passes", 0)) * pool_n > pool_p * n:
+            continue  # keeps more often than the route as a whole: its regressions are the price of keeps
+        out.append(a)
+    return out
+
+
+def route_update(route: Dict[str, Any], arm: str, reward01: int, regressions: int = 0) -> None:
+    cells = route.setdefault("arms", {})
+    c = cells.setdefault(arm, {"n": 0, "passes": 0, "reg": 0.0})
+    c["n"] = int(c.get("n", 0)) + 1
+    c["passes"] = int(c.get("passes", 0)) + (1 if reward01 else 0)
+    if not reward01:
+        c["reg"] = float(c.get("reg", 0.0)) + max(0, int(regressions or 0))
+    route["since_probe"] = int(route.get("since_probe", 0)) + 1
+
+
+def route_live(route: Dict[str, Any], arm_list: Sequence[str]) -> Tuple[List[str], List[str], bool]:
+    """(arms the selector may pick, suspended arms, probe due). A probe offers every arm once per
+    route_probe_every() pulls on the route, so a suspended arm can earn its way back."""
+    arm_list = list(arm_list)
+    sus = route_suspended(route.get("arms") or {}, arm_list)
+    if not sus:
+        return arm_list, [], False
+    if int(route.get("since_probe", 0)) >= route_probe_every():
+        return arm_list, sus, True
+    live = [a for a in arm_list if a not in sus]
+    return (live or arm_list), sus, False
 
 
 def arms() -> List[str]:
@@ -376,9 +457,35 @@ def load(root: Path, kind: str) -> Dict[str, Any]:
     data.setdefault("buckets", {})
     data.setdefault("lin", {})
     data.setdefault("fact", {})
+    data.setdefault("routes", {})
     if not data.get("reg_backfill"):
         _backfill_regressions(root, kind, data)
+    if not data.get("route_backfill"):
+        _backfill_routes(root, kind, data)
     return data
+
+
+def _backfill_routes(root: Path, kind: str, data: Dict[str, Any]) -> None:
+    """Batch 14, once per state file: per-route arm counts from the graded trajectories already on disk."""
+    try:
+        from core.agent.outcome import trajectories
+
+        rows = trajectories(root)
+    except Exception:
+        rows = []
+    for r in rows:
+        if r.get("reward01") is None or str(r.get("arm") or "").startswith("f:") or not r.get("arm"):
+            continue
+        rkind = str(r.get("bucket") or "").split(":", 1)[0] or str(r.get("goal_kind") or "")
+        if rkind != kind:
+            continue
+        via = route_key(kind, {"via": r.get("via"), "kind": r.get("goal_kind")})
+        route_update(data["routes"].setdefault(via, {}), str(r["arm"]), int(r.get("reward01") or 0),
+                     int(r.get("regressions") or 0))
+        data["_route_bf_last"] = [via, str(r["arm"]), int(r.get("reward01") or 0)]
+    for route in data["routes"].values():
+        route["since_probe"] = 0
+    data["route_backfill"] = 1
 
 
 def _backfill_regressions(root: Path, kind: str, data: Dict[str, Any]) -> None:
@@ -420,6 +527,11 @@ def save(root: Path, kind: str, data: Dict[str, Any]) -> None:
     for b, cells in list((data.get("buckets") or {}).items()):
         data["buckets"][b] = {a: c for a, c in cells.items() if a in allowed or a.startswith("f:")}
     data["lin"] = {a: m for a, m in (data.get("lin") or {}).items() if a in allowed}
+    routes = data.get("routes") or {}
+    if len(routes) > MAX_BUCKETS:
+        keep = sorted(routes, key=lambda v: -sum(int(c.get("n", 0)) for c in (routes[v].get("arms") or {}).values()))
+        data["routes"] = {v: routes[v] for v in keep[:MAX_BUCKETS]}
+    data.pop("_route_bf_last", None)
     data["updated"] = datetime.now(timezone.utc).isoformat()
     write_json(state_path(root, kind), data)
 
@@ -453,10 +565,20 @@ def choose(root: Path, kind: str, bucket: str, goal: Optional[Dict[str, Any]] = 
         arm = rng.choice([a for a in arm_list if scores[a] >= best - 1e-12])
         return arm, 1.0, "linucb", {**trace, "x": [round(v, 3) for v in x]}
     stats = data["buckets"].setdefault(bucket, {})
-    live = eligible_arms(stats, arm_list)
+    # batch 14: with per-route suspension on, the bucket-wide demotion is replaced (it would drop an arm on every
+    # route because it breaks tests on one: live no_context kept 6 of 11 keeps on test_import)
+    live = arm_list if route_suspend_on() else eligible_arms(stats, arm_list)
     if len(live) < len(arm_list):
         trace["demoted"] = [a for a in arm_list if a not in live]  # batch 12: regression-heavy arms
         arm_list = live
+    if route_suspend_on():  # batch 14: per-route suspension of regression-heavy arms
+        via = route_key(kind, goal)
+        live, sus, probe = route_live((data.get("routes") or {}).get(via) or {}, arm_list)
+        if sus:
+            trace["route"] = via
+            trace["route_suspended"] = sus
+            trace["route_probe"] = probe
+            arm_list = live
     arm, reason = select(name, stats, arm_list, rng, cost_aware())
     seed = rng.randrange(1 << 30)
     prop = propensity(name, stats, arm_list, arm, seed=seed, cost=cost_aware())
@@ -466,7 +588,8 @@ def choose(root: Path, kind: str, bucket: str, goal: Optional[Dict[str, Any]] = 
 
 
 def record(root: Path, kind: str, bucket: str, arm: str, reward01: int, secs: float = 0.0,
-           goal: Optional[Dict[str, Any]] = None, tries: int = 0, regressions: int = 0) -> Dict[str, Any]:
+           goal: Optional[Dict[str, Any]] = None, tries: int = 0, regressions: int = 0,
+           route: Optional[str] = None) -> Dict[str, Any]:
     """Credit one honest-gate outcome. reward01 is 1 only for tests_ok with 0 regressions."""
     if kind not in ("fix_test", "lint"):
         return {"skipped": True}
@@ -479,6 +602,14 @@ def record(root: Path, kind: str, bucket: str, arm: str, reward01: int, secs: fl
         model = data["lin"].get(arm) or lin_new(len(x))
         lin_update(model, x, float(reward01))
         data["lin"][arm] = model
+        via = route or route_key(kind, goal)
+        # outcome.record appends the trajectory first: a backfill that ran just now already counted this pull
+        counted = data.pop("_route_bf_last", None) == [via, str(arm), int(reward01)]
+        if (route or goal) and not counted:  # the keep audit's late penalty has no route: it stays out
+            route_row = data.setdefault("routes", {}).setdefault(via, {})
+            if route_suspend_on() and route_live(route_row, arms())[2]:
+                route_row["since_probe"] = -1  # the probe window was just used; route_update makes it 0
+            route_update(route_row, arm, reward01, regressions)
     save(root, kind, data)
     return {"arm": arm, "reward01": int(reward01), "regressions": int(regressions or 0)}
 
@@ -487,7 +618,7 @@ def summary(root: Path, kinds: Iterable[str] = ("fix_test", "lint")) -> Dict[str
     """Published view (learning_summary.json): per kind, per bucket, per arm. Numbers only."""
     out: Dict[str, Any] = {"algo": {k: algo(k) for k in kinds}, "gamma": gamma(), "cost_aware": cost_aware(),
                            "factored": factored(), "arms": arms(), "reg_penalty": reg_penalty(),
-                           "demote": demote_on()}
+                           "demote": demote_on(), "route_suspend": route_suspend_on()}
     for kind in kinds:
         data = load(root, kind)
         rows = {}
@@ -502,9 +633,19 @@ def summary(root: Path, kinds: Iterable[str] = ("fix_test", "lint")) -> Dict[str
                          for a, c in sorted(stats.items()) if a in arm_list},
             }
             if len(arm_list) > 1:
-                live = eligible_arms(stats, arm_list)  # batch 12: what the selector can actually pick
+                live = arm_list if route_suspend_on() else eligible_arms(stats, arm_list)  # batch 12
                 rows[bucket]["p_best"] = {a: (round(propensity("thompson", stats, live, a, seed=7, draws=400), 3)
                                               if a in live else 0.0) for a in arm_list}
                 rows[bucket]["demoted"] = [a for a in arm_list if a not in live]
         out[kind] = rows
+        routes = {}
+        for via, route in sorted((data.get("routes") or {}).items())[:MAX_BUCKETS]:
+            cells = route.get("arms") or {}
+            arm_list = [a for a in arms() if a in cells]
+            routes[via] = {"arms": {a: {"n": int(cells[a].get("n", 0)), "passes": int(cells[a].get("passes", 0)),
+                                        "reg_per_pull": round(float(cells[a].get("reg", 0.0))
+                                                              / max(1, int(cells[a].get("n", 0))), 3)}
+                                    for a in arm_list},
+                           "suspended": route_suspended(cells, arm_list)}
+        out[kind + "_routes"] = routes
     return out

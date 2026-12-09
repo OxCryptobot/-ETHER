@@ -202,3 +202,13 @@ set user-wide it emptied the queue; remove it from the Windows user environment.
 | `ETHER_CANARY` | 1 | 0 = no canary after a reconciled pull that changed code |
 | `ETHER_CANARY_TESTS` | batch 11 / 12 / 12b / 12c / 13 + host_supervisor tests | comma list of globs the canary runs (clean env, gate sandbox) |
 | `ETHER_CANARY_TIMEOUT_S` | 900 | one canary test-set run |
+
+## Batch 14: learning yield (docs/BATCH14.md)
+
+| Flag | Default | Effect |
+|------|---------|--------|
+| `ETHER_BANDIT_ROUTE_SUSPEND` | 0 (host 1) | per-route arm suspension; replaces the batch 12 bucket-wide demotion |
+| `ETHER_BANDIT_ROUTE_MIN_N` | 20 | pulls of an arm on a route before it can be suspended there |
+| `ETHER_BANDIT_ROUTE_REG_RATE` | 1.0 | suspend above this many broken tests per pull (unless the arm keeps better than its route) |
+| `ETHER_BANDIT_ROUTE_PROBE` | 30 | a suspended arm is offered again once per this many pulls on the route |
+| `ETHER_ROUTE_COOL_N` | 0 (host 60) | a route whose last N graded attempts kept nothing is throttled (probe rule of `ETHER_ROUTE_PROBE_EVERY`); when every known route is throttled, the least recent one runs |

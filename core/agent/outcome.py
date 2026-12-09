@@ -306,7 +306,8 @@ def record(root: Path, pick: Pick, result: Dict[str, Any]) -> Dict[str, Any]:
         row["regressions_unknown"] = True
     if result.get("gate_stage"):
         row["gate_stage"] = result["gate_stage"]
-    for k in ("baseline_cache", "baseline_saved_s", "regression_retry"):
+    for k in ("baseline_cache", "baseline_saved_s", "regression_retry",
+              "t_baseline_s", "t_model_s", "t_gate_s"):  # batch 17: where the attempt's seconds went
         if pick.trace.get(k) is not None:
             row[k] = pick.trace[k]
     if pick.trace.get("exemplar"):
@@ -498,7 +499,9 @@ _SAFE_ID = __import__("re").compile(r"[^A-Za-z0-9_.:\-/\[\]]+")
 _SAFE_FIELDS = ("ts", "goal", "arm", "goal_kind", "kind", "reward", "regressions", "prompt_chars", "spoiler",
                 "tests_ok", "reward01", "secs", "algo", "note", "via", "exemplar", "temp", "dup",
                 # batch 16: gate stage / baseline cache, so the next replay can measure them from git
-                "regressions_unknown", "gate_stage", "baseline_cache", "baseline_saved_s", "regression_retry")
+                "regressions_unknown", "gate_stage", "baseline_cache", "baseline_saved_s", "regression_retry",
+                # batch 17: seconds per phase (baseline / model / gate), so the next replay is measured, not estimated
+                "t_baseline_s", "t_model_s", "t_gate_s")
 
 
 def _safe(value: Any) -> Any:
@@ -646,6 +649,55 @@ def _by_temp(graded: List[Dict[str, Any]], kept: List[Dict[str, Any]]) -> Dict[s
     return out
 
 
+def _median(xs: List[float]) -> Optional[float]:
+    xs = sorted(float(x) for x in xs if isinstance(x, (int, float)) and not isinstance(x, bool))
+    if not xs:
+        return None
+    m = len(xs) // 2
+    return round(xs[m] if len(xs) % 2 else (xs[m - 1] + xs[m]) / 2, 1)
+
+
+GATE_LAST = 8
+
+
+def gate_metrics(rows: List[Dict[str, Any]]) -> Dict[str, Any]:
+    """Batch 17: live gate telemetry over the rows that carry batch 16+ gate fields (baseline_cache is set on every
+    real attempt from batch 16 on). Counts and medians only; the last few rows in a compact form."""
+    rs = [r for r in rows if r.get("baseline_cache") is not None]
+    if not rs:
+        return {}
+    cache: Dict[str, int] = {}
+    stage: Dict[str, int] = {}
+    for r in rs:
+        cache[_safe(r.get("baseline_cache"))] = cache.get(_safe(r.get("baseline_cache")), 0) + 1
+        if r.get("gate_stage"):
+            stage[_safe(r["gate_stage"])] = stage.get(_safe(r["gate_stage"]), 0) + 1
+    retry = [r for r in rs if r.get("regression_retry")]
+    lazy = [r for r in rs if "t_model_s" in r]
+    out: Dict[str, Any] = {
+        "n": len(rs),
+        "baseline_cache": cache,
+        "reject_stage": stage,
+        "retry": {"n": len(retry), "kept": sum(1 for r in retry if r.get("kind") == "pass"),
+                  "still_regression": sum(1 for r in retry if str(r.get("note") or "").startswith("regression")),
+                  "other": sum(1 for r in retry if r.get("kind") != "pass"
+                               and not str(r.get("note") or "").startswith("regression"))},
+        "kept": sum(1 for r in rs if r.get("kind") == "pass"),
+        "secs_median": _median([r.get("secs") for r in rs]),
+    }
+    if lazy:
+        out["timed"] = {"n": len(lazy),
+                        "secs_median": _median([r.get("secs") for r in lazy]),
+                        "model_median": _median([r.get("t_model_s") for r in lazy]),
+                        "baseline_median": _median([r.get("t_baseline_s") for r in lazy if "t_baseline_s" in r]),
+                        "baseline_runs": sum(1 for r in lazy if "t_baseline_s" in r),
+                        "gate_median": _median([r.get("t_gate_s") for r in lazy if "t_gate_s" in r])}
+    out["last"] = [[_safe(str(r.get("ts") or "")[5:16]), _safe(str(r.get("note") or "")[:24]), r.get("secs"),
+                    r.get("t_baseline_s"), r.get("t_model_s"), r.get("t_gate_s"), _safe(r.get("gate_stage")),
+                    _safe(r.get("baseline_cache"))] for r in rs[-GATE_LAST:]]
+    return out
+
+
 def summary_doc(root: Path) -> Dict[str, Any]:
     """Learning, visible from GitHub. Whitelisted fields only: no prompts, replies, paths
     outside the repo, env, or tokens. memory/ stays private; this is a derived view."""
@@ -687,6 +739,12 @@ def summary_doc(root: Path) -> Dict[str, Any]:
         doc["metrics"] = metrics(root, rows)
     except Exception as exc:
         doc["metrics"] = {"error": type(exc).__name__}
+    try:
+        g = gate_metrics(rows)
+        if g:
+            doc["gate"] = g  # batch 17
+    except Exception as exc:
+        doc["gate"] = {"error": type(exc).__name__}
     try:
         from core.agent import bandit
 

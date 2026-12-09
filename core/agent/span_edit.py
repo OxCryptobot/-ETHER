@@ -8,6 +8,18 @@ markers (plus a few read-only lines around it) and replies with replacement line
 window only. Apply checks the window text is unchanged since the scan (sha), re-indents,
 compiles, keeps the function's name, and refuses protected paths. The gate is unchanged:
 target test + siblings + guard suite, revert on any failure. Generate-only never counts.
+
+Batch 15 (stale span): the span (lines + sha) is computed at scan time and persisted in the goal index.
+When the file changed after the scan (a keep, a pull, a restore, a leaked edit) or a re-scan re-targeted the
+goal but kept the old span, every attempt showed the model the CURRENT lines and then refused the reply
+because the scan-time sha no longer matched ("no edit: stale span"; 70 of 951 graded host attempts).
+rebase() now re-anchors the span on the current file right before the prompt is built: unchanged window ->
+as is; the same text moved inside the function (unique) -> relocated; target now fits a whole-function reply
+-> span dropped; else a window of the same size on the anchor's offset from the def. The sha is the sha of
+the text the model is shown, so apply() still only replaces exactly what the prompt showed. If the file
+changes between prompt and apply, apply() relocates the shown text (exact, then whitespace-normalised),
+only on a unique match inside the target; anything ambiguous stays "stale span". ETHER_SPAN_REBASE=0 turns
+rebase off.
 """
 from __future__ import annotations
 
@@ -29,6 +41,10 @@ STOP = {"assert", "self", "None", "True", "False", "return", "import", "from", "
 
 def enabled() -> bool:
     return os.getenv("ETHER_SPAN_EDIT", "1") == "1"
+
+
+def rebase_on() -> bool:
+    return os.getenv("ETHER_SPAN_REBASE", "1").strip().lower() not in ("0", "off", "false", "no")
 
 
 def _func_node(tree: ast.Module, symbol: str):
@@ -210,6 +226,90 @@ def extract(reply: str) -> str:
     return "\n".join(lines)
 
 
+def _block(lines: List[str], lo: int, hi: int) -> str:
+    return "\n".join(lines[lo - 1: hi])
+
+
+def rebase(root: Path, goal: Dict[str, Any], fits=None) -> Tuple[Dict[str, Any], Dict[str, Any]]:
+    """(goal re-anchored on the current file, info). Never edits anything.
+
+    info["rebase"]: fresh | relocated | whole_function | rewindowed | no_target | unreadable | off | none.
+    fits(goal_without_span) -> bool decides whether the target now fits a whole-function reply
+    (default: goal_source.fits_reply on root).
+    """
+    sp = goal.get("span")
+    if not sp:
+        return goal, {"rebase": "none"}
+    if not rebase_on():
+        return goal, {"rebase": "off"}
+    try:
+        src = (Path(root) / goal["file"]).read_text(encoding="utf-8")
+        tree = ast.parse(src)
+    except Exception:
+        return goal, {"rebase": "unreadable"}
+    rng = _range(tree, goal)
+    if rng is None:
+        return goal, {"rebase": "no_target"}  # apply() refuses; the scan drops the goal
+    start, end = rng
+    lines = src.splitlines()
+    old_lo, old_hi = int(sp.get("start") or 0), int(sp.get("end") or 0)
+    n = max(MIN_SPAN_LINES, old_hi - old_lo + 1) if old_hi >= old_lo > 0 else SPAN_LINES
+    base = {k: v for k, v in goal.items() if k != "span"}
+
+    def made(lo: int, hi: int, anchor: int, how: str) -> Tuple[Dict[str, Any], Dict[str, Any]]:
+        block = _block(lines, lo, hi)
+        new = {**sp, "start": lo, "end": hi, "anchor": min(max(anchor, lo), hi), "sha": sha(block), "text": block,
+               "func_start": start, "func_end": end}
+        if how != "fresh":
+            new["rebased"] = how
+        return {**goal, "span": new}, {"rebase": how, "from": [old_lo, old_hi], "to": [lo, hi]}
+
+    if start < old_lo <= old_hi <= end and sha(_block(lines, old_lo, old_hi)) == sp.get("sha"):
+        return made(old_lo, old_hi, int(sp.get("anchor") or old_lo), "fresh")
+    width = old_hi - old_lo + 1
+    if width > 0 and sp.get("sha"):
+        hits = [i for i in range(start + 1, end - width + 2) if sha(_block(lines, i, i + width - 1)) == sp["sha"]]
+        if len(hits) == 1:
+            lo = hits[0]
+            return made(lo, lo + width - 1, int(sp.get("anchor") or old_lo) + (lo - old_lo), "relocated")
+    if fits is None:
+        from core.agent.goal_source import fits_reply
+
+        def fits(g: Dict[str, Any]) -> bool:
+            return fits_reply(root, g)
+    try:
+        whole = bool(fits(base))
+    except Exception:
+        whole = False
+    if whole:
+        return base, {"rebase": "whole_function", "from": [old_lo, old_hi]}
+    if end - start < 2:
+        return goal, {"rebase": "no_target"}
+    off = int(sp.get("anchor") or old_lo or start + 1) - int(sp.get("func_start") or start)
+    anchor = min(max(start + 1, start + off), end)
+    lo, hi = window(start, end, anchor, n)
+    return made(lo, hi, anchor, "rewindowed")
+
+
+def _relocate(lines: List[str], sp: Dict[str, Any], rng: Optional[Tuple[int, int]]) -> Optional[Tuple[int, int, str]]:
+    """(start, end, how) of the shown window text in the current lines: exact, then whitespace-normalised.
+    Only a unique match inside the target counts; None otherwise (never guess)."""
+    text = sp.get("text")
+    if not isinstance(text, str) or not text.strip() or rng is None:
+        return None
+    want = text.split("\n")
+    w = len(want)
+    lo_ok, hi_ok = rng
+    for how, norm in (("exact", lambda x: x), ("normalised", lambda x: " ".join(x.split()))):
+        target = [norm(x) for x in want]
+        hits = [i for i in range(1, len(lines) - w + 2) if [norm(x) for x in lines[i - 1: i - 1 + w]] == target]
+        if len(hits) == 1 and lo_ok < hits[0] and hits[0] + w - 1 <= hi_ok:
+            return hits[0], hits[0] + w - 1, how
+        if hits:
+            return None  # several places (or one outside the target): ambiguous, refuse
+    return None
+
+
 def _indent(s: str) -> int:
     return len(s) - len(s.lstrip())
 
@@ -226,9 +326,19 @@ def apply(root: Path, goal: Dict[str, Any], block: str) -> Dict[str, Any]:
     path = Path(root) / goal["file"]
     original = path.read_text(encoding="utf-8")
     lines = original.splitlines()
-    old = lines[sp["start"] - 1: sp["end"]]
+    lo, hi, moved = sp["start"], sp["end"], ""
+    old = lines[lo - 1: hi]
     if sha("\n".join(old)) != sp.get("sha"):
-        return {"ok": False, "reason": "stale span"}
+        # batch 15: the file changed after the prompt; re-find the shown text, unique matches only
+        try:
+            rng = _range(ast.parse(original), goal)
+        except SyntaxError:
+            rng = None
+        loc = _relocate(lines, sp, rng)
+        if loc is None:
+            return {"ok": False, "reason": "stale span"}
+        lo, hi, moved = loc
+        old = lines[lo - 1: hi]
     new_lines = block.split("\n")
     old_ind = min((_indent(x) for x in old if x.strip()), default=0)
     new_ind = min((_indent(x) for x in new_lines if x.strip()), default=0)
@@ -240,7 +350,7 @@ def apply(root: Path, goal: Dict[str, Any], block: str) -> Dict[str, Any]:
         return {"ok": False, "reason": "reply longer than twice the window"}
     if new_lines == old:
         return {"ok": False, "reason": "no change"}
-    new = "\n".join(lines[: sp["start"] - 1] + new_lines + lines[sp["end"]:]) + "\n"
+    new = "\n".join(lines[: lo - 1] + new_lines + lines[hi:]) + "\n"
     try:
         tree = ast.parse(new)
         compile(new, str(path), "exec")
@@ -249,4 +359,7 @@ def apply(root: Path, goal: Dict[str, Any], block: str) -> Dict[str, Any]:
     if _range(tree, goal) is None:
         return {"ok": False, "reason": "edit removed the target"}
     path.write_text(new, encoding="utf-8")
-    return {"ok": True, "original": original, "span": True}
+    out = {"ok": True, "original": original, "span": True}
+    if moved:
+        out["relocated"] = moved
+    return out

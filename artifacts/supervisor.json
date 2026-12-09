@@ -1,99 +1,15 @@
 {
-  "ts": "2026-12-08T14:08:42.548746+00:00",
+  "ts": "2026-12-09T15:47:40.468113+00:00",
   "state": "running",
-  "pid": 6008,
-  "started": "2026-12-06T17:06:26.633276+00:00",
-  "cycle": 249,
+  "pid": 21276,
+  "started": "2026-12-09T15:47:40.467738+00:00",
+  "cycle": 0,
   "failures": 0,
-  "pull_failures": 169,
-  "health": "failing",
-  "health_worst": "pull: git pull failed (rc 128), 169 cycle(s) in a row; the host is not receiving updates. Local branch is 98 commit(s) ahead / 55 behind origin/main and the local-only commits touch code (scripts/ether_app.py). Do NOT reset: inspect them (`git log -p origin/main..HEAD`), push or re-apply the code on origi",
-  "health_signals": [
-    {
-      "name": "pull",
-      "level": "failing",
-      "detail": "git pull failed (rc 128), 169 cycle(s) in a row; the host is not receiving updates. Local branch is 98 commit(s) ahead / 55 behind origin/main and the local-only commits touch code (scripts/ether_app.py). Do NOT reset: inspect them (`git log -p origin/main..HEAD`), push or re-apply the code on origi"
-    }
-  ],
-  "note": "supervisor heartbeat only; LIVE is judged from app_alive.json; health = worst signal",
-  "last": {
-    "cycle": 249,
-    "pull": {
-      "ok": false,
-      "rc": 128,
-      "before": "ca7d6d4f43913fc34d3c21a31a679145f903cfb6",
-      "after": "ca7d6d4f43913fc34d3c21a31a679145f903cfb6",
-      "moved": false,
-      "cleared_index_lock": false,
-      "err": "hint: Diverging branches can't be fast-forwarded, you need to either:\nhint:\nhint: \tgit merge --no-ff\nhint:\nhint: or:\nhint:\nhint: \tgit rebase\nhint:\nhint: Disable this message with \"git config set advice.diverging false\"\nfatal: Not possible to fast-forward, aborting.",
-      "recover": {
-        "ok": false,
-        "ahead": 98,
-        "behind": 55,
-        "dirty_code": [
-          "core/gem_energy.py",
-          "core/loop/handlers/verify.py",
-          "core/registry.py",
-          "scripts/ether_app.py",
-          "scripts/ether_evolve.py"
-        ],
-        "local_code": [
-          "scripts/ether_app.py"
-        ],
-        "conflicts": [],
-        "restored": 44,
-        "note": "code_conflict",
-        "err": "error: Your local changes to the following files would be overwritten by merge:\n\tcore/loop/handlers/verify.py\n\tcore/registry.py\n\tscripts/ether_evolve.py\nPlease commit your changes or stash them before you merge.\nAborting\nMerge with strategy ort failed.\n"
-      },
-      "diverged": {
-        "ok": true,
-        "ahead": 98,
-        "behind": 55,
-        "diverged": true,
-        "local_only_commits": [
-          "ca7d6d4f43 Merge remote-tracking branch 'origin/main'",
-          "8948cf9a06 Merge remote-tracking branch 'origin/main'",
-          "e56aa3cd1e Merge remote-tracking branch 'origin/main'",
-          "e034e31cfb Merge remote-tracking branch 'origin/main'",
-          "0edb55aa11 Merge remote-tracking branch 'origin/main'",
-          "5f656d4c82 Merge remote-tracking branch 'origin/main'",
-          "840ba392ce Merge remote-tracking branch 'origin/main'",
-          "2d60d7593f Merge remote-tracking branch 'origin/main'",
-          "b8be8eeea0 Merge remote-tracking branch 'origin/main'",
-          "902926d936 Merge remote-tracking branch 'origin/main'",
-          "827694c7de Merge remote-tracking branch 'origin/main'",
-          "e3a8531980 Merge remote-tracking branch 'origin/main'",
-          "e74a5fd797 Merge remote-tracking branch 'origin/main'",
-          "2628f219a4 Merge remote-tracking branch 'origin/main'",
-          "dd5a848860 Merge remote-tracking branch 'origin/main'",
-          "72685a2734 Merge remote-tracking branch 'origin/main'",
-          "ace256e362 Merge remote-tracking branch 'origin/main'",
-          "5a38ba7eae Merge remote-tracking branch 'origin/main'",
-          "243f42c5f0 Merge remote-tracking branch 'origin/main'",
-          "102a14418d Merge remote-tracking branch 'origin/main'"
-        ],
-        "local_only_files": [
-          "artifacts/app_alive.json",
-          "artifacts/git_push.json",
-          "artifacts/host_main.json",
-          "artifacts/supervisor.json",
-          "scripts/ether_app.py"
-        ],
-        "artifacts_only": false,
-        "fix": "Local branch is 98 commit(s) ahead / 55 behind origin/main and the local-only commits touch code (scripts/ether_app.py). Do NOT reset: inspect them (`git log -p origin/main..HEAD`), push or re-apply the code on origin, then reconcile by hand."
-      }
-    },
-    "ollama": {
-      "ok": true
-    },
-    "pass": {
-      "rc": 0,
-      "ok": true,
-      "secs": 328.0,
-      "err_tail": ""
-    },
-    "health": "failing"
-  },
-  "next_in_s": 60.0,
-  "dry_streak": 0
+  "pull_failures": 0,
+  "health": "ok",
+  "health_worst": null,
+  "health_signals": [],
+  "sync": {},
+  "quarantined": [],
+  "note": "supervisor heartbeat only; LIVE is judged from app_alive.json; health = worst signal"
 }

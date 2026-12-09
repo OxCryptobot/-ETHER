@@ -9,6 +9,15 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
+try:  # hide every child console window on Windows (core/winhide.py)
+    import sys as _sys
+    _root = str(Path(__file__).resolve().parents[1])
+    if _root not in _sys.path:
+        _sys.path.insert(0, _root)
+    from core import winhide as _winhide  # noqa: F401,E402
+except Exception:  # pragma: no cover
+    pass
+
 FLAGS = 0x08000000
 WATCH = "ETHER-RunnerWatch"
 # The ONE start method. Self-heal must never stop it (tests enforce this).

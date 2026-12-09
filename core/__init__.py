@@ -1,5 +1,7 @@
 """@ETHER core package."""
 
+from core import winhide as _winhide  # noqa: F401  (hide child windows on Windows first)
+
 from core.schemas import (
     Envelope,
     ResponseEnvelope,

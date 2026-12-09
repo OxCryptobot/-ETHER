@@ -329,10 +329,43 @@ def baseline(root: Path, croot: Path, suite: List[str], aborts: int = 0,
 
 # ---------------------------------------------------------------- lazy baseline (batch 17)
 
+def lazy_all_on() -> bool:
+    """Batch 19 (ETHER_LAZY_BASELINE_ALL, code default off, host on): the lazy baseline also for the goals batch 17
+    left baseline-first: a goal with a baseline abort on record, a whole-suite guard (["tests"]) and lint goals."""
+    return _on("ETHER_LAZY_BASELINE_ALL", "0")
+
+
 def lazy_applies(goal: Dict[str, Any], suite: List[str], aborts: int = 0) -> bool:
-    """Lazy only where the staged gate has a target stage, and never for a goal with a baseline abort on record."""
-    return (lazy_on() and staged_on() and goal.get("kind") == "fix_test" and bool(goal.get("nodeid"))
-            and suite != ["tests"] and int(aborts or 0) == 0)
+    """Batch 17: lazy only where the staged gate has a target stage, and never for a goal with a baseline abort on
+    record. Batch 19 (lazy_all_on): every fix_test goal with a node id, and lint goals (their target stage is the
+    lint check). The baseline keeps its abort backoff (longer timeout, trimmed suite, parking) when it does run."""
+    if not (lazy_on() and staged_on()):
+        return False
+    if goal.get("kind") == "lint":
+        return lazy_all_on()
+    if goal.get("kind") != "fix_test" or not goal.get("nodeid"):
+        return False
+    if suite != ["tests"] and int(aborts or 0) == 0:
+        return True
+    return lazy_all_on()
+
+
+def lint_target_stage(root: Path, goal: Dict[str, Any], stages: Optional[List[Dict[str, Any]]] = None) -> tuple:
+    """Batch 19: the target stage of a lint goal is the lint check of the edited file (no tests, no baseline).
+    ("reject", verdict) when the finding is still there, else ("pass", None)."""
+    from core.agent import goal_source as gs
+
+    stages = stages if stages is not None else []
+    t0 = time.monotonic()
+    clear = gs.lint_clear(root, goal)
+    stages.append({"stage": "target", "secs": round(time.monotonic() - t0, 2), "n": 0, "lint": True})
+    if clear:
+        return "pass", None
+    return "reject", {"ok": False, "target_ok": False, "regressions": [], "n_regressions": 0,
+                      "regressions_unknown": True, "suite_n": 0, "secs": stages[-1]["secs"], "target_pass": False,
+                      "siblings": 0, "siblings_failing": [], "stage": "target", "partial": True,
+                      "regression_tails": {},
+                      "tail": "the " + str(goal.get("rule") or "lint") + " finding is still there after the edit"}
 
 
 def _drop_pyc(path: Path) -> None:
@@ -429,7 +462,10 @@ def lazy_gate(root: Path, goal: Dict[str, Any], suite: List[str], lazy: LazyBase
     stages: List[Dict[str, Any]] = []
     if trace is not None:
         trace["gate_stages"] = stages
-    state, early = target_stage(root, goal, aborts=aborts, stages=stages)
+    if goal.get("kind") == "lint":
+        state, early = lint_target_stage(root, goal, stages=stages)  # batch 19
+    else:
+        state, early = target_stage(root, goal, aborts=aborts, stages=stages)
     if state == "reject":
         return "verdict", early
     before = lazy.get()
@@ -438,7 +474,7 @@ def lazy_gate(root: Path, goal: Dict[str, Any], suite: List[str], lazy: LazyBase
         return "verdict", {"ok": False, "target_ok": False, "regressions": [], "n_regressions": 0, "suite_n": 0,
                            "secs": before.get("secs", 0.0), "target_pass": state == "pass", "siblings": 0,
                            "siblings_failing": [], "tail": why, "abort": why, "baseline_abort": why}
-    if (before.get("status") or {}).get(goal["nodeid"]) == "pass":
+    if goal.get("nodeid") and (before.get("status") or {}).get(goal["nodeid"]) == "pass":
         return "verdict", {"ok": False, "target_ok": False, "regressions": [], "n_regressions": 0, "suite_n": 0,
                            "secs": 0.0, "target_pass": True, "siblings": 0, "siblings_failing": [], "tail": "",
                            "already_present": True}

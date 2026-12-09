@@ -219,3 +219,15 @@ set user-wide it emptied the queue; remove it from the Windows user environment.
 | Flag | Default | Effect |
 |------|---------|--------|
 | `ETHER_SPAN_REBASE` | 1 | re-anchor a span goal on the attempt tree before each prompt (fresh / relocated / whole_function / rewindowed); apply relocates the shown text on a unique match only; one re-prompt on a stale span |
+
+## Batch 16: gate yield, baseline cache, publish guard (docs/BATCH16.md)
+
+| Flag | Default | Effect |
+|------|---------|--------|
+| `ETHER_GATE_STAGED` | 1 | before the full after-run: target node(s) alone, then the guard core (test file + direct importers); either can only REJECT early; acceptance is still the full suite in one run |
+| `ETHER_BASELINE_CACHE` | 1 | reuse a complete guard-suite baseline for the same code tree + exact suite (+ interpreter, jail, sandbox flags); stored in .git/ether_baseline_cache.json |
+| `ETHER_BASELINE_CACHE_TTL_S` | 21600 | max age of a cached baseline |
+| `ETHER_REGRESSION_RETRY` | 1 | one extra try after a regression, told the broken tests' names and traceback ends |
+| `ETHER_FEEDBACK_CHARS` | 900 | chars of last-try feedback in the prompt (was 400) |
+| `ETHER_GATE_TIMEOUT_PER_FILE` | 1 | gate timeout from per-file junit times + process overhead when the suite's files were measured |
+| `ETHER_PUBLISH_JOURNAL_ONLY` | 1 | publish a code path only when its live content matches the keep journal (a gated keep wrote it) |

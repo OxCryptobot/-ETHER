@@ -109,6 +109,22 @@ def existing_paths(root: Path, refused: List[str] | None = None) -> List[str]:
     return out
 
 
+def refused_changed(refused: List[str], run: Runner, git: str = "git") -> List[str]:
+    """The refused code paths that are modified or untracked in the work tree (git status). On a git error every
+    refused path is kept, so a real leak is never hidden."""
+    if not refused:
+        return []
+    try:
+        proc = run([git, "status", "--porcelain", "--untracked-files=all", "--", *refused])
+    except Exception:
+        return list(refused)
+    if getattr(proc, "returncode", 1) != 0:
+        return list(refused)
+    out = proc.stdout.decode("utf-8", "replace") if isinstance(proc.stdout, bytes) else str(proc.stdout or "")
+    dirty = {ln[3:].strip().strip('"') for ln in out.splitlines() if len(ln) > 3}
+    return [rel for rel in refused if rel in dirty]
+
+
 def _candidate_paths(root: Path) -> List[str]:
     paths = [rel for rel in PATHS if (Path(root) / rel).exists()]
     for name in ("runtime.json", "sota.json"):
@@ -409,7 +425,11 @@ def publish(root: Path, *, message: str = "1650 exe pulse") -> Dict[str, Any]:
         refused: List[str] = []
         paths = existing_paths(root, refused)
         if refused:
-            row["refused_code"] = refused[:20]  # batch 16: not in the keep journal, never published
+            # batch 16: not in the keep journal, never published. Batch 17: only the refused paths that really
+            # differ from HEAD are reported (sota.json "files" lists 20 untouched files every pass).
+            changed = refused_changed(refused, run, git)
+            row["refused_code"] = changed[:20]
+            row["refused_unchanged"] = len(refused) - len(changed)
         if not paths:
             row["note"] = "nothing_to_add"
             (art / "git_push.json").write_text(json.dumps(row, indent=2) + "\n", encoding="utf-8")

@@ -107,20 +107,20 @@
     "lint_F821_verify_VerificationHandler_run"
   ],
   "lessons": [
-    "2026-12-09 fix_test_grandidierite_gated: no function",
-    "2026-12-09 fix_test_honest_gate_rejects_generate_fallback: gate aborted: after-run timeout",
-    "2026-12-09 fix_test_auto_fabricate_success_and_failure_paths_agree: tests failed",
     "2026-12-09 fix_test_context_over_budget_without_compress: no edit: no change",
     "2026-12-09 fix_test_flex_replace_exact_and_stripped: tests failed",
     "2026-12-09 fix_test_grading_does_not_write_to_the_host: no edit: syntax: '(' was never closed",
     "2026-12-09 fix_test_new_modules_importable: tests failed",
-    "2026-12-09 fix_test_whats_next_signals: tests failed"
+    "2026-12-09 fix_test_whats_next_signals: tests failed",
+    "2026-12-09 fix_test_honest_gate_unchanged: regression",
+    "2026-12-09 fix_test_arm_set_is_small_and_every_arm_has_a_behaviour: tests failed",
+    "2026-12-09 fix_test_handler_audit_approved: tests failed"
   ],
   "last": {
-    "goal": "fix_test_whats_next_signals",
+    "goal": "fix_test_handler_audit_approved",
     "kept": false,
     "file": "",
-    "ts": "2026-12-09T17:34:32.019185+00:00"
+    "ts": "2026-12-09T18:18:13.236009+00:00"
   },
   "kept_n": 0,
   "files": [
@@ -146,8 +146,6 @@
     "core/loop/handlers/verify.py"
   ],
   "skipped": [
-    "fix_test_steady_has_phase3_templates",
-    "lint_F821_verify_VerificationHandler_run",
     "fix_test_flag_off_uses_verify_legacy",
     "fix_test_dry_run_reports_the_same_counts_as_a_real_run",
     "fix_test_correct_code_is_not_failed_by_argument_guessing_annotat",
@@ -185,7 +183,9 @@
     "fix_test_flex_replace_exact_and_stripped",
     "fix_test_grading_does_not_write_to_the_host",
     "fix_test_new_modules_importable",
-    "fix_test_whats_next_signals"
+    "fix_test_whats_next_signals",
+    "fix_test_arm_set_is_small_and_every_arm_has_a_behaviour",
+    "fix_test_handler_audit_approved"
   ],
   "filler_retired": 80,
   "goals_real": [

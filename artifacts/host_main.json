@@ -1,22 +1,22 @@
 {
-  "ts": "2026-12-09T17:17:39.658612+00:00",
+  "ts": "2026-12-09T18:00:50.971673+00:00",
   "root": "C:\\Users\\Otcde\\ETHER",
   "os": "nt",
   "pass_budget_s": 1440.0,
   "stages": {
     "start": 0.0,
-    "selfcheck": 0.8,
-    "publish_start": 1.5,
-    "runner": 4.3,
-    "ollama_attach": 6.9,
-    "live_drain": 7.0,
-    "autopilot": 7.0,
-    "refill": 7.0,
-    "queue": 7.0,
-    "sota": 1012.8,
-    "learn_done": 1013.0,
-    "day_learn_proactive": 1013.0,
-    "service_unison": 1013.2
+    "selfcheck": 0.7,
+    "publish_start": 2.5,
+    "runner": 5.8,
+    "ollama_attach": 7.7,
+    "live_drain": 8.0,
+    "autopilot": 8.0,
+    "refill": 8.1,
+    "queue": 8.1,
+    "sota": 1042.7,
+    "learn_done": 1043.0,
+    "day_learn_proactive": 1043.0,
+    "service_unison": 1043.2
   },
   "config": {
     "defaults": 33,
@@ -30,7 +30,7 @@
   },
   "selfcheck": {
     "ok": true,
-    "checked": 270,
+    "checked": 274,
     "modules": 59,
     "broken": [],
     "n_broken": 0,
@@ -47,22 +47,44 @@
   },
   "alive": {
     "alive": true,
-    "ts": "2026-12-09T17:17:46.593872+00:00",
+    "ts": "2026-12-09T18:00:58.659286+00:00",
     "root": "C:\\Users\\Otcde\\ETHER",
     "ollama": true,
     "bin": "C:\\Users\\Otcde\\AppData\\Local\\Programs\\Ollama\\ollama.EXE"
   },
   "publish": {
-    "ts": "2026-12-09T17:17:40.923878+00:00",
+    "ts": "2026-12-09T18:00:52.332138+00:00",
     "os": "nt",
     "ok": true,
+    "refused_code": [
+      "core/kernel/index.py",
+      "core/kernel/context_budget.py",
+      "core/loop/idle_refill.py",
+      "core/loop/job_argv.py",
+      "core/loop/medic.py",
+      "core/loop/plan_drive.py",
+      "core/loop/retrieve.py",
+      "core/loop/stages.py",
+      "core/spine/state_io.py",
+      "core/loop/plan_exec.py",
+      "scripts/runner_register.py",
+      "core/kernel/repo_fail.py",
+      "core/eligible_rates.py",
+      "scripts/ether_tools.py",
+      "scripts/drain_fast_fifo.py",
+      "scripts/ether_app.py",
+      "scripts/shadow_runner.py",
+      "scripts/runner_service.py",
+      "core/registry.py",
+      "scripts/ether_evolve.py"
+    ],
     "urgent": false,
     "note": "throttled",
-    "last_push_ts": "2026-12-09T17:03:28.725106+00:00",
+    "last_push_ts": "2026-12-09T17:34:32.848430+00:00",
     "fail_streak": 0
   },
   "heal": {
-    "ts": "2026-12-09T17:17:41.168974+00:00",
+    "ts": "2026-12-09T18:00:53.455717+00:00",
     "os": "nt",
     "ok": true,
     "armed": true,
@@ -103,7 +125,7 @@
     "note": "supervisor_owns_loop"
   },
   "keepalive": {
-    "ts": "2026-12-09T17:17:43.998166+00:00",
+    "ts": "2026-12-09T18:00:56.751314+00:00",
     "os": "nt",
     "ok": true,
     "armed": true,
@@ -136,7 +158,7 @@
   },
   "ollama_start": true,
   "attach": {
-    "updated": "2026-12-09T17:17:46.435180+00:00",
+    "updated": "2026-12-09T18:00:58.540598+00:00",
     "ok": true,
     "fast_lane": "matrix-worker",
     "live_lane": "ollama_4b",
@@ -166,7 +188,7 @@
     "phase": "A",
     "swarm": "record",
     "healthy": true,
-    "healthy_h": 1.5,
+    "healthy_h": 2.22,
     "note": "auto",
     "baseline_kpgh": null,
     "b_gpu_hours": null,
@@ -175,41 +197,45 @@
     "events": []
   },
   "self_drive": {
-    "ts": "2026-12-09T17:17:46+00:00",
-    "selectable_before": 65,
+    "ts": "2026-12-09T18:00:59+00:00",
+    "selectable_before": 66,
     "steps": [],
-    "last_attempt_age_s": 71,
+    "last_attempt_age_s": 539,
     "dry_streak": 0,
     "ran": false,
     "why": "selectable",
-    "selectable": 65,
+    "selectable": 66,
     "widened": false
   },
-  "next_goal": "fix_test_whats_next_no_dual_dashboard_blocker",
+  "next_goal": "fix_test_arm_set_is_small_and_every_arm_has_a_behaviour",
   "lost_kept": 0,
   "seed_depth": 0,
   "real_queue": {
-    "open": 65,
+    "open": 66,
     "done": 2,
-    "dropped": 25,
-    "scan_ts": "2026-12-09T16:53:34.677836+00:00",
-    "selectable": 65,
+    "dropped": 26,
+    "scan_ts": "2026-12-09T17:39:58.342947+00:00",
+    "selectable": 66,
     "blocked": {},
-    "abort_reasons": {},
-    "secs_per_file": 8.909,
-    "gate_timeout_s": 285
+    "abort_reasons": {
+      "baseline timeout": 1
+    },
+    "secs_per_file": 20.242,
+    "gate_timeout_s": 600
   },
   "sota": {
-    "goal": "fix_test_whats_next_signals",
+    "goal": "fix_test_handler_audit_approved",
     "kind": "fix_test",
-    "file": "scripts/write_whats_next.py",
+    "file": "core/learning.py",
     "ok": false,
     "honest": false,
     "note": "tests failed",
     "regressions": 0,
     "siblings_failing": 0,
+    "regressions_unknown": true,
+    "gate_stage": "target",
     "restored": [
-      "scripts/write_whats_next.py"
+      "core/learning.py"
     ],
     "learn": {
       "arm": "no_context",
@@ -223,31 +249,31 @@
     },
     "batch": [],
     "tried": [
-      "fix_test_whats_next_no_dual_dashboard_blocker",
-      "fix_test_whats_next_signals"
+      "fix_test_arm_set_is_small_and_every_arm_has_a_behaviour",
+      "fix_test_handler_audit_approved"
     ],
     "kept_n": 0,
     "batch_size": 3,
     "scan": {
       "ok": true,
       "files": 8,
-      "failing": 2,
-      "added": 1,
-      "goals": 66,
-      "secs": 163.4
+      "failing": 3,
+      "added": 2,
+      "goals": 68,
+      "secs": 208.2
     },
     "scouts": {
       "ran": false,
-      "selectable": 66,
+      "selectable": 68,
       "why": "enough"
     },
     "sota_score": 8
   },
   "learning": {
-    "trajectories": 1220,
-    "graded": 1042,
+    "trajectories": 1223,
+    "graded": 1045,
     "passes": 54,
-    "spoiler_share": 0.08,
+    "spoiler_share": 0.079,
     "promoted": {},
     "explore_legacy": false,
     "explore_real": true,
@@ -259,19 +285,19 @@
   },
   "learning_published": {
     "ok": true,
-    "bytes": 16244,
-    "graded": 1042
+    "bytes": 16363,
+    "graded": 1045
   },
   "env": {
-    "ts": "2026-12-09T17:34:32.649059+00:00",
+    "ts": "2026-12-09T18:18:13.966319+00:00",
     "os": "nt",
     "root": "C:\\Users\\Otcde\\ETHER",
-    "disk_free_gb": 151.4,
+    "disk_free_gb": 151.3,
     "disk_total_gb": 475.3,
     "ollama": true,
-    "alive_ts": "2026-12-09T17:17:46.593872+00:00",
+    "alive_ts": "2026-12-09T18:00:58.659286+00:00",
     "kept": 104,
-    "last_goal": "fix_test_whats_next_signals",
+    "last_goal": "fix_test_handler_audit_approved",
     "last_kept": false,
     "batch_size": 0
   },
@@ -303,7 +329,7 @@
   "unison": {
     "ok": true
   },
-  "pass_secs": 1013.2,
+  "pass_secs": 1043.2,
   "health": "ok",
   "health_worst": null,
   "health_signals": []

@@ -1,5 +1,5 @@
 {
-  "_doc": "Batch 11: committed host defaults. The 1650 reads these at every pass (scripts/host_config.py), so no ETHER_* flag has to be set by hand. A variable already in the environment wins. Tests never read this file (tests/conftest.py scrubs ETHER_*). Batch 12 adds the learning-repair keys (docs/BATCH12.md). Batch 12b adds the temperature policy, swarm shadow gate and per-route caps (docs/BATCH12B.md). Batch 12c adds the keep guard: structural guard, dependents check in a clean env, post-keep audit (docs/BATCH12C.md). Batch 13 adds scratch-worktree attempts and the self-reconciling pull with canary (docs/BATCH13.md). Batch 14 adds per-route arm suspension and the windowed route cool-off and the capped SOTA score (docs/BATCH14.md). Batch 18 replaces the hard route throttle with budgeted route shares (ETHER_ROUTE_SHARE, docs/BATCH18.md). Batch 19 turns on the lazy baseline for every goal (ETHER_LAZY_BASELINE_ALL) and the goal supply (ETHER_GOAL_SUPPLY, docs/BATCH19.md).",
+  "_doc": "Batch 11: committed host defaults. The 1650 reads these at every pass (scripts/host_config.py), so no ETHER_* flag has to be set by hand. A variable already in the environment wins. Tests never read this file (tests/conftest.py scrubs ETHER_*). Batch 12 adds the learning-repair keys (docs/BATCH12.md). Batch 12b adds the temperature policy, swarm shadow gate and per-route caps (docs/BATCH12B.md). Batch 12c adds the keep guard: structural guard, dependents check in a clean env, post-keep audit (docs/BATCH12C.md). Batch 13 adds scratch-worktree attempts and the self-reconciling pull with canary (docs/BATCH13.md). Batch 14 adds per-route arm suspension and the windowed route cool-off and the capped SOTA score (docs/BATCH14.md). Batch 18 replaces the hard route throttle with budgeted route shares (ETHER_ROUTE_SHARE, docs/BATCH18.md). Batch 19 turns on the lazy baseline for every goal (ETHER_LAZY_BASELINE_ALL) and the goal supply (ETHER_GOAL_SUPPLY, docs/BATCH19.md). Batch 20 adds experience memory v2 with a per-attempt A/B split (ETHER_MEMORY_V2 / ETHER_MEMORY_AB), the reply format contract (ETHER_REPLY_FORMAT) and a route floor (ETHER_ROUTE_MIN_RUNNABLE, docs/BATCH20.md).",
   "defaults": {
     "ETHER_SELF_DRIVE": "1",
     "ETHER_PLANTED_GOALS": "1",
@@ -37,6 +37,10 @@
     "ETHER_ROUTE_SHARE": "1",
     "ETHER_LAZY_BASELINE_ALL": "1",
     "ETHER_GOAL_SUPPLY": "1",
-    "ETHER_WORK_NAP_S": "10"
+    "ETHER_WORK_NAP_S": "10",
+    "ETHER_MEMORY_V2": "1",
+    "ETHER_MEMORY_AB": "1",
+    "ETHER_REPLY_FORMAT": "contract",
+    "ETHER_ROUTE_MIN_RUNNABLE": "4"
   }
 }

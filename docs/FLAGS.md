@@ -212,3 +212,4 @@ set user-wide it emptied the queue; remove it from the Windows user environment.
 | `ETHER_BANDIT_ROUTE_REG_RATE` | 1.0 | suspend above this many broken tests per pull (unless the arm keeps better than its route) |
 | `ETHER_BANDIT_ROUTE_PROBE` | 30 | a suspended arm is offered again once per this many pulls on the route |
 | `ETHER_ROUTE_COOL_N` | 0 (host 60) | a route whose last N graded attempts kept nothing is throttled (probe rule of `ETHER_ROUTE_PROBE_EVERY`); when every known route is throttled, the least recent one runs |
+| `ETHER_SOTA_FILLER_SHARE` | 1.0 (host 0.2) | most of the SOTA score (`sota.json` `score`) that filler + legacy-ladder goals may make up; reverted stub keeps count 0 when capped; describe seeding stops at the cap |

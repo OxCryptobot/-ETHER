@@ -124,16 +124,70 @@ def describe_goal(rel_dir: str, prefix: str, name: str) -> Dict[str, str]:
     }
 
 
-def describe_allowed() -> bool:
+def describe_allowed(root: Optional[Path] = None) -> bool:
     """Batch 12: describe_* seeding is filler (a constant test, 76 of the 101 ids in sota.json).
     ETHER_SOTA_DESCRIBE=0 (the host default, config/host_defaults.json) keeps it off even when
-    ETHER_SOTA_LEGACY=1 brings the legacy ladder back; unset = the batch 1-11 legacy behaviour."""
-    return os.getenv("ETHER_SOTA_DESCRIBE", "1") != "0"
+    ETHER_SOTA_LEGACY=1 brings the legacy ladder back; unset = the batch 1-11 legacy behaviour.
+    Batch 14: with a root, seeding also stops once non-real goals already fill their capped share of the score."""
+    if os.getenv("ETHER_SOTA_DESCRIBE", "1") == "0":
+        return False
+    if root is None or filler_share() >= 1.0:
+        return True
+    sc = score([str(g) for g in (load(root).get("goals") or [])])
+    return sc["filler"] + sc["ladder"] < sc["nonreal_allowed"]
+
+
+# Batch 14: host keeps whose edit was a stub (keep audit, docs/BATCH12C.md, docs/BATCH14.md). The files were
+# restored (e6d30aa2a7 and batch 14), so these ids are not progress.
+REVERTED_KEEPS = frozenset({
+    "fix_test_offbox_register_does_not_stamp_alive",   # 0d08f1522e scripts/runner_register.py register()
+    "fix_test_spawn_writer_observe",                   # db94d13d9a scripts/ether_app.py spawn_writer()
+    "fix_test_pipeline_plan_failure",                  # a7424b5a32 core/registry.py
+    "fix_test_evolve_cycle_does_not_write_attach",     # 9ac3bf84e4 scripts/ether_evolve.py
+    "lint_F821_verify_VerificationHandler_run",        # d0ce13e38e core/loop/handlers/verify.py
+})
+REAL_PREFIXES = ("fix_test_", "lint_", "refactor_")
+
+
+def filler_share() -> float:
+    """ETHER_SOTA_FILLER_SHARE: the most of the SOTA score that filler + legacy-ladder goals may make up
+    (code 1.0 = uncapped, the batch 1-13 count; host 0.2)."""
+    try:
+        return min(1.0, max(0.0, float(os.getenv("ETHER_SOTA_FILLER_SHARE", "1.0"))))
+    except ValueError:
+        return 1.0
+
+
+def score(goal_ids: List[str], share: Optional[float] = None, reverted: Optional[set] = None) -> Dict[str, Any]:
+    """Batch 14: composition of sota.json "goals" and the capped score. real = fix_test / lint / refactor keeps
+    that were not reverted; filler = describe_* and the constant ids; ladder = the legacy fixed list / learn.py
+    ladder (spoiler prompts). Non-real goals count up to `share` of the score; reverted keeps count 0."""
+    from core.agent.goal_quality import filler_id
+
+    share = filler_share() if share is None else share
+    bad = REVERTED_KEEPS if reverted is None else reverted
+    ids = list(dict.fromkeys(str(g) for g in goal_ids))
+    comp = {"filler": 0, "ladder": 0, "real": 0, "reverted": 0}
+    for g in ids:
+        if g in bad:
+            comp["reverted"] += 1
+        elif filler_id(g):
+            comp["filler"] += 1
+        elif g.startswith(REAL_PREFIXES):
+            comp["real"] += 1
+        else:
+            comp["ladder"] += 1
+    nonreal = comp["filler"] + comp["ladder"]
+    allowed = nonreal if share >= 1.0 else int(share / (1.0 - share) * comp["real"]) if share > 0 else 0
+    counted = min(nonreal, allowed)
+    total = comp["real"] + counted + (comp["reverted"] if share >= 1.0 else 0)
+    return {"ids": len(ids), **comp, "share_cap": share, "nonreal_allowed": allowed, "nonreal_counted": counted,
+            "score": total, "real_share": round(comp["real"] / total, 4) if total else 0.0}
 
 
 def generate(root: Path, done: set, failed: set) -> Dict[str, str] | None:
     """When the fixed list and the ladder are done, pick the next module with no describe."""
-    if not describe_allowed():
+    if not describe_allowed(root):
         return None
     for rel_dir, prefix in SEED_DIRS:
         pkg = Path(root) / rel_dir
@@ -153,7 +207,7 @@ def generate(root: Path, done: set, failed: set) -> Dict[str, str] | None:
 
 def seed_depth(root: Path) -> int:
     """How many repo-state goals generate() can still hand out (for host_main.json)."""
-    if not legacy_allowed() or not describe_allowed():
+    if not legacy_allowed() or not describe_allowed(root):
         return 0
     state = load(root)
     done = {str(item) for item in (state.get("goals") or [])}
@@ -228,7 +282,7 @@ def _requeue(root: Path, goal_id: str) -> Dict[str, str] | None:
         if item["id"] == goal_id:
             return item
     site = _describe_site(goal_id)
-    if site is not None and describe_allowed():
+    if site is not None and describe_allowed(root):
         return {**describe_goal(*site), "requeued": "lost_kept"}
     return None
 
@@ -1150,6 +1204,8 @@ def run(root: Path, ask: Callable[..., str]) -> Dict[str, Any]:
         ids = [str(g) for g in (state.get("goals") or [])]
         state["filler_retired"] = sum(1 for g in ids if filler_id(g))
         state["goals_real"] = [g for g in ids if not filler_id(g)]
+        state["score"] = score(ids)  # batch 14: capped composition (ETHER_SOTA_FILLER_SHARE)
+        last["sota_score"] = state["score"]["score"]
     except Exception:
         pass
     save(root, state)

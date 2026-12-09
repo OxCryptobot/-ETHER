@@ -231,3 +231,10 @@ set user-wide it emptied the queue; remove it from the Windows user environment.
 | `ETHER_FEEDBACK_CHARS` | 900 | chars of last-try feedback in the prompt (was 400) |
 | `ETHER_GATE_TIMEOUT_PER_FILE` | 1 | gate timeout from per-file junit times + process overhead when the suite's files were measured |
 | `ETHER_PUBLISH_JOURNAL_ONLY` | 1 | publish a code path only when its live content matches the keep journal (a gated keep wrote it) |
+
+## Batch 17: lazy baseline, code-only cache key, gate telemetry (docs/BATCH17.md)
+
+| Flag | Default | Effect |
+|------|---------|--------|
+| `ETHER_LAZY_BASELINE` | 1 | fix_test goals on the staged gate: model call and target stage first; the pre-edit guard-suite baseline runs only when the target passes (exact original bytes restored for the run); 0 = baseline before every model call (batch 16) |
+| `ETHER_BASELINE_CODE_KEY` | 1 | baseline cache key hashes HEAD's code listing without artifacts/ and memory/, so host telemetry commits do not invalidate it; 0 = HEAD's whole tree id (batch 16) |

@@ -1,5 +1,5 @@
 {
-  "_doc": "Batch 11: committed host defaults. The 1650 reads these at every pass (scripts/host_config.py), so no ETHER_* flag has to be set by hand. A variable already in the environment wins. Tests never read this file (tests/conftest.py scrubs ETHER_*). Batch 12 adds the learning-repair keys (docs/BATCH12.md). Batch 12b adds the temperature policy, swarm shadow gate and per-route caps (docs/BATCH12B.md). Batch 12c adds the keep guard: structural guard, dependents check in a clean env, post-keep audit (docs/BATCH12C.md). Batch 13 adds scratch-worktree attempts and the self-reconciling pull with canary (docs/BATCH13.md). Batch 14 adds per-route arm suspension and the windowed route cool-off and the capped SOTA score (docs/BATCH14.md). Batch 18 replaces the hard route throttle with budgeted route shares (ETHER_ROUTE_SHARE, docs/BATCH18.md).",
+  "_doc": "Batch 11: committed host defaults. The 1650 reads these at every pass (scripts/host_config.py), so no ETHER_* flag has to be set by hand. A variable already in the environment wins. Tests never read this file (tests/conftest.py scrubs ETHER_*). Batch 12 adds the learning-repair keys (docs/BATCH12.md). Batch 12b adds the temperature policy, swarm shadow gate and per-route caps (docs/BATCH12B.md). Batch 12c adds the keep guard: structural guard, dependents check in a clean env, post-keep audit (docs/BATCH12C.md). Batch 13 adds scratch-worktree attempts and the self-reconciling pull with canary (docs/BATCH13.md). Batch 14 adds per-route arm suspension and the windowed route cool-off and the capped SOTA score (docs/BATCH14.md). Batch 18 replaces the hard route throttle with budgeted route shares (ETHER_ROUTE_SHARE, docs/BATCH18.md). Batch 19 turns on the lazy baseline for every goal (ETHER_LAZY_BASELINE_ALL) and the goal supply (ETHER_GOAL_SUPPLY, docs/BATCH19.md).",
   "defaults": {
     "ETHER_SELF_DRIVE": "1",
     "ETHER_PLANTED_GOALS": "1",
@@ -34,6 +34,9 @@
     "ETHER_BANDIT_ROUTE_SUSPEND": "1",
     "ETHER_ROUTE_COOL_N": "60",
     "ETHER_SOTA_FILLER_SHARE": "0.2",
-    "ETHER_ROUTE_SHARE": "1"
+    "ETHER_ROUTE_SHARE": "1",
+    "ETHER_LAZY_BASELINE_ALL": "1",
+    "ETHER_GOAL_SUPPLY": "1",
+    "ETHER_WORK_NAP_S": "10"
   }
 }

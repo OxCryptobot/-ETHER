@@ -120,6 +120,23 @@ def pass_had_work(base: Path) -> Optional[bool]:
     return sota.get("note") != "queue empty"
 
 
+def work_nap_s(default: float, base: Optional[Path] = None) -> float:
+    """Batch 19 (ETHER_WORK_NAP_S, host 10): the nap after a pass that had work. The 60 s idle poll after every pass
+    was ~6% of the 1650's wall time (passes of ~900 s back to back). Unset = the old poll cadence."""
+    raw = os.environ.get("ETHER_WORK_NAP_S", "").strip()
+    if not raw and base is not None:
+        try:  # the supervisor's own env does not get the committed host defaults; its children do
+            from scripts.host_config import load as load_defaults
+
+            raw = str(load_defaults(Path(base)).get("ETHER_WORK_NAP_S") or "").strip()
+        except Exception:
+            raw = ""
+    try:
+        return max(1.0, float(raw)) if raw else float(default)
+    except ValueError:
+        return float(default)
+
+
 def dry_backoff_s(streak: int, base: float = IDLE_S, cap: float = IDLE_MAX_S) -> float:
     """Empty queue: 60 s, 120 s, 240 s ... capped (no tight loop, no publish churn)."""
     return float(min(cap, base * (2 ** max(0, streak - 1))))
@@ -604,6 +621,9 @@ class Supervisor:
                     had = self.work(self.base)
                     self.dry = self.dry + 1 if had is False else 0
                     wait = dry_backoff_s(self.dry) if self.dry else self.idle()
+                    if had is True:
+                        # batch 19: the last pass had work: start the next one sooner
+                        wait = min(wait, work_nap_s(wait, self.base))
                 self.write_state("backoff" if self.failures else ("idle" if self.dry else "running"),
                                  {"last": row, "next_in_s": wait, "dry_streak": self.dry})
                 if self.max_cycles is not None and self.cycle >= self.max_cycles:

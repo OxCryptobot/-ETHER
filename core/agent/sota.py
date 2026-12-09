@@ -1257,6 +1257,14 @@ def run(root: Path, ask: Callable[..., str]) -> Dict[str, Any]:
             pruned = _gs.prune_resolved(root)  # batch 18: drop goals whose target passes, no model call
     except Exception as exc:
         pruned = {"ran": False, "error": type(exc).__name__}
+    supplied = None
+    try:
+        from core.agent import goal_supply
+
+        if goal_supply.enabled():
+            supplied = goal_supply.generate(root)  # batch 19: real variant / lint goals, rate-capped, deduped
+    except Exception as exc:
+        supplied = {"ran": False, "error": type(exc).__name__}
     audited = None
     try:
         from core.agent import keep_guard
@@ -1314,6 +1322,8 @@ def run(root: Path, ask: Callable[..., str]) -> Dict[str, Any]:
         last["scan"] = scanned
     if pruned and pruned.get("ran"):
         last["prune"] = pruned
+    if supplied and supplied.get("ran"):
+        last["supply"] = supplied
     if scouted:
         last["scouts"] = scouted
     if audited and audited.get("ran"):

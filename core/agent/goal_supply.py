@@ -1,0 +1,220 @@
+"""Batch 19: self-growing goal supply.
+
+Measured on the host: goal supply, not the gate or the split, bounds keeps (53-71 open goals, 3 tries each; every
+route split ends at the same expected keeps once the supply is spent). This module adds REAL goals only. Each new
+goal has a concrete, machine-checked defect at creation time and is kept by the unchanged honest gate only:
+
+* "variant" - a goal whose tries are spent (MAX_TRIES) gets ONE more target per alternative place the failing test
+  points at: another repo function on the traceback (multi_edit.frame_alts) or another repo function the test
+  imports and calls (multi_edit.test_alts, called_imports; the same module as the parent counts), or a repo function
+  the parent's target calls directly (callees, at most 3). Same failing node id; the gate still needs that node to
+  pass with 0 regressions. The parent's failure text is the evidence; nothing is invented.
+* "lint_ext" - ruff rules beyond F821 / F811 / F841 that flag real bugs inside a function (F823 local used before
+  assignment, F632 is-literal, F601 / F602 repeated dict keys, F631 assert on a tuple, F702 / F704 / F706 misplaced
+  continue / yield / return, B006 mutable default, PLE errors). The finding comes from ruff on the current file; the
+  gate needs ruff to stop reporting it plus 0 regressions.
+
+Never: synthetic / mutated code, model-written tests, or goals without a reproducible finding. Dedupe against open,
+done, dropped and already generated ids. At most ETHER_SUPPLY_MAX_NEW goals per run, one run per
+ETHER_SUPPLY_EVERY_S. ETHER_GOAL_SUPPLY=0 (code default) = off; the host turns it on in config/host_defaults.json.
+"""
+from __future__ import annotations
+
+import os
+import re
+import time
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any, Dict, List, Optional
+
+LINT_EXT_RULES = ("F823", "F632", "F601", "F602", "F631", "F702", "F704", "F706", "B006", "PLE")
+
+
+def enabled() -> bool:
+    return os.getenv("ETHER_GOAL_SUPPLY", "0").strip().lower() not in ("0", "off", "false", "no", "")
+
+
+def _f(name: str, default: float) -> float:
+    try:
+        return float(os.getenv(name, str(default)))
+    except ValueError:
+        return default
+
+
+def max_new() -> int:
+    return max(0, int(_f("ETHER_SUPPLY_MAX_NEW", 6)))
+
+
+def every_s() -> float:
+    return max(0.0, _f("ETHER_SUPPLY_EVERY_S", 1800))
+
+
+def lint_rules() -> List[str]:
+    raw = os.getenv("ETHER_SUPPLY_LINT_RULES", ",".join(LINT_EXT_RULES))
+    return [r.strip() for r in raw.split(",") if r.strip()]
+
+
+def _vid(parent: str, rel: str, sym: str) -> str:
+    return (parent + "__alt_" + re.sub(r"[^A-Za-z0-9_]+", "_", Path(rel).stem + "_" + sym))[:110]
+
+
+def called_imports(root: Path, nodeid: str) -> List[Dict[str, Any]]:
+    """Repo functions the failing test itself calls: names imported with "from <repo module> import ..." (in the
+    test function or its module) that appear as calls in the test function. Same module as the parent allowed."""
+    from core.agent import goal_source as gs
+    from core.agent.goal_quality import protected
+
+    src = gs._test_source(root, nodeid)
+    try:
+        module_src = (Path(root) / nodeid.split("::", 1)[0]).read_text(encoding="utf-8", errors="ignore")
+    except OSError:
+        module_src = ""
+    out: List[Dict[str, Any]] = []
+    for text in (src, module_src):
+        for m in re.finditer(r"from ([A-Za-z_][\w.]*) import (?:\(([\w, \n]+)\)|([\w, ]+))", text):
+            rel = gs.mod_rel(root, m.group(1))
+            if not rel or protected(rel) or not (Path(root) / rel).is_file():
+                continue
+            names = (m.group(2) or m.group(3) or "").replace("\n", ",").split(",")
+            for name in [n.strip().split(" as ")[0] for n in names]:
+                if name and re.search(r"\b" + re.escape(name) + r"\(", src) and gs._is_function(root, rel, name) \
+                        and all((t["file"], t["symbol"]) != (rel, name) for t in out):
+                    out.append({"file": rel, "symbol": name, "kind": "function"})
+    return out
+
+
+MAX_CALLEES = 3
+
+
+def callees(root: Path, rel: str, symbol: str) -> List[Dict[str, Any]]:
+    """Repo functions the parent's target calls directly (module-level functions of the same file, or names imported
+    from repo modules into it), in call order, at most MAX_CALLEES. A fault the test reaches through the target can
+    sit one call deeper; the variant is still judged by the same failing test."""
+    import ast
+
+    from core.agent import goal_source as gs
+    from core.agent.goal_quality import protected
+
+    try:
+        tree = ast.parse((Path(root) / rel).read_text(encoding="utf-8", errors="ignore"))
+    except (OSError, SyntaxError):
+        return []
+    imported: Dict[str, str] = {}
+    for node in tree.body:
+        if isinstance(node, ast.ImportFrom) and node.module and not node.level:
+            r = gs.mod_rel(root, node.module)
+            if r and (Path(root) / r).is_file():
+                for al in node.names:
+                    imported[al.asname or al.name] = r
+    target = None
+    parts = symbol.split(".")
+    body = tree.body
+    for i, name in enumerate(parts):
+        target = next((n for n in body if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef))
+                       and n.name == name), None)
+        if target is None:
+            return []
+        body = getattr(target, "body", [])
+    if not isinstance(target, (ast.FunctionDef, ast.AsyncFunctionDef)):
+        return []
+    out: List[Dict[str, Any]] = []
+    calls = sorted((n for n in ast.walk(target) if isinstance(n, ast.Call) and isinstance(n.func, ast.Name)),
+                   key=lambda n: (n.lineno, n.col_offset))
+    for c in calls:
+        name = c.func.id
+        where = imported.get(name, rel)
+        if name == parts[-1] or protected(where) or not gs._is_function(root, where, name):
+            continue
+        if all((t["file"], t["symbol"]) != (where, name) for t in out):
+            out.append({"file": where, "symbol": name, "kind": "function"})
+        if len(out) >= MAX_CALLEES:
+            break
+    return out
+
+
+def variants(root: Path, data: Dict[str, Any]) -> List[Dict[str, Any]]:
+    """Variant goals for exhausted fix_test goals (see the module doc)."""
+    from core.agent import goal_source as gs
+    from core.agent import multi_edit
+    from core.agent.goal_quality import protected
+
+    tries = data.get("tries") or {}
+    out: List[Dict[str, Any]] = []
+    for gid, g in sorted((data.get("goals") or {}).items()):
+        if g.get("kind") != "fix_test" or not g.get("nodeid") or g.get("parent"):
+            continue  # one generation only: a variant never spawns variants
+        if int(tries.get(gid, 0)) < gs.MAX_TRIES:
+            continue
+        text = str(g.get("error") or "")
+        try:
+            alts = multi_edit.frame_alts(root, text, (g["file"], g["symbol"]))
+            for extra in (multi_edit.test_alts(root, g["nodeid"], (g["file"], g["symbol"])),
+                          called_imports(root, g["nodeid"]), callees(root, g["file"], g["symbol"])):
+                alts += [a for a in extra if all((a["file"], a["symbol"]) != (b["file"], b["symbol"]) for b in alts)]
+        except Exception:
+            continue
+        for a in alts:
+            rel, sym = a["file"], a["symbol"]
+            if (rel, sym) == (g["file"], g["symbol"]) or protected(rel):
+                continue
+            v = gs._goal(root, g["nodeid"], g.get("test_file") or "", rel, sym, False, text, via="variant")
+            if v is None or not gs.fits_reply(root, v):
+                continue
+            v["id"] = _vid(gid, rel, sym)
+            v["parent"] = gid
+            out.append(v)
+    return out
+
+
+def lint_ext(root: Path) -> List[Dict[str, Any]]:
+    from core.agent import goal_source as gs
+
+    rules = lint_rules()
+    return gs.lint_goals(root, rules=rules) if rules else []
+
+
+def generate(root: Path, now: Optional[float] = None, force: bool = False, write: bool = True) -> Dict[str, Any]:
+    """One supply run. Returns {"ran", "added", "by_source", "candidates", "ids"}; write=False only counts."""
+    from core.agent import goal_source as gs
+
+    root = Path(root)
+    now = time.time() if now is None else now
+    if not enabled() and not force:
+        return {"ran": False, "why": "off"}
+    data = gs.load_index(root)
+    last = gs._ts(data.get("supply_ts"))
+    if not force and last is not None and now - last < every_s():
+        return {"ran": False, "why": "recent"}
+    t0 = time.monotonic()
+    known = set(data.get("goals") or {}) | set(data.get("done") or []) | set(data.get("dropped") or {}) \
+        | set(data.get("supply_seen") or [])
+    cands: List[Dict[str, Any]] = []
+    for src, fn in (("variant", lambda: variants(root, data)), ("lint_ext", lambda: lint_ext(root))):
+        try:
+            for g in fn():
+                g["supply"] = src
+                cands.append(g)
+        except Exception:
+            continue
+    new: List[Dict[str, Any]] = []
+    for g in cands:
+        if g["id"] in known or any(g["id"] == n["id"] for n in new):
+            continue
+        new.append(g)
+    new = new[: max_new()]
+    by: Dict[str, int] = {}
+    for g in new:
+        by[g["supply"]] = by.get(g["supply"], 0) + 1
+    row = {"ran": True, "candidates": len(cands), "added": len(new), "by_source": by,
+           "ids": [g["id"] for g in new][:20], "secs": round(time.monotonic() - t0, 2)}
+    if write:
+        data = gs.load_index(root)
+        for g in new:
+            g["tractability"] = gs.tractability(root, g)
+            data["goals"].setdefault(g["id"], g)
+        seen = list(data.get("supply_seen") or [])
+        data["supply_seen"] = (seen + [g["id"] for g in new])[-2000:]
+        data["supply_ts"] = datetime.fromtimestamp(now, timezone.utc).isoformat()
+        data["supply_total"] = int(data.get("supply_total") or 0) + len(new)
+        gs.save_index(root, data)
+    return row

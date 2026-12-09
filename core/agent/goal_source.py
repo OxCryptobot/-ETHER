@@ -910,15 +910,17 @@ def ruff_bin() -> Optional[str]:
     return None
 
 
-def lint_goals(root: Path) -> List[Dict[str, Any]]:
-    """ruff findings that are real bugs (undefined names, shadowed defs). Needs ruff."""
+def lint_goals(root: Path, rules: Optional[Iterable[str]] = None) -> List[Dict[str, Any]]:
+    """ruff findings that are real bugs (undefined names, shadowed defs). Needs ruff.
+    rules: batch 19 (core/agent/goal_supply) passes more real-bug rules; default LINT_RULES."""
+    rules = list(rules) if rules is not None else list(LINT_RULES)
     from core.agent.goal_quality import protected
 
     ruff = ruff_bin()
     if not ruff:
         return []
     try:
-        proc = subprocess.run([ruff, "check", "core", "scripts", "gems", "--select", ",".join(LINT_RULES),
+        proc = subprocess.run([ruff, "check", "core", "scripts", "gems", "--select", ",".join(rules),
                                "--output-format", "json", "--exit-zero", "--no-cache"],
                               cwd=str(root), capture_output=True, text=True, timeout=60)
         rows = json.loads(proc.stdout or "[]")
@@ -931,6 +933,8 @@ def lint_goals(root: Path) -> List[Dict[str, Any]]:
             continue
         line = int((r.get("location") or {}).get("row") or 0)
         symbol = _enclosing(Path(root) / rel, line)
+        if not r.get("code") or r.get("code") == "invalid-syntax":
+            continue
         if not symbol or "." in symbol and r.get("code") == "F811":
             continue
         gid = f"lint_{r.get('code')}_{Path(rel).stem}_{symbol.replace('.', '_')}"[:80]
@@ -1041,6 +1045,24 @@ def prune_every_s() -> float:
     return max(0.0, _env_float("ETHER_PRUNE_EVERY_S", 1800))
 
 
+def prune_max_nodes() -> int:
+    return max(1, int(_env_float("ETHER_PRUNE_MAX_NODES", 16)))
+
+
+def prune_changed_only() -> bool:
+    return os.getenv("ETHER_PRUNE_CHANGED_ONLY", "1").strip().lower() not in ("0", "off", "false", "no")
+
+
+def _prune_sig(root: Path, g: Dict[str, Any]) -> str:
+    h = hashlib.sha1()
+    for rel in (g.get("file"), g.get("test_file")):
+        try:
+            h.update((Path(root) / str(rel)).read_bytes() if rel else b"")
+        except OSError:
+            h.update(b"?")
+    return h.hexdigest()[:16]
+
+
 def prune_resolved(root: Path, now: Optional[float] = None, force: bool = False) -> Dict[str, Any]:
     """Drop open goals whose target already passes, without a model call or a guard-suite baseline.
 
@@ -1061,9 +1083,30 @@ def prune_resolved(root: Path, now: Optional[float] = None, force: bool = False)
     if not force and last is not None and now - last < prune_every_s():
         return {"ran": False, "why": "recent"}
     open_ = [g for gid, g in (data.get("goals") or {}).items() if gid not in set(data.get("done") or [])]
+    tree = ""
+    row: Dict[str, Any] = {"ran": True}
+    if prune_changed_only():
+        # batch 19: on the host one run of all 70 open nodes took 518 s of a 904 s pass. A goal can only become
+        # resolved when the code changed, so a goal is re-checked only once per code tree (gate_stages.tree_key),
+        # goals whose own file or test file changed first, at most ETHER_PRUNE_MAX_NODES nodes per run.
+        from core.agent import gate_stages
+
+        tree = gate_stages.tree_key(root) or ""
+        seen = data.get("prune_seen") or {}
+        sigs = data.get("prune_sigs") or {}
+        todo = [g for g in open_ if not tree or seen.get(g["id"]) != tree]
+        if not todo:
+            data["prune_ts"] = datetime.fromtimestamp(now, timezone.utc).isoformat()
+            save_index(root, data)
+            return {"ran": False, "why": "unchanged", "open": len(open_)}
+        cur = {g["id"]: _prune_sig(root, g) for g in todo}
+        todo.sort(key=lambda g: (sigs.get(g["id"]) == cur[g["id"]], str(seen.get(g["id"] + "@ts") or ""), g["id"]))
+        tests = [g for g in todo if g.get("kind") == "fix_test" and g.get("nodeid")][: prune_max_nodes()]
+        open_ = tests + [g for g in todo if g.get("kind") == "lint"]
+        row["pending"] = len(todo) - len(open_)
     nodes = sorted({g["nodeid"] for g in open_ if g.get("kind") == "fix_test" and g.get("nodeid")})
     passing: set = set()
-    row: Dict[str, Any] = {"ran": True, "nodes": len(nodes)}
+    row["nodes"] = len(nodes)
     if nodes:
         files = sorted({n.split("::", 1)[0] for n in nodes})
         res = run_pytest(root, nodes, timeout=gate_timeout(root, len(files), files=files))
@@ -1080,6 +1123,19 @@ def prune_resolved(root: Path, now: Optional[float] = None, force: bool = False)
         data["goals"].pop(gid, None)
     data["prune_ts"] = datetime.fromtimestamp(now, timezone.utc).isoformat()
     data["pruned_total"] = int(data.get("pruned_total") or 0) + len(dropped)
+    if tree and not row.get("infra"):
+        seen = data.setdefault("prune_seen", {})
+        sigs = data.setdefault("prune_sigs", {})
+        stamp = data["prune_ts"]
+        for g in open_:
+            if g["id"] in data["goals"]:
+                seen[g["id"]], seen[g["id"] + "@ts"] = tree, stamp
+                sigs[g["id"]] = _prune_sig(root, g)
+        live = set(data["goals"])
+        for k in [k for k in seen if k.split("@", 1)[0] not in live]:
+            seen.pop(k, None)
+        for k in [k for k in sigs if k not in live]:
+            sigs.pop(k, None)
     save_index(root, data)
     row.update({"n_dropped": len(dropped), "dropped": sorted(dropped)[:20]})
     return row

@@ -238,3 +238,20 @@ set user-wide it emptied the queue; remove it from the Windows user environment.
 |------|---------|--------|
 | `ETHER_LAZY_BASELINE` | 1 | fix_test goals on the staged gate: model call and target stage first; the pre-edit guard-suite baseline runs only when the target passes (exact original bytes restored for the run); 0 = baseline before every model call (batch 16) |
 | `ETHER_BASELINE_CODE_KEY` | 1 | baseline cache key hashes HEAD's code listing without artifacts/ and memory/, so host telemetry commits do not invalidate it; 0 = HEAD's whole tree id (batch 16) |
+
+## Batch 18: route shares, reply repair, resolved-goal prune (docs/BATCH18.md)
+
+| Flag | Default | Effect |
+|------|---------|--------|
+| `ETHER_ROUTE_SHARE` | 0 (host 1) | budgeted route shares replace the batch 12/14 route cap + cool-off: a route is throttled only while its share of the last window is above its target; 0 = old rule |
+| `ETHER_ROUTE_HALF_LIFE` | 300 | graded attempts after which an attempt's weight in the route keep rate halves |
+| `ETHER_ROUTE_PRIOR_N` | 40 | prior strength (attempts) of the route keep-rate posterior |
+| `ETHER_ROUTE_PRIOR_MULT` | 1.5 | prior mean = pooled keep rate x this (optimism for routes with few attempts) |
+| `ETHER_ROUTE_MIN_SHARE` | 0.05 | minimum budget share of every route that has runnable goals (at most half the budget in total) |
+| `ETHER_ROUTE_SHARE_WINDOW` | 40 | graded attempts the recent share is measured over |
+| `ETHER_REPLY_REPAIR` | 1 | deterministic repairs of unparseable replies (close brackets / strings, drop a cut-off tail, span re-alignment, function to end of reply); repaired edits still pass every pre-gate and the unchanged gate |
+| `ETHER_REPLY_RETRY` | 1 | one extra try with a bigger reply cap after a cut-off or unparseable reply that no repair fixed (one model call at a time) |
+| `ETHER_REPLY_RETRY_MULT` | 1.5 | reply cap multiplier for that retry |
+| `ETHER_REPLY_RETRY_MAX` | 1152 | reply cap ceiling for that retry |
+| `ETHER_PRUNE_RESOLVED` | 1 | drop open goals whose target node passes (one pytest run of all open node ids) or whose lint finding is gone, without a model call |
+| `ETHER_PRUNE_EVERY_S` | 1800 | seconds between prune runs |

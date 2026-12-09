@@ -255,3 +255,16 @@ set user-wide it emptied the queue; remove it from the Windows user environment.
 | `ETHER_REPLY_RETRY_MAX` | 1152 | reply cap ceiling for that retry |
 | `ETHER_PRUNE_RESOLVED` | 1 | drop open goals whose target node passes (one pytest run of all open node ids) or whose lint finding is gone, without a model call |
 | `ETHER_PRUNE_EVERY_S` | 1800 | seconds between prune runs |
+
+## Batch 19: lazy baseline everywhere, change-gated prune, goal supply, shorter nap (docs/BATCH19.md)
+
+| Flag | Default | Effect |
+|------|---------|--------|
+| `ETHER_LAZY_BASELINE_ALL` | 0 (host 1) | lazy baseline also for goals with a baseline abort on record, whole-suite guards and lint goals (lint target stage = the lint check); the baseline keeps its abort backoff when it runs |
+| `ETHER_PRUNE_CHANGED_ONLY` | 1 | the resolved-goal prune re-checks a goal only once per code tree (gate_stages.tree_key); 0 = batch 18 (every open node every run) |
+| `ETHER_PRUNE_MAX_NODES` | 16 | at most this many test nodes per prune run (goals whose own file / test file changed first) |
+| `ETHER_GOAL_SUPPLY` | 0 (host 1) | self-growing goal supply (core/agent/goal_supply.py): variant targets for exhausted goals + extra real-bug ruff rules; real findings only |
+| `ETHER_SUPPLY_MAX_NEW` | 6 | new goals per supply run |
+| `ETHER_SUPPLY_EVERY_S` | 1800 | seconds between supply runs |
+| `ETHER_SUPPLY_LINT_RULES` | F823,F632,F601,F602,F631,F702,F704,F706,B006,PLE | ruff rules of the lint_ext source (empty = source off) |
+| `ETHER_WORK_NAP_S` | unset (host 10) | supervisor nap after a pass that had work (unset = the 60 s idle poll) |

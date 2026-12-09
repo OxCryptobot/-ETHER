@@ -1,0 +1,95 @@
+# ETHER roadmap: a self-learning, self-growing coding agent on a GTX 1650
+
+The goal is an agent that finds real defects, fixes them, proves each fix, and gets better at it on its own. Hardware
+is fixed: GTX 1650 4 GB VRAM, 11.8 GB RAM, qwen3.5:4b through Ollama, one model call at a time. The honest gate
+(target test passes, 0 regressions, tool edit, reward 0/1) defines progress and is never weakened.
+
+## Where we are (measured, origin artifacts 2026-12-09)
+
+| metric | value |
+|---|---|
+| real graded attempts / keeps (lifetime) | 995 / 11 (1.1%) |
+| keeps by route | test_import 7/264, lint 2/62, sbfl 0/472, test_import_assign 0/14 |
+| last 24 h | ~40 attempts, 0 keeps |
+| queue | 71 open, 50 selectable after batch 18 (was 4) |
+| time in a host pass | attempts 79%, scan shard 14%, other 2%; the batch 18 prune took 518 s of a 904 s pass (fixed in batch 19) |
+| inside an attempt (batch 17 telemetry) | model call 28-77 s, target stage 15-41 s, eager baseline 225-319 s when it ran |
+| replies that never parsed | 84 "no function" + 73 syntax errors out of ~1,170 rows (13%) |
+
+The model rarely produces a correct fix (about 1 in 90 graded attempts). Most of the leverage is in (1) more and
+better goals, (2) putting the right context and examples in front of the 4B, (3) not spending GPU or wall time on
+attempts that cannot be kept.
+
+## Honest metrics (the only definition of progress)
+
+1. **keeps/GPU-hour**: keeps divided by the summed seconds of real attempts. Baseline: ~0.11 recorded, 0.25 expected
+   with route shares (estimate).
+2. **total keeps**: kept edits that pass the gate. Every keep is a real repo improvement.
+3. **queue supply**: open and selectable goals plus new real goals per day. Supply bounds total keeps: at 3 tries per
+   goal, 53 goals hold about 1.5 expected keeps.
+
+Secondary, for diagnosis only: graded share (an attempt reached the gate), unparsed share, seconds per attempt by
+phase, regression-revert rate. None of these count as progress.
+
+## Pillars
+
+### 1. Goal supply (self-growing)
+- **Failing-test mining** (running): the scan walks 8 test files per pass, 322 files in total.
+- **Variants of failed goals** (batch 19): an exhausted goal gets one new goal per alternative place its failing
+  test points at, either on the traceback or among the functions it imports. Same node id, same gate.
+- **Lint and type findings**: ruff real-bug rules (batch 19 lint_ext). Next is mypy at a daily cadence. Its
+  name-defined, attr-defined and call-arg errors inside functions are concrete, machine-checked defects. mypy is
+  CPU-only and fits the 1650 box.
+- **Test-growth goals** (a new goal kind with its own honest gate): add a test for an uncovered function. To be
+  kept, the test must pass on the current code 3 times (not flaky), kill at least 1 mutant of the function
+  (mutation check), and change nothing outside tests/new files. This is the only honest way to create goals from
+  coverage gaps, because the oracle is the current behaviour plus a mutant it must reject. Model-written "expected
+  values" never become fix goals.
+- **Mutation testing** feeds the test-growth goals: mutants that survive mark weak tests. Mutants themselves are
+  never goals and never counted as keeps.
+- **Its own past failures**: "no function", syntax, structure-blocked and regression rows give the context for a
+  retry (feedback), the variant targets and the hard-negative examples (pillar 2).
+
+### 2. Learning from experience (self-learning without fine-tuning)
+QLoRA on a 4B needs more than 4 GB VRAM, so weights stay frozen on the 1650. Learning lives in the context and the
+policy:
+- **Edit memory**: kept diffs with their failure text, route and error kind, plus failed edits with the gate's
+  verdict. Retrieve top-k by error-kind/route/token overlap as few-shot examples (positives), and "this was tried and
+  failed because ..." lines (negatives). The exemplar store exists (record mode). Next is showing failures, and
+  measuring keep rate with and without memory on matched goals.
+- **Bandits per route x error kind**: Thompson sampling over prompt arms, reply caps and temperatures. Route shares
+  (batch 18) are the outer bandit.
+- **Prompt and format policy**: constrain replies to the one shape the gate needs (the span window or exactly one
+  function) with Ollama's format/grammar where possible. This targets the 13% of replies that never parse.
+
+### 3. Throughput
+- **Lazy baseline everywhere** (batch 17 + 19): the baseline runs only after the target stage passes.
+- **Test-impact selection**: the full gate runs the guard suite of affected tests. Next is caching node-level results
+  per code tree and selecting by import graph plus coverage spectra, so the core/full stages shrink.
+- **Idle time**: passes run back to back; the post-pass nap is now 10 s. The scan shard (14% of pass time) runs only
+  while the queue needs it (next).
+- **One call at a time stays**: the 1650 cannot batch. The CPU does the gate work while the GPU is idle between
+  calls (future: overlap the next prompt build and retrieval with the current gate run).
+
+### 4. Reliability and scalability
+- Single writer under host_supervisor, a canary on every pull with rollback, hidden spawns (core/winhide), a pass
+  time budget, abort backoff and parking. Keep it this way.
+- Scale by worktrees and more goal sources, not by parallel model calls on the 1650. A second GPU host would be a
+  second writer on its own branch, merged by a gate-checked fast-forward.
+- Known failures are tracked (tests/known_failures.txt), never skipped: they are the work queue.
+
+## Ranked next batches (expected gains are estimates)
+
+| # | batch | what | expected measurable gain |
+|---|---|---|---|
+| 20 | **Experience memory v2** | retrieve kept and failed edits by error kind/route; negatives in the prompt; A/B against no memory on matched goals | keep rate 1.1% → 1.5-2% on matched goals (needs about 200 attempts to confirm) |
+| 21 | **Reply format lock** | grammar/format-constrained replies (one function or the window only), with a deterministic check before the gate | unparsed 13% → under 5% of attempts; about 8% more graded attempts per GPU-hour |
+| 22 | **Test-growth goals** | new honest goal kind: pass 3 times, kill a mutant, new test files only | +20-60 real goals per day on the 1650, each a permanent suite improvement |
+| 23 | **Type-finding supply** | daily mypy pass to lint-style goals (name/attr/call errors inside functions) | +5-30 goals once (repo-dependent), then a trickle |
+| 24 | **Node-result cache + impact selection** | reuse per-node results across attempts on the same code tree; select the core stage by import graph plus spectra | gate seconds per graded attempt -30-50% |
+| 25 | **Overlap CPU work with the GPU** | build the next prompt, retrieval and the target-stage setup while the model runs | +10-15% attempts per hour |
+
+## Optional hardware note
+A RAM upgrade to 32-64 GB would let a larger mixture-of-experts model (active parameters about 3-4B) run with CPU
+offload at usable speed. That is a likely step up in fix quality at similar GPU memory. This is a note only; the plan
+above assumes the current 11.8 GB.

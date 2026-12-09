@@ -7,7 +7,7 @@ rewards an attempt.
 
 ## Live state (before batch 18)
 
-- Host had **not** pulled d8f6a49371 (batch 17); learning_summary has no "gate" block yet.
+- At batch 18's first fetch the host had not pulled d8f6a49371 (batch 17) yet. It pulled it shortly after (host commit cb3fb01d9d, 2026-12-09 15:40 COT); the learning_summary "gate" block has data from then on, and batch 18 (9446b45a72) reached the host at 16:23 COT (supervisor cycle 24, canary 122/122).
 - real_queue: 68 open, **4 selectable, 64 blocked route_throttled**, 5 done. Last 24 h: 28 attempts, 0 kept.
 
 ## 1. Budgeted route shares (ETHER_ROUTE_SHARE, host on)

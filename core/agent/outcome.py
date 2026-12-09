@@ -308,7 +308,8 @@ def record(root: Path, pick: Pick, result: Dict[str, Any]) -> Dict[str, Any]:
         row["gate_stage"] = result["gate_stage"]
     for k in ("baseline_cache", "baseline_saved_s", "regression_retry",
               "t_baseline_s", "t_model_s", "t_gate_s",  # batch 17: where the attempt's seconds went
-              "reply_truncated", "reply_repair", "reply_retry"):  # batch 18: cut-off / repaired replies
+              "reply_truncated", "reply_repair", "reply_retry",  # batch 18: cut-off / repaired replies
+              "mem_ab", "mem_shown", "mem_avoid", "mem_chars", "target_pass", "reply_format"):  # batch 20
         if pick.trace.get(k) is not None:
             row[k] = pick.trace[k]
     if pick.trace.get("exemplar"):
@@ -504,7 +505,9 @@ _SAFE_FIELDS = ("ts", "goal", "arm", "goal_kind", "kind", "reward", "regressions
                 # batch 17: seconds per phase (baseline / model / gate), so the next replay is measured, not estimated
                 "t_baseline_s", "t_model_s", "t_gate_s",
                 # batch 18: reply stop reason (num_predict hit), deterministic repair kind, bigger-cap retry
-                "reply_truncated", "reply_repair", "reply_retry")
+                "reply_truncated", "reply_repair", "reply_retry",
+                # batch 20: memory v2 A/B arm + what was shown, target pass, reply format lock
+                "mem_ab", "mem_shown", "mem_avoid", "mem_chars", "target_pass", "reply_format")
 
 
 def _safe(value: Any) -> Any:
@@ -807,7 +810,16 @@ def summary_doc(root: Path) -> Dict[str, Any]:
                              "dropped": reasons}
         why = goal_source.why_blocked(root)  # batch 10 item 0: open != selectable; say why
         doc["real_queue"].update({"selectable": why.get("selectable"), "blocked": why.get("blocked"),
-                                  "next_retry": why.get("next_retry")})
+                                  "next_retry": why.get("next_retry"),
+                                  # batch 20: runnable if routes had budget, and routes released to keep a floor
+                                  "runnable_under_budget": why.get("runnable_under_budget"),
+                                  "released_routes": why.get("released_routes") or []})
+    except Exception:
+        pass
+    try:  # batch 20: memory v2 A/B, per arm (empty until ETHER_MEMORY_V2 rows exist)
+        from core.agent import experience
+
+        doc["memory_ab"] = experience.summary(rows)
     except Exception:
         pass
     return doc

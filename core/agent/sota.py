@@ -705,6 +705,18 @@ def _attempt_real_in(root: Path, croot: Path, ask: Callable[..., str], goal: Dic
             shown = exemplars.retrieve(root, goal, k=exemplars.show_k())
     except Exception:
         shown = []
+    mem: Dict[str, Any] = {}
+    try:  # batch 20: experience memory v2 with a deterministic per-attempt A/B arm (ETHER_MEMORY_V2 / _AB)
+        from core.agent import experience
+
+        if experience.enabled():
+            tb0 = int((gs.load_index(root).get("tries") or {}).get(goal["id"], 0))
+            mem = experience.select(root, goal, tb0)
+            trace["mem_ab"] = mem["arm"]
+            shown = []  # v2 replaces v1's show; the control arm gets no memory at all
+    except Exception as exc:
+        trace["mem_error"] = type(exc).__name__
+        mem = {}
     try:
         from core.agent.bandit import tries_for
 
@@ -736,10 +748,17 @@ def _attempt_real_in(root: Path, croot: Path, ask: Callable[..., str], goal: Dic
             # batch 15: re-anchor the span on the code this try edits (croot, after any earlier revert)
             goal, rb = span_edit.rebase(croot, goal, fits=lambda g: gs.fits_reply(croot, g))
             trace.setdefault("span_rebase", []).append(rb.get("rebase"))
-        prompt = gs.build_prompt(root, goal, behaviour, feedback=feedback, exemplar=shown, code_root=croot)
+        prompt = gs.build_prompt(root, goal, behaviour, feedback=feedback, exemplar=shown, code_root=croot,
+                                 memory=mem or None)
         if shown and gs.EXEMPLAR_HEAD in prompt:
             trace["exemplar"] = shown[0].get("id")
             trace["exemplar_n"] = prompt.count(gs.EXEMPLAR_HEAD)
+        if mem:
+            trace["mem_shown"] = int(gs.LAST_MEMORY.get("rows") or 0)
+            trace["mem_avoid"] = int(gs.LAST_MEMORY.get("rules") or 0)
+            trace["mem_chars"] = int(gs.LAST_MEMORY.get("chars") or 0)
+            if trace["mem_shown"] and mem.get("rows"):
+                trace["exemplar"] = mem["rows"][0].get("id")  # note_use counts it on a keep
         try:
             current = (croot / goal["file"]).read_text(encoding="utf-8", errors="ignore")
         except Exception:
@@ -766,7 +785,11 @@ def _attempt_real_in(root: Path, croot: Path, ask: Callable[..., str], goal: Dic
             ask_i = sampling.with_temp(ask, temp)
             trace["temp"] = temp if ask_i is not ask else 0.0
             from core.agent import swarm
+            from core.agent import reply_format
 
+            reply_format.set_call(goal)  # batch 20: format lock options for this goal's model calls
+            if reply_format.CALL:
+                trace["reply_format"] = reply_format.CALL["mode"]
             if swarm.enabled():
                 # batch 10 item 5: K serialized proposals, CPU-screened in parallel; the best one is gated
                 def _gen(a: Callable[..., str], p: str, m: int) -> str:
@@ -789,6 +812,13 @@ def _attempt_real_in(root: Path, croot: Path, ask: Callable[..., str], goal: Dic
             if seen:
                 return _infra(goal, seen)
             return {**base, "ok": False, "honest": False, "error": str(exc)[:200]}
+        finally:
+            try:
+                from core.agent import reply_format as _rf
+
+                _rf.clear()
+            except Exception:
+                pass
         trace["t_model_s"] = round(float(trace.get("t_model_s") or 0.0) + time.monotonic() - t_model, 2)
         cut = reply_repair.truncated_since(t_model_wall)
         if cut is not None:
@@ -893,6 +923,7 @@ def _attempt_real_in(root: Path, croot: Path, ask: Callable[..., str], goal: Dic
             verdict = gs.gate(croot, goal, baseline, suite, base_tamper=before.get("tamper"), aborts=n_aborts,
                               trace=trace)
         trace["t_gate_s"] = round(float(trace.get("t_gate_s") or 0.0) + time.monotonic() - t_gate, 2)
+        trace["target_pass"] = bool(trace.get("target_pass")) or bool(verdict.get("target_ok") or verdict.get("ok"))
         if verdict.get("baseline_abort") or verdict.get("already_present"):
             # batch 17: found by the lazy baseline (after the target stage passed); same outcome as the eager path
             revert(croot, goal["file"], applied["original"])

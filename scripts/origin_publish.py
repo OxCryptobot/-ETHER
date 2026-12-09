@@ -79,7 +79,37 @@ def _gh() -> str | None:
     return None
 
 
-def existing_paths(root: Path) -> List[str]:
+def journal_only() -> bool:
+    return os.environ.get("ETHER_PUBLISH_JOURNAL_ONLY", "1") != "0"
+
+
+def code_allowed(root: Path, rel: str) -> bool:
+    """Batch 16: a code path goes to origin only when its live content is exactly what a gated keep wrote
+    (the batch 13 keep journal, .git/ether_host_journal.json: path -> content sha). d0ce13e38e published an
+    unkept, half-applied edit of core/loop/handlers/verify.py because sota.json "files" listed the path and the
+    live file was copied as it was."""
+    if rel.startswith("artifacts/") or not journal_only():
+        return True
+    try:
+        from core.agent.attempt_tree import host_owned
+
+        return host_owned(Path(root), rel)
+    except Exception:
+        return False
+
+
+def existing_paths(root: Path, refused: List[str] | None = None) -> List[str]:
+    paths = _candidate_paths(root)
+    out = []
+    for rel in paths:
+        if code_allowed(root, rel):
+            out.append(rel)
+        elif refused is not None:
+            refused.append(rel)
+    return out
+
+
+def _candidate_paths(root: Path) -> List[str]:
     paths = [rel for rel in PATHS if (Path(root) / rel).exists()]
     for name in ("runtime.json", "sota.json"):
         path = Path(root) / "artifacts" / name
@@ -376,7 +406,10 @@ def publish(root: Path, *, message: str = "1650 exe pulse") -> Dict[str, Any]:
     silence_git(root)
     git, run, token = make_runner(root)
     try:
-        paths = existing_paths(root)
+        refused: List[str] = []
+        paths = existing_paths(root, refused)
+        if refused:
+            row["refused_code"] = refused[:20]  # batch 16: not in the keep journal, never published
         if not paths:
             row["note"] = "nothing_to_add"
             (art / "git_push.json").write_text(json.dumps(row, indent=2) + "\n", encoding="utf-8")
@@ -423,7 +456,8 @@ def publish(root: Path, *, message: str = "1650 exe pulse") -> Dict[str, Any]:
                 row.update({"ok": True, "note": "no_change"})
             else:
                 if diff.returncode != 0:
-                    commit = run([git, "-c", "user.email=ether@local", "-c", "user.name=ether-exe", "commit", "-m", message])
+                    commit = run([git, "-c", "user.email=ether@local", "-c", "user.name=ether-exe", "commit", "-m", message,
+                                  "--", *paths])  # batch 16: only the listed paths, never other staged files
                     row["commit_rc"] = commit.returncode
                 synced = sync_writer(root, git, run)
                 row["sync"] = synced

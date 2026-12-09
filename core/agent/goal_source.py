@@ -444,12 +444,23 @@ def est_tokens(text: str) -> int:
     return int(len(text or "") / CHARS_PER_TOKEN) + 1
 
 
+def lint_fit_on() -> bool:
+    """Batch 20 (ETHER_LINT_REPLY_FIT, default on): lint goals get a reply cap that fits their function, and a
+    function too large for any reply becomes an edit window anchored on the finding's line."""
+    return os.getenv("ETHER_LINT_REPLY_FIT", "1").strip().lower() not in ("0", "off", "false", "no")
+
+
 def reply_tokens(root: Path, goal: Dict[str, Any]) -> int:
     """num_predict for a real goal: room for the whole current function (+25% and a margin)."""
     if goal.get("span"):
         from core.agent import span_edit
 
         return max(REPLY_MIN, min(reply_max(), int(est_tokens(span_edit.span_text(root, goal)) * 1.25) + 64))
+    if goal.get("kind") == "lint" and lint_fit_on():
+        # batch 20: a lint goal's reply is the whole function too. It got REPLY_MIN (240) tokens whatever the
+        # function's size: 40 of 91 recorded "no function" rows were 3 lint goals cut off mid-function.
+        cur = _func_source(Path(root) / goal["file"], goal["symbol"])
+        return max(REPLY_MIN, min(reply_max(), int(est_tokens(cur) * 1.25) + 64)) if cur else REPLY_MIN
     if goal.get("kind") == "lint" or goal.get("missing") or goal.get("symbol_kind") == "assign":
         cur = _func_source(Path(root) / goal["file"], goal["symbol"]) if goal.get("symbol_kind") == "assign" else ""
         return max(REPLY_MIN, min(reply_max(), est_tokens(cur) * 2 + 64)) if cur else REPLY_MIN
@@ -462,7 +473,7 @@ def fits_reply(root: Path, goal: Dict[str, Any]) -> bool:
         from core.agent import multi_edit
 
         return multi_edit.fits(root, goal["targets"])
-    if goal.get("missing") or goal.get("kind") == "lint":
+    if goal.get("missing") or (goal.get("kind") == "lint" and not lint_fit_on()):
         return True
     if goal.get("span"):
         from core.agent import span_edit
@@ -943,6 +954,19 @@ def lint_goals(root: Path, rules: Optional[Iterable[str]] = None) -> List[Dict[s
             "error_kind": "NameError" if r.get("code") == "F821" else "Lint", "error": "",
         })
         row["error"] = (row["error"] + f"\nline {line}: {r.get('code')} {r.get('message')}").strip()[-600:]
+        row.setdefault("lint_line", line)
+    if lint_fit_on():
+        from core.agent import span_edit
+
+        for gid, row in list(out.items()):
+            if fits_reply(root, row):
+                continue
+            # batch 20: the function is too large to rewrite in one reply: a window around the finding instead
+            sp = span_edit.make_span(root, row, row["error"], frame_line=int(row.get("lint_line") or 0) or None)
+            if sp is not None and sp.get("span") and fits_reply(root, sp):
+                out[gid] = sp
+            else:
+                out.pop(gid)
     return list(out.values())
 
 
@@ -1027,7 +1051,9 @@ def scan(root: Path, n_files: int = 8, timeout: int = 240, files: Optional[Itera
         for goal in lint_goals(root):
             if goal["id"] not in data["done"]:
                 goal["tractability"] = tractability(root, goal)
-                goals.setdefault(goal["id"], goal)
+                # batch 20: refresh the target shape (a span window replaces a too-large whole function)
+                goals[goal["id"]] = merge_goal(goals.get(goal["id"], {}), goal) if lint_fit_on() \
+                    else goals.get(goal["id"], goal)
         data["lint_ts"] = _now()
     save_index(root, data)
     return {"ok": True, "files": len(files), "failing": len(res["fail"]), "added": added,
@@ -1378,8 +1404,48 @@ def route_thr(root: Path, rows: List[Dict[str, Any]], data: Dict[str, Any], now:
     if not route_share.enabled():
         return throttled_routes(root)
     skip = set(skip)
-    avail = {route_of(g) for g in rows if g["id"] not in skip and not _blocked(root, g, data, now, thr=set())}
-    return throttled_routes(root, available=avail) if avail else set()
+    per: Dict[str, int] = {}
+    for g in rows:
+        if g["id"] not in skip and not _blocked(root, g, data, now, thr=set()):
+            per[route_of(g)] = per.get(route_of(g), 0) + 1
+    if not per:
+        return set()
+    thr = throttled_routes(root, available=set(per))
+    return release_for_min_runnable(root, thr, per)
+
+
+def route_min_runnable() -> int:
+    return max(0, int(_env_float("ETHER_ROUTE_MIN_RUNNABLE", 0)))
+
+
+ROUTE_RELEASED: Dict[str, Any] = {}
+
+
+def release_for_min_runnable(root: Path, thr: set, per: Dict[str, int]) -> set:
+    """Batch 20 (ETHER_ROUTE_MIN_RUNNABLE, host 4): route shares may leave very few goals selectable (live: 1 of 69
+    runnable at 17:06 COT; the one under-budget route held a single goal, tried back to back). While fewer than N
+    goals are selectable, open the throttled route closest to its budget (smallest recent - target)."""
+    from core.agent import route_share
+
+    ROUTE_RELEASED.clear()
+    m = route_min_runnable()
+    if not thr or m <= 0 or sum(n for r, n in per.items() if r not in thr) >= m:
+        return thr
+    alloc = route_share.allocate(_graded_rows(root), routes=set(per))
+    thr = set(thr)
+    released = []
+
+    def over(v: str) -> tuple:
+        a = alloc.get(v) or {}
+        return (a.get("recent", 0) - a.get("target", 0), v)
+
+    for r in sorted(thr, key=over):
+        if sum(n for x, n in per.items() if x not in thr) >= m:
+            break
+        thr.discard(r)
+        released.append(r)
+    ROUTE_RELEASED.update({"released": released, "min_runnable": m})
+    return thr
 
 
 def throttled_routes(root: Path, available: Optional[Iterable[str]] = None) -> set:
@@ -1512,13 +1578,17 @@ def why_blocked(root: Path, skip: Iterable[str] = ()) -> Dict[str, Any]:
     for a in (data.get("aborts") or {}).values():
         key = str(a.get("reason") or "?")[:40]
         reasons[key] = reasons.get(key, 0) + 1
-    out: Dict[str, Any] = {"open": len(rows), "selectable": selectable, "blocked": counts,
+    under = selectable + counts.get("route_throttled", 0)  # batch 20: runnable if the route had budget
+    out: Dict[str, Any] = {"open": len(rows), "selectable": selectable, "runnable_under_budget": under,
+                           "blocked": counts,
                            "abort_reasons": reasons, "secs_per_file": load_timing(root).get("secs_per_file")}
     q = _quarantined_files(data, now)
     if q:
         out["quarantined_files"] = {tf: int(c["n"]) for tf, c in sorted(q.items())[:20]}
     if thr:
         out["throttled_routes"] = sorted(thr)
+    if ROUTE_RELEASED.get("released"):
+        out["released_routes"] = list(ROUTE_RELEASED["released"])
     from core.agent import route_share
 
     if route_share.enabled():  # batch 18: the budget each route gets, and what it used in the last window
@@ -1615,8 +1685,12 @@ def _test_source(root: Path, nodeid: str) -> str:
 EXEMPLAR_HEAD = "A different fix that passed this repo's tests before"
 
 
+LAST_MEMORY: Dict[str, Any] = {}  # batch 20: what the last build_prompt showed
+
+
 def build_prompt(root: Path, goal: Dict[str, Any], behaviour: Any = None, feedback: str = "",
-                 exemplar: Optional[List[Dict[str, Any]]] = None, code_root: Optional[Path] = None) -> str:
+                 exemplar: Optional[List[Dict[str, Any]]] = None, code_root: Optional[Path] = None,
+                 memory: Optional[Dict[str, Any]] = None) -> str:
     """Error + test + file-local slice. Never the answer. Capped by the model's context.
 
     code_root (batch 15): the tree the edit is applied to (the attempt's scratch worktree). The code the
@@ -1647,6 +1721,12 @@ def build_prompt(root: Path, goal: Dict[str, Any], behaviour: Any = None, feedba
         if constants_enabled() and "." not in goal["symbol"]:
             tail += ("If the fix also needs a module-level constant changed, add the complete new "
                      "`NAME = ...` line(s) before the function.\n")
+    try:  # batch 20: reply format lock (ETHER_REPLY_FORMAT); '' when off
+        from core.agent import reply_format as _rf
+
+        tail += _rf.contract_tail(goal)
+    except Exception:
+        pass
     addon = (getattr(behaviour, "prompt_addon", "") or "") + "\n" if behaviour is not None else ""
     try:  # batch 10: extra read-only tools (ETHER_MCP / ETHER_LSP); '' when both are off
         from core.agent.skills import tool_hint
@@ -1669,6 +1749,18 @@ def build_prompt(root: Path, goal: Dict[str, Any], behaviour: Any = None, feedba
         hint = _ex.block(exemplar, room) if getattr(behaviour, "use_exemplars", False) else _ex.blocks(exemplar, room)
         if hint:
             parts.append(hint)
+    LAST_MEMORY.clear()
+    if memory and (memory.get("rows") or memory.get("rules")):
+        # batch 20: experience memory v2 (kept edits + avoid rules); the code context keeps its room
+        from core.agent import experience as _xp
+
+        keep = min(len(current or ""), budget // 2) if (use_ctx or goal.get("span")) else 0
+        room = budget - sum(len(p) for p in parts) - len(tail) - len(addon) - keep - 40
+        blk = _xp.block(memory.get("rows") or [], memory.get("rules") or [], room)
+        if blk:
+            parts.append(blk)
+            LAST_MEMORY.update({"rows": blk.count(_xp.ROW_HEAD), "chars": len(blk),
+                                "rules": len(memory.get("rules") or []) if _xp.AVOID_HEAD in blk else 0})
     fixed = sum(len(p) for p in parts) + len(tail) + len(addon) + 40
     room = max(200, budget - fixed)
     if use_ctx or goal.get("span"):

@@ -307,7 +307,8 @@ def record(root: Path, pick: Pick, result: Dict[str, Any]) -> Dict[str, Any]:
     if result.get("gate_stage"):
         row["gate_stage"] = result["gate_stage"]
     for k in ("baseline_cache", "baseline_saved_s", "regression_retry",
-              "t_baseline_s", "t_model_s", "t_gate_s"):  # batch 17: where the attempt's seconds went
+              "t_baseline_s", "t_model_s", "t_gate_s",  # batch 17: where the attempt's seconds went
+              "reply_truncated", "reply_repair", "reply_retry"):  # batch 18: cut-off / repaired replies
         if pick.trace.get(k) is not None:
             row[k] = pick.trace[k]
     if pick.trace.get("exemplar"):
@@ -501,7 +502,9 @@ _SAFE_FIELDS = ("ts", "goal", "arm", "goal_kind", "kind", "reward", "regressions
                 # batch 16: gate stage / baseline cache, so the next replay can measure them from git
                 "regressions_unknown", "gate_stage", "baseline_cache", "baseline_saved_s", "regression_retry",
                 # batch 17: seconds per phase (baseline / model / gate), so the next replay is measured, not estimated
-                "t_baseline_s", "t_model_s", "t_gate_s")
+                "t_baseline_s", "t_model_s", "t_gate_s",
+                # batch 18: reply stop reason (num_predict hit), deterministic repair kind, bigger-cap retry
+                "reply_truncated", "reply_repair", "reply_retry")
 
 
 def _safe(value: Any) -> Any:
@@ -660,12 +663,39 @@ def _median(xs: List[float]) -> Optional[float]:
 GATE_LAST = 8
 
 
+def reply_metrics(rows: List[Dict[str, Any]]) -> Dict[str, Any]:
+    """Batch 18: stop reason, deterministic repairs and the bigger-cap retry, over every row that carries them
+    (a reply that never parsed ends before the gate, so these rows need not have gate fields)."""
+    rs = [r for r in rows if r.get("reply_repair") or r.get("reply_retry") or "reply_truncated" in r]
+    if not rs:
+        return {}
+    kinds: Dict[str, int] = {}
+    for r in rs:
+        if r.get("reply_repair"):
+            kinds[_safe(r["reply_repair"])] = kinds.get(_safe(r["reply_repair"]), 0) + 1
+    unparsed = ("no function", "no edit: syntax")
+    return {
+        "n": len(rs),
+        "stop_known": sum(1 for r in rs if r.get("reply_truncated") is not None and "reply_truncated" in r),
+        "truncated": sum(1 for r in rs if r.get("reply_truncated")),
+        "repaired": sum(kinds.values()),
+        "repair_kinds": kinds,
+        "repaired_reached_gate": sum(1 for r in rs if r.get("reply_repair") and r.get("gate_stage")),
+        "repaired_kept": sum(1 for r in rs if r.get("reply_repair") and r.get("kind") == "pass"),
+        "retried": sum(1 for r in rs if r.get("reply_retry")),
+        "retried_kept": sum(1 for r in rs if r.get("reply_retry") and r.get("kind") == "pass"),
+        "retried_still_unparsed": sum(1 for r in rs if r.get("reply_retry")
+                                      and str(r.get("note") or "").startswith(unparsed)),
+    }
+
+
 def gate_metrics(rows: List[Dict[str, Any]]) -> Dict[str, Any]:
     """Batch 17: live gate telemetry over the rows that carry batch 16+ gate fields (baseline_cache is set on every
     real attempt from batch 16 on). Counts and medians only; the last few rows in a compact form."""
+    replies = reply_metrics(rows)
     rs = [r for r in rows if r.get("baseline_cache") is not None]
     if not rs:
-        return {}
+        return {"replies": replies} if replies else {}
     cache: Dict[str, int] = {}
     stage: Dict[str, int] = {}
     for r in rs:
@@ -692,6 +722,8 @@ def gate_metrics(rows: List[Dict[str, Any]]) -> Dict[str, Any]:
                         "baseline_median": _median([r.get("t_baseline_s") for r in lazy if "t_baseline_s" in r]),
                         "baseline_runs": sum(1 for r in lazy if "t_baseline_s" in r),
                         "gate_median": _median([r.get("t_gate_s") for r in lazy if "t_gate_s" in r])}
+    if replies:
+        out["replies"] = replies
     out["last"] = [[_safe(str(r.get("ts") or "")[5:16]), _safe(str(r.get("note") or "")[:24]), r.get("secs"),
                     r.get("t_baseline_s"), r.get("t_model_s"), r.get("t_gate_s"), _safe(r.get("gate_stage")),
                     _safe(r.get("baseline_cache"))] for r in rs[-GATE_LAST:]]

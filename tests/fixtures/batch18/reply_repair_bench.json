@@ -1,0 +1,100 @@
+{
+  "recorded": {
+    "no_function": 84,
+    "paren_mismatch": 16,
+    "unterminated_triple": 10,
+    "unexpected_indent": 20,
+    "never_closed": 20,
+    "expected_block": 4,
+    "other": 1,
+    "unterminated_string": 3
+  },
+  "span": {
+    "by_class": {
+      "expected_block": {
+        "n": 38,
+        "applicable_after": 27,
+        "exact_after": 0,
+        "rate": 0.711
+      },
+      "never_closed": {
+        "n": 201,
+        "applicable_after": 164,
+        "exact_after": 0,
+        "rate": 0.816
+      },
+      "paren_mismatch": {
+        "n": 153,
+        "applicable_after": 9,
+        "exact_after": 0,
+        "rate": 0.059
+      },
+      "unexpected_indent": {
+        "n": 147,
+        "applicable_after": 128,
+        "exact_after": 127,
+        "rate": 0.871
+      },
+      "unterminated_string": {
+        "n": 32,
+        "applicable_after": 30,
+        "exact_after": 0,
+        "rate": 0.938
+      },
+      "unterminated_triple": {
+        "n": 29,
+        "applicable_after": 29,
+        "exact_after": 0,
+        "rate": 1.0
+      }
+    },
+    "weighted_rate": 0.689
+  },
+  "function": {
+    "by_class": {
+      "expected_block": {
+        "n": 46,
+        "applicable_after": 21,
+        "exact_after": 0,
+        "rate": 0.457
+      },
+      "never_closed": {
+        "n": 100,
+        "applicable_after": 70,
+        "exact_after": 0,
+        "rate": 0.7
+      },
+      "paren_mismatch": {
+        "n": 100,
+        "applicable_after": 8,
+        "exact_after": 0,
+        "rate": 0.08
+      },
+      "unterminated_string": {
+        "n": 43,
+        "applicable_after": 40,
+        "exact_after": 0,
+        "rate": 0.93
+      },
+      "unterminated_triple": {
+        "n": 67,
+        "applicable_after": 67,
+        "exact_after": 0,
+        "rate": 1.0
+      }
+    },
+    "weighted_rate": 0.564
+  },
+  "repair_kinds": {
+    "close": 149,
+    "first_only": 96,
+    "drop1": 67,
+    "stray": 32,
+    "drop2": 24,
+    "drop1+close": 14,
+    "drop2+close": 5
+  },
+  "span_rows_recoverable_est": 50.3,
+  "span_rows_recorded": 73,
+  "note": "before = 0 applicable for every case by construction (each case failed span_edit.apply / extract_function without repair). Estimates: synthetic breaks on real code, weighted by the recorded error classes."
+}

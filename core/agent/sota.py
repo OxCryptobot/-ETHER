@@ -700,8 +700,17 @@ def _attempt_real_in(root: Path, croot: Path, ask: Callable[..., str], goal: Dic
     from core.agent import pillars
 
     tree = TreeGuard(croot).begin()  # batch 9: every path the attempt touches is checked and restored
-    for i in range(tries):
-        prompt = gs.build_prompt(root, goal, behaviour, feedback=feedback, exemplar=shown)
+    from core.agent import span_edit
+
+    reprompted = False
+    i = -1
+    while i + 1 < tries:
+        i += 1
+        if goal.get("span"):
+            # batch 15: re-anchor the span on the code this try edits (croot, after any earlier revert)
+            goal, rb = span_edit.rebase(croot, goal, fits=lambda g: gs.fits_reply(croot, g))
+            trace.setdefault("span_rebase", []).append(rb.get("rebase"))
+        prompt = gs.build_prompt(root, goal, behaviour, feedback=feedback, exemplar=shown, code_root=croot)
         if shown and gs.EXEMPLAR_HEAD in prompt:
             trace["exemplar"] = shown[0].get("id")
             trace["exemplar_n"] = prompt.count(gs.EXEMPLAR_HEAD)
@@ -718,7 +727,7 @@ def _attempt_real_in(root: Path, croot: Path, ask: Callable[..., str], goal: Dic
         try:
             from core.agent.react import react
 
-            n_reply = gs.reply_tokens(root, goal)
+            n_reply = gs.reply_tokens(croot, goal)
             trace["reply_cap"] = n_reply
             temp = sampling.temp_for(tries_before + i)  # 0.0 unless ETHER_SAMPLE_TEMP is set
             from core.agent import temp_policy
@@ -778,9 +787,18 @@ def _attempt_real_in(root: Path, croot: Path, ask: Callable[..., str], goal: Dic
             continue
         applied = gs.apply_edit(croot, goal, edit)
         trace["edit_assigns"] = len(applied.get("assigns") or [])
+        if applied.get("relocated"):
+            trace["span_relocated"] = applied["relocated"]
         if not applied.get("ok"):
             feedback = str(applied.get("reason"))
             last = {**base, "ok": False, "honest": False, "note": "no edit: " + feedback}
+            if feedback == "stale span" and not reprompted and span_edit.rebase_on():
+                # batch 15: the code moved under the reply. One cheap re-prompt on the current text
+                # instead of burning the attempt (nothing was applied; the gate is unchanged).
+                reprompted = True
+                tries += 1
+                trace["stale_reprompt"] = True
+                feedback = "the code changed while you answered; here is the current code, edit it"
             continue
         if pillars.pregate_on():
             try:

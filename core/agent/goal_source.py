@@ -992,7 +992,7 @@ def scan(root: Path, n_files: int = 8, timeout: int = 240, files: Optional[Itera
         if goal["id"] not in goals and goal["id"] not in data["done"]:
             added += 1
         goal["tractability"] = tractability(root, goal)
-        goals[goal["id"]] = {**goals.get(goal["id"], {}), **goal}
+        goals[goal["id"]] = merge_goal(goals.get(goal["id"], {}), goal)
     if not data.get("lint_ts") or files and files[0] == all_files[0]:
         for goal in lint_goals(root):
             if goal["id"] not in data["done"]:
@@ -1002,6 +1002,21 @@ def scan(root: Path, n_files: int = 8, timeout: int = 240, files: Optional[Itera
     save_index(root, data)
     return {"ok": True, "files": len(files), "failing": len(res["fail"]), "added": added,
             "goals": len(goals), "secs": res["secs"]}
+
+
+# Batch 15: keys that describe WHERE / HOW a goal edits. A re-scan that re-targets a goal (e.g. sbfl now
+# points at another function, or the function shrank and fits a whole-function reply) must not inherit
+# the old target's span: the stale sha made every later attempt end "no edit: stale span".
+TARGET_KEYS = ("span", "symbol_kind", "alt_targets", "targets", "suspicion", "large_target", "missing")
+
+
+def merge_goal(old: Dict[str, Any], new: Dict[str, Any]) -> Dict[str, Any]:
+    """The refreshed goal: host bookkeeping from old, every target-shape key from new only."""
+    merged = {**(old or {}), **new}
+    for k in TARGET_KEYS:
+        if k not in new:
+            merged.pop(k, None)
+    return merged
 
 
 def ranked(root: Path) -> List[Dict[str, Any]]:
@@ -1415,22 +1430,26 @@ EXEMPLAR_HEAD = "A different fix that passed this repo's tests before"
 
 
 def build_prompt(root: Path, goal: Dict[str, Any], behaviour: Any = None, feedback: str = "",
-                 exemplar: Optional[List[Dict[str, Any]]] = None) -> str:
-    """Error + test + file-local slice. Never the answer. Capped by the model's context."""
+                 exemplar: Optional[List[Dict[str, Any]]] = None, code_root: Optional[Path] = None) -> str:
+    """Error + test + file-local slice. Never the answer. Capped by the model's context.
+
+    code_root (batch 15): the tree the edit is applied to (the attempt's scratch worktree). The code the
+    model is shown is read there, so the window it sees is the window apply() checks."""
     from core.kernel.context_budget import context_char_budget, slice_to_budget
 
     budget = context_char_budget()
     root = Path(root)
+    croot = Path(code_root) if code_root is not None else root
     name = goal["symbol"].split(".")[-1]
     head = (f"Goal: make {goal.get('nodeid') or goal.get('rule')} pass by editing {goal['file']}.\n"
             f"Error ({goal.get('error_kind')}):\n{str(goal.get('error') or '')[-500:]}\n")
     test = _test_source(root, goal["nodeid"])[:1400] if goal.get("nodeid") else ""
     use_ctx = getattr(behaviour, "use_workspace_context", True)
-    current = _func_source(root / goal["file"], goal["symbol"]) if use_ctx else ""
+    current = _func_source(croot / goal["file"], goal["symbol"]) if use_ctx else ""
     if goal.get("span"):
         from core.agent import span_edit
 
-        current = span_edit.context_block(root, goal, bare=not use_ctx)
+        current = span_edit.context_block(croot, goal, bare=not use_ctx)
         tail = span_edit.prompt_tail(goal)
     elif goal.get("symbol_kind") == "assign":
         tail = (f"Reply with the complete new module-level assignment `{name} = ...` (no markdown). "
@@ -1466,7 +1485,7 @@ def build_prompt(root: Path, goal: Dict[str, Any], behaviour: Any = None, feedba
     fixed = sum(len(p) for p in parts) + len(tail) + len(addon) + 40
     room = max(200, budget - fixed)
     if use_ctx or goal.get("span"):
-        body = (root / goal["file"]).read_text(encoding="utf-8", errors="ignore")
+        body = (croot / goal["file"]).read_text(encoding="utf-8", errors="ignore")
         if use_ctx and getattr(behaviour, "force_repo_map", False):
             sig = "\n".join(l for l in body.splitlines() if l.startswith(("def ", "class ", "import ", "from ")))
             ctx = (sig + "\n\n" + current)[-room:] if current else slice_to_budget(sig, query=name, cap=room)
@@ -1474,7 +1493,7 @@ def build_prompt(root: Path, goal: Dict[str, Any], behaviour: Any = None, feedba
             ctx = current[-room:]
         elif current and len(current) <= room:
             ctx = current
-            consts = _constants_used(root / goal["file"], current) if constants_enabled() else ""
+            consts = _constants_used(croot / goal["file"], current) if constants_enabled() else ""
             if consts and len(consts) + len(current) + 2 <= room:
                 ctx = consts + "\n\n" + current
         else:

@@ -48,6 +48,7 @@ def _timeout_run(calls):
 
 
 def test_baseline_timeout_does_not_spend_tries(tmp_path, monkeypatch) -> None:
+    monkeypatch.setenv("ETHER_LAZY_BASELINE", "0")  # batch 17: this pins the eager-baseline contract
     from core.agent import goal_source as gs
     from core.agent import sota
 

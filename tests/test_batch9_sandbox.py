@@ -84,6 +84,7 @@ def test_candidate_rewriting_its_test_in_the_sandbox_is_rejected(tmp_path):
 
 
 def test_baseline_timeout_aborts_without_a_model_call_and_reward_zero(tmp_path, monkeypatch):
+    monkeypatch.setenv("ETHER_LAZY_BASELINE", "0")  # batch 17: this pins the eager-baseline contract
     from core.agent import goal_source as gs
     from core.agent.outcome import trajectories
 
@@ -104,6 +105,7 @@ def test_baseline_timeout_aborts_without_a_model_call_and_reward_zero(tmp_path, 
 
 
 def test_after_run_timeout_is_never_a_pass(tmp_path, monkeypatch):
+    monkeypatch.setenv("ETHER_LAZY_BASELINE", "0")  # batch 17: this pins the eager-baseline contract
     from core.agent import goal_source as gs
 
     root = _repo(tmp_path)

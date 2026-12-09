@@ -23,6 +23,21 @@ model ran because that baseline timed out.
 3. Regression feedback: a retry is told which tests the last edit broke, with the last lines of each traceback
    (regression_feedback). ETHER_REGRESSION_RETRY=1 allows one extra try after a regression (bounded, still one
    model call at a time).
+
+Batch 17 (live data after batch 16: 12 attempts, 0 baseline cache hits, median attempt 397 s; already-present rows,
+which are a baseline and nothing else, took a median 127 s on the 1650):
+4. Lazy baseline (ETHER_LAZY_BASELINE=1). The baseline is the pre-edit guard-suite run, and it is only needed to
+   count regressions. It used to run before every model call. Now, for fix_test goals on the staged gate, the
+   model is asked first, the edit goes through the cheap pre-gates and the target stage, and the baseline is
+   computed only when the target (and its siblings) pass. It is computed on the pre-edit code: the edited files are
+   put back to their exact original bytes for the run, then the edit is put back. The verdict is unchanged: the
+   full guard suite still runs in one process and a keep still needs target pass + siblings pass + 0 regressions
+   against that baseline. "Already present" (target passing before the edit) and baseline aborts are still found
+   from the same full baseline, after the model call instead of before it. A goal with an earlier baseline abort
+   stays eager, so its backoff and longer timeout apply before a model call is spent.
+5. Code-only cache key (ETHER_BASELINE_CODE_KEY=1). The tree key used HEAD's tree id, which includes artifacts/;
+   the host commits artifacts every cycle, so the 6 h cache could never live past the next host commit. The key
+   now hashes the HEAD listing with artifacts/ and memory/ left out, like the diff and untracked parts already did.
 """
 from __future__ import annotations
 
@@ -54,6 +69,14 @@ def cache_on() -> bool:
 
 def retry_on() -> bool:
     return _on("ETHER_REGRESSION_RETRY")
+
+
+def lazy_on() -> bool:
+    return _on("ETHER_LAZY_BASELINE")
+
+
+def code_key_on() -> bool:
+    return _on("ETHER_BASELINE_CODE_KEY")
 
 
 def cache_ttl() -> float:
@@ -103,29 +126,48 @@ def _reject(stage: str, res: Dict[str, Any], *, target_pass: bool, sibs: List[st
             "regression_tails": _tails(res, regs or []), "partial": True}
 
 
-def prestage(root: Path, goal: Dict[str, Any], baseline: Dict[str, str], suite: List[str],
-             aborts: int = 0, trace: Optional[Dict[str, Any]] = None) -> Optional[Dict[str, Any]]:
-    """None: go on to the full run. A dict: an early REJECT verdict (never an accept)."""
+def target_stage(root: Path, goal: Dict[str, Any], aborts: int = 0, stages: Optional[List[Dict[str, Any]]] = None,
+                 sibs: Optional[List[str]] = None) -> tuple:
+    """Stage "target": the target node + its open siblings alone, on the edited code. It needs no baseline.
+    ("reject", verdict) | ("pass", None) | ("infra", None). An infra failure never rejects."""
     from core.agent import goal_source as gs
 
-    if not staged_on() or goal.get("kind") != "fix_test" or not goal.get("nodeid") or suite == ["tests"]:
-        return None
-    stages: List[Dict[str, Any]] = []
-    if trace is not None:
-        trace["gate_stages"] = stages
-    sibs = gs.siblings(root, goal)
-    nodes = target_nodes(goal, sibs)
-    res = gs.run_pytest(root, nodes, timeout=gs.gate_timeout(root, 1, aborts), aborts=aborts)
+    stages = stages if stages is not None else []
+    sibs = gs.siblings(root, goal) if sibs is None else sibs
+    res = gs.run_pytest(root, target_nodes(goal, sibs), timeout=gs.gate_timeout(root, 1, aborts), aborts=aborts)
     stages.append({"stage": "target", "secs": res.get("secs"), "n": len(res.get("status") or {})})
     if _infra(res):
         stages[-1]["infra"] = True
-        return None
+        return "infra", None
     st = res["status"]
     target_pass = st.get(goal["nodeid"]) == "pass"
     sib_fail = [n for n in sibs if n in st and st.get(n) not in ("pass", "skip")]
     if not target_pass or sib_fail:
         tail = res["fail"].get(goal["nodeid"], "") or (res["fail"].get(sib_fail[0], "") if sib_fail else "")
-        return _reject("target", res, target_pass=target_pass, sibs=sibs, sib_fail=sib_fail, regs=None, tail=tail)
+        return "reject", _reject("target", res, target_pass=target_pass, sibs=sibs, sib_fail=sib_fail, regs=None,
+                                 tail=tail)
+    return "pass", None
+
+
+def prestage(root: Path, goal: Dict[str, Any], baseline: Dict[str, str], suite: List[str],
+             aborts: int = 0, trace: Optional[Dict[str, Any]] = None,
+             target_done: bool = False) -> Optional[Dict[str, Any]]:
+    """None: go on to the full run. A dict: an early REJECT verdict (never an accept).
+    target_done: the lazy gate already ran (and passed) the target stage on this edit."""
+    from core.agent import goal_source as gs
+
+    if not staged_on() or goal.get("kind") != "fix_test" or not goal.get("nodeid") or suite == ["tests"]:
+        return None
+    stages: List[Dict[str, Any]] = (trace.get("gate_stages") if trace is not None and target_done else None) or []
+    if trace is not None:
+        trace["gate_stages"] = stages
+    sibs = gs.siblings(root, goal)
+    if not target_done:
+        state, early = target_stage(root, goal, aborts=aborts, stages=stages, sibs=sibs)
+        if state == "reject":
+            return early
+        if state == "infra":
+            return None
     core = core_files(root, goal, suite)
     if not core or len(core) >= len(suite):
         return None
@@ -172,10 +214,17 @@ def _git(cwd: Path, *args: str) -> subprocess.CompletedProcess:
 def tree_key(croot: Path) -> str:
     """HEAD tree + uncommitted diff + untracked files of the code tree ('' when it is not a git tree)."""
     croot = Path(croot)
-    head = _git(croot, "rev-parse", "HEAD^{tree}")
-    if head.returncode != 0:
-        return ""
-    h = hashlib.sha1(head.stdout.strip())
+    if code_key_on():
+        # batch 17: HEAD's code listing without artifacts/ + memory/ (the host commits telemetry every cycle)
+        head = _git(croot, "ls-tree", "-r", "--full-tree", "HEAD", "--", *_ls_tree_paths(croot))
+        if head.returncode != 0:
+            return ""
+        h = hashlib.sha1(b"code\0" + hashlib.sha1(head.stdout).digest())
+    else:
+        head = _git(croot, "rev-parse", "HEAD^{tree}")
+        if head.returncode != 0:
+            return ""
+        h = hashlib.sha1(head.stdout.strip())
     diff = _git(croot, "diff", "HEAD", "--binary", "--", ".", *EXCLUDE)
     if diff.returncode != 0:
         return ""
@@ -190,6 +239,13 @@ def tree_key(croot: Path) -> str:
             continue
         h.update(b"\0u\0" + rel.encode("utf-8") + b"\0" + hashlib.sha1(blob).digest())
     return h.hexdigest()
+
+
+def _ls_tree_paths(croot: Path) -> List[str]:
+    """Top-level entries of HEAD except artifacts/ and memory/ (ls-tree takes no exclude pathspecs)."""
+    top = _git(croot, "ls-tree", "--name-only", "--full-tree", "HEAD")
+    names = [x for x in top.stdout.decode("utf-8", "replace").splitlines() if x]
+    return [x for x in names if x not in ("artifacts", "memory")] or ["."]
 
 
 def cache_key(croot: Path, suite: List[str]) -> str:
@@ -269,3 +325,121 @@ def baseline(root: Path, croot: Path, suite: List[str], aborts: int = 0,
     if trace is not None:
         trace["baseline_cache"] = "stored" if stored else ("off" if not key else "miss")
     return res
+
+
+# ---------------------------------------------------------------- lazy baseline (batch 17)
+
+def lazy_applies(goal: Dict[str, Any], suite: List[str], aborts: int = 0) -> bool:
+    """Lazy only where the staged gate has a target stage, and never for a goal with a baseline abort on record."""
+    return (lazy_on() and staged_on() and goal.get("kind") == "fix_test" and bool(goal.get("nodeid"))
+            and suite != ["tests"] and int(aborts or 0) == 0)
+
+
+def _drop_pyc(path: Path) -> None:
+    try:
+        import importlib.util
+
+        pyc = Path(importlib.util.cache_from_source(str(path)))
+        if pyc.is_file():
+            pyc.unlink()
+    except (OSError, ValueError, NotImplementedError):
+        pass
+
+
+def _write_distinct(path: Path, data: bytes) -> None:
+    """Write bytes and make sure the mtime moved. The gate sandbox re-copies a file only when (size, mtime_ns)
+    changed; an original and an edit of the same size written inside one coarse clock tick would otherwise look
+    unchanged, and the baseline (or the after-run) would see the wrong code."""
+    try:
+        before = path.stat().st_mtime_ns if path.exists() else None
+    except OSError:
+        before = None
+    path.write_bytes(data)
+    try:
+        st = path.stat()
+        if before is not None and st.st_mtime_ns <= before:
+            os.utime(path, ns=(st.st_atime_ns, before + 1_000_000))
+    except OSError:
+        pass
+    _drop_pyc(path)
+
+
+class LazyBaseline:
+    """The pre-edit baseline, computed at most once per attempt and only when the gate needs it.
+
+    originals: rel -> exact pre-edit bytes of every file the current edit wrote. get() puts those bytes back,
+    runs (or reuses from the cache) the baseline, then restores the edited bytes, whatever happens."""
+
+    def __init__(self, root: Path, croot: Path, suite: List[str], aborts: int = 0,
+                 trace: Optional[Dict[str, Any]] = None) -> None:
+        self.root, self.croot, self.suite, self.aborts = Path(root), Path(croot), list(suite), aborts
+        self.trace = trace if trace is not None else {}
+        self.originals: Dict[str, bytes] = {}
+        self.res: Optional[Dict[str, Any]] = None
+        self._view = {"@tree": tree_key(self.croot) or "?"}
+        self.trace["baseline_cache"] = "lazy_skip"  # overwritten by baseline() if the gate ever needs it
+
+    def view(self) -> Dict[str, str]:
+        """A stand-in for the baseline status in the duplicate-edit hash: the pre-edit code tree key
+        (a kept edit elsewhere changes it, as it changed the baseline)."""
+        return dict(self._view)
+
+    def snapshot(self, rels: List[str]) -> None:
+        """Called right before an edit is applied: remember the exact bytes it will replace."""
+        self.originals = {}
+        for rel in rels:
+            p = self.croot / rel
+            if p.is_file():
+                self.originals[rel] = p.read_bytes()
+
+    def get(self) -> Dict[str, Any]:
+        if self.res is not None:
+            return self.res
+        t0 = time.monotonic()
+        edited: Dict[str, Optional[bytes]] = {}
+        try:
+            for rel, data in self.originals.items():
+                p = self.croot / rel
+                edited[rel] = p.read_bytes() if p.is_file() else None
+                _write_distinct(p, data)
+            self.res = baseline(self.root, self.croot, self.suite, aborts=self.aborts, trace=self.trace)
+        finally:
+            for rel, data in edited.items():
+                p = self.croot / rel
+                if data is None:
+                    try:
+                        p.unlink()
+                    except OSError:
+                        pass
+                else:
+                    _write_distinct(p, data)
+        self.trace["t_baseline_s"] = round(time.monotonic() - t0, 2)
+        self.trace["baseline_lazy"] = True
+        return self.res
+
+
+def lazy_gate(root: Path, goal: Dict[str, Any], suite: List[str], lazy: LazyBaseline, aborts: int = 0,
+              trace: Optional[Dict[str, Any]] = None) -> tuple:
+    """Target stage first, the baseline only after it passes.
+
+    ("verdict", v): a final verdict for this try (target reject, baseline abort, already present).
+    ("go", before, target_done): the baseline result; the regular gate runs next (core + full stages)."""
+    from core.agent import goal_source as gs
+
+    stages: List[Dict[str, Any]] = []
+    if trace is not None:
+        trace["gate_stages"] = stages
+    state, early = target_stage(root, goal, aborts=aborts, stages=stages)
+    if state == "reject":
+        return "verdict", early
+    before = lazy.get()
+    why = gs.baseline_abort(before)
+    if why:
+        return "verdict", {"ok": False, "target_ok": False, "regressions": [], "n_regressions": 0, "suite_n": 0,
+                           "secs": before.get("secs", 0.0), "target_pass": state == "pass", "siblings": 0,
+                           "siblings_failing": [], "tail": why, "abort": why, "baseline_abort": why}
+    if (before.get("status") or {}).get(goal["nodeid"]) == "pass":
+        return "verdict", {"ok": False, "target_ok": False, "regressions": [], "n_regressions": 0, "suite_n": 0,
+                           "secs": 0.0, "target_pass": True, "siblings": 0, "siblings_failing": [], "tail": "",
+                           "already_present": True}
+    return "go", before, state == "pass"

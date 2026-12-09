@@ -1913,17 +1913,29 @@ def siblings(root: Path, goal: Dict[str, Any]) -> List[str]:
 
 def gate(root: Path, goal: Dict[str, Any], baseline: Dict[str, str], suite: List[str],
          base_tamper: Optional[List[str]] = None, aborts: int = 0,
-         trace: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+         trace: Optional[Dict[str, Any]] = None, lazy: Any = None) -> Dict[str, Any]:
     """Target (and its siblings) pass and nothing that passed before fails now.
 
     Batch 9: an empty baseline, a timed-out / empty after-run, or a run that tampered with the
-    sandbox copy beyond what the baseline run did is never a pass (`abort` / `tamper` say why)."""
+    sandbox copy beyond what the baseline run did is never a pass (`abort` / `tamper` say why).
+
+    Batch 17: lazy (gate_stages.LazyBaseline) replaces baseline / base_tamper: the target stage runs first and the
+    pre-edit baseline is computed only when it passes. The accept rule is the same."""
+    target_done = False
+    if lazy is not None:
+        from core.agent import gate_stages
+
+        got = gate_stages.lazy_gate(root, goal, suite, lazy, aborts=aborts, trace=trace)
+        if got[0] == "verdict":
+            return got[1]
+        before, target_done = got[1], got[2]
+        baseline, base_tamper = before.get("status") or {}, before.get("tamper")
     if not baseline:
         return {"ok": False, "target_ok": False, "regressions": [], "n_regressions": 0, "suite_n": 0, "secs": 0.0,
                 "target_pass": False, "siblings": 0, "siblings_failing": [], "tail": "", "abort": "empty baseline"}
     from core.agent import gate_stages
 
-    early = gate_stages.prestage(root, goal, baseline, suite, aborts=aborts, trace=trace)
+    early = gate_stages.prestage(root, goal, baseline, suite, aborts=aborts, trace=trace, target_done=target_done)
     if early is not None:
         return early  # batch 16: a reject found before the full run; an accept always needs the full run
     res = run_pytest(root, suite, aborts=aborts)

@@ -210,6 +210,7 @@ def test_run_pytest_timeout_is_clipped_to_the_pass_and_not_learned(tmp_path, mon
 
 
 def test_deadline_abort_does_not_count_against_the_goal(tmp_path, monkeypatch):
+    monkeypatch.setenv("ETHER_LAZY_BASELINE", "0")  # batch 17: this pins the eager-baseline contract
     from core.agent import sota
 
     root = _repo(tmp_path)

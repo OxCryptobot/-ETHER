@@ -646,9 +646,19 @@ def _attempt_real_in(root: Path, croot: Path, ask: Callable[..., str], goal: Dic
         trace["suite_trimmed"] = [len(full), len(suite)]
     from core.agent import gate_stages
 
-    before = gate_stages.baseline(root, croot, suite, aborts=n_aborts, trace=trace)  # batch 16: cached per tree
-    baseline = before["status"]
-    aborted = gs.baseline_abort(before)
+    lazy = None
+    if gate_stages.lazy_applies(goal, suite, n_aborts):
+        # batch 17: the baseline runs only if the edit passes its target stage (most candidates never do)
+        lazy = gate_stages.LazyBaseline(root, croot, suite, aborts=n_aborts, trace=trace)
+        before: Dict[str, Any] = {"status": {}, "tamper": None}
+        baseline = lazy.view()  # stands in for the status in the duplicate-edit hash only
+        aborted = ""
+    else:
+        t_base = time.monotonic()
+        before = gate_stages.baseline(root, croot, suite, aborts=n_aborts, trace=trace)  # batch 16: cached per tree
+        trace["t_baseline_s"] = round(time.monotonic() - t_base, 2)
+        baseline = before["status"]
+        aborted = gs.baseline_abort(before)
     if aborted:
         # batch 9 (W6): an empty or timed-out baseline used to switch the regression check off
         # (regressions({}, after) == []). Abort instead: nothing kept, no model call.
@@ -658,7 +668,7 @@ def _attempt_real_in(root: Path, croot: Path, ask: Callable[..., str], goal: Dic
         row = gs.mark_abort(root, goal["id"], aborted, before)
         return {**base, "ok": False, "honest": True, "note": "gate aborted: " + aborted, "gate_abort": aborted,
                 "abort_n": row["n"], "timeout_s": before.get("timeout_s"), "suite_n_files": len(suite)}
-    if goal["kind"] == "fix_test" and baseline.get(goal["nodeid"]) == "pass":
+    if lazy is None and goal["kind"] == "fix_test" and baseline.get(goal["nodeid"]) == "pass":
         gs.mark(root, goal["id"], kept=True)
         return {**base, "ok": True, "honest": True, "note": "already present", "resolved": "already_passing"}
     if goal["kind"] == "lint" and gs.lint_clear(croot, goal):
@@ -727,6 +737,7 @@ def _attempt_real_in(root: Path, croot: Path, ask: Callable[..., str], goal: Dic
         if not q["ok"]:
             gs.mark(root, goal["id"], kept=False)
             return {**base, "ok": False, "honest": True, "note": "rejected: " + ",".join(q["reasons"])}
+        t_model = time.monotonic()
         try:
             from core.agent.react import react
 
@@ -762,6 +773,7 @@ def _attempt_real_in(root: Path, croot: Path, ask: Callable[..., str], goal: Dic
             if seen:
                 return _infra(goal, seen)
             return {**base, "ok": False, "honest": False, "error": str(exc)[:200]}
+        trace["t_model_s"] = round(float(trace.get("t_model_s") or 0.0) + time.monotonic() - t_model, 2)
         if seen and not text.strip():
             return _infra(goal, seen)
         trace["reply"] = text[-200:]
@@ -788,6 +800,8 @@ def _attempt_real_in(root: Path, croot: Path, ask: Callable[..., str], goal: Dic
             feedback = "your reply repeated an edit that already failed the tests; write a different fix"
             last = {**base, "ok": False, "honest": False, "note": "duplicate reply"}
             continue
+        if lazy is not None:
+            lazy.snapshot([goal["file"]])  # batch 17: exact pre-edit bytes, for a baseline run after the target stage
         applied = gs.apply_edit(croot, goal, edit)
         trace["edit_assigns"] = len(applied.get("assigns") or [])
         if applied.get("relocated"):
@@ -831,7 +845,27 @@ def _attempt_real_in(root: Path, croot: Path, ask: Callable[..., str], goal: Dic
             feedback = "the edit " + struct_block[:200] + ". Fix the function; do not delete or stub code"
             last = {**base, "ok": False, "honest": False, "note": "structure blocked: " + struct_block[:160]}
             continue
-        verdict = gs.gate(croot, goal, baseline, suite, base_tamper=before.get("tamper"), aborts=n_aborts, trace=trace)
+        t_gate = time.monotonic()
+        if lazy is not None:
+            verdict = gs.gate(croot, goal, {}, suite, aborts=n_aborts, trace=trace, lazy=lazy)
+        else:
+            verdict = gs.gate(croot, goal, baseline, suite, base_tamper=before.get("tamper"), aborts=n_aborts,
+                              trace=trace)
+        trace["t_gate_s"] = round(float(trace.get("t_gate_s") or 0.0) + time.monotonic() - t_gate, 2)
+        if verdict.get("baseline_abort") or verdict.get("already_present"):
+            # batch 17: found by the lazy baseline (after the target stage passed); same outcome as the eager path
+            revert(croot, goal["file"], applied["original"])
+            tree.restore()
+            if verdict.get("already_present"):
+                gs.mark(root, goal["id"], kept=True)
+                return {**base, "ok": True, "honest": True, "note": "already present", "resolved": "already_passing"}
+            aborted = str(verdict["baseline_abort"])
+            before = lazy.res if lazy is not None and lazy.res is not None else {}
+            if aborted == gs.DEADLINE_ABORT:
+                return {**base, "ok": False, "honest": True, "note": "gate aborted: " + aborted, "gate_abort": aborted}
+            row = gs.mark_abort(root, goal["id"], aborted, before)
+            return {**base, "ok": False, "honest": True, "note": "gate aborted: " + aborted, "gate_abort": aborted,
+                    "abort_n": row["n"], "timeout_s": before.get("timeout_s"), "suite_n_files": len(suite)}
         touched = tree.violations([goal["file"]])
         if touched:
             # batch 9 (W1): a diff outside the goal file (tests/ always) is never kept, whatever the tests say

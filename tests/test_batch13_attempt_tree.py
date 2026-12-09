@@ -65,6 +65,7 @@ def _attempt(root, monkeypatch, gate_ok=True, boom=False):
 
 
 def test_edit_and_gate_happen_in_the_scratch_tree_and_a_keep_is_one_host_commit(live, monkeypatch):
+    monkeypatch.setenv("ETHER_LAZY_BASELINE", "0")  # batch 17: this pins the eager-baseline contract
     res, pick, seen = _attempt(live, monkeypatch)
     wt = attempt_tree.tree_path(live)
     assert res["ok"] is True and pick.trace["attempt_tree"] == "worktree"

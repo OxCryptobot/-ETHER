@@ -30,13 +30,20 @@ def _ask(prompt: str, temperature: float = 0, n: int = 220, edit: bool = False) 
     from core.kernel.agent_prompt import messages
 
     model = pick_model()
-    body = json.dumps({
-        "model": model,
-        "messages": messages(prompt, edit=edit),
-        "stream": False,
-        "think": False,
-        "options": {"temperature": temperature, "num_predict": n, "num_ctx": num_ctx()},
-    }).encode()
+    extra: dict = {}
+    if edit:
+        try:  # batch 20: reply format lock (stop sequences / JSON schema) for the current goal's call
+            from core.agent import reply_format
+
+            extra = reply_format.ollama_extra()
+        except Exception:
+            extra = {}
+    options = {"temperature": temperature, "num_predict": n, "num_ctx": num_ctx(), **(extra.get("options") or {})}
+    doc = {"model": model, "messages": messages(prompt, edit=edit), "stream": False, "think": False,
+           "options": options}
+    if extra.get("format"):
+        doc["format"] = extra["format"]
+    body = json.dumps(doc).encode()
     req = urllib.request.Request(
         "http://127.0.0.1:11434/api/chat",
         data=body,
@@ -59,7 +66,12 @@ def _ask(prompt: str, temperature: float = 0, n: int = 220, edit: bool = False) 
         reply_repair.note_call(payload.get("done_reason"), payload.get("eval_count"), n)
     except Exception:
         pass
-    return str(message.get("content") or "")
+    content = str(message.get("content") or "")
+    if extra.get("format"):
+        from core.agent import reply_format
+
+        content = reply_format.unwrap(content)
+    return content
 
 
 def main() -> int:

@@ -121,10 +121,43 @@ def _token(gh: str) -> str:
     return (proc.stdout or "").strip()
 
 
-def register() -> dict:
-    return {
-        "ok": True,
-        "note": "observe_only",
-        "alive_writer": "1650_only",
-        "runners": 0,
-    }
+def _windows() -> bool:
+    return os.name == "nt"
+
+
+def register() -> Dict[str, Any]:
+    count = _count()
+    if not _windows():
+        return {"ok": True, "note": "observe_only", "runners": count, "alive_writer": "1650_only"}
+    directory = _runner_dir()
+    cfg = directory / "config.cmd"
+    if count not in (0, None) and (directory / ".runner").is_file():
+        return {"ok": True, "note": "already_registered", "runners": count}
+    if not cfg.is_file():
+        return {"ok": False, "error": "no_config_cmd", "dir": str(directory), "runners": count}
+    gh = _gh()
+    if not gh:
+        return {"ok": False, "error": "no_gh", "runners": count}
+    token = _token(gh)
+    if not token:
+        return {"ok": False, "error": "no_token", "runners": count}
+    kw: Dict[str, Any] = {"cwd": str(directory), "capture_output": True, "text": True, "timeout": 120}
+    if os.name == "nt":
+        kw["creationflags"] = 0x08000000
+    try:
+        proc = subprocess.run(
+            [
+                "cmd.exe", "/c", str(cfg),
+                "--unattended",
+                "--url", URL,
+                "--token", token,
+                "--labels", "self-hosted,Windows,ETHER",
+                "--name", "ETHER-1650",
+                "--replace",
+            ],
+            **kw,
+        )
+    except Exception as exc:
+        return {"ok": False, "error": type(exc).__name__, "runners": count}
+    err = ((proc.stderr or "") + (proc.stdout or ""))[-240:].replace(token, "***")
+    return {"ok": proc.returncode == 0, "rc": proc.returncode, "runners": count, "stderr": err}

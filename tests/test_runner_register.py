@@ -7,6 +7,7 @@ from scripts.runner_register import register
 
 def test_offbox_register_does_not_stamp_alive(tmp_path, monkeypatch) -> None:
     monkeypatch.setenv("ETHER_ROOT", str(tmp_path))
+    monkeypatch.setattr("scripts.runner_register._count", lambda: None)
     before = (tmp_path / "artifacts" / "app_alive.json").exists()
     row = register()
     assert row.get("note") == "observe_only"

@@ -159,7 +159,9 @@ def test_guard_runs_transitive_importers_and_a_fixed_sample(tmp_path, monkeypatc
 def test_regression_two_imports_away_is_caught(tmp_path):
     """Audit W5 scenario: the edit passes its own test and breaks a test two imports away."""
     root = _wide_repo(tmp_path)
-    breaks_d = "def floor_at(value, floor):\n    return max(value, floor) if value < floor else floor\n"
+    # batch 16: this edit really passes its own test (floor 5) and breaks test_d (floor 1). The old one also
+    # failed its own test, so the batch 16 staged gate (target first) rejected it as "tests failed".
+    breaks_d = "def floor_at(value, floor):\n    return max(value, floor) if floor > 1 else -1\n"
     rows = _run_until(root, lambda p, n=240: breaks_d, "floor_at", n=1)
     assert rows[-1]["ok"] is False and rows[-1]["note"] == "regression", rows
     assert "return value\n" in (root / "pkg/b.py").read_text(encoding="utf-8")

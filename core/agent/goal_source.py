@@ -194,8 +194,10 @@ def load_timing(root: Path) -> Dict[str, Any]:
         return {}
 
 
-def record_timing(root: Path, n_files: int, secs: float, timed_out: bool = False) -> Dict[str, Any]:
-    """EWMA of seconds per test file over gate/baseline runs. A timeout is a lower bound."""
+def record_timing(root: Path, n_files: int, secs: float, timed_out: bool = False,
+                  file_secs: Optional[Dict[str, float]] = None) -> Dict[str, Any]:
+    """EWMA of seconds per test file over gate/baseline runs. A timeout is a lower bound.
+    Batch 16: file_secs (junit time per test file) also feeds a per-file EWMA and the process overhead."""
     if n_files <= 0 or secs <= 0:
         return {}
     from core.agent.attempt_tree import live_root
@@ -215,6 +217,15 @@ def record_timing(root: Path, n_files: int, secs: float, timed_out: bool = False
     else:
         new = per if cur <= 0 else 0.7 * cur + 0.3 * per
         data["runs"] = int(data.get("runs") or 0) + 1
+    if file_secs and not timed_out:
+        files = data.setdefault("files", {})
+        for f, t in file_secs.items():
+            old = float(files.get(f) or 0.0)
+            files[f] = round(t if old <= 0 else 0.7 * old + 0.3 * t, 3)
+        data["files"] = dict(list(files.items())[-400:])
+        over = max(0.0, float(secs) - sum(file_secs.values()))
+        cur_o = float(data.get("overhead_s") or 0.0)
+        data["overhead_s"] = round(over if cur_o <= 0 else 0.7 * cur_o + 0.3 * over, 2)
     data.update({"secs_per_file": round(new, 3), "last": {"files": n_files, "secs": round(float(secs), 1),
                                                           "timeout": bool(timed_out), "ts": _now()}})
     try:
@@ -228,16 +239,25 @@ def record_timing(root: Path, n_files: int, secs: float, timed_out: bool = False
     return data
 
 
-def gate_timeout(root: Path, n_files: int, aborts: int = 0) -> int:
+def gate_timeout(root: Path, n_files: int, aborts: int = 0, files: Optional[List[str]] = None) -> int:
     """Seconds allowed for one guard-suite run: max(base, margin x measured secs/file x files),
-    times 1.5 per earlier baseline abort of this goal, capped at ETHER_GATE_TIMEOUT_MAX_S."""
+    times 1.5 per earlier baseline abort of this goal, capped at ETHER_GATE_TIMEOUT_MAX_S.
+
+    Batch 16: when the run's test files have their own measured times (timing "files", from junit), the
+    estimate is margin x (process overhead + the sum of those files' times, the average for unknown files).
+    A suite of slow handler files gets the time it measurably needs; nothing else changes."""
     base = GATE_TIMEOUT_S
     if os.getenv("ETHER_GATE_TIMEOUT_SCALE", "1") == "0":
         return base
     cap = max(base, int(_env_float("ETHER_GATE_TIMEOUT_MAX_S", 900)))  # batch 12: host default 600
     margin = max(1.0, _env_float("ETHER_GATE_TIMEOUT_MARGIN", 2.0))
-    per = float(load_timing(root).get("secs_per_file") or 0.0)
+    timing = load_timing(root)
+    per = float(timing.get("secs_per_file") or 0.0)
     want = max(float(base), margin * per * max(1, n_files))
+    known = timing.get("files") or {}
+    if files and os.getenv("ETHER_GATE_TIMEOUT_PER_FILE", "1") != "0" and any(f in known for f in files):
+        est = float(timing.get("overhead_s") or 0.0) + sum(float(known.get(f) or per) for f in files)
+        want = max(float(base), margin * est)
     want *= 1.5 ** max(0, min(int(aborts), 6))
     return int(min(cap, round(want)))
 
@@ -255,7 +275,7 @@ def run_pytest(root: Path, args: List[str], timeout: Optional[int] = None, sbfl:
     real_root = Path(root)
     measured = timeout is None and list(args) != ["tests"]
     if timeout is None:
-        timeout = gate_timeout(real_root, len(args), aborts) if measured else GATE_TIMEOUT_S
+        timeout = gate_timeout(real_root, len(args), aborts, files=list(args)) if measured else GATE_TIMEOUT_S
     from core.agent import pass_budget
 
     timeout, clipped = pass_budget.clip(timeout)  # batch 12: never outlive the writer pass budget
@@ -305,10 +325,16 @@ def run_pytest(root: Path, args: List[str], timeout: Optional[int] = None, sbfl:
                 "sandbox_error": "gate jail refused: " + proc.stderr[:120]}
     status: Dict[str, str] = {}
     fail: Dict[str, str] = {}
+    file_secs: Dict[str, float] = {}
     try:
         tree = ET.parse(xml).getroot()
         for tc in tree.iter("testcase"):
             nid = nodeid_of(root, tc.get("classname") or "", tc.get("name") or "")
+            try:
+                f = nid.split("::", 1)[0]
+                file_secs[f] = file_secs.get(f, 0.0) + float(tc.get("time") or 0.0)
+            except ValueError:
+                pass
             st = "pass"
             for tag in ("failure", "error"):
                 el = tc.find(tag)
@@ -330,8 +356,8 @@ def run_pytest(root: Path, args: List[str], timeout: Optional[int] = None, sbfl:
     shutil.rmtree(tmp, ignore_errors=True)
     row = {"ok": rc == 0, "rc": rc, "status": status, "fail": fail, "secs": round(time.monotonic() - t0, 1),
            "spectra": spectra, "jail": proc.jail, "timeout_s": timeout}
-    if status and list(args) != ["tests"] and not sbfl:
-        record_timing(real_root, len(args), row["secs"])
+    if status and list(args) != ["tests"] and not sbfl and not any("::" in str(a) for a in args):
+        record_timing(real_root, len(args), row["secs"], file_secs=file_secs)
     if use_box:
         row["sandbox"] = True
         try:
@@ -1472,7 +1498,8 @@ def build_prompt(root: Path, goal: Dict[str, Any], behaviour: Any = None, feedba
     if test:
         parts.append(f"Test:\n{test}\n")
     if feedback:
-        parts.append(f"Your last try failed:\n{feedback[-400:]}\n")
+        cap = int(_env_float("ETHER_FEEDBACK_CHARS", 900))  # batch 16: room for regression names + tracebacks
+        parts.append(f"Your last try failed:\n{feedback[-cap:]}\n")
     from core.agent import exemplars as _ex  # batch 7: gate-kept diffs, never this goal's
 
     if exemplar and (getattr(behaviour, "use_exemplars", False) or _ex.show_on(goal)):
@@ -1885,7 +1912,8 @@ def siblings(root: Path, goal: Dict[str, Any]) -> List[str]:
 
 
 def gate(root: Path, goal: Dict[str, Any], baseline: Dict[str, str], suite: List[str],
-         base_tamper: Optional[List[str]] = None, aborts: int = 0) -> Dict[str, Any]:
+         base_tamper: Optional[List[str]] = None, aborts: int = 0,
+         trace: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
     """Target (and its siblings) pass and nothing that passed before fails now.
 
     Batch 9: an empty baseline, a timed-out / empty after-run, or a run that tampered with the
@@ -1893,6 +1921,11 @@ def gate(root: Path, goal: Dict[str, Any], baseline: Dict[str, str], suite: List
     if not baseline:
         return {"ok": False, "target_ok": False, "regressions": [], "n_regressions": 0, "suite_n": 0, "secs": 0.0,
                 "target_pass": False, "siblings": 0, "siblings_failing": [], "tail": "", "abort": "empty baseline"}
+    from core.agent import gate_stages
+
+    early = gate_stages.prestage(root, goal, baseline, suite, aborts=aborts, trace=trace)
+    if early is not None:
+        return early  # batch 16: a reject found before the full run; an accept always needs the full run
     res = run_pytest(root, suite, aborts=aborts)
     after = res["status"]
     why = ""
@@ -1922,6 +1955,7 @@ def gate(root: Path, goal: Dict[str, Any], baseline: Dict[str, str], suite: List
                 "siblings": len(sibs), "siblings_failing": sib_fail[:5], "outside": new_tamper[:10],
                 "tail": "the test run changed " + ", ".join(new_tamper[:3])}
     return {"ok": bool(target_ok and not regs), "target_ok": bool(target_ok), "regressions": regs[:20],
-            "n_regressions": len(regs), "suite_n": len(after), "secs": res["secs"],
+            "n_regressions": len(regs), "suite_n": len(after), "secs": res["secs"], "stage": "full",
+            "regression_tails": {k: str(res["fail"].get(k, ""))[-300:] for k in regs[:3]},
             "target_pass": after.get(goal.get("nodeid") or "") == "pass",
             "siblings": len(sibs), "siblings_failing": sib_fail[:5], "tail": (tail or "")[-400:]}

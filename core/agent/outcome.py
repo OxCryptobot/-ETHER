@@ -302,6 +302,13 @@ def record(root: Path, pick: Pick, result: Dict[str, Any]) -> Dict[str, Any]:
         "via": (pick.trace.get("goal") or {}).get("via"),
         "reply_cap": pick.trace.get("reply_cap"),
     }
+    if result.get("regressions_unknown"):  # batch 16: staged gate rejected on the target alone
+        row["regressions_unknown"] = True
+    if result.get("gate_stage"):
+        row["gate_stage"] = result["gate_stage"]
+    for k in ("baseline_cache", "baseline_saved_s", "regression_retry"):
+        if pick.trace.get(k) is not None:
+            row[k] = pick.trace[k]
     if pick.trace.get("exemplar"):
         row["exemplar"] = pick.trace.get("exemplar")  # batch 7: which kept edit was shown
     if pick.trace.get("reply_hash"):  # batch 8: duplicate-reply measurement (decisions unchanged)
@@ -346,7 +353,8 @@ def record(root: Path, pick: Pick, result: Dict[str, Any]) -> Dict[str, Any]:
 
             row["bandit4"] = bandit.record(root, pick.kind, pick.bucket, pick.arm, r01,
                                            secs=float(pick.trace.get("secs") or 0.0), goal=pick.trace.get("goal"),
-                                           regressions=int(result.get("regressions") or 0))
+                                           regressions=(None if result.get("regressions_unknown")
+                                                        else int(result.get("regressions") or 0)))
         except Exception as exc:
             row["bandit4_error"] = type(exc).__name__
     if reward is not None and not pick.arm.startswith("f:"):
@@ -488,7 +496,9 @@ SUMMARY_MAX_BYTES = 16384
 SUMMARY_RECENT = 25
 _SAFE_ID = __import__("re").compile(r"[^A-Za-z0-9_.:\-/\[\]]+")
 _SAFE_FIELDS = ("ts", "goal", "arm", "goal_kind", "kind", "reward", "regressions", "prompt_chars", "spoiler",
-                "tests_ok", "reward01", "secs", "algo", "note", "via", "exemplar", "temp", "dup")
+                "tests_ok", "reward01", "secs", "algo", "note", "via", "exemplar", "temp", "dup",
+                # batch 16: gate stage / baseline cache, so the next replay can measure them from git
+                "regressions_unknown", "gate_stage", "baseline_cache", "baseline_saved_s", "regression_retry")
 
 
 def _safe(value: Any) -> Any:

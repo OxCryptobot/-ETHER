@@ -644,7 +644,9 @@ def _attempt_real_in(root: Path, croot: Path, ask: Callable[..., str], goal: Dic
     suite = gs.trim_suite(croot, goal, full, n_aborts)
     if len(suite) < len(full):
         trace["suite_trimmed"] = [len(full), len(suite)]
-    before = gs.run_pytest(croot, suite, aborts=n_aborts)
+    from core.agent import gate_stages
+
+    before = gate_stages.baseline(root, croot, suite, aborts=n_aborts, trace=trace)  # batch 16: cached per tree
     baseline = before["status"]
     aborted = gs.baseline_abort(before)
     if aborted:
@@ -703,6 +705,7 @@ def _attempt_real_in(root: Path, croot: Path, ask: Callable[..., str], goal: Dic
     from core.agent import span_edit
 
     reprompted = False
+    regression_retried = False
     i = -1
     while i + 1 < tries:
         i += 1
@@ -828,7 +831,7 @@ def _attempt_real_in(root: Path, croot: Path, ask: Callable[..., str], goal: Dic
             feedback = "the edit " + struct_block[:200] + ". Fix the function; do not delete or stub code"
             last = {**base, "ok": False, "honest": False, "note": "structure blocked: " + struct_block[:160]}
             continue
-        verdict = gs.gate(croot, goal, baseline, suite, base_tamper=before.get("tamper"), aborts=n_aborts)
+        verdict = gs.gate(croot, goal, baseline, suite, base_tamper=before.get("tamper"), aborts=n_aborts, trace=trace)
         touched = tree.violations([goal["file"]])
         if touched:
             # batch 9 (W1): a diff outside the goal file (tests/ always) is never kept, whatever the tests say
@@ -858,7 +861,7 @@ def _attempt_real_in(root: Path, croot: Path, ask: Callable[..., str], goal: Dic
                     "suite_n": verdict["suite_n"], "checked": True}
         revert(croot, goal["file"], applied["original"])
         restored = tree.restore()  # batch 9: ALL touched paths, not only goal['file']
-        feedback = ("regressed: " + ", ".join(verdict["regressions"][:3])) if verdict["n_regressions"] else verdict["tail"]
+        feedback = gate_stages.regression_feedback(verdict) if verdict["n_regressions"] else verdict["tail"]
         note = "regression" if verdict["n_regressions"] else (
             "siblings failed" if verdict.get("target_pass") and verdict.get("siblings_failing") else "tests failed")
         if verdict.get("outside"):
@@ -870,10 +873,20 @@ def _attempt_real_in(root: Path, croot: Path, ask: Callable[..., str], goal: Dic
             note = "keep guard: " + str(verdict["keep_guard"])[:160]
         last = {**base, "ok": False, "honest": False, "note": note,
                 "regressions": verdict["n_regressions"], "siblings_failing": len(verdict.get("siblings_failing") or [])}
+        if verdict.get("regressions_unknown"):
+            last["regressions_unknown"] = True  # batch 16: the target stage rejected before the full run
+        if verdict.get("stage"):
+            last["gate_stage"] = verdict["stage"]
         if restored:
             last["restored"] = restored
         if verdict.get("outside"):
             last["outside"] = verdict["outside"][:10]
+        if (verdict["n_regressions"] and not regression_retried and i + 1 >= tries and gate_stages.retry_on()
+                and not verdict.get("abort") and not verdict.get("outside") and not verdict.get("keep_guard")):
+            # batch 16: one bounded extra try that is told which tests the edit broke (one model call at a time)
+            regression_retried = True
+            tries += 1
+            trace["regression_retry"] = True
     gs.mark(root, goal["id"], kept=False)
     remember(root, goal["id"], str(last.get("note") or "tests failed"), kept=False)
     return last
@@ -891,7 +904,9 @@ def _attempt_multi(root: Path, ask: Callable[..., str], goal: Dict[str, Any], pi
     n_aborts = gs.aborts_of(root, goal["id"])
     croot = Path(croot) if croot is not None else Path(root)
     suite = gs.trim_suite(croot, goal, multi_edit.guard_suite(croot, goal, places), n_aborts)
-    before = gs.run_pytest(croot, suite, aborts=n_aborts)
+    from core.agent import gate_stages
+
+    before = gate_stages.baseline(root, croot, suite, aborts=n_aborts, trace=trace)  # batch 16: cached per tree
     baseline = before["status"]
     aborted = gs.baseline_abort(before)
     if aborted:
@@ -967,7 +982,7 @@ def _attempt_multi(root: Path, ask: Callable[..., str], goal: Dict[str, Any], pi
             last = {**base, "ok": False, "honest": False, "note": "structure blocked: " + struct_block[:160],
                     "reverted": sorted(applied["files"])}
             continue
-        verdict = gs.gate(croot, goal, baseline, suite, base_tamper=before.get("tamper"), aborts=n_aborts)
+        verdict = gs.gate(croot, goal, baseline, suite, base_tamper=before.get("tamper"), aborts=n_aborts, trace=trace)
         touched = tree.violations(applied["files"])
         if touched:
             verdict = {**verdict, "ok": False, "outside": touched}
@@ -990,7 +1005,7 @@ def _attempt_multi(root: Path, ask: Callable[..., str], goal: Dict[str, Any], pi
                     "files": applied["files"], "suite_n": verdict["suite_n"], "checked": True}
         tx.revert()
         restored = tree.restore()
-        feedback = ("regressed: " + ", ".join(verdict["regressions"][:3])) if verdict["n_regressions"] else verdict["tail"]
+        feedback = gate_stages.regression_feedback(verdict) if verdict["n_regressions"] else verdict["tail"]
         note = "regression" if verdict["n_regressions"] else (
             "siblings failed" if verdict.get("target_pass") and verdict.get("siblings_failing") else "tests failed")
         if verdict.get("outside"):
@@ -1001,6 +1016,10 @@ def _attempt_multi(root: Path, ask: Callable[..., str], goal: Dict[str, Any], pi
             note = "keep guard: " + str(verdict["keep_guard"])[:160]
         last = {**base, "ok": False, "honest": False, "note": note, "regressions": verdict["n_regressions"],
                 "reverted": sorted(set(applied["files"]) | set(restored))}
+        if verdict.get("regressions_unknown"):
+            last["regressions_unknown"] = True
+        if verdict.get("stage"):
+            last["gate_stage"] = verdict["stage"]
     gs.mark(root, goal["id"], kept=False)
     remember(root, goal["id"], str(last.get("note") or "tests failed"), kept=False)
     return last

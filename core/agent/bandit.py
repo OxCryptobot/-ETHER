@@ -171,7 +171,7 @@ def route_suspended(cells: Dict[str, Dict[str, float]], arm_list: Sequence[str],
     out = []
     for a in arm_list:
         c = cells.get(a) or {}
-        n = int(c.get("n", 0))
+        n = int(c.get("n", 0)) - int(c.get("n_unk", 0))  # batch 16: pulls whose regression count is unknown
         if n < min_n or float(c.get("reg", 0.0)) / n <= rate:
             continue
         if pool_n and int(c.get("passes", 0)) * pool_n > pool_p * n:
@@ -180,12 +180,16 @@ def route_suspended(cells: Dict[str, Dict[str, float]], arm_list: Sequence[str],
     return out
 
 
-def route_update(route: Dict[str, Any], arm: str, reward01: int, regressions: int = 0) -> None:
+def route_update(route: Dict[str, Any], arm: str, reward01: int, regressions: Optional[int] = 0) -> None:
+    """regressions=None (batch 16): a staged-gate target reject never ran the regression suite; the pull counts
+    for keeps but stays out of the regression rate (n_unk), so fail-fast cannot make an arm look safer."""
     cells = route.setdefault("arms", {})
     c = cells.setdefault(arm, {"n": 0, "passes": 0, "reg": 0.0})
     c["n"] = int(c.get("n", 0)) + 1
     c["passes"] = int(c.get("passes", 0)) + (1 if reward01 else 0)
-    if not reward01:
+    if regressions is None and not reward01:
+        c["n_unk"] = int(c.get("n_unk", 0)) + 1
+    elif not reward01:
         c["reg"] = float(c.get("reg", 0.0)) + max(0, int(regressions or 0))
     route["since_probe"] = int(route.get("since_probe", 0)) + 1
 
@@ -481,7 +485,7 @@ def _backfill_routes(root: Path, kind: str, data: Dict[str, Any]) -> None:
             continue
         via = route_key(kind, {"via": r.get("via"), "kind": r.get("goal_kind")})
         route_update(data["routes"].setdefault(via, {}), str(r["arm"]), int(r.get("reward01") or 0),
-                     int(r.get("regressions") or 0))
+                     None if r.get("regressions_unknown") else int(r.get("regressions") or 0))
         data["_route_bf_last"] = [via, str(r["arm"]), int(r.get("reward01") or 0)]
     for route in data["routes"].values():
         route["since_probe"] = 0
@@ -588,7 +592,7 @@ def choose(root: Path, kind: str, bucket: str, goal: Optional[Dict[str, Any]] = 
 
 
 def record(root: Path, kind: str, bucket: str, arm: str, reward01: int, secs: float = 0.0,
-           goal: Optional[Dict[str, Any]] = None, tries: int = 0, regressions: int = 0,
+           goal: Optional[Dict[str, Any]] = None, tries: int = 0, regressions: Optional[int] = 0,
            route: Optional[str] = None) -> Dict[str, Any]:
     """Credit one honest-gate outcome. reward01 is 1 only for tests_ok with 0 regressions."""
     if kind not in ("fix_test", "lint"):

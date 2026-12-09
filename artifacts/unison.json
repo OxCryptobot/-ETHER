@@ -7,7 +7,7 @@
     "watch": 7843,
     "retired": 8787
   },
-  "app_alive_ts": "2026-12-09T19:58:11.583463+00:00",
+  "app_alive_ts": "2026-12-09T21:13:58.306983+00:00",
   "ollama": true,
   "stale": false,
   "goal": "index",
@@ -73,7 +73,7 @@
     "2026-11-05 ignore: tests passed",
     "2026-11-05 index: tests passed"
   ],
-  "sota_goal": "lint_F841_fabricate_sandbox_selftest",
+  "sota_goal": "fix_test_framing_diagnostics_definition_references",
   "sota_kept": false,
   "sota_goals": [
     "packed_count",
@@ -182,38 +182,8 @@
     "lint_F821_verify_VerificationHandler_run"
   ],
   "env_kept": 104,
-  "env_disk": 151.4,
+  "env_disk": 151.0,
   "env_history": [
-    {
-      "ts": "2026-11-22T23:05:47.287588+00:00",
-      "kept": 92,
-      "disk": 225.4
-    },
-    {
-      "ts": "2026-11-22T23:06:23.905517+00:00",
-      "kept": 92,
-      "disk": 225.4
-    },
-    {
-      "ts": "2026-11-22T23:07:00.630543+00:00",
-      "kept": 92,
-      "disk": 225.4
-    },
-    {
-      "ts": "2026-11-22T23:07:37.644581+00:00",
-      "kept": 92,
-      "disk": 225.4
-    },
-    {
-      "ts": "2026-11-22T23:08:14.544780+00:00",
-      "kept": 92,
-      "disk": 225.4
-    },
-    {
-      "ts": "2026-11-22T23:08:51.394073+00:00",
-      "kept": 92,
-      "disk": 225.4
-    },
     {
       "ts": "2026-11-22T23:09:28.395458+00:00",
       "kept": 92,
@@ -423,6 +393,36 @@
       "ts": "2026-12-09T20:07:55.195538+00:00",
       "kept": 104,
       "disk": 151.4
+    },
+    {
+      "ts": "2026-12-09T20:16:42.402405+00:00",
+      "kept": 104,
+      "disk": 151.4
+    },
+    {
+      "ts": "2026-12-09T20:30:26.198320+00:00",
+      "kept": 104,
+      "disk": 151.3
+    },
+    {
+      "ts": "2026-12-09T20:49:16.858770+00:00",
+      "kept": 104,
+      "disk": 151.3
+    },
+    {
+      "ts": "2026-12-09T20:57:18.394957+00:00",
+      "kept": 104,
+      "disk": 151.3
+    },
+    {
+      "ts": "2026-12-09T21:07:44.905667+00:00",
+      "kept": 104,
+      "disk": 151.3
+    },
+    {
+      "ts": "2026-12-09T21:16:46.082908+00:00",
+      "kept": 104,
+      "disk": 151.0
     }
   ],
   "skills": [
@@ -432,14 +432,14 @@
   "learning": {
     "present": true,
     "schema": 2,
-    "generated": "2026-12-09T20:07:54.892939+00:00",
+    "generated": "2026-12-09T21:16:45.882544+00:00",
     "stale": false,
-    "attempts": 978,
+    "attempts": 989,
     "kept": 11,
-    "kept_per_attempt": 0.0112,
-    "kept_per_gpu_hour": 0.13,
-    "revert_rate": 0.4581,
-    "dup_share": 0.1252,
+    "kept_per_attempt": 0.0111,
+    "kept_per_gpu_hour": 0.129,
+    "revert_rate": 0.453,
+    "dup_share": 0.1284,
     "filler_rate": 0.7963,
     "regressions_caught": 270,
     "arms": {
@@ -449,7 +449,7 @@
           "pass_rate": 0.0
         },
         "minimal": {
-          "pulls": 199,
+          "pulls": 203,
           "pass_rate": 0.01
         },
         "no_context": {
@@ -485,8 +485,8 @@
           "pass_rate": 0.0
         },
         "repair_heavy": {
-          "pulls": 13,
-          "pass_rate": 0.077
+          "pulls": 20,
+          "pass_rate": 0.05
         },
         "repo_map_on": {
           "pulls": 8,
@@ -494,14 +494,14 @@
         }
       }
     },
-    "top_arm_share": 0.431,
+    "top_arm_share": 0.426,
     "bandit_algo": {
       "fix_test": "thompson",
       "lint": "thompson"
     },
     "real_queue": {
       "blocked": {
-        "route_throttled": 64
+        "route_throttled": 63
       },
       "done": 5,
       "dropped": {
@@ -513,11 +513,11 @@
         "too_many_sites": 3
       },
       "next_retry": null,
-      "open": 68,
+      "open": 67,
       "selectable": 4
     },
     "exemplars": {
-      "kept_per_attempt_other": 0.0115,
+      "kept_per_attempt_other": 0.0114,
       "kept_per_attempt_shown": 0.0,
       "kept_when_shown": 0,
       "library": 12,
@@ -533,7 +533,7 @@
     "worst": null,
     "pull_failures": 0,
     "pull_fix": null,
-    "supervisor_ts": "2026-12-09T19:52:15.310152+00:00",
+    "supervisor_ts": "2026-12-09T21:07:46.852357+00:00",
     "supervisor_stale": false
   },
   "capabilities": {

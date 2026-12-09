@@ -87,8 +87,10 @@ def test_share_on_counts_only_routes_with_runnable_goals(tmp_path, monkeypatch):
 
 
 def test_route_share_replay_on_the_recorded_rows():
-    out = subprocess.run([sys.executable, str(ROOT / "scripts" / "route_share_replay.py")], cwd=str(ROOT),
-                         capture_output=True, text=True, timeout=300)
+    # batch 20: pinned to the frozen rows; git-history rows grow with every host commit (failed after df9b5bbded)
+    rows = ROOT / "tests" / "fixtures" / "batch18" / "rows.json"
+    out = subprocess.run([sys.executable, str(ROOT / "scripts" / "route_share_replay.py"), "--rows", str(rows)],
+                         cwd=str(ROOT), capture_output=True, text=True, timeout=300)
     assert out.returncode == 0, out.stderr[-800:]
     rep = json.loads(out.stdout)
     assert rep["old_live"]["runnable_goals"] == 4

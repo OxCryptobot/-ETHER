@@ -260,9 +260,10 @@ def doctor() -> Dict[str, Any]:
         issues.append(f"WARNING: failed queue large ({n_failed})")
     rates_data = rates()
     p1 = rates_data.get("phase1_gate") or {}
-    if p1.get("honest_rate_eligible") is not None and p1.get("honest_rate_eligible") < 0.99:
+    honest_rate_eligible = p1.get("honest_rate_eligible")
+    if honest_rate_eligible is not None and honest_rate_eligible < 0.99:
         issues.append(
-            f"INFO: honest_rate_eligible={p1.get('honest_rate_eligible')} (target ≥0.99)"
+            f"INFO: honest_rate_eligible={honest_rate_eligible} (target ≥0.99)"
         )
     return {
         "ok": not any(i.startswith("CRITICAL") for i in issues),

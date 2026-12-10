@@ -107,20 +107,20 @@
     "lint_F821_verify_VerificationHandler_run"
   ],
   "lessons": [
-    "2026-12-10 fix_test_whats_next_signals: tests failed",
-    "2026-12-10 fix_test_clean_correct_implementation_passes: no edit: no change",
-    "2026-12-10 fix_test_grading_runs_the_code_it_was_given: no edit: no change",
-    "2026-12-10 fix_test_handler_critique_wrong_payload_type: no edit: syntax: unexpected indent",
-    "2026-12-10 fix_test_arm_set_is_small_and_every_arm_has_a_behaviour: tests failed",
-    "2026-12-10 fix_test_handler_audit_approved: structure blocked: compute_reward() shrinks 43 -> 8 lines",
-    "2026-12-10 fix_test_loop_runner_default_off_backward_compatible: regression",
-    "2026-12-10 fix_test_honest_gate_rejects_generate_fallback: regression"
+    "2026-12-10 lint_F841_pipeline_Pipeline_run: structure blocked: adds undefined name Model, RunResult, Tool",
+    "2026-12-10 fix_test_grading_does_not_write_to_the_host: no edit: reply longer than twice the window",
+    "2026-12-10 type_index_evolution_status_evolution_status: tests failed",
+    "2026-12-10 type_attr_defined_tool_runtime_kernel_install: no edit: no change",
+    "2026-12-10 type_index_evolution_status_evolution_status: swarm blocked: reverted before",
+    "2026-12-10 type_attr_defined_tool_runtime_kernel_install: swarm blocked: reverted before",
+    "2026-12-10 fix_test_grading_does_not_write_to_the_host__alt_assert_audit_count_real_asserts: structure blocked: count_real_asserts() shrinks 30 -> 5 lines",
+    "2026-12-10 fix_test_grading_does_not_write_to_the_host__alt_holdout_strip_module_level_asserts: no edit: assignment NAME is new and not used by the edit"
   ],
   "last": {
-    "goal": "fix_test_honest_gate_rejects_generate_fallback",
+    "goal": "fix_test_grading_does_not_write_to_the_host__alt_holdout_strip_module_level_asserts",
     "kept": false,
     "file": "",
-    "ts": "2026-12-10T00:51:13.235106+00:00"
+    "ts": "2026-12-10T01:20:59.924526+00:00"
   },
   "kept_n": 0,
   "files": [
@@ -146,9 +146,6 @@
     "core/loop/handlers/verify.py"
   ],
   "skipped": [
-    "fix_test_handler_critique_recorded",
-    "fix_test_handler_critique_wrong_payload_type",
-    "fix_test_handler_grade_raises_fails_closed",
     "fix_test_handler_guard_raises_fails_open",
     "lint_F821_registry_GemRegistry_register",
     "fix_test_handler_holdout_leak_mutates_holdout_test",
@@ -185,7 +182,10 @@
     "fix_test_pipeline_code_stage_failure",
     "fix_test_phase3_canaries",
     "fix_test_verify_paths_equivalent",
-    "fix_test_clean_correct_implementation_passes"
+    "fix_test_clean_correct_implementation_passes",
+    "type_index_evolution_status_evolution_status",
+    "type_attr_defined_tool_runtime_kernel_install",
+    "fix_test_grading_does_not_write_to_the_host__alt_holdout_strip_module_level_asserts"
   ],
   "filler_retired": 80,
   "goals_real": [

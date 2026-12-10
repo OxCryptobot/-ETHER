@@ -104,27 +104,27 @@
     "fix_test_runner_service_is_not_started_off_windows",
     "fix_test_pipeline_plan_failure",
     "fix_test_evolve_cycle_does_not_write_attach",
-    "lint_F821_verify_VerificationHandler_run"
+    "lint_F821_verify_VerificationHandler_run",
+    "type_index_gate_replay_estimate"
   ],
   "lessons": [
-    "2026-12-10 fix_test_grading_does_not_write_to_the_host__alt_assert_audit_count_real_asserts: tests failed",
-    "2026-12-10 type_call_overload_burst__budget_ok: tests failed",
-    "2026-12-10 type_attr_defined_infra_status__docker_probe: tests failed",
-    "2026-12-10 type_call_overload_multi_llm__options: swarm blocked: no change",
-    "2026-12-10 type_attr_defined_infra_status__docker_probe: swarm blocked: no change",
-    "2026-12-10 type_call_overload_multi_llm__options: swarm blocked: reverted before",
-    "2026-12-10 type_name_defined_product_loop_extract_functions: tests failed",
-    "2026-12-10 type_call_overload_burst__budget_ok: swarm blocked: reverted before"
+    "2026-12-10 fix_test_whats_next_signals__alt_write_whats_next__load: swarm blocked: ast: _load is a stub",
+    "2026-12-10 fix_test_infrastructure_outages_are_not_stored_as_code_failures_: tests failed",
+    "2026-12-10 fix_test_real_policy_writes_both_tables_once: tests failed",
+    "2026-12-10 fix_test_whats_next_signals__alt_write_whats_next__load: tests failed",
+    "2026-12-10 fix_test_offbox_register_does_not_stamp_alive: tests failed",
+    "2026-12-10 fix_test_offbox_register_does_not_stamp_alive: swarm blocked: no change",
+    "2026-12-10 type_index_gate_replay_estimate: tests passed, 0 regressions",
+    "2026-12-10 type_operator_gate_replay_code_trees: tests failed"
   ],
   "last": {
-    "goal": "type_call_overload_burst__budget_ok",
+    "goal": "type_operator_gate_replay_code_trees",
     "kept": false,
     "file": "",
-    "ts": "2026-12-10T01:52:00.673315+00:00"
+    "ts": "2026-12-10T02:31:21.339313+00:00"
   },
-  "kept_n": 0,
+  "kept_n": 1,
   "files": [
-    "core/loop/idle_refill.py",
     "core/loop/job_argv.py",
     "core/loop/medic.py",
     "core/loop/plan_drive.py",
@@ -143,16 +143,10 @@
     "scripts/runner_service.py",
     "core/registry.py",
     "scripts/ether_evolve.py",
-    "core/loop/handlers/verify.py"
+    "core/loop/handlers/verify.py",
+    "scripts/gate_replay.py"
   ],
   "skipped": [
-    "fix_test_handler_tool_scan_dirty_secrets_clamps",
-    "fix_test_handler_tool_scan_risky_exec_clamps",
-    "fix_test_handler_audit_outage_neutral_reward",
-    "fix_test_auto_fabricate_success_and_failure_paths_agree",
-    "fix_test_context_over_budget_without_compress",
-    "fix_test_flex_replace_exact_and_stripped",
-    "fix_test_grading_does_not_write_to_the_host",
     "fix_test_new_modules_importable",
     "fix_test_whats_next_signals",
     "fix_test_arm_set_is_small_and_every_arm_has_a_behaviour",
@@ -185,7 +179,14 @@
     "fix_test_grading_does_not_write_to_the_host__alt_assert_audit_count_real_asserts",
     "type_call_overload_burst__budget_ok",
     "type_attr_defined_infra_status__docker_probe",
-    "type_name_defined_product_loop_extract_functions"
+    "type_name_defined_product_loop_extract_functions",
+    "type_call_overload_multi_llm__options",
+    "fix_test_grading_does_not_synthesize_or_harness",
+    "fix_test_infrastructure_outages_are_not_stored_as_code_failures_",
+    "fix_test_real_policy_writes_both_tables_once",
+    "fix_test_whats_next_signals__alt_write_whats_next__load",
+    "fix_test_offbox_register_does_not_stamp_alive",
+    "type_operator_gate_replay_code_trees"
   ],
   "filler_retired": 80,
   "goals_real": [
@@ -212,12 +213,13 @@
     "fix_test_runner_service_is_not_started_off_windows",
     "fix_test_pipeline_plan_failure",
     "fix_test_evolve_cycle_does_not_write_attach",
-    "lint_F821_verify_VerificationHandler_run"
+    "lint_F821_verify_VerificationHandler_run",
+    "type_index_gate_replay_estimate"
   ],
   "score": {
-    "ids": 104,
+    "ids": 105,
     "filler": 80,
-    "ladder": 12,
+    "ladder": 13,
     "real": 7,
     "reverted": 5,
     "share_cap": 0.2,

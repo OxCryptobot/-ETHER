@@ -1,9 +1,9 @@
 {
-  "ts": "2026-12-10T01:50:23.436193+00:00",
+  "ts": "2026-12-10T02:14:07.049366+00:00",
   "state": "running",
   "pid": 7908,
   "started": "2026-12-09T22:43:16.668062+00:00",
-  "cycle": 40,
+  "cycle": 48,
   "failures": 0,
   "pull_failures": 0,
   "health": "ok",
@@ -11,7 +11,7 @@
   "health_signals": [],
   "sync": {
     "note": "not_behind",
-    "patch": "artifacts/recovered/20261210T014825Z.patch",
+    "patch": "artifacts/recovered/20261210T021032Z.patch",
     "host_restored": [
       "artifacts/app_alive.json",
       "artifacts/ast_edit_kpi.json",
@@ -46,20 +46,20 @@
     ],
     "local_only": 0,
     "ok": true,
-    "before": "51c415e5c3c9cfc873388a972f1cae876c2a8adb",
-    "after": "51c415e5c3c9cfc873388a972f1cae876c2a8adb",
-    "ts": "2026-12-10T01:48:28.092016+00:00"
+    "before": "25cc7cd418499c951b6fe293e08713587824b26e",
+    "after": "25cc7cd418499c951b6fe293e08713587824b26e",
+    "ts": "2026-12-10T02:10:35.661347+00:00"
   },
   "quarantined": [],
   "note": "supervisor heartbeat only; LIVE is judged from app_alive.json; health = worst signal",
   "last": {
-    "cycle": 40,
+    "cycle": 48,
     "pull": {
       "mode": "reconcile",
-      "before": "51c415e5c3c9cfc873388a972f1cae876c2a8adb",
+      "before": "25cc7cd418499c951b6fe293e08713587824b26e",
       "cleared_index_lock": false,
       "note": "not_behind",
-      "patch": "artifacts/recovered/20261210T014825Z.patch",
+      "patch": "artifacts/recovered/20261210T021032Z.patch",
       "host_restored": [
         "artifacts/app_alive.json",
         "artifacts/ast_edit_kpi.json",
@@ -95,7 +95,7 @@
       "aborted": [],
       "local_only": 0,
       "ok": true,
-      "after": "51c415e5c3c9cfc873388a972f1cae876c2a8adb",
+      "after": "25cc7cd418499c951b6fe293e08713587824b26e",
       "moved": false
     },
     "ollama": {
@@ -104,7 +104,7 @@
     "pass": {
       "rc": 0,
       "ok": true,
-      "secs": 115.2,
+      "secs": 211.2,
       "err_tail": ""
     },
     "health": "ok"

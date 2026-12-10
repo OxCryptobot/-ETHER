@@ -119,8 +119,6 @@ def estimate(rows: List[Dict[str, Any]], timing: Dict[str, Any]) -> Dict[str, An
     if r_target is not None:
         save_tf = n_tf * gate_s * (1 - r_target) + n_sib * gate_s * (1 - r_target)
         out["staged_saving_tests_failed_h"] = round(save_tf / 3600, 1)
-        out["staged_regression_rows_h_range"] = [round(-n_reg * gate_s * (r_target + (r_core or 0)) / 3600, 1),
-                                                 round(n_reg * gate_s * (1 - r_target) / 3600, 1)]
     trees = code_trees(rows)
     last: Dict[str, tuple] = {}
     hits = attempts = to_avoided = 0
@@ -128,7 +126,8 @@ def estimate(rows: List[Dict[str, Any]], timing: Dict[str, Any]) -> Dict[str, An
         if r.get("kind") == "infra" or r.get("goal_kind") not in ("fix_test", "lint"):
             continue
         attempts += 1
-        g, t = r.get("goal"), _epoch(r.get("ts") or "")
+        g: str = r.get("goal") or ""
+        t = _epoch(r.get("ts") or "")
         prev = last.get(g)
         if tree and prev and prev[0] == tree and 0 <= t - prev[1] <= TTL_S:
             hits += 1
@@ -145,8 +144,7 @@ def estimate(rows: List[Dict[str, Any]], timing: Dict[str, Any]) -> Dict[str, An
     out["cache_saving_h_est"] = round(hits * gate_s / 3600, 1)
     out["baseline_timeouts_cache_would_skip_est"] = to_avoided
     out["baseline_timeouts"] = sum(1 for r in rows if "baseline_timeout" in str(r.get("note")))
-    out["baseline_timeouts_since_dec1"] = sum(1 for r in rows if "baseline_timeout" in str(r.get("note"))
-                                              and str(r.get("ts")) >= "2026-12-01")
+    out["baseline_timeouts_since_dec1"] = sum(1 for r in rows if "baseline_timeout" in str(r.get("note")) and str(r.get("ts")) >= "2026-12-01")
     out["graded_hours"] = round(sum(float(r.get("secs") or 0) for r in graded) / 3600, 1)
     return out
 

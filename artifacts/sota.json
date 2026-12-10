@@ -107,20 +107,20 @@
     "lint_F821_verify_VerificationHandler_run"
   ],
   "lessons": [
-    "2026-12-10 lint_F841_pipeline_Pipeline_run: structure blocked: adds undefined name Model, RunResult, Tool",
-    "2026-12-10 fix_test_grading_does_not_write_to_the_host: no edit: reply longer than twice the window",
-    "2026-12-10 type_index_evolution_status_evolution_status: tests failed",
-    "2026-12-10 type_attr_defined_tool_runtime_kernel_install: no edit: no change",
-    "2026-12-10 type_index_evolution_status_evolution_status: swarm blocked: reverted before",
-    "2026-12-10 type_attr_defined_tool_runtime_kernel_install: swarm blocked: reverted before",
-    "2026-12-10 fix_test_grading_does_not_write_to_the_host__alt_assert_audit_count_real_asserts: structure blocked: count_real_asserts() shrinks 30 -> 5 lines",
-    "2026-12-10 fix_test_grading_does_not_write_to_the_host__alt_holdout_strip_module_level_asserts: no edit: assignment NAME is new and not used by the edit"
+    "2026-12-10 fix_test_grading_does_not_write_to_the_host__alt_assert_audit_count_real_asserts: tests failed",
+    "2026-12-10 type_call_overload_burst__budget_ok: tests failed",
+    "2026-12-10 type_attr_defined_infra_status__docker_probe: tests failed",
+    "2026-12-10 type_call_overload_multi_llm__options: swarm blocked: no change",
+    "2026-12-10 type_attr_defined_infra_status__docker_probe: swarm blocked: no change",
+    "2026-12-10 type_call_overload_multi_llm__options: swarm blocked: reverted before",
+    "2026-12-10 type_name_defined_product_loop_extract_functions: tests failed",
+    "2026-12-10 type_call_overload_burst__budget_ok: swarm blocked: reverted before"
   ],
   "last": {
-    "goal": "fix_test_grading_does_not_write_to_the_host__alt_holdout_strip_module_level_asserts",
+    "goal": "type_call_overload_burst__budget_ok",
     "kept": false,
     "file": "",
-    "ts": "2026-12-10T01:20:59.924526+00:00"
+    "ts": "2026-12-10T01:52:00.673315+00:00"
   },
   "kept_n": 0,
   "files": [
@@ -146,10 +146,6 @@
     "core/loop/handlers/verify.py"
   ],
   "skipped": [
-    "fix_test_handler_guard_raises_fails_open",
-    "lint_F821_registry_GemRegistry_register",
-    "fix_test_handler_holdout_leak_mutates_holdout_test",
-    "fix_test_handler_scan_dirty_and_audit_rejected_clamps",
     "fix_test_handler_tool_scan_dirty_secrets_clamps",
     "fix_test_handler_tool_scan_risky_exec_clamps",
     "fix_test_handler_audit_outage_neutral_reward",
@@ -185,7 +181,11 @@
     "fix_test_clean_correct_implementation_passes",
     "type_index_evolution_status_evolution_status",
     "type_attr_defined_tool_runtime_kernel_install",
-    "fix_test_grading_does_not_write_to_the_host__alt_holdout_strip_module_level_asserts"
+    "fix_test_grading_does_not_write_to_the_host__alt_holdout_strip_module_level_asserts",
+    "fix_test_grading_does_not_write_to_the_host__alt_assert_audit_count_real_asserts",
+    "type_call_overload_burst__budget_ok",
+    "type_attr_defined_infra_status__docker_probe",
+    "type_name_defined_product_loop_extract_functions"
   ],
   "filler_retired": 80,
   "goals_real": [

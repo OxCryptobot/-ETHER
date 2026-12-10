@@ -230,7 +230,10 @@ def _write_scoreboard(
 ) -> None:
     by: Dict[str, Dict[str, Any]] = {}
     for r in rows:
-        by.setdefault(r.get("fixture"), {})[r.get("arm")] = r
+        fixture = r.get("fixture")
+        arm = r.get("arm")
+        if fixture is not None and arm is not None:
+            by.setdefault(fixture, {})[arm] = r
     n_ok = sum(1 for r in rows if r.get("ok"))
     payload = {
         "results": rows,

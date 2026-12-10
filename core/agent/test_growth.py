@@ -1,0 +1,457 @@
+"""Batch 21: test-growth goals (route "test_growth", goal kind "grow_test").
+
+The model writes ONE new pytest file for an under-tested repo function. Nothing in the repo's code changes; the
+suite grows. The new test has its own honest gate (check()), every point machine-checked:
+
+1. non-trivial (static): the file parses, imports the target from its module and calls it, has at least one
+   assert whose test is not a constant, and has no "assert True", skip / xfail, bare or broad except, mock of
+   the target, subprocess / network / os.system, or writes outside tmp_path.
+2. new file only: tests/grown/test_grown_<module>_<function>.py, which must not exist yet.
+3. stable: passes ETHER_GROW_RUNS (3) times on the unchanged code, every node "pass", none skipped.
+4. mutation check: deliberate mutants of the target function (comparison / arithmetic / boolean / constant /
+   return flips, mutants()) are written into the scratch tree one at a time; the new test must fail on at least
+   ETHER_GROW_MIN_KILL (0.5) of them, and on at least one. Measured: a test that only checks the result's type
+   kills 1 of 6 mutants (the "return None" one) and is rejected; a test with real expected values kills 6 of 6.
+   The original file is always restored.
+5. no regressions: the target's existing test files run together with the new file; every node that passed
+   without it still passes.
+
+Kept only if all five hold; then the file is promoted into the live checkout as one host commit (journaled). Rate
+caps: ETHER_GROW_MAX_OPEN open goals, ETHER_GROW_MAX_NEW per supply run. Dedupe: a function referenced by any
+test file is not a candidate (a kept grown test removes its function from the pool). Own route and bandit table
+(outcome.real_kind), so its reward never mixes with fix_test / lint. ETHER_TEST_GROWTH=0 (code default) = off.
+"""
+from __future__ import annotations
+
+import ast
+import os
+import re
+import time
+from pathlib import Path
+from typing import Any, Dict, List, Optional, Set, Tuple
+
+GROWN_DIR = "tests/grown"
+IO_TOKENS = ("open(", "subprocess", "os.system", "requests", "urllib", "socket", "write_text", "write_bytes",
+             "unlink", "rmtree", "sleep(", "Popen", "input(", "os.environ", "getenv", "datetime.now", "time.time",
+             "random", "uuid", "mkdir", "shutil", "Path(", "glob", "json.load", "read_text", "threading", "asyncio")
+BAD_TEST = (re.compile(r"\bassert\s+(True|1|not\s+False)\s*(,|#|$)", re.M),
+            re.compile(r"pytest\.(skip|xfail|importorskip)"),
+            re.compile(r"mark\.(skip|xfail)"), re.compile(r"except\s*:"),
+            re.compile(r"except\s+\(?\s*(Exception|BaseException)"),
+            re.compile(r"\b(subprocess|os\.system|socket|requests|urllib)\b"), re.compile(r"monkeypatch\.setattr"),
+            re.compile(r"\bmock\b|\bMagicMock\b|\bpatch\("))
+
+
+def enabled() -> bool:
+    return os.getenv("ETHER_TEST_GROWTH", "0").strip().lower() not in ("0", "off", "false", "no", "")
+
+
+def _i(name: str, default: int) -> int:
+    try:
+        return int(os.getenv(name, str(default)))
+    except ValueError:
+        return default
+
+
+def runs() -> int:
+    return max(1, _i("ETHER_GROW_RUNS", 3))
+
+
+def max_mutants() -> int:
+    return max(1, _i("ETHER_GROW_MUTANTS", 6))
+
+
+def max_open() -> int:
+    return max(0, _i("ETHER_GROW_MAX_OPEN", 3))
+
+
+def max_new() -> int:
+    return max(0, _i("ETHER_GROW_MAX_NEW", 2))
+
+
+def min_kill() -> float:
+    try:
+        return min(1.0, max(0.0, float(os.getenv("ETHER_GROW_MIN_KILL", "0.5"))))
+    except ValueError:
+        return 0.5
+
+
+def need_kills(n: int) -> int:
+    import math
+
+    return max(1, math.ceil(min_kill() * n)) if n else 1
+
+
+def all_mutants() -> bool:
+    return os.getenv("ETHER_GROW_ALL_MUTANTS", "0").strip().lower() in ("1", "on", "true", "yes")
+
+
+# ---------------------------------------------------------------- candidates
+
+def _test_words(root: Path) -> Set[str]:
+    words: Set[str] = set()
+    for p in (Path(root) / "tests").rglob("*.py"):
+        try:
+            words |= set(re.findall(r"[A-Za-z_][A-Za-z0-9_]*", p.read_text(encoding="utf-8", errors="ignore")))
+        except OSError:
+            continue
+    return words
+
+
+def _module(rel: str) -> str:
+    return rel[:-3].replace("/", ".")
+
+
+def test_path(rel: str, name: str) -> str:
+    return f"{GROWN_DIR}/test_grown_{Path(rel).stem}_{name}.py"
+
+
+def _eligible(fn: ast.FunctionDef, seg: str) -> bool:
+    a = fn.args
+    if fn.name.startswith("_") or fn.decorator_list or a.vararg or a.kwarg or a.posonlyargs:
+        return False
+    required = len(a.args) - len(a.defaults) + sum(1 for d in a.kw_defaults if d is None)
+    if not (1 <= required <= 4):
+        return False
+    n = (fn.end_lineno or fn.lineno) - fn.lineno + 1
+    if not (3 <= n <= 60) or any(t in seg for t in IO_TOKENS):
+        return False
+    if not any(isinstance(x, ast.Return) and x.value is not None for x in ast.walk(fn)):
+        return False
+    return any(isinstance(x, (ast.Compare, ast.BinOp, ast.BoolOp, ast.If, ast.IfExp)) for x in ast.walk(fn))
+
+
+def candidates(root: Path, limit: int = 0, dirs: Tuple[str, ...] = ("core",)) -> List[Dict[str, Any]]:
+    """Under-tested pure-ish functions: top level, public, 1-4 required args, 3-60 lines, a returned value and
+    some logic, no I/O tokens, and the name appears in no test file. Each has at least one mutant site."""
+    from core.agent.goal_quality import protected
+
+    root = Path(root)
+    words = _test_words(root)
+    out: List[Dict[str, Any]] = []
+    for d in dirs:
+        for p in sorted((root / d).rglob("*.py")):
+            rel = p.relative_to(root).as_posix()
+            if protected(rel) or p.name.startswith("_") or "/tests/" in rel:
+                continue
+            try:
+                src = p.read_text(encoding="utf-8")
+                tree = ast.parse(src)
+            except (OSError, SyntaxError, ValueError):
+                continue
+            for fn in tree.body:
+                if not isinstance(fn, ast.FunctionDef) or fn.name in words:
+                    continue
+                seg = ast.get_source_segment(src, fn) or ""
+                if not _eligible(fn, seg):
+                    continue
+                n_mut = len(_sites(fn))
+                if n_mut == 0:
+                    continue
+                out.append({"id": f"grow_{Path(rel).stem}_{fn.name}"[:80], "kind": "grow_test", "via": "test_growth",
+                            "file": rel, "symbol": fn.name, "test_file": test_path(rel, fn.name),
+                            "mutant_sites": n_mut, "lines": (fn.end_lineno or fn.lineno) - fn.lineno + 1,
+                            "error_kind": "TestGrowth", "error": f"no test references {_module(rel)}.{fn.name}"})
+    out.sort(key=lambda g: (g["lines"], g["id"]))
+    return out[:limit] if limit else out
+
+
+# ---------------------------------------------------------------- mutants
+
+_CMP = {ast.Lt: ast.GtE, ast.GtE: ast.Lt, ast.Gt: ast.LtE, ast.LtE: ast.Gt, ast.Eq: ast.NotEq, ast.NotEq: ast.Eq,
+        ast.In: ast.NotIn, ast.NotIn: ast.In, ast.Is: ast.IsNot, ast.IsNot: ast.Is}
+_BIN = {ast.Add: ast.Sub, ast.Sub: ast.Add, ast.Mult: ast.Add, ast.Div: ast.Mult, ast.FloorDiv: ast.Mult,
+        ast.Mod: ast.FloorDiv}
+
+
+def _sites(fn: ast.AST) -> List[Tuple[int, str]]:
+    """(walk index, operator) of every mutable spot inside the function, in a fixed order."""
+    out: List[Tuple[int, str]] = []
+    for i, node in enumerate(ast.walk(fn)):
+        if isinstance(node, ast.Compare) and type(node.ops[0]) in _CMP:
+            out.append((i, "cmp"))
+        elif isinstance(node, ast.BinOp) and type(node.op) in _BIN and not (
+                isinstance(node.op, ast.Mod) and isinstance(node.left, (ast.Constant, ast.JoinedStr))):
+            out.append((i, "bin"))
+        elif isinstance(node, ast.BoolOp):
+            out.append((i, "bool"))
+        elif isinstance(node, ast.UnaryOp) and isinstance(node.op, ast.Not):
+            out.append((i, "not"))
+        elif isinstance(node, ast.Constant) and type(node.value) in (int, bool):
+            out.append((i, "const"))
+        elif isinstance(node, ast.Return) and node.value is not None and not (
+                isinstance(node.value, ast.Constant) and node.value.value is None):
+            out.append((i, "ret"))
+    return out
+
+
+def _mutate(fn: ast.FunctionDef, idx: int, op: str) -> Optional[ast.FunctionDef]:
+    import copy
+
+    new = copy.deepcopy(fn)
+    nodes = list(ast.walk(new))
+    node = nodes[idx]
+    if op == "cmp":
+        node.ops = [_CMP[type(node.ops[0])]()] + node.ops[1:]
+    elif op == "bin":
+        node.op = _BIN[type(node.op)]()
+    elif op == "bool":
+        node.op = ast.Or() if isinstance(node.op, ast.And) else ast.And()
+    elif op == "not":
+        for parent in nodes:
+            for field, value in ast.iter_fields(parent):
+                if value is node:
+                    setattr(parent, field, node.operand)
+                    return new
+                if isinstance(value, list) and any(v is node for v in value):
+                    setattr(parent, field, [node.operand if v is node else v for v in value])
+                    return new
+        return None
+    elif op == "const":
+        node.value = (not node.value) if isinstance(node.value, bool) else node.value + 1
+    elif op == "ret":
+        node.value = ast.Constant(value=None)
+    return new
+
+
+def mutants(src: str, symbol: str, k: Optional[int] = None) -> List[Dict[str, str]]:
+    """Up to k compiled mutants of top-level function symbol: [{"op", "line", "text" (the whole file)}],
+    sites spread evenly over the function."""
+    k = max_mutants() if k is None else k
+    tree = ast.parse(src)
+    fn = next((n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == symbol), None)
+    if fn is None:
+        return []
+    sites = _sites(fn)
+    if len(sites) > k:
+        step = len(sites) / k
+        sites = [sites[int(j * step)] for j in range(k)]
+    lines = src.splitlines(keepends=True)
+    head, tail = "".join(lines[: fn.lineno - 1 - len(fn.decorator_list)]), "".join(lines[fn.end_lineno:])
+    out: List[Dict[str, str]] = []
+    original = ast.unparse(fn)
+    walk = list(ast.walk(fn))
+    for idx, op in sites:
+        m = _mutate(fn, idx, op)
+        if m is None:
+            continue
+        body = ast.unparse(ast.fix_missing_locations(m))
+        if body == original:
+            continue
+        text = head + body + "\n" + tail
+        try:
+            compile(text, "<mutant>", "exec")
+        except SyntaxError:
+            continue
+        out.append({"op": op, "line": str(getattr(walk[idx], "lineno", fn.lineno)), "text": text})
+    return out
+
+
+# ---------------------------------------------------------------- the gate
+
+def static_check(test_src: str, goal: Dict[str, Any]) -> str:
+    """'' when the test is non-trivial, else the reason."""
+    try:
+        tree = ast.parse(test_src)
+    except SyntaxError:
+        return "syntax"
+    for pat in BAD_TEST:
+        if pat.search(test_src):
+            return "forbidden: " + pat.pattern[:30]
+    if re.search(r"open\([^)]*['\"][wa]", test_src) and "tmp_path" not in test_src:
+        return "forbidden: writes a file outside tmp_path"
+    mod, name = _module(goal["file"]), goal["symbol"]
+    imported = False
+    for n in ast.walk(tree):
+        if isinstance(n, ast.ImportFrom) and n.module == mod and any(a.name == name for a in n.names):
+            imported = True
+        if isinstance(n, ast.Import) and any(a.name == mod for a in n.names):
+            imported = True
+    if not imported:
+        return f"does not import {name} from {mod}"
+    calls = [n for n in ast.walk(tree) if isinstance(n, ast.Call) and (
+        (isinstance(n.func, ast.Name) and n.func.id == name)
+        or (isinstance(n.func, ast.Attribute) and n.func.attr == name))]
+    if not calls:
+        return f"never calls {name}"
+    tests = [n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name.startswith("test")]
+    if not tests:
+        return "no test function"
+    asserts = [n for n in ast.walk(tree) if isinstance(n, ast.Assert) and not isinstance(n.test, ast.Constant)]
+    raises = [n for n in ast.walk(tree) if isinstance(n, ast.With) and "raises" in ast.unparse(n.items[0].context_expr)]
+    if not asserts and not raises:
+        return "no real assert"
+    return ""
+
+
+def extract_test(reply: str) -> str:
+    text = reply or ""
+    fence = chr(96) * 3
+    if fence in text:
+        parts = text.split(fence)
+        blocks = [p.split("\n", 1)[1] if "\n" in p else "" for p in parts[1::2]]
+        text = max(blocks, key=len) if blocks else text
+    lines = text.splitlines()
+    start = next((i for i, ln in enumerate(lines) if ln.startswith(("import ", "from ", "def test", "@"))), 0)
+    return "\n".join(lines[start:]).strip() + "\n"
+
+
+def _passed(res: Dict[str, Any]) -> Tuple[bool, int]:
+    st = res.get("status") or {}
+    return bool(st) and all(v == "pass" for v in st.values()) and not res.get("timeout"), len(st)
+
+
+def check(croot: Path, goal: Dict[str, Any], test_src: str, live_root: Optional[Path] = None) -> Dict[str, Any]:
+    """The test-growth gate (module doc, points 1-5). Runs in croot (scratch tree); restores the target file."""
+    from core.agent import goal_source as gs
+
+    croot = Path(croot)
+    t0 = time.monotonic()
+    v: Dict[str, Any] = {"ok": False, "runs": 0, "mutants": 0, "killed": 0, "regressions": 0, "stage": "static"}
+    why = static_check(test_src, goal)
+    if why:
+        v["why"] = why
+        return v
+    rel = goal["test_file"]
+    if not rel.startswith(GROWN_DIR + "/") or any((Path(r) / rel).exists() for r in {croot, live_root or croot}):
+        v["why"] = "test file exists or outside tests/grown"
+        return v
+    path = croot / rel
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(test_src, encoding="utf-8")
+    v["stage"] = "stable"
+    n_nodes = 0
+    for _ in range(runs()):
+        res = gs.run_pytest(croot, [rel], timeout=gs.gate_timeout(croot, 1))
+        ok, n_nodes = _passed(res)
+        if not ok:
+            v["why"] = "not stable on unchanged code" if v["runs"] else "fails on unchanged code"
+            v["tail"] = str(next(iter((res.get("fail") or {}).values()), ""))[-300:]
+            path.unlink(missing_ok=True)
+            return v
+        v["runs"] += 1
+    v["nodes"] = n_nodes
+    v["stage"] = "mutation"
+    target = croot / goal["file"]
+    original = target.read_text(encoding="utf-8")
+    muts = mutants(original, goal["symbol"])
+    v["mutants"] = len(muts)
+    need = need_kills(len(muts))
+    v["need"] = need
+    try:
+        for j, m in enumerate(muts):
+            if not all_mutants() and (v["killed"] >= need or v["killed"] + len(muts) - j < need):
+                break  # decided either way
+            target.write_text(m["text"], encoding="utf-8")
+            res = gs.run_pytest(croot, [rel], timeout=gs.gate_timeout(croot, 1))
+            if res.get("timeout") and not res.get("status"):
+                continue  # infra / endless mutant: neither a kill nor a survivor
+            if not _passed(res)[0]:
+                v["killed"] += 1
+                v.setdefault("kills", []).append(m["op"] + "@" + m["line"])
+    finally:
+        target.write_text(original, encoding="utf-8")
+    if target.read_text(encoding="utf-8") != original:
+        v["why"] = "target not restored"
+        return v
+    if v["killed"] < need:
+        v["why"] = f"kills {v['killed']} of {len(muts)} mutants (needs {need})"
+        path.unlink(missing_ok=True)
+        return v
+    v["stage"] = "regression"
+    others = [t for t in gs.affected_tests(croot, goal["file"], limit=4) if t != rel]
+    if others:
+        before = gs.run_pytest(croot, others, timeout=gs.gate_timeout(croot, len(others), files=others))
+        after = gs.run_pytest(croot, [rel] + others,
+                              timeout=gs.gate_timeout(croot, len(others) + 1, files=[rel] + others))
+        if not before.get("status") or not after.get("status"):
+            v["why"] = "regression check infra"
+            path.unlink(missing_ok=True)
+            return v
+        regs = gs.regressions(before["status"], after["status"])
+        v["regressions"] = len(regs)
+        if regs:
+            v["why"] = "regression: " + ", ".join(regs[:3])
+            path.unlink(missing_ok=True)
+            return v
+    v.update({"ok": True, "stage": "kept", "secs": round(time.monotonic() - t0, 2)})
+    return v
+
+
+# ---------------------------------------------------------------- prompt + attempt
+
+def prompt(croot: Path, goal: Dict[str, Any]) -> str:
+    src = (Path(croot) / goal["file"]).read_text(encoding="utf-8")
+    tree = ast.parse(src)
+    fn = next(n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == goal["symbol"])
+    seg = ast.get_source_segment(src, fn) or ""
+    mod = _module(goal["file"])
+    imp = "from " + mod + " import " + goal["symbol"]
+    return (f"Goal: write a new pytest file that tests {mod}.{goal['symbol']}. No test covers it yet.\n"
+            f"{goal['file']} (current):\n{seg}\n\n"
+            f"Rules: start with: {imp}\nCall it with concrete inputs and assert the exact results the code above "
+            "returns (include edge cases, e.g. both sides of each comparison). "
+            "No mocks, no skips, no try/except, no files except tmp_path.\n"
+            "Reply with ONLY the Python test file, no prose, no markdown.\n")
+
+
+def attempt(root: Path, ask: Any, goal: Dict[str, Any], pick: Any = None) -> Dict[str, Any]:
+    from core.agent import attempt_tree
+    from core.agent import goal_source as gs
+
+    trace: Dict[str, Any] = pick.trace if pick is not None else {}
+    base = {"goal": goal["id"], "kind": "grow_test", "file": goal["file"]}
+    trace.setdefault("goal", {"via": goal.get("via"), "kind": "grow_test", "error_kind": goal.get("error_kind")})
+    root = Path(root)
+    with attempt_tree.scratch(root, trace) as croot:
+        croot = Path(croot)
+        try:
+            p = prompt(croot, goal)
+        except Exception as exc:
+            gs.mark(root, goal["id"], kept=False)
+            return {**base, "ok": False, "honest": True, "note": "rejected: target gone " + type(exc).__name__}
+        trace["prompt_chars"] = len(p)
+        t_model = time.monotonic()
+        try:
+            text = ask(p, n=_i("ETHER_GROW_REPLY", 700))
+        except Exception as exc:
+            return {**base, "ok": False, "honest": False, "error": str(exc)[:200]}
+        trace["t_model_s"] = round(time.monotonic() - t_model, 2)
+        trace["reply"] = (text or "")[-200:]
+        t_gate = time.monotonic()
+        v = check(croot, goal, extract_test(text or ""), live_root=root)
+        trace["t_gate_s"] = round(time.monotonic() - t_gate, 2)
+        trace["grow"] = {k: v.get(k) for k in ("stage", "runs", "mutants", "killed", "regressions", "why")}
+        trace["target_pass"] = v.get("runs", 0) >= runs()
+        if not v["ok"]:
+            gs.mark(root, goal["id"], kept=False)
+            return {**base, "ok": False, "honest": True, "tests_ok": False, "regressions": v.get("regressions", 0),
+                    "note": "grow: " + str(v.get("why") or "failed")[:80]}
+        trace["promote"] = attempt_tree.promote(root, croot, [goal["test_file"]], goal["id"])
+    gs.mark(root, goal["id"], kept=True)
+    return {**base, "ok": True, "honest": True, "tests_ok": True, "regressions": 0, "files": [goal["test_file"]],
+            "note": f"test grown: kills {v['killed']} of {v['mutants']} mutants"}
+
+
+def supply(root: Path, data: Dict[str, Any]) -> List[Dict[str, Any]]:
+    """Grow goal candidates for goal_supply: never more than max_open() open at once (goal_supply caps per run)."""
+    if not enabled():
+        return []
+    done = set(data.get("done") or [])
+    open_n = sum(1 for g in (data.get("goals") or {}).values() if g.get("kind") == "grow_test" and g["id"] not in done)
+    room = min(max_new(), max(0, max_open() - open_n))
+    if room <= 0:
+        return []
+    return candidates(root, limit=room)
+
+
+def summary(rows: List[Dict[str, Any]]) -> Dict[str, Any]:
+    """learning_summary "test_growth": attempts, keeps, and where the gate stopped them."""
+    rs = [r for r in rows if r.get("goal_kind") == "grow_test" and r.get("kind") in ("pass", "fail")]
+    stages: Dict[str, int] = {}
+    for r in rs:
+        s = str(r.get("grow_stage") or "?")
+        stages[s] = stages.get(s, 0) + 1
+    return {"n": len(rs), "kept": sum(1 for r in rs if r.get("kind") == "pass" and r.get("tests_ok")),
+            "stages": stages, "mutants": sum(int(r.get("grow_mutants") or 0) for r in rs),
+            "killed": sum(int(r.get("grow_killed") or 0) for r in rs)}

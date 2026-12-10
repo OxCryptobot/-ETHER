@@ -971,6 +971,10 @@ def lint_goals(root: Path, rules: Optional[Iterable[str]] = None) -> List[Dict[s
 
 
 def lint_clear(root: Path, goal: Dict[str, Any]) -> bool:
+    if goal.get("checker") == "mypy":  # batch 21: type goals re-run mypy on the file
+        from core.agent import type_goals
+
+        return type_goals.clear(root, goal)
     ruff = ruff_bin()
     if not ruff:
         return False
@@ -1162,8 +1166,10 @@ def prune_resolved(root: Path, now: Optional[float] = None, force: bool = False)
             seen.pop(k, None)
         for k in [k for k in sigs if k not in live]:
             sigs.pop(k, None)
-    save_index(root, data)
     row.update({"n_dropped": len(dropped), "dropped": sorted(dropped)[:20]})
+    data["prune_last"] = {**{k: row.get(k) for k in ("nodes", "secs", "pending", "n_dropped", "infra")},
+                          "ts": data["prune_ts"]}  # batch 21: visible in learning_summary "prune"
+    save_index(root, data)
     return row
 
 # Batch 15: keys that describe WHERE / HOW a goal edits. A re-scan that re-targets a goal (e.g. sbfl now
@@ -2180,6 +2186,12 @@ def guard_suite(root: Path, goal: Dict[str, Any]) -> List[str]:
         files += sample_tests(root, goal, _guard_int("ETHER_GUARD_SAMPLE", 3), files)
     if os.getenv("ETHER_GUARD_SUITE") == "full":
         files = ["tests"]
+    try:  # batch 21: impact-complete selection (ETHER_IMPACT); the old guard when off / uncertain
+        from core.agent import impact
+
+        files = impact.select(root, goal, files, SMOKE)
+    except Exception:
+        pass
     return files
 
 
@@ -2230,7 +2242,19 @@ def gate(root: Path, goal: Dict[str, Any], baseline: Dict[str, str], suite: List
     early = gate_stages.prestage(root, goal, baseline, suite, aborts=aborts, trace=trace, target_done=target_done)
     if early is not None:
         return early  # batch 16: a reject found before the full run; an accept always needs the full run
-    res = run_pytest(root, suite, aborts=aborts)
+    core_res = trace.pop("_core_res", None) if trace is not None else None
+    if core_res:
+        # batch 21 (ETHER_GATE_REUSE): the core stage already ran these files on this same edited tree and found
+        # no regression; the full stage runs the rest and merges. Same nodes, same code, one run each.
+        rest = [t for t in suite if t not in set(core_res["files"])]
+        res = run_pytest(root, rest, aborts=aborts) if rest else {"status": {}, "fail": {}, "secs": 0.0}
+        if res.get("status") or not rest:
+            res = {**res, "status": {**core_res["status"], **(res.get("status") or {})},
+                   "fail": {**core_res["fail"], **(res.get("fail") or {})},
+                   "tamper": sorted(set(core_res.get("tamper") or []) | set(res.get("tamper") or []))}
+            trace["gate_reused"] = len(core_res["files"])
+    else:
+        res = run_pytest(root, suite, aborts=aborts)
     after = res["status"]
     why = ""
     if res.get("timeout") or res.get("rc") == -9:

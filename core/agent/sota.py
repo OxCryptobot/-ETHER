@@ -646,6 +646,13 @@ def _attempt_real_in(root: Path, croot: Path, ask: Callable[..., str], goal: Dic
             return {**base, "ok": False, "honest": True, "note": "multi goal: ETHER_MULTI_EDIT off"}
     n_aborts = gs.aborts_of(root, goal["id"])
     full = gs.guard_suite(croot, goal)
+    try:
+        from core.agent import impact as _impact
+
+        if _impact.LAST:
+            trace["impact"] = dict(_impact.LAST)  # batch 21: selection mode, completeness, sizes
+    except Exception:
+        pass
     suite = gs.trim_suite(croot, goal, full, n_aborts)
     if len(suite) < len(full):
         trace["suite_trimmed"] = [len(full), len(suite)]
@@ -1142,6 +1149,10 @@ def _attempt(root: Path, ask: Callable[..., str], pick: Any = None, skip: Any = 
         return {"ok": False, "honest": True, "note": "queue empty"}
     if goal.get("kind") in ("fix_test", "lint"):
         return _attempt_real(root, ask, goal, pick, seen)
+    if goal.get("kind") == "grow_test":  # batch 21: a new test with its own honest gate (core/agent/test_growth)
+        from core.agent import test_growth
+
+        return test_growth.attempt(root, ask, goal, pick)
     if goal.get("kind") == "refactor":
         from core.agent import refactor
 
@@ -1333,7 +1344,7 @@ def run(root: Path, ask: Callable[..., str]) -> Dict[str, Any]:
         gid = str(last.get("goal") or "")
         if gid:
             tried.append(gid)
-        if last.get("kind") in ("fix_test", "lint", "refactor") and last.get("note") != "already present":
+        if last.get("kind") in ("fix_test", "lint", "refactor", "grow_test") and last.get("note") != "already present":
             real += 1
         if last.get("ok"):
             if last.get("note") != "already present":

@@ -173,6 +173,32 @@ def lint_ext(root: Path) -> List[Dict[str, Any]]:
     return gs.lint_goals(root, rules=rules) if rules else []
 
 
+def type_goals_fit(root: Path) -> List[Dict[str, Any]]:
+    """Batch 21: mypy findings (core/agent/type_goals, ETHER_TYPE_GOALS); a function too large for one reply
+    becomes an edit window on the finding's line, like ruff lint goals."""
+    from core.agent import goal_source as gs
+    from core.agent import span_edit, type_goals
+
+    if not type_goals.enabled():
+        return []
+    out = []
+    for g in type_goals.goals(root):
+        if gs.fits_reply(root, g):
+            out.append(g)
+            continue
+        sp = span_edit.make_span(root, g, g["error"], frame_line=int(g.get("lint_line") or 0) or None)
+        if sp is not None and sp.get("span") and gs.fits_reply(root, sp):
+            out.append(sp)
+    return out
+
+
+def grow_goals(root: Path, data: Dict[str, Any]) -> List[Dict[str, Any]]:
+    """Batch 21: test-growth goals (core/agent/test_growth, ETHER_TEST_GROWTH), capped by ETHER_GROW_MAX_OPEN."""
+    from core.agent import test_growth
+
+    return test_growth.supply(root, data)
+
+
 def generate(root: Path, now: Optional[float] = None, force: bool = False, write: bool = True) -> Dict[str, Any]:
     """One supply run. Returns {"ran", "added", "by_source", "candidates", "ids"}; write=False only counts."""
     from core.agent import goal_source as gs
@@ -189,7 +215,9 @@ def generate(root: Path, now: Optional[float] = None, force: bool = False, write
     known = set(data.get("goals") or {}) | set(data.get("done") or []) | set(data.get("dropped") or {}) \
         | set(data.get("supply_seen") or [])
     cands: List[Dict[str, Any]] = []
-    for src, fn in (("variant", lambda: variants(root, data)), ("lint_ext", lambda: lint_ext(root))):
+    sources = [("variant", lambda: variants(root, data)), ("lint_ext", lambda: lint_ext(root)),
+               ("type", lambda: type_goals_fit(root)), ("grow", lambda: grow_goals(root, data))]
+    for src, fn in sources:
         try:
             for g in fn():
                 g["supply"] = src
@@ -201,7 +229,16 @@ def generate(root: Path, now: Optional[float] = None, force: bool = False, write
         if g["id"] in known or any(g["id"] == n["id"] for n in new):
             continue
         new.append(g)
-    new = new[: max_new()]
+    # batch 21: round-robin over sources, so 23 type findings cannot crowd out variants or grown tests
+    by_src: Dict[str, List[Dict[str, Any]]] = {}
+    for g in new:
+        by_src.setdefault(g["supply"], []).append(g)
+    mixed: List[Dict[str, Any]] = []
+    while len(mixed) < max_new() and any(by_src.values()):
+        for src in list(by_src):
+            if by_src[src] and len(mixed) < max_new():
+                mixed.append(by_src[src].pop(0))
+    new = mixed
     by: Dict[str, int] = {}
     for g in new:
         by[g["supply"]] = by.get(g["supply"], 0) + 1
@@ -216,5 +253,6 @@ def generate(root: Path, now: Optional[float] = None, force: bool = False, write
         data["supply_seen"] = (seen + [g["id"] for g in new])[-2000:]
         data["supply_ts"] = datetime.fromtimestamp(now, timezone.utc).isoformat()
         data["supply_total"] = int(data.get("supply_total") or 0) + len(new)
+        data["supply_last"] = {k: row[k] for k in ("candidates", "added", "by_source", "secs")}
         gs.save_index(root, data)
     return row

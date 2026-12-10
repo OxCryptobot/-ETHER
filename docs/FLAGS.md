@@ -281,3 +281,23 @@ set user-wide it emptied the queue; remove it from the Windows user environment.
 | `ETHER_REPLY_FORMAT` | off (host contract) | reply format lock (core/agent/reply_format.py): contract = stricter prompt contract + Ollama stop sequences at prose after the code; json = Ollama structured output {"code": ...}, parsed back with fallback to the raw reply |
 | `ETHER_LINT_REPLY_FIT` | 1 | lint goals get a reply cap that fits their function (was 240 tokens for every lint goal); a function too large for any reply becomes an edit window on the finding's line |
 | `ETHER_ROUTE_MIN_RUNNABLE` | 0 (host 4) | route floor: while fewer goals than this are selectable, release the throttled route closest to its share budget (learning_summary real_queue.released_routes) |
+
+## Batch 21: test growth, type goals, impact selection, core-stage reuse (docs/BATCH21.md)
+
+| Flag | Default | Effect |
+|------|---------|--------|
+| `ETHER_TEST_GROWTH` | 0 (host 1) | test-growth goals (core/agent/test_growth.py): the model writes a new test for an under-tested function; kept only if static non-trivial, new file in tests/grown, passes 3 times, fails on >= ETHER_GROW_MIN_KILL of the target's mutants, 0 regressions |
+| `ETHER_GROW_RUNS` | 3 | stable runs on unchanged code |
+| `ETHER_GROW_MUTANTS` | 6 | mutants per check (spread over the function) |
+| `ETHER_GROW_MIN_KILL` | 0.5 | share of mutants the new test must fail on (at least 1) |
+| `ETHER_GROW_MAX_OPEN` | 3 | open grow goals at most |
+| `ETHER_GROW_MAX_NEW` | 2 | new grow goals per supply run |
+| `ETHER_GROW_ALL_MUTANTS` | 0 | run every mutant (measurement); 0 = stop once decided |
+| `ETHER_GROW_REPLY` | 700 | reply tokens for a grown test |
+| `ETHER_TYPE_GOALS` | 0 (host 1) | mypy findings as lint goals (core/agent/type_goals.py), real codes only; the target check re-runs mypy on the file; silencers are not a fix |
+| `ETHER_TYPE_CODES` | name-defined,attr-defined,call-arg,call-overload,index,operator,return-value,used-before-def | mypy codes that become goals |
+| `ETHER_MYPY_CACHE` | <tmp>/ether_mypy_cache | mypy cache dir |
+| `ETHER_IMPACT` | off (host on) | impact selection for the guard suite (core/agent/impact.py): on = the impact-complete set when it fits ETHER_IMPACT_MAX_FILES, else the capped guard with unreachable files replaced by the closest impact tests; shadow = log only; uncertain = old guard |
+| `ETHER_IMPACT_MAX_FILES` | 24 | largest impact-complete set run as the suite |
+| `ETHER_IMPACT_FILL` | 1 | capped mode: replace unreachable guard files with impact tests (0 = drop them, faster) |
+| `ETHER_GATE_REUSE` | 0 (host 1) | the full stage does not re-run the files the core stage ran on the same edited tree; results merged |

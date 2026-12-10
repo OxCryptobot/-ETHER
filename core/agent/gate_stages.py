@@ -183,6 +183,11 @@ def prestage(root: Path, goal: Dict[str, Any], baseline: Dict[str, str], suite: 
     if regs or not t_pass:
         tail = res2["fail"].get(goal["nodeid"], "") or (res2["fail"].get(regs[0], "") if regs else "")
         return _reject("core", res2, target_pass=t_pass, sibs=sibs, sib_fail=[], regs=regs, tail=tail)
+    from core.agent import impact
+
+    if trace is not None and impact.reuse_on():
+        trace["_core_res"] = {"files": list(core), "status": dict(after), "fail": dict(res2.get("fail") or {}),
+                              "tamper": list(res2.get("tamper") or [])}
     return None
 
 

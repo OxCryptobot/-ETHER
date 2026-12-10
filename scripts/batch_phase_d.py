@@ -414,7 +414,9 @@ def main(argv: Optional[List[str]] = None) -> int:
         print("\n=== summary matrix ===", flush=True)
         by: Dict[str, Dict[str, Any]] = {}
         for r in rows:
-            by.setdefault(r.get("fixture"), {})[r.get("arm")] = r
+            fixture: str = r.get("fixture") or ""
+            arm: str = r.get("arm") or ""
+            by.setdefault(fixture, {})[arm] = r
         print(
             f"{'fixture':10} "
             + " ".join(f"{a:10}" for a in ("direct", "pipeline", "bare")),

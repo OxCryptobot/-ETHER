@@ -1,22 +1,22 @@
 {
-  "ts": "2026-12-10T02:14:21.162222+00:00",
+  "ts": "2026-12-10T02:58:45.394174+00:00",
   "root": "C:\\Users\\Otcde\\ETHER",
   "os": "nt",
   "pass_budget_s": 1440.0,
   "stages": {
     "start": 0.0,
-    "selfcheck": 0.7,
-    "publish_start": 2.8,
-    "runner": 5.7,
-    "ollama_attach": 7.5,
-    "live_drain": 7.5,
-    "autopilot": 7.5,
-    "refill": 7.6,
-    "queue": 7.6,
-    "sota": 1020.6,
-    "learn_done": 1020.8,
-    "day_learn_proactive": 1020.9,
-    "service_unison": 1021.0
+    "selfcheck": 0.9,
+    "publish_start": 3.2,
+    "runner": 5.9,
+    "ollama_attach": 8.0,
+    "live_drain": 8.0,
+    "autopilot": 8.0,
+    "refill": 8.1,
+    "queue": 8.1,
+    "sota": 194.9,
+    "learn_done": 195.1,
+    "day_learn_proactive": 195.1,
+    "service_unison": 195.3
   },
   "config": {
     "defaults": 45,
@@ -47,24 +47,24 @@
   },
   "alive": {
     "alive": true,
-    "ts": "2026-12-10T02:14:28.652857+00:00",
+    "ts": "2026-12-10T02:58:53.390779+00:00",
     "root": "C:\\Users\\Otcde\\ETHER",
     "ollama": true,
     "bin": "C:\\Users\\Otcde\\AppData\\Local\\Programs\\Ollama\\ollama.EXE"
   },
   "publish": {
-    "ts": "2026-12-10T02:14:22.523316+00:00",
+    "ts": "2026-12-10T02:58:46.984292+00:00",
     "os": "nt",
     "ok": true,
     "refused_code": [],
-    "refused_unchanged": 21,
+    "refused_unchanged": 20,
     "urgent": false,
     "note": "throttled",
-    "last_push_ts": "2026-12-10T01:52:01.579861+00:00",
+    "last_push_ts": "2026-12-10T02:31:22.186812+00:00",
     "fail_streak": 0
   },
   "heal": {
-    "ts": "2026-12-10T02:14:23.946350+00:00",
+    "ts": "2026-12-10T02:58:48.548189+00:00",
     "os": "nt",
     "ok": true,
     "armed": true,
@@ -105,7 +105,7 @@
     "note": "supervisor_owns_loop"
   },
   "keepalive": {
-    "ts": "2026-12-10T02:14:26.873060+00:00",
+    "ts": "2026-12-10T02:58:51.283704+00:00",
     "os": "nt",
     "ok": true,
     "armed": true,
@@ -138,7 +138,7 @@
   },
   "ollama_start": true,
   "attach": {
-    "updated": "2026-12-10T02:14:28.539191+00:00",
+    "updated": "2026-12-10T02:58:53.245421+00:00",
     "ok": true,
     "fast_lane": "matrix-worker",
     "live_lane": "ollama_4b",
@@ -171,7 +171,7 @@
     "healthy_h": 9.54,
     "note": "auto",
     "baseline_kpgh": 0.1929,
-    "b_gpu_hours": 0.466,
+    "b_gpu_hours": 0.954,
     "b_kpgh": null,
     "judged": false,
     "events": [
@@ -184,50 +184,43 @@
     ]
   },
   "self_drive": {
-    "ts": "2026-12-10T02:14:28+00:00",
-    "selectable_before": 7,
+    "ts": "2026-12-10T02:58:53+00:00",
+    "selectable_before": 14,
     "steps": [],
-    "last_attempt_age_s": 24,
+    "last_attempt_age_s": 25,
     "dry_streak": 0,
     "ran": false,
     "why": "selectable",
-    "selectable": 7,
+    "selectable": 14,
     "widened": false
   },
-  "next_goal": "fix_test_offbox_register_does_not_stamp_alive",
+  "next_goal": "type_attr_defined_rl_sim_run_one",
   "lost_kept": 0,
   "seed_depth": 0,
   "real_queue": {
-    "open": 111,
-    "done": 7,
-    "dropped": 28,
-    "scan_ts": "2026-12-10T02:02:06.420361+00:00",
-    "selectable": 7,
+    "open": 122,
+    "done": 8,
+    "dropped": 31,
+    "scan_ts": "2026-12-10T02:52:17.791477+00:00",
+    "selectable": 14,
     "blocked": {
-      "exhausted": 31,
-      "route_throttled": 73
+      "route_throttled": 77,
+      "exhausted": 31
     },
     "abort_reasons": {
       "baseline timeout": 2
     },
-    "secs_per_file": 8.774,
-    "gate_timeout_s": 281,
+    "secs_per_file": 15.797,
+    "gate_timeout_s": 506,
     "next_retry": "2026-12-11T21:59:15+00:00"
   },
   "sota": {
-    "goal": "type_operator_gate_replay_code_trees",
+    "goal": "type_attr_defined_bandit_sim_run_one",
     "kind": "lint",
-    "file": "scripts/gate_replay.py",
+    "file": "scripts/bandit_sim.py",
     "ok": false,
     "honest": false,
-    "note": "tests failed",
-    "regressions": 0,
-    "siblings_failing": 0,
-    "regressions_unknown": true,
-    "gate_stage": "target",
-    "restored": [
-      "scripts/gate_replay.py"
-    ],
+    "note": "swarm blocked: reverted before",
     "learn": {
       "arm": "minimal",
       "bucket": "gen|simple",
@@ -238,52 +231,25 @@
         "arm": "default"
       }
     },
-    "batch": [
-      "type_index_gate_replay_estimate"
-    ],
+    "batch": [],
     "tried": [
-      "type_index_gate_replay_estimate",
-      "type_operator_gate_replay_code_trees"
+      "type_attr_defined_rl_sim_run_one",
+      "type_attr_defined_bandit_sim_run_one"
     ],
-    "kept_n": 1,
+    "kept_n": 0,
     "batch_size": 3,
-    "prune": {
-      "ran": true,
-      "pending": 70,
-      "nodes": 16,
-      "secs": 105.7,
-      "n_dropped": 0,
-      "dropped": []
-    },
-    "supply": {
-      "ran": true,
-      "candidates": 32,
-      "added": 6,
-      "by_source": {
-        "type": 6
-      },
-      "ids": [
-        "type_index_span_replay_replay",
-        "type_operator_reply_repair_bench_functions",
-        "type_operator_gate_replay_code_trees",
-        "type_index_gate_replay_estimate",
-        "type_operator_batch20_replay_memory",
-        "type_attr_defined_bandit_sim_run_one"
-      ],
-      "secs": 7.53
-    },
     "scouts": {
       "ran": false,
-      "selectable": 9,
+      "selectable": 14,
       "why": "enough"
     },
     "sota_score": 8
   },
   "learning": {
-    "trajectories": 1367,
-    "graded": 1181,
+    "trajectories": 1385,
+    "graded": 1199,
     "passes": 56,
-    "spoiler_share": 0.07,
+    "spoiler_share": 0.069,
     "promoted": {},
     "explore_legacy": false,
     "explore_real": true,
@@ -296,21 +262,21 @@
   },
   "learning_published": {
     "ok": true,
-    "bytes": 15835,
-    "graded": 1181
+    "bytes": 15746,
+    "graded": 1199
   },
   "env": {
-    "ts": "2026-12-10T02:31:21.985237+00:00",
+    "ts": "2026-12-10T03:02:00.503467+00:00",
     "os": "nt",
     "root": "C:\\Users\\Otcde\\ETHER",
-    "disk_free_gb": 141.6,
+    "disk_free_gb": 137.5,
     "disk_total_gb": 475.3,
     "ollama": true,
-    "alive_ts": "2026-12-10T02:14:28.652857+00:00",
+    "alive_ts": "2026-12-10T02:58:53.390779+00:00",
     "kept": 105,
-    "last_goal": "type_operator_gate_replay_code_trees",
+    "last_goal": "type_attr_defined_bandit_sim_run_one",
     "last_kept": false,
-    "batch_size": 1
+    "batch_size": 0
   },
   "agent": {
     "ok": true,
@@ -340,7 +306,7 @@
   "unison": {
     "ok": true
   },
-  "pass_secs": 1021.0,
+  "pass_secs": 195.3,
   "health": "ok",
   "health_worst": null,
   "health_signals": []

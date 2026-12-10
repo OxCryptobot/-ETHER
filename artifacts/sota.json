@@ -108,22 +108,22 @@
     "type_index_gate_replay_estimate"
   ],
   "lessons": [
-    "2026-12-10 fix_test_whats_next_signals__alt_write_whats_next__load: swarm blocked: ast: _load is a stub",
-    "2026-12-10 fix_test_infrastructure_outages_are_not_stored_as_code_failures_: tests failed",
-    "2026-12-10 fix_test_real_policy_writes_both_tables_once: tests failed",
-    "2026-12-10 fix_test_whats_next_signals__alt_write_whats_next__load: tests failed",
-    "2026-12-10 fix_test_offbox_register_does_not_stamp_alive: tests failed",
-    "2026-12-10 fix_test_offbox_register_does_not_stamp_alive: swarm blocked: no change",
-    "2026-12-10 type_index_gate_replay_estimate: tests passed, 0 regressions",
-    "2026-12-10 type_operator_gate_replay_code_trees: tests failed"
+    "2026-12-10 type_attr_defined_memory_Citrine__connect: tests failed",
+    "2026-12-10 type_attr_defined_rl_sim_run_one: no function",
+    "2026-12-10 type_attr_defined_flywheel_cycle: tests failed",
+    "2026-12-10 type_attr_defined_flywheel_run: no edit: no change",
+    "2026-12-10 type_attr_defined_build_headroom__replacement_mutants: swarm blocked: no change",
+    "2026-12-10 type_attr_defined_hard_live_boot_patch_runtime: swarm blocked: reverted before",
+    "2026-12-10 type_attr_defined_memory_Citrine__connect: swarm blocked: reverted before",
+    "2026-12-10 type_attr_defined_bandit_sim_run_one: swarm blocked: reverted before"
   ],
   "last": {
-    "goal": "type_operator_gate_replay_code_trees",
+    "goal": "type_attr_defined_bandit_sim_run_one",
     "kept": false,
     "file": "",
-    "ts": "2026-12-10T02:31:21.339313+00:00"
+    "ts": "2026-12-10T03:01:59.771708+00:00"
   },
-  "kept_n": 1,
+  "kept_n": 0,
   "files": [
     "core/loop/job_argv.py",
     "core/loop/medic.py",
@@ -147,13 +147,6 @@
     "scripts/gate_replay.py"
   ],
   "skipped": [
-    "fix_test_new_modules_importable",
-    "fix_test_whats_next_signals",
-    "fix_test_arm_set_is_small_and_every_arm_has_a_behaviour",
-    "fix_test_handler_audit_approved",
-    "fix_test_whats_next_no_dual_dashboard_blocker",
-    "fix_test_grading_runs_the_code_it_was_given",
-    "fix_test_ungraded_result_falls_back_to_real_grading",
     "fix_test_honest_gate_rejects_generate_fallback",
     "fix_test_steady_has_phase3_templates",
     "fix_test_framing_diagnostics_definition_references",
@@ -186,7 +179,14 @@
     "fix_test_real_policy_writes_both_tables_once",
     "fix_test_whats_next_signals__alt_write_whats_next__load",
     "fix_test_offbox_register_does_not_stamp_alive",
-    "type_operator_gate_replay_code_trees"
+    "type_operator_gate_replay_code_trees",
+    "type_operator_batch20_replay_memory",
+    "type_index_span_replay_replay",
+    "type_attr_defined_bandit_sim_run_one",
+    "type_attr_defined_hard_live_boot_patch_runtime",
+    "type_attr_defined_memory_Citrine__connect",
+    "type_attr_defined_flywheel_cycle",
+    "type_attr_defined_flywheel_run"
   ],
   "filler_retired": 80,
   "goals_real": [

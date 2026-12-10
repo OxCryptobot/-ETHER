@@ -66,7 +66,7 @@ def policy(root: Path, kind: str = ""):
 
 def real_kind(goal: Optional[Dict[str, Any]]) -> str:
     kind = str((goal or {}).get("kind") or "")
-    return kind if kind in ("fix_test", "lint", "refactor") else ""
+    return kind if kind in ("fix_test", "lint", "refactor", "grow_test") else ""  # batch 21: own bandit table
 
 
 def promo_key(kind: str, bucket: str) -> str:
@@ -309,9 +309,17 @@ def record(root: Path, pick: Pick, result: Dict[str, Any]) -> Dict[str, Any]:
     for k in ("baseline_cache", "baseline_saved_s", "regression_retry",
               "t_baseline_s", "t_model_s", "t_gate_s",  # batch 17: where the attempt's seconds went
               "reply_truncated", "reply_repair", "reply_retry",  # batch 18: cut-off / repaired replies
-              "mem_ab", "mem_shown", "mem_avoid", "mem_chars", "target_pass", "reply_format"):  # batch 20
+              "mem_ab", "mem_shown", "mem_avoid", "mem_chars", "target_pass", "reply_format",  # batch 20
+              "gate_reused"):  # batch 21
         if pick.trace.get(k) is not None:
             row[k] = pick.trace[k]
+    grow = pick.trace.get("grow") if isinstance(pick.trace.get("grow"), dict) else None
+    if grow:  # batch 21: where the test-growth gate stopped, and the mutation score
+        row.update({"grow_stage": grow.get("stage"), "grow_mutants": grow.get("mutants"),
+                    "grow_killed": grow.get("killed")})
+    imp = pick.trace.get("impact") if isinstance(pick.trace.get("impact"), dict) else None
+    if imp:
+        row.update({"impact_used": imp.get("used") or "", "impact_complete": bool(imp.get("complete"))})
     if pick.trace.get("exemplar"):
         row["exemplar"] = pick.trace.get("exemplar")  # batch 7: which kept edit was shown
     if pick.trace.get("reply_hash"):  # batch 8: duplicate-reply measurement (decisions unchanged)
@@ -346,7 +354,7 @@ def record(root: Path, pick: Pick, result: Dict[str, Any]) -> Dict[str, Any]:
         row["dedup_skipped_from_cache"] = True
     if "exemplar_eligible" in (pick.trace.get("bandit") or {}):
         row["exemplar_eligible"] = bool(pick.trace["bandit"]["exemplar_eligible"])
-    r01 = reward01(kind, result) if pick.kind in ("fix_test", "lint") else None
+    r01 = reward01(kind, result) if pick.kind in ("fix_test", "lint", "grow_test") else None
     if r01 is not None:
         row["reward01"] = r01
     _append(root, row)
@@ -507,7 +515,9 @@ _SAFE_FIELDS = ("ts", "goal", "arm", "goal_kind", "kind", "reward", "regressions
                 # batch 18: reply stop reason (num_predict hit), deterministic repair kind, bigger-cap retry
                 "reply_truncated", "reply_repair", "reply_retry",
                 # batch 20: memory v2 A/B arm + what was shown, target pass, reply format lock
-                "mem_ab", "mem_shown", "mem_avoid", "mem_chars", "target_pass", "reply_format")
+                "mem_ab", "mem_shown", "mem_avoid", "mem_chars", "target_pass", "reply_format",
+                # batch 21: test growth gate, impact selection, core-stage reuse
+                "grow_stage", "grow_mutants", "grow_killed", "impact_used", "impact_complete", "gate_reused")
 
 
 def _safe(value: Any) -> Any:
@@ -822,7 +832,41 @@ def summary_doc(root: Path) -> Dict[str, Any]:
         doc["memory_ab"] = experience.summary(rows)
     except Exception:
         pass
+    try:  # batch 21: test growth, goal supply (variants), prune runs, impact selection
+        from core.agent import test_growth
+
+        doc["test_growth"] = test_growth.summary(rows)
+        doc["supply"], doc["prune"] = supply_prune(root, rows)
+        doc["impact"] = {"used": {}, "complete": 0, "reused_files": 0}
+        for r in rows[-200:]:
+            if r.get("impact_used") is not None:
+                k = str(r.get("impact_used") or "guard")
+                doc["impact"]["used"][k] = doc["impact"]["used"].get(k, 0) + 1
+                doc["impact"]["complete"] += 1 if r.get("impact_complete") else 0
+            doc["impact"]["reused_files"] += int(r.get("gate_reused") or 0)
+    except Exception:
+        pass
     return doc
+
+
+def supply_prune(root: Path, rows: List[Dict[str, Any]]) -> tuple:
+    """Batch 21: the goal supply (variant / lint_ext / type / grow goals) and resolved-goal prune, visible."""
+    from core.agent import goal_source
+
+    data = goal_source.load_index(root)
+    done = set(data.get("done") or [])
+    open_by: Dict[str, int] = {}
+    for g in (data.get("goals") or {}).values():
+        if g.get("supply") and g.get("id") not in done:
+            open_by[_safe(g["supply"])] = open_by.get(_safe(g["supply"]), 0) + 1
+    graded = [r for r in rows if r.get("kind") in ("pass", "fail")]
+    var = [r for r in graded if r.get("via") == "variant" or str(r.get("goal") or "").startswith("var_")]
+    supply = {"total": int(data.get("supply_total") or 0), "last_ts": data.get("supply_ts"),
+              "last": data.get("supply_last") or {}, "open_by_source": open_by,
+              "variant_attempts": len(var), "variant_kept": sum(1 for r in var if r.get("kind") == "pass")}
+    prune = {"total": int(data.get("pruned_total") or 0), "last_ts": data.get("prune_ts"),
+             "last": data.get("prune_last") or {}}
+    return supply, prune
 
 
 def publish_summary(root: Path) -> Dict[str, Any]:

@@ -267,7 +267,7 @@ def suggested_from_messages(messages: Optional[List[Dict[str, str]]]) -> List[Di
 
 def _old_key(step: Dict[str, Any]) -> str:
     args = step.get("args") if isinstance(step.get("args"), dict) else {}
-    return str(args.get("old") or args.get("contains") or "")
+    return str(args.get("old") or args.get("contains") or "") if args else ""
 
 
 def wrap_live_decide(

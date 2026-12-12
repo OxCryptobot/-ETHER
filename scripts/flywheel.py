@@ -81,7 +81,7 @@ def run(cmd: List[str], timeout: int = 600) -> Dict[str, Any]:
             "duration_s": round(time.perf_counter() - started, 3),
             "ok": p.returncode == 0,
         }
-        err = (out["stderr"] or out["stdout"] or "").strip()
+        err = str(out["stderr"] or out["stdout"] or "").strip()
         out["error_brief"] = err.splitlines()[-1][:180] if err and not out["ok"] else ""
         return out
     except subprocess.TimeoutExpired:

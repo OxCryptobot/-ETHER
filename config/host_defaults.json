@@ -1,5 +1,5 @@
 {
-  "_doc": "Batch 11: committed host defaults. The 1650 reads these at every pass (scripts/host_config.py), so no ETHER_* flag has to be set by hand. A variable already in the environment wins. Tests never read this file (tests/conftest.py scrubs ETHER_*). Batch 12 adds the learning-repair keys (docs/BATCH12.md). Batch 12b adds the temperature policy, swarm shadow gate and per-route caps (docs/BATCH12B.md). Batch 12c adds the keep guard: structural guard, dependents check in a clean env, post-keep audit (docs/BATCH12C.md). Batch 13 adds scratch-worktree attempts and the self-reconciling pull with canary (docs/BATCH13.md). Batch 14 adds per-route arm suspension and the windowed route cool-off and the capped SOTA score (docs/BATCH14.md). Batch 18 replaces the hard route throttle with budgeted route shares (ETHER_ROUTE_SHARE, docs/BATCH18.md). Batch 19 turns on the lazy baseline for every goal (ETHER_LAZY_BASELINE_ALL) and the goal supply (ETHER_GOAL_SUPPLY, docs/BATCH19.md). Batch 20 adds experience memory v2 with a per-attempt A/B split (ETHER_MEMORY_V2 / ETHER_MEMORY_AB), the reply format contract (ETHER_REPLY_FORMAT) and a route floor (ETHER_ROUTE_MIN_RUNNABLE, docs/BATCH20.md). Batch 21 adds test-growth goals (ETHER_TEST_GROWTH), mypy goals (ETHER_TYPE_GOALS), impact selection (ETHER_IMPACT) and core-stage reuse (ETHER_GATE_REUSE, docs/BATCH21.md). Batch 22 adds the hang-proof supervisor (ETHER_PASS_TREEKILL, ETHER_SUP_WATCHDOG, ETHER_SUP_TAKEOVER), route retirement (ETHER_ROUTE_RETIRE), the type_check route split (ETHER_ROUTE_TYPE_SPLIT), the file-level baseline cache (ETHER_BASELINE_FILE_CACHE), the adaptive memory A/B split (ETHER_MEMORY_AB_ADAPT) and learn_stats (ETHER_LEARN_STATS, docs/BATCH22.md).",
+  "_doc": "Batch 11: committed host defaults. The 1650 reads these at every pass (scripts/host_config.py), so no ETHER_* flag has to be set by hand. A variable already in the environment wins. Tests never read this file (tests/conftest.py scrubs ETHER_*). Batch 12 adds the learning-repair keys (docs/BATCH12.md). Batch 12b adds the temperature policy, swarm shadow gate and per-route caps (docs/BATCH12B.md). Batch 12c adds the keep guard: structural guard, dependents check in a clean env, post-keep audit (docs/BATCH12C.md). Batch 13 adds scratch-worktree attempts and the self-reconciling pull with canary (docs/BATCH13.md). Batch 14 adds per-route arm suspension and the windowed route cool-off and the capped SOTA score (docs/BATCH14.md). Batch 18 replaces the hard route throttle with budgeted route shares (ETHER_ROUTE_SHARE, docs/BATCH18.md). Batch 19 turns on the lazy baseline for every goal (ETHER_LAZY_BASELINE_ALL) and the goal supply (ETHER_GOAL_SUPPLY, docs/BATCH19.md). Batch 20 adds experience memory v2 with a per-attempt A/B split (ETHER_MEMORY_V2 / ETHER_MEMORY_AB), the reply format contract (ETHER_REPLY_FORMAT) and a route floor (ETHER_ROUTE_MIN_RUNNABLE, docs/BATCH20.md). Batch 21 adds test-growth goals (ETHER_TEST_GROWTH), mypy goals (ETHER_TYPE_GOALS), impact selection (ETHER_IMPACT) and core-stage reuse (ETHER_GATE_REUSE, docs/BATCH21.md). Batch 22 adds the hang-proof supervisor (ETHER_PASS_TREEKILL, ETHER_SUP_WATCHDOG, ETHER_SUP_TAKEOVER), route retirement (ETHER_ROUTE_RETIRE), the type_check route split (ETHER_ROUTE_TYPE_SPLIT), the file-level baseline cache (ETHER_BASELINE_FILE_CACHE), the adaptive memory A/B split (ETHER_MEMORY_AB_ADAPT) and learn_stats (ETHER_LEARN_STATS, docs/BATCH22.md). Batch 23 adds the queue floor (ETHER_QUEUE_FLOOR), tracer-free scans while sbfl is retired (ETHER_SCAN_FAST), scout backoff (ETHER_SCOUT_BACKOFF), extended mypy codes (ETHER_TYPE_CODES_EXT), the decaying hot re-probe and temperature cap (ETHER_TEMP_REPROBE_DECAY, ETHER_TEMP_HOT_MAX), the sharded checkpointed baseline (ETHER_BASELINE_SHARD) and pending-job pruning (ETHER_JOBS_PRUNE, docs/BATCH23.md).",
   "defaults": {
     "ETHER_SELF_DRIVE": "1",
     "ETHER_PLANTED_GOALS": "1",
@@ -53,6 +53,14 @@
     "ETHER_ROUTE_TYPE_SPLIT": "1",
     "ETHER_BASELINE_FILE_CACHE": "1",
     "ETHER_MEMORY_AB_ADAPT": "1",
-    "ETHER_LEARN_STATS": "1"
+    "ETHER_LEARN_STATS": "1",
+    "ETHER_QUEUE_FLOOR": "1",
+    "ETHER_SCAN_FAST": "1",
+    "ETHER_SCOUT_BACKOFF": "1",
+    "ETHER_TYPE_CODES_EXT": "1",
+    "ETHER_TEMP_REPROBE_DECAY": "1",
+    "ETHER_TEMP_HOT_MAX": "0.3",
+    "ETHER_BASELINE_SHARD": "1",
+    "ETHER_JOBS_PRUNE": "1"
   }
 }

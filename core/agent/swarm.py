@@ -305,7 +305,7 @@ def plan_temps(root: Path, goal: Dict[str, Any], base_temp: float, kk: int) -> L
     while len(temps) < kk:
         if not temp_policy.allow_hot(root, goal, st=st):
             break
-        temps.append(swarm_temp())
+        temps.append(temp_policy.capped(swarm_temp()))  # batch 23: ETHER_TEMP_HOT_MAX
     return temps[:max(kk, 2 if base_temp > 0 else 1)]
 
 

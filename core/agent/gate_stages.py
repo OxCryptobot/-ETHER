@@ -466,14 +466,44 @@ def file_baseline(root: Path, croot: Path, suite: List[str], aborts: int = 0,
         if st and now - float(row.get("t") or 0) <= ttl and all(v == "pass" for v in st.values()):
             hits[t] = {str(n): "pass" for n in st}
     run = [t for t in files if t not in hits] + other
-    if run:
+    stored = 0
+    parts = shards(root, run) if run and shard_on() else ([run] if run else [])
+    if len(parts) > 1:  # batch 23: checkpointed shards; every finished shard's all-pass files are stored at once
+        res, stored = _run_shards(root, croot, parts, keys, entries, data, now, aborts, trace)
+        if gs.baseline_abort(res):
+            if trace is not None:
+                trace["baseline_cache"] = "file_miss"
+            return res
+    elif run:
         res = gs.run_pytest(croot, run, aborts=aborts)
         if gs.baseline_abort(res):
             if trace is not None:
                 trace["baseline_cache"] = "file_miss"
             return res
+        stored = _store_files(root, data, entries, keys, run, res, now)
     else:
         res = {"ok": True, "rc": 0, "status": {}, "fail": {}, "secs": 0.0}
+    status = dict(res.get("status") or {})
+    for t, st in hits.items():
+        status.update(st)
+    saved = round(sum(float((entries.get(keys[t]) or {}).get("secs") or 0.0) for t in hits), 1)
+    info = {"hit": len(hits), "run": len(run), "stored": stored, "uncacheable": sum(1 for k in keys.values() if not k)}
+    FILE_LAST.clear()
+    FILE_LAST.update(info)
+    if trace is not None:
+        trace["baseline_cache"] = "file_hit" if not run else ("file_partial" if hits else "file_stored")
+        trace["baseline_files"] = info
+        if saved:
+            trace["baseline_saved_s"] = saved
+    out = {**res, "status": status, "file_cache": info}
+    if hits and not run:
+        out["cached"] = True
+    return out
+
+
+def _store_files(root: Path, data: Dict[str, Any], entries: Dict[str, Any], keys: Dict[str, str],
+                 run: List[str], res: Dict[str, Any], now: float) -> int:
+    """Store the cacheable all-pass files of one finished pytest run; write the cache file. Returns how many."""
     stored = 0
     fsecs = res.get("file_secs") or {}
     for t in [x for x in run if x in keys and keys[x]]:
@@ -491,22 +521,102 @@ def file_baseline(root: Path, croot: Path, suite: List[str], aborts: int = 0,
                 os.replace(tmp, p)
             except OSError:
                 pass
-    status = dict(res.get("status") or {})
-    for t, st in hits.items():
-        status.update(st)
-    saved = round(sum(float((entries.get(keys[t]) or {}).get("secs") or 0.0) for t in hits), 1)
-    info = {"hit": len(hits), "run": len(run), "stored": stored, "uncacheable": sum(1 for k in keys.values() if not k)}
-    FILE_LAST.clear()
-    FILE_LAST.update(info)
-    if trace is not None:
-        trace["baseline_cache"] = "file_hit" if not run else ("file_partial" if hits else "file_stored")
-        trace["baseline_files"] = info
-        if saved:
-            trace["baseline_saved_s"] = saved
-    out = {**res, "status": status, "file_cache": info}
-    if hits and not run:
-        out["cached"] = True
+    return stored
+
+
+# ---------------------------------------------------------------- sharded, checkpointed baseline (batch 23)
+#
+# ETHER_BASELINE_SHARD (code default off, host on). Live 12-12 10:32 AM Bogota: one attempt spent 824 s, 603.7 of
+# them on a baseline that hit the 600 s cap (ETHER_GATE_TIMEOUT_MAX_S) in ONE pytest run: every file's result was
+# lost, the goal took an abort, and the next try started from zero. Here the files the per-file cache could not
+# serve run in shards of about ETHER_BASELINE_SHARD_S measured seconds (a file slower than that runs alone), each
+# with its own measured timeout. After each finished shard its all-pass files go into the per-file cache at once,
+# so an abort keeps the finished work and the retry only runs what is left. The verdict is unchanged: any shard
+# that does not finish is still a baseline abort (no comparison, no keep). Separate processes isolate tests more,
+# never less: a test that only passes next to others shows as a regression after the edit (stricter).
+
+
+def shard_on() -> bool:
+    return _on("ETHER_BASELINE_SHARD", "0") and file_cache_on()
+
+
+def shard_s() -> float:
+    try:
+        return max(30.0, float(os.getenv("ETHER_BASELINE_SHARD_S", "180")))
+    except ValueError:
+        return 180.0
+
+
+def shards(root: Path, run: List[str], target_s: Optional[float] = None) -> List[List[str]]:
+    """Consecutive groups of about target_s measured seconds (goal_source timing; unknown files count the average).
+    One group when the whole run is estimated under target_s."""
+    from core.agent import goal_source as gs
+
+    target = shard_s() if target_s is None else float(target_s)
+    timing = gs.load_timing(root)
+    known = timing.get("files") or {}
+    per = float(timing.get("secs_per_file") or 0.0) or 10.0
+    est = {x: float(known.get(x.split("::", 1)[0]) or per) for x in run}
+    if sum(est.values()) <= target:
+        return [list(run)]
+    out: List[List[str]] = []
+    cur: List[str] = []
+    tot = 0.0
+    for x in run:
+        if cur and (tot + est[x] > target or tot >= target):
+            out.append(cur)
+            cur, tot = [], 0.0
+        cur.append(x)
+        tot += est[x]
+    if cur:
+        out.append(cur)
     return out
+
+
+def _merge(acc: Dict[str, Any], res: Dict[str, Any]) -> None:
+    acc["status"].update(res.get("status") or {})
+    acc["fail"].update(res.get("fail") or {})
+    acc["secs"] = round(float(acc["secs"]) + float(res.get("secs") or 0.0), 1)
+    acc["timeout_s"] = int(acc.get("timeout_s") or 0) + int(res.get("timeout_s") or 0)
+    if res.get("file_secs"):
+        acc.setdefault("file_secs", {}).update(res["file_secs"])
+    if res.get("rc") not in (0, None) and acc["rc"] == 0:
+        acc["rc"] = res["rc"]
+    acc["ok"] = bool(acc["ok"] and res.get("ok"))
+    for k in ("jail", "sandbox"):
+        if k in res:
+            acc[k] = res[k]
+    if res.get("tamper"):
+        acc.setdefault("tamper", [])
+        acc["tamper"] += [t for t in res["tamper"] if t not in acc["tamper"]]
+
+
+def _run_shards(root: Path, croot: Path, parts: List[List[str]], keys: Dict[str, str], entries: Dict[str, Any],
+                data: Dict[str, Any], now: float, aborts: int,
+                trace: Optional[Dict[str, Any]]) -> tuple:
+    from core.agent import goal_source as gs
+
+    acc: Dict[str, Any] = {"ok": True, "rc": 0, "status": {}, "fail": {}, "secs": 0.0, "spectra": {}}
+    stored = 0
+    info: Dict[str, Any] = {"n": len(parts), "done": 0, "stored": 0}
+    for part in parts:
+        res = gs.run_pytest(croot, part, aborts=aborts)
+        if gs.baseline_abort(res):
+            info["aborted_at"] = info["done"]
+            info["aborted_files"] = len(part)
+            info["stored"] = stored
+            if trace is not None:
+                trace["baseline_shards"] = info
+            return {**res, "secs": round(float(acc["secs"]) + float(res.get("secs") or 0.0), 1),
+                    "shards": info}, stored
+        _merge(acc, res)
+        stored += _store_files(root, data, entries, keys, part, res, now)  # checkpoint
+        info["done"] += 1
+    info["stored"] = stored
+    acc["shards"] = info
+    if trace is not None:
+        trace["baseline_shards"] = info
+    return acc, stored
 
 
 # ---------------------------------------------------------------- lazy baseline (batch 17)

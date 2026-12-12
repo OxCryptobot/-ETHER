@@ -128,6 +128,24 @@ def sbfl_enabled() -> bool:
     return os.getenv("ETHER_SBFL", "1") != "0"
 
 
+def scan_fast_on() -> bool:
+    """Batch 23 (ETHER_SCAN_FAST, code default off, host on): a scan shard runs WITHOUT the SBFL tracer while the
+    sbfl route is retired. Live 12-12 10:40 AM Bogota: the scouts shard (16 files) ran into its 240 s timeout with
+    0 failing / 0 added on every pass, under a tracer whose spectra feed only the retired route."""
+    return os.getenv("ETHER_SCAN_FAST", "0").strip().lower() in ("1", "on", "true", "yes")
+
+
+def scan_sbfl(root: Path) -> bool:
+    if not sbfl_enabled():
+        return False
+    if scan_fast_on() and retire_on():
+        try:
+            return "sbfl" not in retired_routes(root)
+        except Exception:
+            return True
+    return True
+
+
 BYTECODE_WINDOW_S = 300
 _SKIP_DIRS = {".git", ".venv", "venv", "node_modules", "__pycache__", "memory", "artifacts", "out", "attic"}
 
@@ -1045,7 +1063,7 @@ def scan(root: Path, n_files: int = 8, timeout: int = 240, files: Optional[Itera
         files = (all_files[cur:] + all_files[:cur])[:n_files]
         data["cursor"] = (cur + n_files) % max(1, len(all_files))
     files = list(files)
-    res = run_pytest(root, files, timeout=timeout, sbfl=sbfl_enabled())
+    res = run_pytest(root, files, timeout=timeout, sbfl=scan_sbfl(root))
     goals = data["goals"]
     for gid in [g for g, row in goals.items() if row.get("test_file") in files and row.get("kind") == "fix_test"]:
         if res["status"].get(goals[gid].get("nodeid")) == "pass":
@@ -1266,6 +1284,8 @@ def _blocked(root: Path, g: Dict[str, Any], data: Dict[str, Any], now: float,
     still have runnable goals)."""
     tries = data.get("tries") or {}
     aborts = (data.get("aborts") or {}).get(g["id"]) or {}
+    if queue_floor_on() and retire_on() and route_of(g) in retired_routes(root):
+        return "route_retired"  # batch 23: a retired route's goal is retired, spent tries or not
     if int(tries.get(g["id"], 0)) >= MAX_TRIES:
         return "exhausted"
     if g.get("targets") and not _multi_on():
@@ -1290,6 +1310,20 @@ def _blocked(root: Path, g: Dict[str, Any], data: Dict[str, Any], now: float,
         if last is not None and now - last < abort_backoff_s(n):
             return "abort_backoff"
     return ""
+
+
+def queue_floor_on() -> bool:
+    """Batch 23 (ETHER_QUEUE_FLOOR, code default off, host on). Live 12-12 10:46 AM Bogota: real_queue selectable 0
+    of 131 open (58 exhausted, 72 route_retired) with next_retry 2026-12-11 21:59Z already past. Due goals were
+    only readmitted once the queue was already empty (next_real / refill rung 2), retired-route goals were counted
+    as "exhausted" (and readmit spent their rounds), and the supply kept its 30 min cadence while 0 goals were
+    selectable. With the flag: retired routes are checked first, readmit skips them, refill.ensure readmits due
+    goals on every pass and asks goal_supply for a starvation run when selectable < ETHER_QUEUE_FLOOR_N."""
+    return os.getenv("ETHER_QUEUE_FLOOR", "0").strip().lower() in ("1", "on", "true", "yes")
+
+
+def queue_floor_n() -> int:
+    return max(1, int(_env_float("ETHER_QUEUE_FLOOR_N", 4)))
 
 
 def quarantine_k() -> int:
@@ -1579,10 +1613,13 @@ def readmit(root: Path, now: Optional[float] = None, force: bool = False) -> Lis
         key = (g.get("file"), g.get("symbol"))
         by_target[key] = by_target.get(key, 0) + int(tries.get(g.get("id"), 0))
     back = []
+    retired = retired_routes(root) if queue_floor_on() and retire_on() else set()
     for gid, row in data["goals"].items():
         own = int(tries.get(gid, 0))
         if gid in data["done"] or own <= 0:
             continue
+        if retired and route_of(row) in retired:
+            continue  # batch 23: a round spent on a retired route can never run
         cluster = row.get("via") == "sbfl" and by_target.get((row.get("file"), row.get("symbol")), 0) >= MAX_TARGET_TRIES
         if own < MAX_TRIES and not cluster:
             continue
@@ -1625,6 +1662,7 @@ def why_blocked(root: Path, skip: Iterable[str] = ()) -> Dict[str, Any]:
     data = load_index(root)
     now = time.time()
     counts: Dict[str, int] = {}
+    detail = {"due": 0, "cooling": 0, "final": 0}  # batch 23: exhausted goals by what readmit can do
     selectable = 0
     soonest: Optional[float] = None
     skip = set(skip)
@@ -1645,7 +1683,14 @@ def why_blocked(root: Path, skip: Iterable[str] = ()) -> Dict[str, Any]:
             if os.getenv("ETHER_GOAL_RETRY_S", "") != "0" and r < max(0, int(_env_float("ETHER_GOAL_MAX_ROUNDS", 2))):
                 last = _ts((data.get("tries_ts") or {}).get(g["id"]))
                 t = (last or now) + retry_after_s(r)
-                soonest = t if soonest is None else min(soonest, t)
+                if t <= now:
+                    detail["due"] += 1
+                else:
+                    detail["cooling"] += 1
+                if not queue_floor_on() or t > now:  # batch 23: a past time is "due", not "next"
+                    soonest = t if soonest is None else min(soonest, t)
+            else:
+                detail["final"] += 1
     reasons: Dict[str, int] = {}
     for a in (data.get("aborts") or {}).values():
         key = str(a.get("reason") or "?")[:40]
@@ -1668,6 +1713,8 @@ def why_blocked(root: Path, skip: Iterable[str] = ()) -> Dict[str, Any]:
         out["route_share"] = route_share.report(_graded_rows(root), avail) if avail else {}
     if soonest is not None:
         out["next_retry"] = datetime.fromtimestamp(soonest, timezone.utc).isoformat(timespec="seconds")
+    if counts.get("exhausted"):
+        out["exhausted_detail"] = detail
     return out
 
 

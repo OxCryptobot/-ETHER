@@ -319,3 +319,25 @@ set user-wide it emptied the queue; remove it from the Windows user environment.
 | `ETHER_MEMORY_AB_ADAPT` | 0 (host 1) | memory A/B split follows P(mem better): >= 0.95 -> 80/20 mem, <= 0.05 -> 20/80, else 50/50 (needs ETHER_MEMORY_AB_MIN_N per arm) |
 | `ETHER_MEMORY_AB_MIN_N` | 60 | graded attempts per arm before the split may move |
 | `ETHER_LEARN_STATS` | 0 (host 1) | learning_summary "learn_stats": P(mem better), mem share, 7-day filler rates, per-route retire report |
+
+## Batch 23 (docs/BATCH23.md)
+
+| flag | default | effect |
+|---|---|---|
+| `ETHER_QUEUE_FLOOR` | 0 (host 1) | retired-route goals count as route_retired before exhausted, readmit skips them, refill.ensure readmits due goals every pass and runs a starvation supply when selectable < ETHER_QUEUE_FLOOR_N; why_blocked reports exhausted_detail (due / cooling / final) and next_retry only in the future |
+| `ETHER_QUEUE_FLOOR_N` | 4 | selectable goals below which the starvation supply runs |
+| `ETHER_SUPPLY_STARVE_EVERY_S` | 600 | at most one starvation supply run per this many seconds |
+| `ETHER_SUPPLY_STARVE_MAX_NEW` | 12 | goals one starvation supply run may add (normal runs: ETHER_SUPPLY_MAX_NEW) |
+| `ETHER_SCAN_FAST` | 0 (host 1) | failing-test scan shards run without the SBFL tracer while the sbfl route is retired |
+| `ETHER_SCOUT_BACKOFF` | 0 (host 1) | each scouts shard that adds nothing doubles the scouts cooldown (ETHER_SCOUT_EVERY_S x 2^dry); a shard that adds a goal resets it |
+| `ETHER_SCOUT_BACKOFF_MAX_S` | 14400 | longest scouts cooldown under backoff |
+| `ETHER_TYPE_CODES_EXT` | 0 (host 1) | mypy goals also for union-attr, arg-type, assignment, dict-item, list-item, no-redef (core codes offered first); the target check always looks for the goal's own code |
+| `ETHER_TEMP_REPROBE_DECAY` | 0 (host 1) | each hot attempt since the last hot keep doubles the T>0 re-probe interval (ETHER_TEMP_REPROBE_EVERY x 2^k) |
+| `ETHER_TEMP_REPROBE_MAX_DOUBLINGS` | 4 | most doublings (100 -> 1600 graded attempts) |
+| `ETHER_TEMP_HOT_MAX` | 0 = no cap (host 0.3) | highest temperature a policy-allowed hot call or swarm candidate runs at |
+| `ETHER_BASELINE_SHARD` | 0 (host 1) | with the file cache: uncached baseline files run in shards of about ETHER_BASELINE_SHARD_S measured seconds; each finished shard's all-pass files are cached at once; any unfinished shard is still a baseline abort |
+| `ETHER_BASELINE_SHARD_S` | 180 | target measured seconds per baseline shard (a slower file runs alone) |
+| `ETHER_JOBS_PRUNE` | 0 (host 1) | host_main moves pending heartbeat jobs (answered while the host is alive) and superseded publish jobs to artifacts/jobs/done with a report; nothing is run or deleted; LIVE jobs untouched |
+| `ETHER_JOBS_PRUNE_HEARTBEAT` | medic_hb | heartbeat job families |
+| `ETHER_JOBS_PRUNE_SUPERSEDE` | gem_energy_publish | families where only the newest pending job stays |
+| `ETHER_JOBS_PRUNE_MAX` | 200 | most jobs moved per pass |

@@ -199,8 +199,38 @@ def grow_goals(root: Path, data: Dict[str, Any]) -> List[Dict[str, Any]]:
     return test_growth.supply(root, data)
 
 
-def generate(root: Path, now: Optional[float] = None, force: bool = False, write: bool = True) -> Dict[str, Any]:
-    """One supply run. Returns {"ran", "added", "by_source", "candidates", "ids"}; write=False only counts."""
+def starve_every_s() -> float:
+    return max(0.0, _f("ETHER_SUPPLY_STARVE_EVERY_S", 600))
+
+
+def starve_max_new() -> int:
+    return max(0, int(_f("ETHER_SUPPLY_STARVE_MAX_NEW", 12)))
+
+
+def starve(root: Path, now: Optional[float] = None) -> Dict[str, Any]:
+    """Batch 23 (called by refill.keep_floor when selectable < ETHER_QUEUE_FLOOR_N): one supply run that skips the
+    ETHER_SUPPLY_EVERY_S cadence, adds up to ETHER_SUPPLY_STARVE_MAX_NEW goals, and runs at most every
+    ETHER_SUPPLY_STARVE_EVERY_S. Same sources, same dedupe, same honest gate. Off when ETHER_GOAL_SUPPLY is off."""
+    from core.agent import goal_source as gs
+
+    if not enabled():
+        return {"ran": False, "why": "off"}
+    now = time.time() if now is None else now
+    data = gs.load_index(root)
+    last = gs._ts(data.get("starve_ts"))
+    if last is not None and now - last < starve_every_s():
+        return {"ran": False, "why": "recent"}
+    data["starve_ts"] = datetime.fromtimestamp(now, timezone.utc).isoformat()
+    gs.save_index(root, data)
+    row = generate(root, now=now, force=True, cap=starve_max_new())
+    row["starve"] = True
+    return row
+
+
+def generate(root: Path, now: Optional[float] = None, force: bool = False, write: bool = True,
+             cap: Optional[int] = None) -> Dict[str, Any]:
+    """One supply run. Returns {"ran", "added", "by_source", "candidates", "ids"}; write=False only counts.
+    cap: goals per run (default ETHER_SUPPLY_MAX_NEW; batch 23 starvation runs pass a larger one)."""
     from core.agent import goal_source as gs
 
     root = Path(root)
@@ -233,10 +263,11 @@ def generate(root: Path, now: Optional[float] = None, force: bool = False, write
     by_src: Dict[str, List[Dict[str, Any]]] = {}
     for g in new:
         by_src.setdefault(g["supply"], []).append(g)
+    limit = max_new() if cap is None else max(0, int(cap))
     mixed: List[Dict[str, Any]] = []
-    while len(mixed) < max_new() and any(by_src.values()):
+    while len(mixed) < limit and any(by_src.values()):
         for src in list(by_src):
-            if by_src[src] and len(mixed) < max_new():
+            if by_src[src] and len(mixed) < limit:
                 mixed.append(by_src[src].pop(0))
     new = mixed
     by: Dict[str, int] = {}

@@ -57,7 +57,8 @@ def one_seed(seed: int, steps: int, tmp: Path):
         ok = rng.random() < truth[b][arm]
         kind = "pass" if ok else "fail"
         data.append((b, arm, prop, 1.0 if ok else 0.0))
-        pol.update(arm, outcome.reward_for(kind), context=ctx)
+        reward: float = 1.0 if ok else 0.0
+        pol.update(arm, reward, context=ctx)
     buckets = list(BUCKET_CTX)
     bandit_eps = evolve_es.bandit_policy(pol, buckets)
     bandit_greedy = greedy(pol, buckets)

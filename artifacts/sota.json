@@ -119,27 +119,27 @@
     "type_operator_reply_repair_bench_functions",
     "type_arg_type_span_replay_batch14_span_edit",
     "type_union_attr_span_replay_batch14_span_edit",
-    "type_arg_type_es_replay_bench_one_seed"
+    "type_arg_type_es_replay_bench_one_seed",
+    "type_union_attr_hard_live_playbook__old_key"
   ],
   "lessons": [
-    "2026-12-12 fix_test_bench_holdouts_discriminate: gem blocked: subprocess",
-    "2026-12-12 type_arg_type_es_replay_bench_greedy: no edit: no change",
-    "2026-12-12 fix_test_grading_does_not_write_to_the_host__alt_holdout_strip_module_level_asserts: structure blocked: strip_module_level_asserts() shrinks 27 -> 10 lines",
     "2026-12-12 type_union_attr_span_replay_batch14_span_edit: tests passed, 0 regressions",
     "2026-12-12 type_attr_defined_infra_status__docker_probe: tests failed",
     "2026-12-12 fix_test_auto_fabricate_success_and_failure_paths_agree__alt_fail_streak__load: tests failed",
     "2026-12-12 type_dict_item_ether_role_run_tools: swarm blocked: no change",
-    "2026-12-12 type_arg_type_es_replay_bench_one_seed: tests passed, 0 regressions"
+    "2026-12-12 type_arg_type_es_replay_bench_one_seed: tests passed, 0 regressions",
+    "2026-12-12 type_arg_type_pull_canary_run_tests: gate aborted: after-run timeout",
+    "2026-12-12 type_call_overload_multi_llm__options: swarm blocked: no change",
+    "2026-12-12 type_union_attr_hard_live_playbook__old_key: tests passed, 0 regressions"
   ],
   "last": {
-    "goal": "type_arg_type_es_replay_bench_one_seed",
+    "goal": "type_union_attr_hard_live_playbook__old_key",
     "kept": true,
-    "file": "scripts/es_replay_bench.py",
-    "ts": "2026-12-12T22:21:17.590053+00:00"
+    "file": "core/hard_live_playbook.py",
+    "ts": "2026-12-12T23:03:50.570234+00:00"
   },
   "kept_n": 1,
   "files": [
-    "scripts/drain_fast_fifo.py",
     "scripts/ether_app.py",
     "scripts/shadow_runner.py",
     "scripts/runner_service.py",
@@ -158,7 +158,8 @@
     "core/hard_live_boot.py",
     "scripts/reply_repair_bench.py",
     "scripts/span_replay.py",
-    "scripts/es_replay_bench.py"
+    "scripts/es_replay_bench.py",
+    "core/hard_live_playbook.py"
   ],
   "skipped": [
     "type_attr_defined_flywheel_run",
@@ -242,12 +243,13 @@
     "type_operator_reply_repair_bench_functions",
     "type_arg_type_span_replay_batch14_span_edit",
     "type_union_attr_span_replay_batch14_span_edit",
-    "type_arg_type_es_replay_bench_one_seed"
+    "type_arg_type_es_replay_bench_one_seed",
+    "type_union_attr_hard_live_playbook__old_key"
   ],
   "score": {
-    "ids": 119,
+    "ids": 120,
     "filler": 80,
-    "ladder": 27,
+    "ladder": 28,
     "real": 7,
     "reverted": 5,
     "share_cap": 0.2,

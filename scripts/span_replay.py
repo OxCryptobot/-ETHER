@@ -87,7 +87,7 @@ def batch14_span_edit():
     tmp.write_text(text, encoding="utf-8")
     spec = importlib.util.spec_from_file_location("span_edit_b14", tmp)
     mod = importlib.util.module_from_spec(spec) if spec else None  # type: ignore[union-attr]
-    if mod is not None:
+    if mod is not None and spec is not None and spec.loader is not None:
         spec.loader.exec_module(mod)
     return mod
 

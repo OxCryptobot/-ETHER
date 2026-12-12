@@ -5,10 +5,12 @@ from core.kernel.agent_pass import finalize_coding_result
 from core.kernel.score_write import write_result
 
 def finalize(row: Dict[str, Any], *, path: str = "tool_runtime", dest: str | None = None) -> Dict[str, Any]:
+    from pathlib import Path
+    
     honest = finalize_coding_result(row, path=path)
     if dest:
         try:
-            write_result(dest, honest)
+            write_result(Path(dest), honest)
         except Exception:
             pass
     return honest

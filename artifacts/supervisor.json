@@ -1,17 +1,17 @@
 {
-  "ts": "2026-12-12T15:39:40.162474+00:00",
+  "ts": "2026-12-12T16:35:17.450341+00:00",
   "state": "running",
   "pid": 19388,
   "started": "2026-12-12T14:30:56.079566+00:00",
-  "cycle": 12,
+  "cycle": 17,
   "failures": 0,
   "pull_failures": 0,
   "health": "ok",
   "health_worst": null,
   "health_signals": [],
   "sync": {
-    "note": "not_behind",
-    "patch": "artifacts/recovered/20261212T153813Z.patch",
+    "note": "merged",
+    "patch": "artifacts/recovered/20261212T162040Z.patch",
     "host_restored": [
       "artifacts/app_alive.json",
       "artifacts/ast_edit_kpi.json",
@@ -20,6 +20,7 @@
       "artifacts/env.json",
       "artifacts/env_history.json",
       "artifacts/evolve.json",
+      "artifacts/exe_writer.json",
       "artifacts/gem_energy.json",
       "artifacts/git_push.json",
       "artifacts/honest_kpi.json",
@@ -41,14 +42,27 @@
       "artifacts/playbook_limiter.json",
       "artifacts/pull_diverged.json",
       "artifacts/push_hygiene.json",
-      "artifacts/runner_watch.json",
-      "artifacts/scoreboard_latest.json"
+      "artifacts/runner_watch.json"
     ],
-    "local_only": 0,
+    "pushed": false,
+    "push_err": "fatal: unable to access 'https://github.com/OxCryptobot/-ETHER.git/': Could not resolve host: github.com\n",
+    "local_only": 2,
+    "canary": {
+      "before": "7e203e0c0a166605f2fc7296c798ca3caa3362fb",
+      "after": "74dbd72ee0efffbf4871d1e56be00a9bbbd3d000",
+      "smoke_ok": true,
+      "tests": {
+        "n": 122,
+        "failing": 0,
+        "ran": true
+      },
+      "new_failing": [],
+      "ok": true
+    },
     "ok": true,
-    "before": "c00cfd14b546afabb30796cab45d19e4773954dc",
-    "after": "c00cfd14b546afabb30796cab45d19e4773954dc",
-    "ts": "2026-12-12T15:38:16.135999+00:00"
+    "before": "7e203e0c0a166605f2fc7296c798ca3caa3362fb",
+    "after": "74dbd72ee0efffbf4871d1e56be00a9bbbd3d000",
+    "ts": "2026-12-12T16:27:48.965277+00:00"
   },
   "quarantined": [],
   "note": "supervisor heartbeat only; LIVE is judged from app_alive.json; health = worst signal",
@@ -70,13 +84,13 @@
     }
   ],
   "last": {
-    "cycle": 12,
+    "cycle": 17,
     "pull": {
       "mode": "reconcile",
-      "before": "c00cfd14b546afabb30796cab45d19e4773954dc",
+      "before": "7e203e0c0a166605f2fc7296c798ca3caa3362fb",
       "cleared_index_lock": false,
-      "note": "not_behind",
-      "patch": "artifacts/recovered/20261212T153813Z.patch",
+      "note": "merged",
+      "patch": "artifacts/recovered/20261212T162040Z.patch",
       "host_restored": [
         "artifacts/app_alive.json",
         "artifacts/ast_edit_kpi.json",
@@ -85,6 +99,7 @@
         "artifacts/env.json",
         "artifacts/env_history.json",
         "artifacts/evolve.json",
+        "artifacts/exe_writer.json",
         "artifacts/gem_energy.json",
         "artifacts/git_push.json",
         "artifacts/honest_kpi.json",
@@ -106,14 +121,27 @@
         "artifacts/playbook_limiter.json",
         "artifacts/pull_diverged.json",
         "artifacts/push_hygiene.json",
-        "artifacts/runner_watch.json",
-        "artifacts/scoreboard_latest.json"
+        "artifacts/runner_watch.json"
       ],
       "aborted": [],
-      "local_only": 0,
+      "pushed": false,
+      "push_err": "fatal: unable to access 'https://github.com/OxCryptobot/-ETHER.git/': Could not resolve host: github.com\n",
+      "local_only": 2,
       "ok": true,
-      "after": "c00cfd14b546afabb30796cab45d19e4773954dc",
-      "moved": false
+      "after": "74dbd72ee0efffbf4871d1e56be00a9bbbd3d000",
+      "moved": true,
+      "canary": {
+        "before": "7e203e0c0a166605f2fc7296c798ca3caa3362fb",
+        "after": "74dbd72ee0efffbf4871d1e56be00a9bbbd3d000",
+        "smoke_ok": true,
+        "tests": {
+          "n": 122,
+          "failing": 0,
+          "ran": true
+        },
+        "new_failing": [],
+        "ok": true
+      }
     },
     "ollama": {
       "ok": true
@@ -121,7 +149,7 @@
     "pass": {
       "rc": 0,
       "ok": true,
-      "secs": 83.9,
+      "secs": 448.3,
       "err_tail": "",
       "tree": true
     },

@@ -7,7 +7,7 @@
     "watch": 7843,
     "retired": 8787
   },
-  "app_alive_ts": "2026-12-12T15:41:39.799779+00:00",
+  "app_alive_ts": "2026-12-12T16:36:35.341126+00:00",
   "ollama": true,
   "stale": false,
   "goal": "index",
@@ -73,7 +73,7 @@
     "2026-11-05 ignore: tests passed",
     "2026-11-05 index: tests passed"
   ],
-  "sota_goal": "type_name_defined_product_loop_extract_functions",
+  "sota_goal": "type_union_attr_first_hour_report_host_view",
   "sota_kept": false,
   "sota_goals": [
     "packed_count",
@@ -184,36 +184,12 @@
     "type_operator_operator_surface_doctor",
     "type_index_batch_phase_d_main",
     "type_index_batch_phase_d__write_scoreboard",
-    "type_attr_defined_flywheel_run"
+    "type_attr_defined_flywheel_run",
+    "type_index_compare_runners_main"
   ],
-  "env_kept": 109,
-  "env_disk": 146.8,
+  "env_kept": 110,
+  "env_disk": 145.9,
   "env_history": [
-    {
-      "ts": "2026-12-10T01:50:21.694377+00:00",
-      "kept": 104,
-      "disk": 143.1
-    },
-    {
-      "ts": "2026-12-10T01:52:01.387766+00:00",
-      "kept": 104,
-      "disk": 142.1
-    },
-    {
-      "ts": "2026-12-10T01:53:55.781243+00:00",
-      "kept": 104,
-      "disk": 141.1
-    },
-    {
-      "ts": "2026-12-10T01:57:15.609407+00:00",
-      "kept": 104,
-      "disk": 139.7
-    },
-    {
-      "ts": "2026-12-10T01:59:40.915513+00:00",
-      "kept": 104,
-      "disk": 139.2
-    },
     {
       "ts": "2026-12-10T02:03:33.063816+00:00",
       "kept": 104,
@@ -428,6 +404,31 @@
       "ts": "2026-12-12T15:46:34.849172+00:00",
       "kept": 109,
       "disk": 146.8
+    },
+    {
+      "ts": "2026-12-12T15:57:22.228949+00:00",
+      "kept": 109,
+      "disk": 146.9
+    },
+    {
+      "ts": "2026-12-12T16:04:52.120976+00:00",
+      "kept": 109,
+      "disk": 146.9
+    },
+    {
+      "ts": "2026-12-12T16:20:20.162726+00:00",
+      "kept": 110,
+      "disk": 146.9
+    },
+    {
+      "ts": "2026-12-12T16:34:49.787777+00:00",
+      "kept": 110,
+      "disk": 146.8
+    },
+    {
+      "ts": "2026-12-12T16:57:56.154007+00:00",
+      "kept": 110,
+      "disk": 145.9
     }
   ],
   "skills": [
@@ -437,15 +438,15 @@
   "learning": {
     "present": true,
     "schema": 2,
-    "generated": "2026-12-12T15:46:34.393509+00:00",
+    "generated": "2026-12-12T16:57:55.625661+00:00",
     "stale": false,
-    "attempts": 1171,
-    "kept": 17,
-    "kept_per_attempt": 0.0145,
-    "kept_per_gpu_hour": 0.188,
-    "revert_rate": 0.4389,
-    "dup_share": 0.1493,
-    "filler_rate": 0.7167,
+    "attempts": 1180,
+    "kept": 18,
+    "kept_per_attempt": 0.0153,
+    "kept_per_gpu_hour": 0.198,
+    "revert_rate": 0.4381,
+    "dup_share": 0.1522,
+    "filler_rate": 0.7049,
     "regressions_caught": 276,
     "arms": {},
     "top_arm_share": null,
@@ -455,11 +456,11 @@
     },
     "real_queue": {
       "blocked": {
-        "abort_backoff": 1,
-        "exhausted": 58,
-        "route_retired": 72
+        "exhausted": 1,
+        "route_retired": 73,
+        "route_throttled": 32
       },
-      "done": 12,
+      "done": 13,
       "dropped": {
         "infra": 1,
         "no_repo_target": 9,
@@ -467,20 +468,25 @@
         "source_text_assert": 9,
         "too_many_sites": 3
       },
-      "next_retry": "2026-12-11T21:59:15+00:00",
-      "open": 131,
+      "exhausted_detail": {
+        "cooling": 1,
+        "due": 0,
+        "final": 0
+      },
+      "next_retry": "2026-12-16T16:06:08+00:00",
+      "open": 137,
       "released_routes": [],
-      "runnable_under_budget": 0,
-      "selectable": 0
+      "runnable_under_budget": 63,
+      "selectable": 31
     },
     "exemplars": {
-      "kept_per_attempt_other": 0.013,
-      "kept_per_attempt_shown": 0.0316,
+      "kept_per_attempt_other": 0.0139,
+      "kept_per_attempt_shown": 0.0303,
       "kept_when_shown": 3,
-      "library": 17,
+      "library": 18,
       "mode": "record",
-      "reuse_rate": 0.7647,
-      "shown": 95
+      "reuse_rate": 0.7222,
+      "shown": 99
     }
   },
   "health": {
@@ -489,8 +495,8 @@
     "host": "ok",
     "worst": null,
     "pull_failures": 0,
-    "pull_fix": null,
-    "supervisor_ts": "2026-12-12T15:39:40.162474+00:00",
+    "pull_fix": "Local branch is 2 commit(s) ahead / 0 behind origin/main and the local-only commits touch code (scripts/compare_runners.py). Do NOT reset: inspect them (`git log -p origin/main..HEAD`), push or re-apply the code on origin, then reconcile by hand.",
+    "supervisor_ts": "2026-12-12T16:35:17.450341+00:00",
     "supervisor_stale": false
   },
   "capabilities": {

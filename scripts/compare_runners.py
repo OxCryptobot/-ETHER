@@ -22,6 +22,16 @@ HOLDOUT = ROOT / "memory" / "quizzes" / "holdout_v1.json"
 
 
 def main() -> int:
+    import argparse
+    import json
+    from pathlib import Path
+    import sys
+    from datetime import datetime, timezone
+    import time
+
+    ROOT = Path(__file__).resolve().parents[1]
+    HOLDOUT = ROOT / "memory" / "quizzes" / "holdout_v1.json"
+
     ap = argparse.ArgumentParser()
     ap.add_argument("--limit", type=int, default=5)
     args = ap.parse_args()
@@ -34,16 +44,42 @@ def main() -> int:
             file=sys.stderr,
         )
         return 2
-    tasks = json.loads(HOLDOUT.read_text(encoding="utf-8")).get("tasks") or []
+
+    try:
+        holdout_data = json.loads(HOLDOUT.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as e:
+        print(f"Failed to parse {HOLDOUT}: {e}", file=sys.stderr)
+        return 1
+
+    tasks = holdout_data.get("tasks") or []
+    if not isinstance(tasks, list):
+        print("Invalid 'tasks' field in holdout data", file=sys.stderr)
+        return 1
+
     tasks = tasks[: args.limit]
     pipe = Pipeline()
     rows = []
     t0 = time.perf_counter()
+
     for t in tasks:
+        if not isinstance(t, dict):
+            print(f"Skipping non-dictionary task entry", file=sys.stderr)
+            continue
+
         tid = t.get("id")
+        if not isinstance(tid, str):
+            print(f"Task missing or invalid id: {t}", file=sys.stderr)
+            continue
+
         print(f"ETHER {tid}...", flush=True)
         st = time.perf_counter()
-        r = pipe.run(t["objective"])
+        try:
+            r = pipe.run(t["objective"])
+        except Exception as e:
+            print(f"Error running task {tid}: {e}", file=sys.stderr)
+            rows.append({"id": tid, "ETHER": "fail", "ETHER_ms": 0.0, "ETHER_conf": None})
+            continue
+
         ms = (time.perf_counter() - st) * 1000
         ok = r.status == "complete" and r.sandbox and r.sandbox.exit_code == 0
         rows.append(
@@ -69,19 +105,7 @@ def main() -> int:
         "",
         "Protocol: METHODOLOGY.md — ETHER column auto; other tools filled by human.",
         "",
-        "| Task | ETHER | ms | conf | Aider | Continue | Cursor | notes |",
-        "|------|-------|---:|-----:|-------|----------|--------|-------|",
-    ]
-    for r in rows:
-        lines.append(
-            f"| {r['id']} | {r['ETHER']} | {r['ETHER_ms']} | {r['ETHER_conf']:.2f} |  |  |  |  |"
-        )
-    lines.append("")
-    lines.append(f"_Generated in {time.perf_counter()-t0:.1f}s_")
-    path.write_text("\n".join(lines), encoding="utf-8")
-    (out_dir / f"compare_{day}.json").write_text(json.dumps(rows, indent=2), encoding="utf-8")
-    print(f"Wrote {path}")
-    return 0
+        "| Task | ETHER | ms | conf | Aider | Continue | Cursor | notes |",]
 
 
 if __name__ == "__main__":

@@ -1,17 +1,23 @@
 {
-  "ts": "2026-12-09T18:36:19.352367+00:00",
+  "ts": "2026-12-12T16:35:40.048210+00:00",
   "pull": {
     "rc": null,
-    "err": "next time Git touches it\nwarning: in the working copy of 'scripts/win_quiet.py', CRLF will be replaced by LF the next time Git touches it\nerror: No valid patches in input (allow with \"--allow-empty\")\n",
+    "err": "fatal: unable to access 'https://github.com/OxCryptobot/-ETHER.git/': Could not resolve host: github.com\n",
     "error": null,
-    "before": "e7f3f1d6bb58a15ad4930a3638c3ac6b965dcb88"
+    "before": "74dbd72ee0efffbf4871d1e56be00a9bbbd3d000"
   },
   "streak": 1,
   "ok": true,
-  "ahead": 0,
+  "ahead": 2,
   "behind": 0,
   "diverged": false,
-  "local_only_commits": [],
-  "local_only_files": [],
-  "artifacts_only": false
+  "local_only_commits": [
+    "74dbd72ee0 Merge remote-tracking branch 'origin/main'",
+    "7e203e0c0a ether keep: type_index_compare_runners_main"
+  ],
+  "local_only_files": [
+    "scripts/compare_runners.py"
+  ],
+  "artifacts_only": false,
+  "fix": "Local branch is 2 commit(s) ahead / 0 behind origin/main and the local-only commits touch code (scripts/compare_runners.py). Do NOT reset: inspect them (`git log -p origin/main..HEAD`), push or re-apply the code on origin, then reconcile by hand."
 }

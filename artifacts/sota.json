@@ -108,27 +108,27 @@
     "type_index_gate_replay_estimate",
     "type_operator_operator_surface_doctor",
     "type_index_batch_phase_d_main",
-    "type_index_batch_phase_d__write_scoreboard"
+    "type_index_batch_phase_d__write_scoreboard",
+    "type_attr_defined_flywheel_run"
   ],
   "lessons": [
-    "2026-12-10 fix_test_offbox_register_does_not_stamp_alive: tests failed",
-    "2026-12-10 type_call_arg_shadow_runner_main: tests failed",
-    "2026-12-10 type_operator_build_calibrated_power_note: swarm blocked: no change",
-    "2026-12-10 type_attr_defined_bandit_sim_run_one: swarm blocked: no change",
     "2026-12-10 type_attr_defined_flywheel_cycle: no edit: no change",
     "2026-12-12 fix_test_offbox_register_does_not_stamp_alive__alt_runner_register__count: no function",
     "2026-12-12 fix_test_offbox_register_does_not_stamp_alive__alt_runner_register__runner_dir: swarm blocked: no change",
-    "2026-12-12 fix_test_offbox_register_does_not_stamp_alive__alt_runner_register__windows: tests failed"
+    "2026-12-12 fix_test_offbox_register_does_not_stamp_alive__alt_runner_register__windows: tests failed",
+    "2026-12-12 fix_test_offbox_register_does_not_stamp_alive__alt_runner_register__count: structure blocked: _count() is now a constant return (was 11 statements)",
+    "2026-12-12 type_attr_defined_flywheel_run: tests passed, 0 regressions",
+    "2026-12-12 fix_test_offbox_register_does_not_stamp_alive__alt_runner_register__runner_dir: gem blocked: subprocess",
+    "2026-12-12 fix_test_offbox_register_does_not_stamp_alive__alt_runner_register__windows: no function"
   ],
   "last": {
     "goal": "fix_test_offbox_register_does_not_stamp_alive__alt_runner_register__windows",
     "kept": false,
     "file": "",
-    "ts": "2026-12-12T14:04:37.936235+00:00"
+    "ts": "2026-12-12T14:37:23.627921+00:00"
   },
   "kept_n": 0,
   "files": [
-    "core/loop/plan_drive.py",
     "core/loop/retrieve.py",
     "core/loop/stages.py",
     "core/kernel/context_budget.py",
@@ -147,7 +147,8 @@
     "core/loop/handlers/verify.py",
     "scripts/gate_replay.py",
     "core/operator_surface.py",
-    "scripts/batch_phase_d.py"
+    "scripts/batch_phase_d.py",
+    "scripts/flywheel.py"
   ],
   "skipped": [
     "fix_test_lsp_skill_ops_and_confinement",
@@ -220,12 +221,13 @@
     "type_index_gate_replay_estimate",
     "type_operator_operator_surface_doctor",
     "type_index_batch_phase_d_main",
-    "type_index_batch_phase_d__write_scoreboard"
+    "type_index_batch_phase_d__write_scoreboard",
+    "type_attr_defined_flywheel_run"
   ],
   "score": {
-    "ids": 108,
+    "ids": 109,
     "filler": 80,
-    "ladder": 16,
+    "ladder": 17,
     "real": 7,
     "reverted": 5,
     "share_cap": 0.2,

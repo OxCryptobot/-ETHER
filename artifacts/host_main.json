@@ -1,25 +1,25 @@
 {
-  "ts": "2026-12-12T13:59:04.815600+00:00",
+  "ts": "2026-12-12T14:30:59.618603+00:00",
   "root": "C:\\Users\\Otcde\\ETHER",
   "os": "nt",
   "pass_budget_s": 1440.0,
   "stages": {
     "start": 0.0,
-    "selfcheck": 0.9,
-    "publish_start": 2.8,
-    "runner": 5.6,
-    "ollama_attach": 7.2,
-    "live_drain": 7.3,
-    "autopilot": 7.3,
-    "refill": 7.4,
-    "queue": 7.4,
-    "sota": 333.6,
-    "learn_done": 333.9,
-    "day_learn_proactive": 333.9,
-    "service_unison": 334.1
+    "selfcheck": 0.7,
+    "publish_start": 2.6,
+    "runner": 4.9,
+    "ollama_attach": 6.3,
+    "live_drain": 6.8,
+    "autopilot": 6.8,
+    "refill": 6.8,
+    "queue": 6.9,
+    "sota": 384.4,
+    "learn_done": 384.7,
+    "day_learn_proactive": 384.8,
+    "service_unison": 384.9
   },
   "config": {
-    "defaults": 45,
+    "defaults": 53,
     "applied": {},
     "explicit": [
       "ETHER_EXEMPLARS"
@@ -30,7 +30,7 @@
   },
   "selfcheck": {
     "ok": true,
-    "checked": 304,
+    "checked": 308,
     "modules": 59,
     "broken": [],
     "n_broken": 0,
@@ -47,24 +47,24 @@
   },
   "alive": {
     "alive": true,
-    "ts": "2026-12-12T13:59:12.059646+00:00",
+    "ts": "2026-12-12T14:31:05.877030+00:00",
     "root": "C:\\Users\\Otcde\\ETHER",
     "ollama": true,
     "bin": "C:\\Users\\Otcde\\AppData\\Local\\Programs\\Ollama\\ollama.EXE"
   },
   "publish": {
-    "ts": "2026-12-12T13:59:06.288885+00:00",
+    "ts": "2026-12-12T14:31:00.973602+00:00",
     "os": "nt",
     "ok": true,
     "refused_code": [],
-    "refused_unchanged": 18,
+    "refused_unchanged": 17,
     "urgent": false,
     "note": "throttled",
-    "last_push_ts": "2026-12-12T13:31:50.913440+00:00",
+    "last_push_ts": "2026-12-12T14:04:38.893268+00:00",
     "fail_streak": 0
   },
   "heal": {
-    "ts": "2026-12-12T13:59:07.598342+00:00",
+    "ts": "2026-12-12T14:31:02.215128+00:00",
     "os": "nt",
     "ok": true,
     "armed": true,
@@ -105,7 +105,7 @@
     "note": "supervisor_owns_loop"
   },
   "keepalive": {
-    "ts": "2026-12-12T13:59:10.377070+00:00",
+    "ts": "2026-12-12T14:31:04.484069+00:00",
     "os": "nt",
     "ok": true,
     "armed": true,
@@ -138,7 +138,7 @@
   },
   "ollama_start": true,
   "attach": {
-    "updated": "2026-12-12T13:59:11.934426+00:00",
+    "updated": "2026-12-12T14:31:05.751945+00:00",
     "ok": true,
     "fast_lane": "matrix-worker",
     "live_lane": "ollama_4b",
@@ -171,7 +171,7 @@
     "healthy_h": 9.54,
     "note": "auto",
     "baseline_kpgh": 0.1929,
-    "b_gpu_hours": 2.478,
+    "b_gpu_hours": 2.809,
     "b_kpgh": null,
     "judged": false,
     "events": [
@@ -184,34 +184,35 @@
     ]
   },
   "self_drive": {
-    "ts": "2026-12-12T13:59:12+00:00",
-    "selectable_before": 10,
+    "ts": "2026-12-12T14:31:06+00:00",
+    "selectable_before": 8,
     "steps": [],
-    "last_attempt_age_s": 24,
+    "last_attempt_age_s": 454,
     "dry_streak": 0,
     "ran": false,
     "why": "selectable",
-    "selectable": 10,
+    "selectable": 8,
     "widened": false
   },
   "next_goal": "fix_test_offbox_register_does_not_stamp_alive__alt_runner_register__runner_dir",
   "lost_kept": 0,
   "seed_depth": 0,
   "real_queue": {
-    "open": 129,
-    "done": 11,
-    "dropped": 34,
-    "scan_ts": "2026-12-12T13:36:16.644192+00:00",
-    "selectable": 10,
+    "open": 128,
+    "done": 12,
+    "dropped": 36,
+    "scan_ts": "2026-12-12T14:02:58.642311+00:00",
+    "selectable": 8,
     "blocked": {
       "exhausted": 42,
-      "route_throttled": 77
+      "route_retired": 74,
+      "route_throttled": 4
     },
     "abort_reasons": {
       "baseline timeout": 2
     },
-    "secs_per_file": 17.844,
-    "gate_timeout_s": 571,
+    "secs_per_file": 18.839,
+    "gate_timeout_s": 600,
     "next_retry": "2026-12-11T21:59:15+00:00"
   },
   "sota": {
@@ -220,14 +221,7 @@
     "file": "scripts/runner_register.py",
     "ok": false,
     "honest": false,
-    "note": "tests failed",
-    "regressions": 0,
-    "siblings_failing": 0,
-    "regressions_unknown": true,
-    "gate_stage": "target",
-    "restored": [
-      "scripts/runner_register.py"
-    ],
+    "note": "no function",
     "learn": {
       "arm": "no_context",
       "bucket": "repair_logic|complex",
@@ -244,27 +238,48 @@
       "fix_test_offbox_register_does_not_stamp_alive__alt_runner_register__windows"
     ],
     "kept_n": 0,
-    "batch_size": 3,
+    "batch_size": 5,
     "scan": {
       "ok": true,
       "files": 8,
-      "failing": 3,
+      "failing": 0,
       "added": 0,
-      "goals": 129,
-      "secs": 217.4
+      "goals": 128,
+      "secs": 240.0
+    },
+    "prune": {
+      "ran": true,
+      "pending": 90,
+      "nodes": 12,
+      "secs": 51.5,
+      "n_dropped": 0,
+      "dropped": []
+    },
+    "supply": {
+      "ran": true,
+      "candidates": 30,
+      "added": 0,
+      "by_source": {},
+      "ids": [],
+      "secs": 7.69
     },
     "scouts": {
       "ran": false,
-      "selectable": 10,
+      "selectable": 8,
       "why": "enough"
+    },
+    "keep_audit": {
+      "audited": 0,
+      "reverted": [],
+      "why": "pass budget"
     },
     "sota_score": 8
   },
   "learning": {
-    "trajectories": 1413,
-    "graded": 1227,
-    "passes": 59,
-    "spoiler_share": 0.068,
+    "trajectories": 1417,
+    "graded": 1231,
+    "passes": 60,
+    "spoiler_share": 0.067,
     "promoted": {},
     "explore_legacy": false,
     "explore_real": true,
@@ -272,23 +287,23 @@
       "fix_test": 9,
       "grow_test": 1,
       "legacy": 43,
-      "lint": 6
+      "lint": 7
     }
   },
   "learning_published": {
     "ok": true,
-    "bytes": 15499,
-    "graded": 1227
+    "bytes": 14971,
+    "graded": 1231
   },
   "env": {
-    "ts": "2026-12-12T14:04:38.691381+00:00",
+    "ts": "2026-12-12T14:37:24.359199+00:00",
     "os": "nt",
     "root": "C:\\Users\\Otcde\\ETHER",
-    "disk_free_gb": 147.3,
+    "disk_free_gb": 147.2,
     "disk_total_gb": 475.3,
     "ollama": true,
-    "alive_ts": "2026-12-12T13:59:12.059646+00:00",
-    "kept": 108,
+    "alive_ts": "2026-12-12T14:31:05.877030+00:00",
+    "kept": 109,
     "last_goal": "fix_test_offbox_register_does_not_stamp_alive__alt_runner_register__windows",
     "last_kept": false,
     "batch_size": 0
@@ -321,7 +336,7 @@
   "unison": {
     "ok": true
   },
-  "pass_secs": 334.1,
+  "pass_secs": 384.9,
   "health": "ok",
   "health_worst": null,
   "health_signals": []

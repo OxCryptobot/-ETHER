@@ -183,15 +183,15 @@ def patch_runtime() -> None:
             try:
                 from core.hard_live_tools import MUTATE_TOOLS, OBSERVE_TOOLS, observe_loop_hint
             except Exception:
-                MUTATE_TOOLS = {
+                MUTATE_TOOLS = frozenset({
                     "write_file",
                     "apply_patch",
                     "edit_lines",
                     "replace_once",
                     "anchor_edit",
                     "rollback",
-                }
-                OBSERVE_TOOLS = {
+                })
+                OBSERVE_TOOLS = frozenset({
                     "list_files",
                     "read_file",
                     "grep",
@@ -199,7 +199,7 @@ def patch_runtime() -> None:
                     "bug_comments",
                     "ast_outline",
                     "_retry",
-                }
+                })
 
                 def observe_loop_hint(n, last_paths=None):
                     return "STOP observing. Next tool MUST mutate."

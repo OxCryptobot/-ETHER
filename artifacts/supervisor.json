@@ -1,9 +1,9 @@
 {
-  "ts": "2026-12-12T18:54:35.526195+00:00",
+  "ts": "2026-12-12T19:26:51.043457+00:00",
   "state": "running",
   "pid": 19388,
   "started": "2026-12-12T14:30:56.079566+00:00",
-  "cycle": 30,
+  "cycle": 39,
   "failures": 0,
   "pull_failures": 0,
   "health": "ok",
@@ -11,7 +11,7 @@
   "health_signals": [],
   "sync": {
     "note": "not_behind",
-    "patch": "artifacts/recovered/20261212T184855Z.patch",
+    "patch": "artifacts/recovered/20261212T192523Z.patch",
     "host_restored": [
       "artifacts/app_alive.json",
       "artifacts/ast_edit_kpi.json",
@@ -20,7 +20,6 @@
       "artifacts/env.json",
       "artifacts/env_history.json",
       "artifacts/evolve.json",
-      "artifacts/exe_writer.json",
       "artifacts/gem_energy.json",
       "artifacts/git_push.json",
       "artifacts/honest_kpi.json",
@@ -42,13 +41,14 @@
       "artifacts/jobs/pending/gem_energy_publish_20261103.json",
       "artifacts/jobs/pending/gem_energy_publish_20261104.json",
       "artifacts/jobs/pending/gem_energy_publish_20261105.json",
-      "artifacts/jobs/pending/gem_energy_publish_20261108.json"
+      "artifacts/jobs/pending/gem_energy_publish_20261108.json",
+      "artifacts/jobs/pending/gem_energy_publish_20261109.json"
     ],
     "local_only": 0,
     "ok": true,
-    "before": "034b2b708193bd65cd0ec5e4cc9ce00fa7b7b83a",
-    "after": "034b2b708193bd65cd0ec5e4cc9ce00fa7b7b83a",
-    "ts": "2026-12-12T18:48:58.357502+00:00"
+    "before": "d41b2cc128c8ece22daf76daaf54032bf170c9e6",
+    "after": "d41b2cc128c8ece22daf76daaf54032bf170c9e6",
+    "ts": "2026-12-12T19:25:26.278020+00:00"
   },
   "quarantined": [],
   "note": "supervisor heartbeat only; LIVE is judged from app_alive.json; health = worst signal",
@@ -70,13 +70,13 @@
     }
   ],
   "last": {
-    "cycle": 30,
+    "cycle": 39,
     "pull": {
       "mode": "reconcile",
-      "before": "034b2b708193bd65cd0ec5e4cc9ce00fa7b7b83a",
+      "before": "d41b2cc128c8ece22daf76daaf54032bf170c9e6",
       "cleared_index_lock": false,
       "note": "not_behind",
-      "patch": "artifacts/recovered/20261212T184855Z.patch",
+      "patch": "artifacts/recovered/20261212T192523Z.patch",
       "host_restored": [
         "artifacts/app_alive.json",
         "artifacts/ast_edit_kpi.json",
@@ -85,7 +85,6 @@
         "artifacts/env.json",
         "artifacts/env_history.json",
         "artifacts/evolve.json",
-        "artifacts/exe_writer.json",
         "artifacts/gem_energy.json",
         "artifacts/git_push.json",
         "artifacts/honest_kpi.json",
@@ -107,12 +106,13 @@
         "artifacts/jobs/pending/gem_energy_publish_20261103.json",
         "artifacts/jobs/pending/gem_energy_publish_20261104.json",
         "artifacts/jobs/pending/gem_energy_publish_20261105.json",
-        "artifacts/jobs/pending/gem_energy_publish_20261108.json"
+        "artifacts/jobs/pending/gem_energy_publish_20261108.json",
+        "artifacts/jobs/pending/gem_energy_publish_20261109.json"
       ],
       "aborted": [],
       "local_only": 0,
       "ok": true,
-      "after": "034b2b708193bd65cd0ec5e4cc9ce00fa7b7b83a",
+      "after": "d41b2cc128c8ece22daf76daaf54032bf170c9e6",
       "moved": false
     },
     "ollama": {
@@ -121,7 +121,7 @@
     "pass": {
       "rc": 0,
       "ok": true,
-      "secs": 337.0,
+      "secs": 84.6,
       "err_tail": "",
       "tree": true
     },

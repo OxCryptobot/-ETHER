@@ -169,7 +169,7 @@ def temp() -> Dict[str, Any]:
     return {"hot_per_1000_before": round(b / 5.0, 2), "hot_per_1000_after": round(a / 5.0, 2),
             "live_hot_since_1208": LIVE["hot_since_1208"],
             "gpu_s_saved_per_1000_graded": round((b - a) / 5.0 * LIVE["attempt_s"], 1),
-            "keep_rate": {k: round(v[1] / v[0], 4) for k, v in LIVE["by_temp"].items()}}
+            "keep_rate": {k: round(v[1] / v[0], 4) for k, v in dict(LIVE.get("by_temp", {})).items()}}
 
 
 def baseline() -> Dict[str, Any]:

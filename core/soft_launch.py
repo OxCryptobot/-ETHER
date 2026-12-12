@@ -49,24 +49,23 @@ def evaluate(
     wheels = (os.getenv("ETHER_TRAINING_WHEELS") or "1").strip() != "0"
 
     # Prefer eligible-set when we have eligible live rows
-    use_eligible = int(elig.get("live_eligible_n") or 0) > 0
+    use_eligible = int(elig.get("live_eligible_n") or 0) > 0 if elig else False
     if use_eligible:
         live_n = int(elig.get("live_eligible_n") or 0)
         live_honest_rate = elig.get("honest_rate_eligible")
         timeout_rate = elig.get("timeout_rate_eligible")
         rate_source = "eligible"
     else:
-        live_n = int(rates.get("live_n") or 0)
-        live_honest_rate = rates.get("live_honest_rate")
+        live_n = int(rates.get("live_n") or 0) if rates else 0
+        live_honest_rate = rates.get("live_honest_rate") if rates else None
         timeout_rate = None
         rate_source = "raw_honest_live"
 
-    status = str(rates.get("status") or "missing_rates")
+    status = str(rates.get("status") or "missing_rates") if rates else "missing_rates"
     blocked_reasons: list[str] = []
 
-    if use_eligible:
-        if not elig:
-            blocked_reasons.append("no_eligible_rates_artifact")
+    if use_eligible and not elig:
+        blocked_reasons.append("no_eligible_rates_artifact")
     elif not rates:
         blocked_reasons.append("no_honest_live_rates_artifact")
 

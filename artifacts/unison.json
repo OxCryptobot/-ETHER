@@ -7,7 +7,7 @@
     "watch": 7843,
     "retired": 8787
   },
-  "app_alive_ts": "2026-12-12T16:36:35.341126+00:00",
+  "app_alive_ts": "2026-12-12T17:24:40.354450+00:00",
   "ollama": true,
   "stale": false,
   "goal": "index",
@@ -73,8 +73,8 @@
     "2026-11-05 ignore: tests passed",
     "2026-11-05 index: tests passed"
   ],
-  "sota_goal": "type_union_attr_first_hour_report_host_view",
-  "sota_kept": false,
+  "sota_goal": "type_union_attr_soft_launch_evaluate",
+  "sota_kept": true,
   "sota_goals": [
     "packed_count",
     "fits_empty",
@@ -185,26 +185,13 @@
     "type_index_batch_phase_d_main",
     "type_index_batch_phase_d__write_scoreboard",
     "type_attr_defined_flywheel_run",
-    "type_index_compare_runners_main"
+    "type_index_compare_runners_main",
+    "type_arg_type_strangle_finalize",
+    "type_union_attr_soft_launch_evaluate"
   ],
-  "env_kept": 110,
-  "env_disk": 145.9,
+  "env_kept": 112,
+  "env_disk": 146.8,
   "env_history": [
-    {
-      "ts": "2026-12-10T02:03:33.063816+00:00",
-      "kept": 104,
-      "disk": 138.2
-    },
-    {
-      "ts": "2026-12-10T02:07:54.007142+00:00",
-      "kept": 104,
-      "disk": 137.6
-    },
-    {
-      "ts": "2026-12-10T02:10:20.346243+00:00",
-      "kept": 104,
-      "disk": 137.6
-    },
     {
       "ts": "2026-12-10T02:14:05.300802+00:00",
       "kept": 104,
@@ -429,6 +416,21 @@
       "ts": "2026-12-12T16:57:56.154007+00:00",
       "kept": 110,
       "disk": 145.9
+    },
+    {
+      "ts": "2026-12-12T17:19:33.278920+00:00",
+      "kept": 111,
+      "disk": 146.7
+    },
+    {
+      "ts": "2026-12-12T17:24:18.158141+00:00",
+      "kept": 111,
+      "disk": 146.7
+    },
+    {
+      "ts": "2026-12-12T17:45:35.462305+00:00",
+      "kept": 112,
+      "disk": 146.8
     }
   ],
   "skills": [
@@ -438,15 +440,15 @@
   "learning": {
     "present": true,
     "schema": 2,
-    "generated": "2026-12-12T16:57:55.625661+00:00",
+    "generated": "2026-12-12T17:45:34.983525+00:00",
     "stale": false,
-    "attempts": 1180,
-    "kept": 18,
-    "kept_per_attempt": 0.0153,
-    "kept_per_gpu_hour": 0.198,
-    "revert_rate": 0.4381,
-    "dup_share": 0.1522,
-    "filler_rate": 0.7049,
+    "attempts": 1182,
+    "kept": 20,
+    "kept_per_attempt": 0.0169,
+    "kept_per_gpu_hour": 0.219,
+    "revert_rate": 0.4374,
+    "dup_share": 0.153,
+    "filler_rate": 0.6825,
     "regressions_caught": 276,
     "arms": {},
     "top_arm_share": null,
@@ -457,13 +459,13 @@
     "real_queue": {
       "blocked": {
         "exhausted": 1,
-        "route_retired": 73,
-        "route_throttled": 32
+        "route_retired": 71,
+        "route_throttled": 34
       },
-      "done": 13,
+      "done": 15,
       "dropped": {
         "infra": 1,
-        "no_repo_target": 9,
+        "no_repo_target": 11,
         "protected_target": 15,
         "source_text_assert": 9,
         "too_many_sites": 3
@@ -474,18 +476,18 @@
         "final": 0
       },
       "next_retry": "2026-12-16T16:06:08+00:00",
-      "open": 137,
+      "open": 141,
       "released_routes": [],
-      "runnable_under_budget": 63,
-      "selectable": 31
+      "runnable_under_budget": 69,
+      "selectable": 35
     },
     "exemplars": {
-      "kept_per_attempt_other": 0.0139,
+      "kept_per_attempt_other": 0.0157,
       "kept_per_attempt_shown": 0.0303,
       "kept_when_shown": 3,
-      "library": 18,
+      "library": 20,
       "mode": "record",
-      "reuse_rate": 0.7222,
+      "reuse_rate": 0.65,
       "shown": 99
     }
   },
@@ -495,8 +497,8 @@
     "host": "ok",
     "worst": null,
     "pull_failures": 0,
-    "pull_fix": "Local branch is 2 commit(s) ahead / 0 behind origin/main and the local-only commits touch code (scripts/compare_runners.py). Do NOT reset: inspect them (`git log -p origin/main..HEAD`), push or re-apply the code on origin, then reconcile by hand.",
-    "supervisor_ts": "2026-12-12T16:35:17.450341+00:00",
+    "pull_fix": null,
+    "supervisor_ts": "2026-12-12T17:24:20.204703+00:00",
     "supervisor_stale": false
   },
   "capabilities": {

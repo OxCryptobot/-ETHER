@@ -120,27 +120,27 @@
     "type_arg_type_span_replay_batch14_span_edit",
     "type_union_attr_span_replay_batch14_span_edit",
     "type_arg_type_es_replay_bench_one_seed",
-    "type_union_attr_hard_live_playbook__old_key"
+    "type_union_attr_hard_live_playbook__old_key",
+    "type_union_attr_memory_Citrine___init__"
   ],
   "lessons": [
-    "2026-12-12 type_union_attr_span_replay_batch14_span_edit: tests passed, 0 regressions",
-    "2026-12-12 type_attr_defined_infra_status__docker_probe: tests failed",
-    "2026-12-12 fix_test_auto_fabricate_success_and_failure_paths_agree__alt_fail_streak__load: tests failed",
-    "2026-12-12 type_dict_item_ether_role_run_tools: swarm blocked: no change",
-    "2026-12-12 type_arg_type_es_replay_bench_one_seed: tests passed, 0 regressions",
     "2026-12-12 type_arg_type_pull_canary_run_tests: gate aborted: after-run timeout",
     "2026-12-12 type_call_overload_multi_llm__options: swarm blocked: no change",
-    "2026-12-12 type_union_attr_hard_live_playbook__old_key: tests passed, 0 regressions"
+    "2026-12-12 type_union_attr_hard_live_playbook__old_key: tests passed, 0 regressions",
+    "2026-12-12 type_union_attr_hard_live_playbook_wrap_live_decide: no edit: syntax: expected an indented block after 'if' statement on line 307",
+    "2026-12-12 type_assignment_memory_Citrine__connect: tests failed",
+    "2026-12-12 type_union_attr_memory_Citrine___init__: tests passed, 0 regressions",
+    "2026-12-12 fix_test_arm_set_is_small_and_every_arm_has_a_behaviour: tests failed",
+    "2026-12-12 type_union_attr_tool_reconcile__promotion_gate: swarm blocked: no change"
   ],
   "last": {
-    "goal": "type_union_attr_hard_live_playbook__old_key",
-    "kept": true,
-    "file": "core/hard_live_playbook.py",
-    "ts": "2026-12-12T23:03:50.570234+00:00"
+    "goal": "type_union_attr_tool_reconcile__promotion_gate",
+    "kept": false,
+    "file": "",
+    "ts": "2026-12-12T23:38:34.053248+00:00"
   },
-  "kept_n": 1,
+  "kept_n": 0,
   "files": [
-    "scripts/ether_app.py",
     "scripts/shadow_runner.py",
     "scripts/runner_service.py",
     "core/registry.py",
@@ -159,12 +159,10 @@
     "scripts/reply_repair_bench.py",
     "scripts/span_replay.py",
     "scripts/es_replay_bench.py",
-    "core/hard_live_playbook.py"
+    "core/hard_live_playbook.py",
+    "gems/citrine/memory.py"
   ],
   "skipped": [
-    "type_attr_defined_flywheel_run",
-    "type_index_compare_runners_main",
-    "type_call_arg_shadow_runner_main",
     "fix_test_offbox_register_does_not_stamp_alive__alt_runner_register__windows",
     "fix_test_offbox_register_does_not_stamp_alive__alt_runner_register__runner_dir",
     "type_attr_defined_build_headroom__replacement_mutants",
@@ -201,7 +199,10 @@
     "fix_test_offbox_register_does_not_stamp_alive",
     "fix_test_grading_does_not_write_to_the_host__alt_assert_audit_count_real_asserts",
     "type_arg_type_es_replay_bench_greedy",
-    "type_attr_defined_infra_status__docker_probe"
+    "type_attr_defined_infra_status__docker_probe",
+    "type_union_attr_hard_live_playbook_wrap_live_decide",
+    "type_assignment_memory_Citrine__connect",
+    "fix_test_arm_set_is_small_and_every_arm_has_a_behaviour"
   ],
   "filler_retired": 80,
   "goals_real": [
@@ -244,12 +245,13 @@
     "type_arg_type_span_replay_batch14_span_edit",
     "type_union_attr_span_replay_batch14_span_edit",
     "type_arg_type_es_replay_bench_one_seed",
-    "type_union_attr_hard_live_playbook__old_key"
+    "type_union_attr_hard_live_playbook__old_key",
+    "type_union_attr_memory_Citrine___init__"
   ],
   "score": {
-    "ids": 120,
+    "ids": 121,
     "filler": 80,
-    "ladder": 28,
+    "ladder": 29,
     "real": 7,
     "reverted": 5,
     "share_cap": 0.2,

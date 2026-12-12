@@ -86,8 +86,9 @@ def batch14_span_edit():
     tmp = Path(tempfile.mkdtemp(prefix="b14span_")) / "span_edit_b14.py"
     tmp.write_text(text, encoding="utf-8")
     spec = importlib.util.spec_from_file_location("span_edit_b14", tmp)
-    mod = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(mod)  # type: ignore[union-attr]
+    mod = importlib.util.module_from_spec(spec) if spec else None  # type: ignore[union-attr]
+    if mod is not None:
+        spec.loader.exec_module(mod)
     return mod
 
 

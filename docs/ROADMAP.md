@@ -94,6 +94,8 @@ policy:
 
 ## Progress
 
+Batch 23 (docs/BATCH23.md) closes the queue-starvation, scan-waste and 600 s baseline-cap gaps found live on 2026-12-12.
+
 | batch | delivered | measured |
 |---|---|---|
 | 17 | staged gate telemetry, lazy baseline (fix_test), code-only baseline cache key | eager baseline 225-319 s skipped when the target stage fails |
@@ -102,8 +104,9 @@ policy:
 | 20 | memory v2 + A/B, reply format lock, lint reply fit, route floor, runnable_under_budget | lint caps 240 → 449-622 tokens; stop sequences cut 0 of 2,938 repo functions; route floor replay selectable 1 → 5; memory block about 162 tokens on average (estimate) |
 | 21 | test-growth goals (own gate: 3 stable runs, >= 50% mutants killed, 0 regressions), mypy goals, impact selection + core-stage reuse, supply / prune visibility | 32 grow candidates / 165 mutants, ~9.5 s per check on CPU; 23 type goals; guard misses ~75 reachable test files per edit (finding), 2.3 files per run re-aimed, reuse ~25 s per full stage (estimate); impact graph 0 misses on 30 broken modules |
 | 22 | hang-proof supervisor (tree kill, watchdog, stale-lock takeover, gap log), route retirement (sbfl), type_check route split, file-level baseline cache, adaptive memory A/B split, learn_stats | replay: expected keeps per GPU hour 1.295 -> 1.565 (+21 %), type_check share 0 -> 19.8 %, sbfl 7.2 % -> 0; file cache: 10 of 14 guard files reused after an unrelated keep (87 -> 76 s; uncertain files dominate) |
+| 23 | queue floor (eager readmit, retired-before-exhausted, starvation supply), extended mypy codes, tracer-free scans + scout backoff, decaying hot re-probe + T cap 0.3, sharded checkpointed baseline, pending-job pruning | replay: mypy pool 21 -> 72 goals; queue reconstruction selectable 0 -> 6; scouts 7.67 -> 0.60 h per day; hot attempts 9.8 -> 0.6 per 1,000 graded; a 624 s suite over the 600 s cap: 3 aborts -> 1 complete sharded baseline (636 s) |
 
-Next (batch 23): boot without logon (S4U task or owner-approved auto-logon), cacheable script-run / glob tests, CPU/GPU overlap, sharded impact-complete full stage, spec-drift triage for the 61 test-body assertion failures.
+Next (batch 24, docs/BATCH23.md): live check of the queue floor and the 72-goal mypy pool, spec-drift triage for the 61 test-body assertion failures, CPU/GPU overlap, cacheable script-run / glob tests, variant route re-aim, boot without logon (owner-approved one-time setup).
 The memory A/B needs about 200 graded attempts per arm before its keep rate means anything.
 
 ## Optional hardware note

@@ -1,0 +1,176 @@
+{
+  "live": {
+    "pass_secs": 402.2,
+    "scouts_secs": 240.0,
+    "supervisor_nap_s": 10.0,
+    "scout_every_s": 600,
+    "by_temp": {
+      "0.0": [
+        588,
+        15
+      ],
+      "0.7": [
+        415,
+        1
+      ]
+    },
+    "hot_since_1208": [
+      2,
+      221
+    ],
+    "secs_per_file": 12.41,
+    "gate_cap_s": 600,
+    "baseline_abort_s": 603.72,
+    "attempt_s": 56.6
+  },
+  "queue_floor": {
+    "before": {
+      "selectable": 0,
+      "blocked": {
+        "exhausted": 38
+      },
+      "next_retry_past": true
+    },
+    "after": {
+      "selectable": 0,
+      "blocked": {
+        "exhausted": 18,
+        "route_retired": 20
+      },
+      "exhausted_detail": {
+        "due": 6,
+        "cooling": 6,
+        "final": 6
+      },
+      "next_retry_past": false
+    },
+    "eager_readmit": {
+      "readmitted": 6,
+      "retired_rounds_spent": 0,
+      "selectable": 6
+    }
+  },
+  "temp": {
+    "hot_per_1000_before": 9.8,
+    "hot_per_1000_after": 0.6,
+    "live_hot_since_1208": [
+      2,
+      221
+    ],
+    "gpu_s_saved_per_1000_graded": 520.7,
+    "keep_rate": {
+      "0.0": 0.0255,
+      "0.7": 0.0024
+    }
+  },
+  "scout_backoff": {
+    "before": {
+      "shards": 115,
+      "scout_hours": 7.67
+    },
+    "after": {
+      "shards": 9,
+      "scout_hours": 0.6
+    },
+    "pass_hours_freed_per_day": 7.07
+  },
+  "baseline": {
+    "files": 50,
+    "suite_secs": 624.5,
+    "cap_s": 600,
+    "single_run": [
+      {
+        "aborts_before": 0,
+        "abort": "baseline timeout",
+        "secs": 600.0,
+        "pytest_runs": 1
+      },
+      {
+        "aborts_before": 1,
+        "abort": "baseline timeout",
+        "secs": 600.0,
+        "pytest_runs": 1
+      },
+      {
+        "aborts_before": 2,
+        "abort": "baseline timeout",
+        "secs": 600.0,
+        "pytest_runs": 1
+      }
+    ],
+    "sharded": [
+      {
+        "aborts_before": 0,
+        "abort": null,
+        "secs": 636.5,
+        "pytest_runs": 4
+      }
+    ]
+  },
+  "type_pool": {
+    "core_codes": {
+      "goals": 21,
+      "by_code": {
+        "attr-defined": 8,
+        "operator": 6,
+        "index": 3,
+        "call-overload": 2,
+        "name-defined": 1,
+        "call-arg": 1
+      },
+      "secs": 1.8
+    },
+    "ext_codes": {
+      "goals": 72,
+      "by_code": {
+        "arg-type": 19,
+        "union-attr": 15,
+        "assignment": 11,
+        "attr-defined": 8,
+        "operator": 6,
+        "index": 3,
+        "no-redef": 3,
+        "call-overload": 2,
+        "dict-item": 2,
+        "name-defined": 1,
+        "call-arg": 1,
+        "list-item": 1
+      },
+      "secs": 0.8
+    },
+    "growth": 3.43
+  },
+  "scan_tracer": {
+    "files": [
+      "tests/test_ablation.py",
+      "tests/test_batch10_queue.py",
+      "tests/test_batch16_gate.py",
+      "tests/test_batch9_matrix.py",
+      "tests/test_context_cap.py",
+      "tests/test_ether_app_writer.py",
+      "tests/test_flywheel_holdout_gate.py",
+      "tests/test_honest_live_critique_context.py",
+      "tests/test_kernel_phase6.py",
+      "tests/test_lora_grok.py",
+      "tests/test_p3_26_model_unify.py",
+      "tests/test_p3_68_host_medic.py",
+      "tests/test_phase1d_latency_budget.py",
+      "tests/test_pipeline_prep.py",
+      "tests/test_repo_oracle.py",
+      "tests/test_sota_queue_refill.py"
+    ],
+    "no_tracer": {
+      "secs": 5.4,
+      "timeout": false,
+      "nodes": 138,
+      "failing": 1
+    },
+    "sbfl_tracer": {
+      "secs": 7.2,
+      "timeout": false,
+      "nodes": 138,
+      "failing": 1
+    },
+    "speedup": 1.33
+  }
+}

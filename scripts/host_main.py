@@ -197,6 +197,8 @@ def _learn(root: Path, row: Dict[str, Any]) -> None:
                                   "gate_timeout_s": goal_source.gate_timeout(root, 16)})
         if why.get("next_retry"):
             row["real_queue"]["next_retry"] = why["next_retry"]
+        if why.get("exhausted_detail"):  # batch 23
+            row["real_queue"]["exhausted_detail"] = why["exhausted_detail"]
     except Exception as exc:
         row["real_queue_error"] = _e(exc)
     _stage(root, row, "queue")
@@ -357,6 +359,12 @@ def _tick_pass(root: Path) -> Dict[str, Any]:
             except Exception as exc:
                 row["live_error"] = _e(exc)
             _stage(root, row, "live_drain")
+            try:  # batch 23: stale heartbeat / superseded publish jobs leave pending (moved to done, never run)
+                from core.agent import jobs_prune
+                if jobs_prune.enabled():
+                    row["jobs_prune"] = jobs_prune.prune(root, alive=bool((row.get("alive") or {}).get("alive")))
+            except Exception as exc:
+                row["jobs_prune_error"] = _e(exc)
             _learn(root, row)
         try:
             from core.kernel.day_learn import learn

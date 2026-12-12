@@ -56,10 +56,27 @@ def filler_window(rows: List[Dict[str, Any]], days: float = 7.0, now: Optional[d
             "filler_rate": round(fill_kept / len(kept), 4) if kept else 0.0}
 
 
+def temp_window(rows: List[Dict[str, Any]], days: float = 7.0, now: Optional[datetime] = None) -> Dict[str, Any]:
+    """Batch 23: graded real attempts and keeps by sampling temperature in the last N days. The lifetime by_temp
+    (T=0.7 1/415) is mostly 12-07..12-08 history; this says what the policy spends GPU on now."""
+    now = now or datetime.now(timezone.utc)
+    lo = now - timedelta(days=days)
+    out: Dict[str, Any] = {}
+    for r in rows:
+        if r.get("kind") not in ("pass", "fail") or "temp" not in r or (r.get("goal_kind") or "legacy") == "legacy":
+            continue
+        if (_ts(r) or lo - timedelta(seconds=1)) < lo:
+            continue
+        cell = out.setdefault(str(r.get("temp")), {"attempts": 0, "kept": 0})
+        cell["attempts"] += 1
+        cell["kept"] += 1 if r.get("kind") == "pass" and r.get("tests_ok") and not int(r.get("regressions") or 0) else 0
+    return out
+
+
 def report(root: Path, rows: List[Dict[str, Any]]) -> Dict[str, Any]:
     from core.agent import experience, goal_source, route_share
 
-    out: Dict[str, Any] = {"filler_7d": filler_window(rows)}
+    out: Dict[str, Any] = {"filler_7d": filler_window(rows), "by_temp_7d": temp_window(rows)}
     ab = experience.summary(rows)
     if ab.get("mem") and ab.get("ctl"):
         out["memory_ab_p_mem_better"] = p_better(ab["mem"]["kept"], ab["mem"]["n"], ab["ctl"]["kept"], ab["ctl"]["n"])

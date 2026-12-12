@@ -824,6 +824,8 @@ def summary_doc(root: Path) -> Dict[str, Any]:
                                   # batch 20: runnable if routes had budget, and routes released to keep a floor
                                   "runnable_under_budget": why.get("runnable_under_budget"),
                                   "released_routes": why.get("released_routes") or []})
+        if why.get("exhausted_detail"):  # batch 23: due / cooling / final (rounds spent)
+            doc["real_queue"]["exhausted_detail"] = why["exhausted_detail"]
     except Exception:
         pass
     try:  # batch 20: memory v2 A/B, per arm (empty until ETHER_MEMORY_V2 rows exist)

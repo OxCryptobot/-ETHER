@@ -85,8 +85,8 @@ def refill(root: Path, now: float | None = None) -> Dict[str, Any]:
         last_s = datetime.fromisoformat(str(last)).timestamp() if last else None
     except ValueError:
         last_s = None
-    if last_s is not None and now - last_s < _int("ETHER_SCOUT_EVERY_S", 600):
-        return {"ran": False, "selectable": before, "why": "cooldown"}
+    if last_s is not None and now - last_s < cooldown_s(data):
+        return {"ran": False, "selectable": before, "why": "cooldown", "dry": int(data.get("scout_dry") or 0)}
     data["scout_ts"] = datetime.fromtimestamp(now, timezone.utc).isoformat()
     gs.save_index(root, data)
     row: Dict[str, Any] = {"ran": True, "selectable_before": before}
@@ -108,5 +108,28 @@ def refill(root: Path, now: float | None = None) -> Dict[str, Any]:
         row["lint_added"] = n
     except Exception as exc:
         row["lint_error"] = type(exc).__name__
+    if backoff_on():  # batch 23: a shard that found nothing (or timed out) makes the next one wait longer
+        data = gs.load_index(root)
+        dry = not (row.get("scan") or {}).get("added") and not row.get("lint_added")
+        data["scout_dry"] = int(data.get("scout_dry") or 0) + 1 if dry else 0
+        gs.save_index(root, data)
+        row["dry"] = data["scout_dry"]
+        row["next_in_s"] = round(cooldown_s(data))
     row["selectable"] = gs.why_blocked(root).get("selectable", 0)
     return row
+
+
+def backoff_on() -> bool:
+    """Batch 23 (ETHER_SCOUT_BACKOFF, code default off, host on). Live 12-12 10:40 AM Bogota: every pass spent 240 s
+    (60 % of a 402 s pass) on a 16-file scouts shard that timed out with 0 failing / 0 added. Each dry shard doubles
+    the cooldown (ETHER_SCOUT_EVERY_S x 2^dry, at most ETHER_SCOUT_BACKOFF_MAX_S); one shard that adds a goal resets
+    it."""
+    return os.getenv("ETHER_SCOUT_BACKOFF", "0").strip().lower() in ("1", "on", "true", "yes")
+
+
+def cooldown_s(data: Dict[str, Any]) -> float:
+    base = float(_int("ETHER_SCOUT_EVERY_S", 600))
+    if not backoff_on():
+        return base
+    dry = min(10, int(data.get("scout_dry") or 0))
+    return min(max(base, float(_int("ETHER_SCOUT_BACKOFF_MAX_S", 14400))), base * 2 ** dry)

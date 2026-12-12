@@ -112,6 +112,34 @@ def _unpark(root: Path, now: float) -> List[str]:
     return back
 
 
+def keep_floor(root: Path, now: float, sel: int) -> Dict[str, Any]:
+    """Batch 23 (ETHER_QUEUE_FLOOR): every pass, before the queue is empty.
+      1. readmit goals whose cooldown has passed (goal_source.readmit, cooldown kept, no extra rounds);
+      2. while selectable < ETHER_QUEUE_FLOOR_N, one starvation supply run (goal_supply.starve: no 30 min
+         cadence, ETHER_SUPPLY_STARVE_MAX_NEW goals, at most every ETHER_SUPPLY_STARVE_EVERY_S).
+    Readmitted goals are the same real goals; supplied goals carry a machine-checked finding. CPU only."""
+    from core.agent import goal_source as gs
+
+    out: Dict[str, Any] = {"floor": gs.queue_floor_n(), "selectable_in": sel}
+    try:
+        out["readmit_due"] = len(gs.readmit(root, now=now))
+    except Exception as exc:
+        out["readmit_error"] = type(exc).__name__
+    sel = _selectable(root)
+    if sel < gs.queue_floor_n():
+        try:
+            from core.agent import goal_supply
+
+            sup = goal_supply.starve(root, now=now)
+            out["supply"] = {k: sup.get(k) for k in ("ran", "why", "added", "by_source", "candidates", "secs")
+                             if k in sup}
+        except Exception as exc:
+            out["supply_error"] = type(exc).__name__
+        sel = _selectable(root)
+    out["selectable"] = sel
+    return out
+
+
 def ensure(root: Path, now: Optional[float] = None) -> Dict[str, Any]:
     """Make sure the next writer pass has something to learn from. Never calls the model."""
     root = Path(root)
@@ -130,10 +158,17 @@ def ensure(root: Path, now: Optional[float] = None) -> Dict[str, Any]:
     if st.get("planted_on") and not (_explicit("ETHER_PLANTED_GOALS") and os.getenv("ETHER_PLANTED_GOALS") == "0"):
         os.environ["ETHER_PLANTED_GOALS"] = "1"
     sel = _selectable(root)
+    sel0 = sel
+    floor = None
+    if gs.queue_floor_on():  # batch 23: keep the queue above a floor before it runs dry
+        floor = keep_floor(root, now, sel)
+        sel = int(floor.get("selectable", sel))
     age = last_attempt_age_s(root, now)
-    row: Dict[str, Any] = {"ts": _now_iso(now), "selectable_before": sel, "steps": [],
+    row: Dict[str, Any] = {"ts": _now_iso(now), "selectable_before": sel0, "steps": [],
                            "last_attempt_age_s": None if age is None else round(age),
                            "dry_streak": int(os.getenv("ETHER_DRY_STREAK", "0") or 0)}
+    if floor is not None:
+        row["floor"] = floor
     if sel > 0:
         st["dry_passes"] = 0
         row.update({"ran": False, "why": "selectable", "selectable": sel, "widened": sticky})

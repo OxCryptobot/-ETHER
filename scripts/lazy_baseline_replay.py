@@ -39,7 +39,7 @@ def _norm(note: str) -> str:
 
 
 def classify(row: Dict[str, Any]) -> str:
-    note = _norm(row.get("note"))
+    note = _norm(row.get("note") or "")
     if row.get("kind") == "pass":
         return "keep"
     if note.startswith("already present"):

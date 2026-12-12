@@ -47,24 +47,30 @@ class EmbedError(RuntimeError):
 
 class Citrine:
     def __init__(
-        self,
-        qdrant_url: str | None = None,
-        ollama_url: str | None = None,
-        embed_model: str | None = None,
-        collection_name: str = COLLECTION_CODE,
-        *,
-        connect: bool = True,
-    ):
-        self.qdrant_url = (qdrant_url or os.getenv("QDRANT_URL", "http://localhost:6333")).rstrip("/")
-        self.ollama_url = (ollama_url or os.getenv("OLLAMA_BASE_URL", "http://localhost:11434")).rstrip("/")
-        self.embed_model = embed_model or os.getenv("ETHER_EMBED_MODEL", "nomic-embed-text")
-        self.default_collection = collection_name
-        self.http = httpx.Client(timeout=60.0)
-        self._client = None
-        self._vector_size = DEFAULT_VECTOR_SIZE
-        self._last_error: Optional[str] = None
-        if connect:
-            self._connect()
+            self,
+            qdrant_url: str | None = None,
+            ollama_url: str | None = None,
+            embed_model: str | None = None,
+            collection_name: str = COLLECTION_CODE,
+            *,
+            connect: bool = True,
+        ):
+            if qdrant_url is None:
+                qdrant_url = os.getenv("QDRANT_URL", "http://localhost:6333")
+            self.qdrant_url = str(qdrant_url).rstrip("/")
+            if ollama_url is None:
+                ollama_url = os.getenv("OLLAMA_BASE_URL", "http://localhost:11434")
+            self.ollama_url = str(ollama_url).rstrip("/")
+            if embed_model is None:
+                embed_model = os.getenv("ETHER_EMBED_MODEL", "nomic-embed-text")
+            self.embed_model = str(embed_model)
+            self.default_collection = collection_name
+            self.http = httpx.Client(timeout=60.0)
+            self._client = None
+            self._vector_size = DEFAULT_VECTOR_SIZE
+            self._last_error: Optional[str] = None
+            if connect:
+                self._connect()
 
     def _connect(self) -> bool:
         try:

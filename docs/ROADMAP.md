@@ -89,7 +89,7 @@ policy:
 | 21 ✓ | **Reply format lock** (batch 20) | grammar/format-constrained replies (one function or the window only), with a deterministic check before the gate | unparsed 13% → under 5% of attempts; about 8% more graded attempts per GPU-hour |
 | 22 ✓ | **Test-growth goals** (batch 21) | new honest goal kind: pass 3 times, kill a mutant, new test files only | +20-60 real goals per day on the 1650, each a permanent suite improvement |
 | 23 ✓ | **Type-finding supply** (batch 21) | daily mypy pass to lint-style goals (name/attr/call errors inside functions) | +5-30 goals once (repo-dependent), then a trickle |
-| 24 ½ | **Node-result cache + impact selection** (batch 21: impact + core reuse; node cache across attempts still open) | reuse per-node results across attempts on the same code tree; select the core stage by import graph plus spectra | gate seconds per graded attempt -30-50% |
+| 24 ½ | **Node-result cache + impact selection** (batch 21: impact + core reuse; batch 22: file-level baseline cache across attempts; script-run / glob tests still uncached) | reuse per-node results across attempts on the same code tree; select the core stage by import graph plus spectra | gate seconds per graded attempt -30-50% |
 | 25 | **Overlap CPU work with the GPU** | build the next prompt, retrieval and the target-stage setup while the model runs | +10-15% attempts per hour |
 
 ## Progress
@@ -101,8 +101,9 @@ policy:
 | 19 | lazy baseline everywhere, change-gated prune, goal supply, 10 s nap | prune 518 s → capped at 16 nodes per run |
 | 20 | memory v2 + A/B, reply format lock, lint reply fit, route floor, runnable_under_budget | lint caps 240 → 449-622 tokens; stop sequences cut 0 of 2,938 repo functions; route floor replay selectable 1 → 5; memory block about 162 tokens on average (estimate) |
 | 21 | test-growth goals (own gate: 3 stable runs, >= 50% mutants killed, 0 regressions), mypy goals, impact selection + core-stage reuse, supply / prune visibility | 32 grow candidates / 165 mutants, ~9.5 s per check on CPU; 23 type goals; guard misses ~75 reachable test files per edit (finding), 2.3 files per run re-aimed, reuse ~25 s per full stage (estimate); impact graph 0 misses on 30 broken modules |
+| 22 | hang-proof supervisor (tree kill, watchdog, stale-lock takeover, gap log), route retirement (sbfl), type_check route split, file-level baseline cache, adaptive memory A/B split, learn_stats | replay: expected keeps per GPU hour 1.295 -> 1.565 (+21 %), type_check share 0 -> 19.8 %, sbfl 7.2 % -> 0; file cache: 10 of 14 guard files reused after an unrelated keep (87 -> 76 s; uncertain files dominate) |
 
-Next: 25 CPU/GPU overlap, node-result cache across attempts, and a way to run impact-complete sets within budget (sharded full stage).
+Next (batch 23): boot without logon (S4U task or owner-approved auto-logon), cacheable script-run / glob tests, CPU/GPU overlap, sharded impact-complete full stage, spec-drift triage for the 61 test-body assertion failures.
 The memory A/B needs about 200 graded attempts per arm before its keep rate means anything.
 
 ## Optional hardware note

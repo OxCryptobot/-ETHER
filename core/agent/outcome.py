@@ -832,6 +832,13 @@ def summary_doc(root: Path) -> Dict[str, Any]:
         doc["memory_ab"] = experience.summary(rows)
     except Exception:
         pass
+    try:  # batch 22: P(mem better), adaptive split, windowed filler, retired routes (ETHER_LEARN_STATS)
+        from core.agent import learn_stats
+
+        if learn_stats.enabled():
+            doc["learn_stats"] = learn_stats.report(root, rows)
+    except Exception:
+        pass
     try:  # batch 21: test growth, goal supply (variants), prune runs, impact selection
         from core.agent import test_growth
 

@@ -325,11 +325,188 @@ def baseline(root: Path, croot: Path, suite: List[str], aborts: int = 0,
             trace["baseline_cache"] = "hit"
             trace["baseline_saved_s"] = hit.get("secs")
         return {**hit, "cached": True}
+    if file_cache_on():  # batch 22: per test file, keyed on that file's import closure
+        res = file_baseline(root, croot, suite, aborts=aborts, trace=trace)
+        if res is not None:
+            if not gs.baseline_abort(res) and not res.get("file_cache", {}).get("hit"):
+                cache_put(root, key, res)
+            return res
     res = gs.run_pytest(croot, suite, aborts=aborts)
     stored = cache_put(root, key, res)
     if trace is not None:
         trace["baseline_cache"] = "stored" if stored else ("off" if not key else "miss")
     return res
+
+
+# ---------------------------------------------------------------- file-level baseline cache (batch 22)
+#
+# ETHER_BASELINE_FILE_CACHE (code default off, host on). The tree cache above keys the WHOLE code tree + the exact
+# suite, so every keep (and every goal's own guard list) is a miss: live 8 hits, 25 full baselines (median 180.5 s).
+# Here each test FILE of the suite is keyed on what it can see: the sha1 of every repo file in its static import
+# closure (core/agent/impact.graph), the source files it names as path literals, every conftest.py, the pytest
+# config files, config/ and the gate flags. A file whose closure holds an unresolved dynamic import (impact
+# "uncertain") is never cached. Only a file whose cached nodes ALL passed is served from the cache; a file with any
+# fail / skip / error always re-runs. So a cache entry can only claim "this passed before the edit": if that is
+# stale, the after-run failure counts as a regression and the edit is rejected. The cache can make the gate
+# stricter by mistake, never more lenient. TTL = ETHER_BASELINE_CACHE_TTL_S.
+
+FILE_CACHE = "ether_baseline_files.json"
+FILE_CACHE_MAX = 600
+GLOBAL_FILES = ("conftest.py", "pytest.ini", "pyproject.toml", "setup.cfg", "tox.ini")
+_HASHES: Dict[str, tuple] = {}
+FILE_LAST: Dict[str, Any] = {}
+
+
+def file_cache_on() -> bool:
+    return _on("ETHER_BASELINE_FILE_CACHE", "0")
+
+
+def _fhash(p: Path) -> str:
+    try:
+        st = p.stat()
+    except OSError:
+        return "-"
+    k = str(p)
+    hit = _HASHES.get(k)
+    if hit and hit[0] == st.st_mtime_ns and hit[1] == st.st_size:
+        return hit[2]
+    try:
+        h = hashlib.sha1(p.read_bytes()).hexdigest()
+    except OSError:
+        return "-"
+    if len(_HASHES) > 20000:
+        _HASHES.clear()
+    _HASHES[k] = (st.st_mtime_ns, st.st_size, h)
+    return h
+
+
+def _global_hash(croot: Path) -> str:
+    h = hashlib.sha1(b"glob")
+    names = [n for n in GLOBAL_FILES if (croot / n).is_file()]
+    for d in ("tests", "core", "scripts", "gems", "dashboard"):
+        if (croot / d).is_dir():
+            names += sorted(str(q.relative_to(croot)).replace("\\", "/") for q in (croot / d).rglob("conftest.py"))
+    cfg = croot / "config"
+    if cfg.is_dir():
+        names += sorted(str(q.relative_to(croot)).replace("\\", "/") for q in cfg.rglob("*") if q.is_file())
+    for n in names:
+        h.update(n.encode("utf-8") + b"\0" + _fhash(croot / n).encode() + b"\0")
+    from core.agent import gate_sandbox
+
+    flags = [sys.version.split()[0], os.getenv("ETHER_GATE_JAIL", "auto"), str(gate_sandbox.enabled()),
+             os.getenv("ETHER_GUARD_SUITE", "")]
+    h.update(json.dumps(flags).encode("utf-8"))
+    return h.hexdigest()
+
+
+def _closure(g: Dict[str, Any], t: str) -> List[str]:
+    seen, stack = {t}, [t]
+    while stack:
+        cur = stack.pop()
+        for d in g["deps"].get(cur, ()):
+            if d not in seen:
+                seen.add(d)
+                stack.append(d)
+    for src, tests in g["text"].items():  # source files the test reads by path
+        if t in tests:
+            seen.add(src)
+    return sorted(seen)
+
+
+def file_key(croot: Path, g: Dict[str, Any], t: str, glob_h: str) -> str:
+    """'' = not cacheable (not a test file in the graph, or its closure has an unresolved dynamic import)."""
+    if t not in g["files"] or t in g["uncertain"] or not t.startswith("tests/"):
+        return ""
+    h = hashlib.sha1(b"file\0" + t.encode("utf-8") + b"\0" + glob_h.encode())
+    for f in _closure(g, t):
+        h.update(f.encode("utf-8") + b"\0" + _fhash(Path(croot) / f).encode() + b"\0")
+    return h.hexdigest()
+
+
+def _fpath(root: Path) -> Optional[Path]:
+    p = _path(root)
+    return p.with_name(FILE_CACHE) if p else None
+
+
+def _fload(root: Path) -> Dict[str, Any]:
+    p = _fpath(root)
+    try:
+        data = json.loads(p.read_text(encoding="utf-8")) if p and p.is_file() else {}
+        return data if isinstance(data, dict) else {}
+    except (OSError, ValueError):
+        return {}
+
+
+def file_baseline(root: Path, croot: Path, suite: List[str], aborts: int = 0,
+                  trace: Optional[Dict[str, Any]] = None, now: Optional[float] = None) -> Optional[Dict[str, Any]]:
+    """The baseline from cached all-pass test files + one pytest run of the rest. None = not applicable
+    (no plain test files in the suite, or the import graph failed): the caller runs the whole suite."""
+    from core.agent import goal_source as gs
+    from core.agent import impact
+
+    croot = Path(croot)
+    files = [x for x in suite if x.endswith(".py") and "::" not in x]
+    other = [x for x in suite if x not in files]
+    if not files:
+        return None
+    try:
+        g = impact.graph(croot)
+        glob_h = _global_hash(croot)
+    except Exception:
+        return None
+    now = time.time() if now is None else now
+    keys = {t: file_key(croot, g, t, glob_h) for t in files}
+    data = _fload(root)
+    entries = data.get("entries") or {}
+    ttl = cache_ttl()
+    hits: Dict[str, Dict[str, str]] = {}
+    for t, k in keys.items():
+        row = entries.get(k) if k else None
+        st = (row or {}).get("status") if isinstance(row, dict) else None
+        if st and now - float(row.get("t") or 0) <= ttl and all(v == "pass" for v in st.values()):
+            hits[t] = {str(n): "pass" for n in st}
+    run = [t for t in files if t not in hits] + other
+    if run:
+        res = gs.run_pytest(croot, run, aborts=aborts)
+        if gs.baseline_abort(res):
+            if trace is not None:
+                trace["baseline_cache"] = "file_miss"
+            return res
+    else:
+        res = {"ok": True, "rc": 0, "status": {}, "fail": {}, "secs": 0.0}
+    stored = 0
+    fsecs = res.get("file_secs") or {}
+    for t in [x for x in run if x in keys and keys[x]]:
+        st = {n: v for n, v in (res.get("status") or {}).items() if n.split("::", 1)[0] == t}
+        if st and all(v == "pass" for v in st.values()):
+            entries[keys[t]] = {"t": now, "file": t, "status": st, "secs": round(float(fsecs.get(t) or 0.0), 2)}
+            stored += 1
+    if stored:
+        data["entries"] = dict(sorted(entries.items(), key=lambda kv: kv[1].get("t", 0))[-FILE_CACHE_MAX:])
+        p = _fpath(root)
+        if p is not None:
+            try:
+                tmp = p.with_suffix(".tmp")
+                tmp.write_text(json.dumps(data) + "\n", encoding="utf-8")
+                os.replace(tmp, p)
+            except OSError:
+                pass
+    status = dict(res.get("status") or {})
+    for t, st in hits.items():
+        status.update(st)
+    saved = round(sum(float((entries.get(keys[t]) or {}).get("secs") or 0.0) for t in hits), 1)
+    info = {"hit": len(hits), "run": len(run), "stored": stored, "uncacheable": sum(1 for k in keys.values() if not k)}
+    FILE_LAST.clear()
+    FILE_LAST.update(info)
+    if trace is not None:
+        trace["baseline_cache"] = "file_hit" if not run else ("file_partial" if hits else "file_stored")
+        trace["baseline_files"] = info
+        if saved:
+            trace["baseline_saved_s"] = saved
+    out = {**res, "status": status, "file_cache": info}
+    if hits and not run:
+        out["cached"] = True
+    return out
 
 
 # ---------------------------------------------------------------- lazy baseline (batch 17)

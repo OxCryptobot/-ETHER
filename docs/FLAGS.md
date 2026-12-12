@@ -301,3 +301,21 @@ set user-wide it emptied the queue; remove it from the Windows user environment.
 | `ETHER_IMPACT_MAX_FILES` | 24 | largest impact-complete set run as the suite |
 | `ETHER_IMPACT_FILL` | 1 | capped mode: replace unreachable guard files with impact tests (0 = drop them, faster) |
 | `ETHER_GATE_REUSE` | 0 (host 1) | the full stage does not re-run the files the core stage ran on the same edited tree; results merged |
+
+## Batch 22 (docs/BATCH22.md)
+
+| flag | default | effect |
+|---|---|---|
+| `ETHER_PASS_TREEKILL` | 0 (host 1) | supervisor: the pass child writes to temp files (no pipes); a timed-out pass is killed with its whole tree (taskkill /T /F, windowless) |
+| `ETHER_SUP_WATCHDOG` | 0 (host 1) | supervisor watchdog thread: no loop progress for ETHER_SUP_STALL_S -> kill the pass tree, state "watchdog_exit", release the lock, exit 75 (the task restarts it); records down gaps (reboot yes/no) in supervisor.json "gaps" |
+| `ETHER_SUP_STALL_S` | 3600 | watchdog limit (a pass is cut at ETHER_TICK_TIMEOUT_S 1800; pull + canary stay well under) |
+| `ETHER_SUP_TAKEOVER` | 0 (host 1) | a new supervisor that finds the lock held while supervisor.json is older than ETHER_SUP_STALE_S kills the stale holder's tree and takes the lock (supervisor.json "takeover") |
+| `ETHER_SUP_STALE_S` | 5400 | heartbeat age that counts as a stale holder |
+| `ETHER_ROUTE_RETIRE` | 0 (host 1) | a route with >= ETHER_ROUTE_RETIRE_N graded attempts and 0 keeps is retired: goals blocked "route_retired", no new sbfl goals, no route_share floor |
+| `ETHER_ROUTE_RETIRE_N` | 300 | attempts before a 0-keep route retires |
+| `ETHER_ROUTE_RETIRE_PROBE` | 200 | one probe attempt after this many graded attempts on other routes (0 = never); a keep lifts the retirement |
+| `ETHER_ROUTE_TYPE_SPLIT` | 0 (host 1) | mypy goals (via type_check) are their own route in route_share instead of sharing "lint" |
+| `ETHER_BASELINE_FILE_CACHE` | 0 (host 1) | per-test-file baseline cache keyed on the file's import closure + conftests + pytest config + config/ + gate flags; only all-pass files are served; uncertain (dynamic) files always run |
+| `ETHER_MEMORY_AB_ADAPT` | 0 (host 1) | memory A/B split follows P(mem better): >= 0.95 -> 80/20 mem, <= 0.05 -> 20/80, else 50/50 (needs ETHER_MEMORY_AB_MIN_N per arm) |
+| `ETHER_MEMORY_AB_MIN_N` | 60 | graded attempts per arm before the split may move |
+| `ETHER_LEARN_STATS` | 0 (host 1) | learning_summary "learn_stats": P(mem better), mem share, 7-day filler rates, per-route retire report |

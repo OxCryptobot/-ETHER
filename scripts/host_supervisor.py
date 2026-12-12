@@ -20,6 +20,8 @@ import os
 import signal
 import subprocess
 import sys
+import tempfile
+import threading
 import time
 from datetime import datetime, timezone
 from pathlib import Path
@@ -364,8 +366,149 @@ def venv_python(base: Path, windowless: bool = False) -> str:
     return sys.executable
 
 
+# ---------------------------------------------------------------- batch 22: hang-proof supervisor
+#
+# Live: the last host commit before the stall was 23:45 COT Dec 9 (5cef7d9094, supervisor cycle 70, pid 7908).
+# Nothing ran again until 08:31 COT Dec 12 (pid 1920, cycle 0): 57 h. Medic heartbeats kept landing because they
+# are written by an outside job that only enqueues artifacts/jobs/pending/medic_hb_* for a live host to drain
+# (53 of the 91 pending jobs are undrained medic_hb); nothing in them can restart a Windows process. Every way back
+# depended on the supervisor process: the task's 5-min trigger starts a copy that exits on the OS lock while the
+# old one holds it, and the boot trigger needs a logon (InteractiveToken). Three off-switches close the in-process
+# holes (code default off, host on):
+#   ETHER_PASS_TREEKILL  the pass child writes to temp files, not pipes, and a timed-out pass is killed with its
+#                        whole process tree (taskkill /T /F, windowless). On Windows, subprocess.run(timeout=...,
+#                        capture_output=True) kills only the child and then calls communicate() again, which waits
+#                        for EOF on the pipes; any grandchild that inherited them (git, pytest, a tool) blocks the
+#                        supervisor for as long as it lives. (POSIX run() only waits for the child.)
+#   ETHER_SUP_WATCHDOG   a watchdog thread: no loop progress for ETHER_SUP_STALL_S (3600 s; a pass is cut at
+#                        ETHER_TICK_TIMEOUT_S 1800) -> kill the pass tree, write state "watchdog_exit", release the
+#                        lock and exit 75, so the task's 5-min trigger / restart-on-failure starts a fresh copy. It
+#                        also records every down gap (previous pid's last heartbeat -> this start, and whether the
+#                        OS rebooted in between) in supervisor.json "gaps", which origin publishes.
+#   ETHER_SUP_TAKEOVER   a new copy that finds the lock held while supervisor.json has not moved for
+#                        ETHER_SUP_STALE_S (5400 s) kills the stale holder's tree and takes the lock (recorded in
+#                        supervisor.json "takeover"). Covers a holder whose watchdog cannot run.
+CHILD: Dict[str, Any] = {}
+
+
+def _on(base: Path, name: str) -> bool:
+    return str(_flag(base, name, "0")).strip().lower() in ("1", "on", "true", "yes")
+
+
+def _num(base: Path, name: str, default: float) -> float:
+    try:
+        return float(_flag(base, name, str(default)))
+    except (TypeError, ValueError):
+        return default
+
+
+def kill_tree(pid: int) -> bool:
+    """Kill pid and every process it started. Windowless on Windows (taskkill under CREATE_NO_WINDOW)."""
+    if pid <= 0 or pid == os.getpid():
+        return False
+    if os.name == "nt":
+        try:
+            from scripts.win_quiet import run_hidden
+
+            return run_hidden(["taskkill", "/PID", str(pid), "/T", "/F"], timeout=60).returncode == 0
+        except Exception:
+            return False
+    try:
+        os.killpg(os.getpgid(pid), signal.SIGKILL)
+        return True
+    except Exception:
+        try:
+            os.kill(pid, signal.SIGKILL)
+            return True
+        except Exception:
+            return False
+
+
+def boot_age_s() -> Optional[float]:
+    """Seconds since the OS booted (None when unknown)."""
+    try:
+        if os.name == "nt":
+            import ctypes
+
+            f = ctypes.windll.kernel32.GetTickCount64
+            f.restype = ctypes.c_ulonglong
+            return float(f()) / 1000.0
+        with open("/proc/uptime", encoding="ascii") as fh:
+            return float(fh.read().split()[0])
+    except Exception:
+        return None
+
+
+def _iso_age(ts: str, now: Optional[float] = None) -> Optional[float]:
+    try:
+        t = datetime.fromisoformat(str(ts).replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    if t.tzinfo is None:
+        t = t.replace(tzinfo=timezone.utc)
+    return (now if now is not None else time.time()) - t.timestamp()
+
+
+def gap_row(prev: Dict[str, Any], now: Optional[float] = None, boot_s: Optional[float] = None) -> Optional[Dict[str, Any]]:
+    """The down gap between the previous supervisor's last heartbeat and this start (None if no previous row)."""
+    if not prev or not prev.get("ts"):
+        return None
+    age = _iso_age(str(prev.get("ts")), now)
+    if age is None:
+        return None
+    row = {"down_from": prev.get("ts"), "up_at": datetime.fromtimestamp(now if now is not None else time.time(),
+                                                                         timezone.utc).isoformat(timespec="seconds"),
+           "gap_s": round(age, 1), "prev_pid": prev.get("pid"), "prev_state": prev.get("state"),
+           "prev_cycle": prev.get("cycle"), "boot_s": None if boot_s is None else round(boot_s, 1)}
+    row["rebooted"] = None if boot_s is None else bool(boot_s < age)
+    return row
+
+
+def run_pass_tree(base: Path, timeout: int = TICK_TIMEOUT_S) -> Dict[str, Any]:
+    """Batch 22 (ETHER_PASS_TREEKILL): run_pass without pipes; a timeout kills the whole tree."""
+    argv = [venv_python(base), "-m", "scripts.host_main"]
+    t0 = time.monotonic()
+    tail = ""
+    with tempfile.TemporaryFile() as err, tempfile.TemporaryFile() as out:
+        kw = _run_kwargs()
+        kw.pop("capture_output", None)
+        kw.pop("text", None)
+        kw.update({"stdout": out, "stderr": err})
+        if os.name != "nt":
+            kw["start_new_session"] = True
+        try:
+            p = subprocess.Popen(argv, cwd=str(base), env=_quiet_env(base), **kw)
+        except Exception as exc:
+            return {"rc": -1, "ok": False, "secs": 0.0, "err_tail": type(exc).__name__, **_last_stage(base)}
+        CHILD["pid"] = p.pid
+        try:
+            rc = p.wait(timeout=timeout)
+        except subprocess.TimeoutExpired:
+            killed = kill_tree(p.pid)
+            try:
+                p.wait(timeout=30)
+            except Exception:
+                pass
+            rc, tail = -9, "timeout" + ("" if killed else " (tree kill failed)")
+        finally:
+            CHILD.clear()
+        if rc and not tail:
+            try:
+                err.seek(0)
+                tail = err.read()[-1600:].decode("utf-8", "replace")[-400:]
+            except Exception:
+                tail = ""
+    row = {"rc": rc, "ok": rc == 0, "secs": round(time.monotonic() - t0, 1), "err_tail": tail if rc else "",
+           "tree": True}
+    if rc:
+        row.update(_last_stage(base))
+    return row
+
+
 def run_pass(base: Path, timeout: int = TICK_TIMEOUT_S) -> Dict[str, Any]:
     """One writer pass in a child process: fresh code from disk, crash- and hang-isolated."""
+    if _on(base, "ETHER_PASS_TREEKILL"):
+        return run_pass_tree(base, timeout)
     argv = [venv_python(base), "-m", "scripts.host_main"]
     t0 = time.monotonic()
     try:
@@ -477,6 +620,8 @@ class Supervisor:
         work: Optional[Callable[[Path], Optional[bool]]] = None,
         smoke: Optional[Callable[[Path], Dict[str, Any]]] = None,
         diverge: Optional[Callable[[Path], Dict[str, Any]]] = None,
+        exit_fn: Optional[Callable[[int], None]] = None,
+        kill: Optional[Callable[[int], bool]] = None,
     ) -> None:
         self.base = Path(base)
         self.p = paths(self.base)
@@ -502,6 +647,82 @@ class Supervisor:
         self.stopping = False
         self.history: List[Dict[str, Any]] = []
         self.started = datetime.now(timezone.utc).isoformat()
+        self._exit = exit_fn or os._exit
+        self._kill = kill or kill_tree
+        self.beat = (time.monotonic(), "start")
+        self.gaps: List[Dict[str, Any]] = []
+        self.takeover: Optional[Dict[str, Any]] = None
+        self.watchdog_on = _on(self.base, "ETHER_SUP_WATCHDOG")
+        self.stall_s = _num(self.base, "ETHER_SUP_STALL_S", 3600.0)
+        self._wd_stop = threading.Event()
+        self.fired: Optional[Dict[str, Any]] = None
+
+    def mark(self, stage: str) -> None:
+        """Loop progress for the watchdog (batch 22)."""
+        self.beat = (time.monotonic(), stage)
+
+    def check_watchdog(self, now: Optional[float] = None) -> bool:
+        """True (and the process exits through exit_fn) when the loop made no progress for stall_s."""
+        t, stage = self.beat
+        stalled = (time.monotonic() if now is None else now) - t
+        if stalled <= self.stall_s:
+            return False
+        pid = int(CHILD.get("pid") or 0)
+        killed = self._kill(pid) if pid else False
+        self.fired = {"stage": stage, "stalled_s": round(stalled, 1), "child_pid": pid, "killed_child": killed}
+        try:
+            self.write_state("watchdog_exit", {"watchdog": self.fired})
+        except Exception:
+            pass
+        try:
+            self.lock.release()
+        except Exception:
+            pass
+        self._exit(75)
+        return True
+
+    def _watch(self) -> None:
+        while not self._wd_stop.wait(30.0):
+            if self.check_watchdog():
+                return
+
+    def start_watchdog(self) -> None:
+        if self.watchdog_on:
+            threading.Thread(target=self._watch, name="ether-sup-watchdog", daemon=True).start()
+
+    def note_gap(self) -> None:
+        """Before the first write: how long nothing ran (previous pid's last heartbeat -> now)."""
+        try:
+            prev = json.loads(self.p["state"].read_text(encoding="utf-8"))
+        except Exception:
+            prev = {}
+        if not isinstance(prev, dict):
+            return
+        old = [g for g in (prev.get("gaps") or []) if isinstance(g, dict)][-9:]
+        row = gap_row(prev, boot_s=boot_age_s()) if prev.get("pid") != os.getpid() else None
+        self.gaps = old + ([row] if row else [])
+
+    def try_takeover(self) -> bool:
+        """Batch 22 (ETHER_SUP_TAKEOVER): the lock is held but the holder's heartbeat is stale -> kill, take it."""
+        from scripts.host_lock import lock_pid
+
+        stale = _num(self.base, "ETHER_SUP_STALE_S", 5400.0)
+        try:
+            prev = json.loads(self.p["state"].read_text(encoding="utf-8"))
+        except Exception:
+            prev = {}
+        age = _iso_age(str((prev or {}).get("ts") or ""))
+        pid = lock_pid(self.p["lock"])
+        if age is None or age < stale or pid <= 0 or pid == os.getpid():
+            return False
+        killed = self._kill(pid)
+        for _ in range(10):
+            self._sleep(1.0)
+            if self.lock.acquire():
+                break
+        self.takeover = {"ts": datetime.now(timezone.utc).isoformat(timespec="seconds"), "old_pid": pid,
+                         "heartbeat_age_s": round(age, 1), "killed": killed, "acquired": self.lock.held}
+        return self.lock.held
 
     def stop_requested(self) -> bool:
         return self.stopping or self.p["stop"].is_file()
@@ -522,6 +743,12 @@ class Supervisor:
             "quarantined": (getattr(self, "sync", None) or {}).get("quarantined") or [],
             "note": "supervisor heartbeat only; LIVE is judged from app_alive.json; health = worst signal",
         }
+        if getattr(self, "watchdog_on", False):
+            row["watchdog"] = {"on": True, "stall_s": self.stall_s, "stage": self.beat[1]}
+            if self.gaps:
+                row["gaps"] = self.gaps
+        if getattr(self, "takeover", None):
+            row["takeover"] = self.takeover
         if extra:
             row.update(extra)
         self.p["art"].mkdir(parents=True, exist_ok=True)
@@ -537,6 +764,7 @@ class Supervisor:
             left = end - time.monotonic()
             if left <= 0:
                 return
+            self.mark("nap")
             self._sleep(min(1.0, left))
 
     def _pull_health(self, pull: Dict[str, Any]) -> None:
@@ -578,6 +806,7 @@ class Supervisor:
 
     def once(self) -> Dict[str, Any]:
         self.cycle += 1
+        self.mark("pull")
         pull = self.pull(self.base)
         self._pull_health(pull)
         if pull.get("mode") == "reconcile":  # batch 13: what the self-sync did, top level in supervisor.json
@@ -590,9 +819,12 @@ class Supervisor:
                 pull["after"] = str(pull["rollback"].get("good") or pull.get("before") or "")
         if pull.get("moved") and self.changed(self.base, str(pull.get("before") or ""), str(pull.get("after") or "")):
             return {"cycle": self.cycle, "pull": pull, "reload": True}
+        self.mark("ollama")
         oll = self.ollama()
         os.environ["ETHER_DRY_STREAK"] = str(self.dry)  # batch 11: the pass's self-drive ladder escalates on it
+        self.mark("pass")
         res = self.run(self.base)
+        self.mark("after_pass")
         self.failures = 0 if res.get("ok") else self.failures + 1
         row = {"cycle": self.cycle, "pull": pull, "ollama": oll, "pass": res,
                "health": self._health(pull, res).get("health")}
@@ -601,7 +833,11 @@ class Supervisor:
 
     def loop(self) -> int:
         if not self.lock.acquire():
-            return 3  # another supervisor owns the writer
+            if not (_on(self.base, "ETHER_SUP_TAKEOVER") and self.try_takeover()):
+                return 3  # another supervisor owns the writer
+        if self.watchdog_on:
+            self.note_gap()
+        self.start_watchdog()
         try:
             if self.p["stop"].is_file():
                 # `host.cmd stop` is sticky: the 5-min ensure trigger must not undo it.
@@ -632,6 +868,7 @@ class Supervisor:
             self.write_state("stopped")
             return 0
         finally:
+            self._wd_stop.set()
             self.lock.release()
 
 

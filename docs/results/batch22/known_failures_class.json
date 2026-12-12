@@ -1,0 +1,546 @@
+[
+ {
+  "id": "tests/test_bandit_design.py::test_arm_set_is_small_and_every_arm_has_a_behaviour",
+  "exc": "AssertionError",
+  "msg": "ten near-identical arms cannot be told apart\nassert 7 <= 6\n +  where 7 = len(['default', 'minimal', 'with_asserts', 'repair_heavy', 'no_context', 'repo_map_on',",
+  "last": "tests/test_bandit_design.py",
+  "src_frames": 0,
+  "deep_src": ""
+ },
+ {
+  "id": "tests/test_bandit_design.py::test_every_arm_produces_a_distinguishable_prompt",
+  "exc": "IndexError",
+  "msg": "list index out of range",
+  "last": "tests/test_bandit_design.py",
+  "src_frames": 0,
+  "deep_src": ""
+ },
+ {
+  "id": "tests/test_bandit_design.py::test_no_context_is_a_real_ablation_and_repo_map_on_is_a_real_addition",
+  "exc": "IndexError",
+  "msg": "list index out of range",
+  "last": "tests/test_bandit_design.py",
+  "src_frames": 0,
+  "deep_src": ""
+ },
+ {
+  "id": "tests/test_bandit_design.py::test_one_experience_row_per_attempt",
+  "exc": "AssertionError",
+  "msg": "one row per bandit decision: 1 + 2 attempts\nassert 2 == 3\n +  where 2 = len(['{\"timestamp\": \"2026-12-12T13:41:35.533386+00:00\", \"strategy\": \"multifile\", \"reward",
+  "last": "tests/test_bandit_design.py",
+  "src_frames": 0,
+  "deep_src": ""
+ },
+ {
+  "id": "tests/test_bandit_design.py::test_pipeline_reselects_the_arm_on_retry_with_the_observed_fail_kind",
+  "exc": "AssertionError",
+  "msg": "the arm was not re-drawn for the retry\nassert 1 == 2\n +  where 1 = len([{'tier': 0, 'fail_kind': '', 'multifile': False}])\n +    where [{'tier': 0, 'fail_kind':",
+  "last": "tests/test_bandit_design.py",
+  "src_frames": 0,
+  "deep_src": ""
+ },
+ {
+  "id": "tests/test_bandit_design.py::test_real_policy_writes_both_tables_once",
+  "exc": "AssertionError",
+  "msg": "assert 1 == 2\n +  where 1 = sum(<generator object test_real_policy_writes_both_tables_once.<locals>.<genexpr> at 0x7f02594c13c0>)",
+  "last": "tests/test_bandit_design.py",
+  "src_frames": 0,
+  "deep_src": ""
+ },
+ {
+  "id": "tests/test_bandit_design.py::test_retry_reward_is_credited_to_the_arm_that_produced_it",
+  "exc": "AssertionError",
+  "msg": "assert ['minimal'] == ['minimal', 'repair_heavy']\n  \n  Right contains one more item: 'repair_heavy'\n  Use -v to get more diff",
+  "last": "tests/test_bandit_design.py",
+  "src_frames": 0,
+  "deep_src": ""
+ },
+ {
+  "id": "tests/test_bandit_design.py::test_run_on_a_local_llama_model_is_not_flagged_as_burst",
+  "exc": "AssertionError",
+  "msg": "assert False is True\n +  where False = PipelineResult(task_id=UUID('149cfed7-d527-48dd-a02c-7579f7d8c491'), objective='add two numbers', plan=ExecutionPlan(s...",
+  "last": "tests/test_bandit_design.py",
+  "src_frames": 0,
+  "deep_src": ""
+ },
+ {
+  "id": "tests/test_context_microbench_sched.py::test_context_over_budget_without_compress",
+  "exc": "AssertionError",
+  "msg": "assert False is True",
+  "last": "tests/test_context_microbench_sched.py",
+  "src_frames": 0,
+  "deep_src": ""
+ },
+ {
+  "id": "tests/test_critique_plan_wire.py::test_moonshots_include_1d_tiles",
+  "exc": "AssertionError",
+  "msg": "assert 'plan_wire' in {'adapter', 'context', 'eligible_honest', 'eligible_timeout', 'honest_kpi', 'host_health', ...}",
+  "last": "tests/test_critique_plan_wire.py",
+  "src_frames": 0,
+  "deep_src": ""
+ },
+ {
+  "id": "tests/test_dashboard_host_first.py::test_host_agent_collector_includes_moonshots",
+  "exc": "AssertionError",
+  "msg": "assert 19 == 15\n +  where 19 = len(([{'id': 'smoothness', 'label': 'Smoothness', 'value': 66.0, 'sub': 'C', ...}, {'id': 'honest_kpi', 'label': 'Honest KP...', ",
+  "last": "tests/test_dashboard_host_first.py",
+  "src_frames": 0,
+  "deep_src": ""
+ },
+ {
+  "id": "tests/test_dashboard_host_first.py::test_moonshot_collector_returns_15_tiles",
+  "exc": "AssertionError",
+  "msg": "expected 15 moonshot tiles, got 19\nassert 19 == 15\n +  where 19 = len([{'id': 'smoothness', 'label': 'Smoothness', 'value': 66.0, 'sub': 'C', ...}, {'id': 'hone",
+  "last": "tests/test_dashboard_host_first.py",
+  "src_frames": 0,
+  "deep_src": ""
+ },
+ {
+  "id": "tests/test_dashboard_panels.py::test_posture_is_quiet_when_everything_is_off",
+  "exc": "AssertionError",
+  "msg": "assert ['host execut...not isolated'] == []\n  \n  Left contains one more item: 'host execution: sandbox not isolated'\n  Use -v to get more diff",
+  "last": "tests/test_dashboard_panels.py",
+  "src_frames": 0,
+  "deep_src": ""
+ },
+ {
+  "id": "tests/test_doctor_push_hygiene.py::test_doctor_mentions_hygiene",
+  "exc": "AssertionError",
+  "msg": "assert ('push_hygiene' in 'doctor: issues\\n  - WARNING: heartbeat stale (5434909s)\\n' or 'host log' in 'doctor: issues\\n  - WARNING: heartbeat stale (5434909s)\\",
+  "last": "tests/test_doctor_push_hygiene.py",
+  "src_frames": 0,
+  "deep_src": ""
+ },
+ {
+  "id": "tests/test_ether_app_writer.py::test_no_packed_self_update",
+  "exc": "AssertionError",
+  "msg": "assert '/Create' not in '\"\"\"Stop the...return row\\n'\n  \n  '/Create' is contained here:\n    \n            \"/Create\",\n  ?          +++++++\n            \"/TN\",\n     ",
+  "last": "tests/test_ether_app_writer.py",
+  "src_frames": 0,
+  "deep_src": ""
+ },
+ {
+  "id": "tests/test_experience_vault.py::test_identical_runs_are_deduplicated",
+  "exc": "AssertionError",
+  "msg": "assert 0 == 1\n +  where 0 = _rows(PosixPath('/tmp/pytest-of-box/pytest-400/test_identical_runs_are_dedupl0/pass.jsonl'))\n +    where PosixPath('/tmp/pytest-of-b",
+  "last": "tests/test_experience_vault.py",
+  "src_frames": 0,
+  "deep_src": ""
+ },
+ {
+  "id": "tests/test_experience_vault.py::test_infrastructure_outages_are_not_stored_as_code_failures[ollama down-code]",
+  "exc": "AssertionError",
+  "msg": "assert 1 == 0\n +  where 1 = _rows(PosixPath('/tmp/pytest-of-box/pytest-400/test_infrastructure_outages_ar0/fail.jsonl'))\n +    where PosixPath('/tmp/pytest-of-b",
+  "last": "tests/test_experience_vault.py",
+  "src_frames": 0,
+  "deep_src": ""
+ },
+ {
+  "id": "tests/test_experience_vault.py::test_same_objective_different_code_is_kept",
+  "exc": "AssertionError",
+  "msg": "assert 0 == 2\n +  where 0 = _rows(PosixPath('/tmp/pytest-of-box/pytest-400/test_same_objective_different_0/pass.jsonl'))\n +    where PosixPath('/tmp/pytest-of-b",
+  "last": "tests/test_experience_vault.py",
+  "src_frames": 0,
+  "deep_src": ""
+ },
+ {
+  "id": "tests/test_experience_vault.py::test_vault_is_bounded",
+  "exc": "AssertionError",
+  "msg": "assert 0 == 25\n +  where 0 = _rows(PosixPath('/tmp/pytest-of-box/pytest-400/test_vault_is_bounded0/pass.jsonl'))\n +    where PosixPath('/tmp/pytest-of-box/pytes",
+  "last": "tests/test_experience_vault.py",
+  "src_frames": 0,
+  "deep_src": ""
+ },
+ {
+  "id": "tests/test_foreman_microbench_slot.py::test_whats_next_signals",
+  "exc": "AssertionError",
+  "msg": "assert ('host-first' in 'dashboard: single control matrix at http://127.0.0.1:8787/ only 1d latency honesty + live_budget + critique\u2192plan wire...off) timeout di",
+  "last": "tests/test_foreman_microbench_slot.py",
+  "src_frames": 0,
+  "deep_src": ""
+ },
+ {
+  "id": "tests/test_hard_live_flex.py::test_flex_replace_exact_and_stripped",
+  "exc": "AssertionError",
+  "msg": "assert 'exact' == 'stripped-line'\n  \n  - stripped-line\n  + exact",
+  "last": "tests/test_hard_live_flex.py",
+  "src_frames": 0,
+  "deep_src": ""
+ },
+ {
+  "id": "tests/test_heartbeat_scope.py::test_edit_job_does_not_exec_the_reply",
+  "exc": "AssertionError",
+  "msg": "assert 'function_ok' in '\"\"\"One 4B edit transaction on the 1650. Honest only if the tool edit passes tests.\"\"\"\\nfrom __future__ import annotat...efault=str))\\n ",
+  "last": "tests/test_heartbeat_scope.py",
+  "src_frames": 0,
+  "deep_src": ""
+ },
+ {
+  "id": "tests/test_loop_runner.py::test_flag_off_uses_finalize_legacy",
+  "exc": "AssertionError",
+  "msg": "assert 0 == 1",
+  "last": "tests/test_loop_runner.py",
+  "src_frames": 0,
+  "deep_src": ""
+ },
+ {
+  "id": "tests/test_loop_runner.py::test_flag_on_routes_via_loop_runner",
+  "exc": "KeyError",
+  "msg": "'ctx'",
+  "last": "tests/test_loop_runner.py",
+  "src_frames": 0,
+  "deep_src": ""
+ },
+ {
+  "id": "tests/test_loop_verify.py::test_end_to_end_flag_parity",
+  "exc": "AssertionError",
+  "msg": "assert {'stages': [{...k': None, ...} == {'stages': [{...k': None, ...}\n  \n  Omitting 5 identical items, use -vv to show\n  Differing items:\n  {'stages': [{'stag",
+  "last": "tests/test_loop_verify.py",
+  "src_frames": 0,
+  "deep_src": ""
+ },
+ {
+  "id": "tests/test_loop_verify.py::test_flag_off_uses_verify_legacy",
+  "exc": "AssertionError",
+  "msg": "assert 0 == 1",
+  "last": "tests/test_loop_verify.py",
+  "src_frames": 0,
+  "deep_src": ""
+ },
+ {
+  "id": "tests/test_loop_verify.py::test_flag_on_routes_verify_via_loop_runner",
+  "exc": "KeyError",
+  "msg": "'verify_ctx'",
+  "last": "tests/test_loop_verify.py",
+  "src_frames": 0,
+  "deep_src": ""
+ },
+ {
+  "id": "tests/test_loop_verify.py::test_handler_audit_approved",
+  "exc": "AssertionError",
+  "msg": "assert ['tool_scan',...', 'critique'] == ['tool_scan', 'audit']\n  \n  Left contains one more item: 'critique'\n  Use -v to get more diff",
+  "last": "tests/test_loop_verify.py",
+  "src_frames": 0,
+  "deep_src": ""
+ },
+ {
+  "id": "tests/test_loop_verify.py::test_handler_critique_wrong_payload_type",
+  "exc": "AssertionError",
+  "msg": "assert 'critique una...returned dict' == 'critique una...oriteResponse'\n  \n  Skipping 33 identical leading characters in diff, use -v to show\n  - turned dict, e",
+  "last": "tests/test_loop_verify.py",
+  "src_frames": 0,
+  "deep_src": ""
+ },
+ {
+  "id": "tests/test_loop_verify.py::test_handler_scan_dirty_and_audit_rejected_clamps",
+  "exc": "AssertionError",
+  "msg": "assert ['tool_scan',...', 'critique'] == ['tool_scan', 'audit']\n  \n  Left contains one more item: 'critique'\n  Use -v to get more diff",
+  "last": "tests/test_loop_verify.py",
+  "src_frames": 0,
+  "deep_src": ""
+ },
+ {
+  "id": "tests/test_loop_verify.py::test_verify_paths_equivalent",
+  "exc": "AssertionError",
+  "msg": "assert False is True\n +  where False = run_verify_selftest()",
+  "last": "tests/test_loop_verify.py",
+  "src_frames": 0,
+  "deep_src": ""
+ },
+ {
+  "id": "tests/test_mcp_clear_quartz.py::test_honest_gate_rejects_generate_fallback",
+  "exc": "AssertionError",
+  "msg": "assert False is True\n +  where False = <function is_honest_tool_path_pass at 0x7f025a136160>({'ok': True, 'score': 1.0, 'strategy': 'tool_runtime', 'mode': 'liv",
+  "last": "tests/test_mcp_clear_quartz.py",
+  "src_frames": 0,
+  "deep_src": ""
+ },
+ {
+  "id": "tests/test_p3_32_checkpoint_pipeline.py::test_pipeline_run_shadows_write_progress",
+  "exc": "AssertionError",
+  "msg": "assert 'checkpoint_pipeline' in '\"\"\"End-to-end pipeline: experience, process rewards, burst-on-retry, multifile assist.\"\"\"\\n\\nfrom __future__ import a...learn: ",
+  "last": "tests/test_p3_32_checkpoint_pipeline.py",
+  "src_frames": 0,
+  "deep_src": ""
+ },
+ {
+  "id": "tests/test_p3_54_gem_protocol.py::test_grandidierite_gated",
+  "exc": "AssertionError",
+  "msg": "assert 'partial' == 'gated'\n  \n  - gated\n  + partial",
+  "last": "tests/test_p3_54_gem_protocol.py",
+  "src_frames": 0,
+  "deep_src": ""
+ },
+ {
+  "id": "tests/test_p3_58_pipeline_gems.py::test_pipeline_run_source_calls_annotate_all",
+  "exc": "AssertionError",
+  "msg": "assert 'annotate_all' in '    def run(\\n        self,\\n        objective: str,\\n        prefer_local: bool = True,\\n        critique: bool = Fa...)\\n        exc",
+  "last": "tests/test_p3_58_pipeline_gems.py",
+  "src_frames": 0,
+  "deep_src": ""
+ },
+ {
+  "id": "tests/test_p3_59_plan_walk.py::test_pipeline_run_walks_plan",
+  "exc": "AssertionError",
+  "msg": "assert 'walk_plan' in '    def run(\\n        self,\\n        objective: str,\\n        prefer_local: bool = True,\\n        critique: bool = Fa...)\\n        except",
+  "last": "tests/test_p3_59_plan_walk.py",
+  "src_frames": 0,
+  "deep_src": ""
+ },
+ {
+  "id": "tests/test_p3_61_seven_slice.py::test_pipeline_source_resume_and_dispatch",
+  "exc": "AssertionError",
+  "msg": "assert 'resume_if_any' in '    def run(\\n        self,\\n        objective: str,\\n        prefer_local: bool = True,\\n        critique: bool = Fa...)\\n        ex",
+  "last": "tests/test_p3_61_seven_slice.py",
+  "src_frames": 0,
+  "deep_src": ""
+ },
+ {
+  "id": "tests/test_p3_70_launch_loop.py::test_host_agent_stand_down_wired",
+  "exc": "AssertionError",
+  "msg": "assert 'stand-down skip babysit' in '#!/usr/bin/env python3\\n\"\"\"ETHER host agent \u2014 moonshots + chat bus push for Grok bridge.\\n\\n2026-08-22g: Fast boot \u2014 ...   ",
+  "last": "tests/test_p3_70_launch_loop.py",
+  "src_frames": 0,
+  "deep_src": ""
+ },
+ {
+  "id": "tests/test_p3_71_buildout.py::test_pipeline_executes_dispatched",
+  "exc": "AssertionError",
+  "msg": "assert 'execute_dispatched' in '    def run(\\n        self,\\n        objective: str,\\n        prefer_local: bool = True,\\n        critique: bool = Fa...)\\n     ",
+  "last": "tests/test_p3_71_buildout.py",
+  "src_frames": 0,
+  "deep_src": ""
+ },
+ {
+  "id": "tests/test_phase1d_batch.py::test_whats_next_no_dual_dashboard_blocker",
+  "exc": "AssertionError",
+  "msg": "assert ('host-first' in 'dashboard: single control matrix at http://127.0.0.1:8787/ only 1d latency honesty + live_budget + critique\u2192plan wire...off) timeout di",
+  "last": "tests/test_phase1d_batch.py",
+  "src_frames": 0,
+  "deep_src": ""
+ },
+ {
+  "id": "tests/test_phase3_complete.py::test_phase3_canaries",
+  "exc": "AssertionError",
+  "msg": "{'updated': '2026-12-12T13:41:36.624562+00:00', 'phase': '3', 'n': 9, 'passed': 8, ...}\nassert False is True\n +  where False = <built-in method get of dict obje",
+  "last": "tests/test_phase3_complete.py",
+  "src_frames": 0,
+  "deep_src": ""
+ },
+ {
+  "id": "tests/test_phase3_snapshot.py::test_steady_has_phase3_templates",
+  "exc": "AssertionError",
+  "msg": "assert 'ss_lora_dry_tick' in {'ss_archive_failed', 'ss_direct_hard', 'ss_honest_live_report', 'ss_measure_tick', 'ss_microbench', 'ss_pipeline_scripted', ...}",
+  "last": "tests/test_phase3_snapshot.py",
+  "src_frames": 0,
+  "deep_src": ""
+ },
+ {
+  "id": "tests/test_pipeline_code_error.py::test_pipeline_code_stage_failure",
+  "exc": "AssertionError",
+  "msg": "assert False\n +  where False = any(<generator object test_pipeline_code_stage_failure.<locals>.<genexpr> at 0x7f0240d45560>)",
+  "last": "tests/test_pipeline_code_error.py",
+  "src_frames": 0,
+  "deep_src": ""
+ },
+ {
+  "id": "tests/test_pipeline_defects.py::test_audit_gem_outage_does_not_train_the_bandit_to_punish_good_code",
+  "exc": "AssertionError",
+  "msg": "a real rejection must still be penalised\nassert -0.9 == -0.2 \u00b1 2.0e-07\n  \n  comparison failed\n  Obtained: -0.9\n  Expected: -0.2 \u00b1 2.0e-07",
+  "last": "tests/test_pipeline_defects.py",
+  "src_frames": 0,
+  "deep_src": ""
+ },
+ {
+  "id": "tests/test_pipeline_defects.py::test_audit_gem_outage_produces_an_explicit_failed_stage",
+  "exc": "AssertionError",
+  "msg": "audit stage vanished on gem error\nassert None is not None",
+  "last": "tests/test_pipeline_defects.py",
+  "src_frames": 0,
+  "deep_src": ""
+ },
+ {
+  "id": "tests/test_pipeline_defects.py::test_audit_rejection_path_is_unchanged",
+  "exc": "AssertionError",
+  "msg": "assert None is not None",
+  "last": "tests/test_pipeline_defects.py",
+  "src_frames": 0,
+  "deep_src": ""
+ },
+ {
+  "id": "tests/test_pipeline_defects.py::test_auto_fabricate_on_fail_path_reports_gem_error",
+  "exc": "AssertionError",
+  "msg": "auto_fabricate stage did not run\nassert None is not None",
+  "last": "tests/test_pipeline_defects.py",
+  "src_frames": 0,
+  "deep_src": ""
+ },
+ {
+  "id": "tests/test_pipeline_defects.py::test_auto_fabricate_on_fail_path_reports_success_when_it_works",
+  "exc": "AssertionError",
+  "msg": "assert None is not None",
+  "last": "tests/test_pipeline_defects.py",
+  "src_frames": 0,
+  "deep_src": ""
+ },
+ {
+  "id": "tests/test_pipeline_defects.py::test_auto_fabricate_success_and_failure_paths_agree",
+  "exc": "AssertionError",
+  "msg": "assert (None is not None)",
+  "last": "tests/test_pipeline_defects.py",
+  "src_frames": 0,
+  "deep_src": ""
+ },
+ {
+  "id": "tests/test_pipeline_defects.py::test_critique_gem_outage_produces_an_explicit_failed_stage",
+  "exc": "AssertionError",
+  "msg": "critique stage vanished on gem error\nassert None is not None",
+  "last": "tests/test_pipeline_defects.py",
+  "src_frames": 0,
+  "deep_src": ""
+ },
+ {
+  "id": "tests/test_pipeline_defects.py::test_critique_happy_path_is_unchanged",
+  "exc": "AssertionError",
+  "msg": "assert (None is not None)",
+  "last": "tests/test_pipeline_defects.py",
+  "src_frames": 0,
+  "deep_src": ""
+ },
+ {
+  "id": "tests/test_pipeline_defects.py::test_downstream_success_gates_agree_with_status[0-True]",
+  "exc": "AssertionError",
+  "msg": "assert False is True",
+  "last": "tests/test_pipeline_defects.py",
+  "src_frames": 0,
+  "deep_src": ""
+ },
+ {
+  "id": "tests/test_pipeline_defects.py::test_status_is_complete_on_a_clean_run",
+  "exc": "AssertionError",
+  "msg": "assert 'error' == 'complete'\n  \n  - complete\n  + error",
+  "last": "tests/test_pipeline_defects.py",
+  "src_frames": 0,
+  "deep_src": ""
+ },
+ {
+  "id": "tests/test_pipeline_defects.py::test_status_is_not_complete_when_sandbox_never_succeeds",
+  "exc": "AssertionError",
+  "msg": "assert None is not None\n +  where None = PipelineResult(task_id=UUID('4c2d9494-99c2-46d5-be1e-2d82b831ac6e'), objective='write hello', plan=ExecutionPlan(steps.",
+  "last": "tests/test_pipeline_defects.py",
+  "src_frames": 0,
+  "deep_src": ""
+ },
+ {
+  "id": "tests/test_pipeline_mocked.py::test_pipeline_happy_path_mocked",
+  "exc": "AssertionError",
+  "msg": "assert 'error' == 'complete'\n  \n  - complete\n  + error",
+  "last": "tests/test_pipeline_mocked.py",
+  "src_frames": 0,
+  "deep_src": ""
+ },
+ {
+  "id": "tests/test_pipeline_orchestration_slice.py::test_honest_gate_unchanged",
+  "exc": "AssertionError",
+  "msg": "assert False is True\n +  where False = is_honest_tool_path_pass({'ok': True, 'strategy': 'tool_runtime', 'mode': 'live', 'degraded': []})",
+  "last": "tests/test_pipeline_orchestration_slice.py",
+  "src_frames": 0,
+  "deep_src": ""
+ },
+ {
+  "id": "tests/test_pipeline_orchestration_slice.py::test_loop_runner_default_off_backward_compatible",
+  "exc": "AssertionError",
+  "msg": "assert True is False\n +  where True = loop_runner_enabled()",
+  "last": "tests/test_pipeline_orchestration_slice.py",
+  "src_frames": 0,
+  "deep_src": ""
+ },
+ {
+  "id": "tests/test_pipeline_orchestration_slice.py::test_stage_contract_stable",
+  "exc": "NameError",
+  "msg": "name 'STAGE_CODE' is not defined",
+  "last": "tests/test_pipeline_orchestration_slice.py",
+  "src_frames": 0,
+  "deep_src": ""
+ },
+ {
+  "id": "tests/test_pipeline_score.py::test_moonshots_have_strangler_and_ast",
+  "exc": "AssertionError",
+  "msg": "assert 'ast_edit' in {'adapter', 'context', 'eligible_honest', 'eligible_timeout', 'honest_kpi', 'host_health', ...}",
+  "last": "tests/test_pipeline_score.py",
+  "src_frames": 0,
+  "deep_src": ""
+ },
+ {
+  "id": "tests/test_runner_register.py::test_worker_can_read_runners_and_rebase",
+  "exc": "AssertionError",
+  "msg": "assert 'git stash push -u -m worker-leftovers' in 'name: matrix-worker\\non:\\n  workflow_dispatch:\\n  schedule:\\n    - cron: \"0 */4 * * *\"\\n  push:\\n    branches",
+  "last": "tests/test_runner_register.py",
+  "src_frames": 0,
+  "deep_src": ""
+ },
+ {
+  "id": "tests/test_sandbox_prep.py::test_docker_runner_raises_on_daemon_outage",
+  "exc": "FileNotFoundError",
+  "msg": "docker",
+  "last": "gems/clear_quartz/sandbox.py",
+  "src_frames": 1,
+  "deep_src": "gems/clear_quartz/sandbox.py"
+ },
+ {
+  "id": "tests/test_sandbox_prep.py::test_grading_does_not_write_to_the_host",
+  "exc": "AssertionError",
+  "msg": "holdout assertions failed\nassert False is True",
+  "last": "tests/test_sandbox_prep.py",
+  "src_frames": 0,
+  "deep_src": ""
+ },
+ {
+  "id": "tests/test_sandbox_prep.py::test_grading_runs_the_code_it_was_given",
+  "exc": "AssertionError",
+  "msg": "assert 'AssertionError' in 'ERROR: file or directory not found: tests\\n\\n'",
+  "last": "tests/test_sandbox_prep.py",
+  "src_frames": 0,
+  "deep_src": ""
+ },
+ {
+  "id": "tests/test_topology.py::test_d1_gems_do_not_import_core_beyond_leaf_contracts",
+  "exc": "AssertionError",
+  "msg": "D1: NEW gems\u2192core imports (layering inversion). Gems may only import ('core.schemas', 'core.vectors') from core; constructor-inject everything else:\n    gems/ci",
+  "last": "tests/test_topology.py",
+  "src_frames": 0,
+  "deep_src": ""
+ },
+ {
+  "id": "tests/test_topology.py::test_d2_core_does_not_import_gems",
+  "exc": "AssertionError",
+  "msg": "D2: NEW core\u2192gems imports (layering inversion). Route through the registry / constructor injection instead:\n    core/agent/gems.py:6 imports gems.protocol\n    c",
+  "last": "tests/test_topology.py",
+  "src_frames": 0,
+  "deep_src": ""
+ },
+ {
+  "id": "tests/test_topology.py::test_d2_hard_zero_new_layers",
+  "exc": "AssertionError",
+  "msg": "D2 HARD RULE: core/loop, core/spine and core/vectors.py must have ZERO gems imports (gem access is constructor-injected; the only sanctioned bridge is LoopRunne",
+  "last": "tests/test_topology.py",
+  "src_frames": 0,
+  "deep_src": ""
+ },
+ {
+  "id": "tests/test_topology.py::test_d3_no_new_state_writers",
+  "exc": "IndentationError",
+  "msg": "unexpected indent (_cq_multifile_snip.py, line 1)",
+  "last": "/usr/lib/python3.13/ast.py",
+  "src_frames": 0,
+  "deep_src": ""
+ },
+ {
+  "id": "tests/test_topology.py::test_new_modules_importable",
+  "exc": "AssertionError",
+  "msg": "assert True is False\n +  where True = <function loop_runner_enabled at 0x7f025a135b20>()",
+  "last": "tests/test_topology.py",
+  "src_frames": 0,
+  "deep_src": ""
+ }
+]

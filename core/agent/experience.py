@@ -68,12 +68,37 @@ def max_avoid() -> int:
     return min(5, max(0, _i("ETHER_MEMORY_AVOID", 3)))
 
 
-def arm_for(goal: Dict[str, Any], prior_tries: int) -> str:
-    """Deterministic per attempt: the same goal + the same number of earlier tries always gets the same arm."""
+def arm_for(goal: Dict[str, Any], prior_tries: int, share: float = 0.5) -> str:
+    """Deterministic per attempt: the same goal + the same number of earlier tries always gets the same arm.
+    share = the mem arm's share (batch 22 adaptive split); 0.5 keeps the original 50/50 rule exactly."""
     if not ab_on():
         return "mem"
     h = hashlib.sha1(f"{goal.get('id')}:{int(prior_tries)}".encode("utf-8")).digest()
-    return "mem" if h[0] % 2 == 0 else "ctl"
+    if share == 0.5:
+        return "mem" if h[0] % 2 == 0 else "ctl"
+    return "mem" if (h[1] * 256 + h[2]) / 65536.0 < share else "ctl"
+
+
+def adapt_on() -> bool:
+    """Batch 22 (ETHER_MEMORY_AB_ADAPT, code default off, host on): the A/B split follows the evidence. With at
+    least ETHER_MEMORY_AB_MIN_N (60) graded attempts per arm, P(mem keeps more) >= 0.95 moves the split to 80/20
+    for mem, <= 0.05 to 20/80; otherwise 50/50. The minority arm never drops below 20 %, so the comparison keeps
+    running and a wrong call reverses itself. The gate is untouched: only which prompt an attempt gets."""
+    return os.getenv("ETHER_MEMORY_AB_ADAPT", "0").strip().lower() in ("1", "on", "true", "yes")
+
+
+def mem_share(rows: List[Dict[str, Any]]) -> float:
+    from core.agent import learn_stats
+
+    s = summary(rows)
+    m, c = s.get("mem") or {}, s.get("ctl") or {}
+    n_min = max(1, _i("ETHER_MEMORY_AB_MIN_N", 60))
+    if int(m.get("n") or 0) < n_min or int(c.get("n") or 0) < n_min:
+        return 0.5
+    p = learn_stats.p_better(int(m["kept"]), int(m["n"]), int(c["kept"]), int(c["n"]))
+    if p is None:
+        return 0.5
+    return 0.8 if p >= 0.95 else (0.2 if p <= 0.05 else 0.5)
 
 
 def score(goal: Dict[str, Any], row: Dict[str, Any], df: Dict[str, int], n_docs: int) -> float:
@@ -152,9 +177,20 @@ def block(rows: List[Dict[str, Any]], rules: List[str], room: int) -> str:
 def select(root: Path, goal: Dict[str, Any], prior_tries: int,
            trajectories: Optional[List[Dict[str, Any]]] = None) -> Dict[str, Any]:
     """{"arm", "rows", "rules"} for this attempt; rows / rules empty for the control arm."""
-    arm = arm_for(goal, prior_tries)
+    share = 0.5
+    if adapt_on():
+        if trajectories is None:
+            try:
+                from core.agent.outcome import trajectories as _t0
+
+                trajectories = _t0(root)
+            except Exception:
+                trajectories = []
+        share = mem_share(trajectories or [])
+    # keep the original 2-arg call at 50/50 so existing arm_for(goal, n) callers/patches still work
+    arm = arm_for(goal, prior_tries) if share == 0.5 else arm_for(goal, prior_tries, share)
     if arm != "mem":
-        return {"arm": arm, "rows": [], "rules": []}
+        return {"arm": arm, "rows": [], "rules": [], "share": share}
     if trajectories is None:
         try:
             from core.agent.outcome import trajectories as _t

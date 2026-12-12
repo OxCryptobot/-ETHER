@@ -356,6 +356,8 @@ def run_pytest(root: Path, args: List[str], timeout: Optional[int] = None, sbfl:
     shutil.rmtree(tmp, ignore_errors=True)
     row = {"ok": rc == 0, "rc": rc, "status": status, "fail": fail, "secs": round(time.monotonic() - t0, 1),
            "spectra": spectra, "jail": proc.jail, "timeout_s": timeout}
+    if file_secs and os.getenv("ETHER_BASELINE_FILE_CACHE", "0").strip().lower() in ("1", "on", "true", "yes"):
+        row["file_secs"] = {k: round(v, 2) for k, v in file_secs.items()}  # batch 22: per-file cache savings
     if status and list(args) != ["tests"] and not sbfl and not any("::" in str(a) for a in args):
         record_timing(real_root, len(args), row["secs"], file_secs=file_secs)
     if use_box:
@@ -503,6 +505,14 @@ def _repo_frames(root: Path, text: str) -> List[tuple]:
     return out
 
 
+def _sbfl_off(root: Path) -> bool:
+    """Batch 22: no new sbfl goals while the sbfl route is retired (ETHER_ROUTE_RETIRE)."""
+    try:
+        return retire_on() and "sbfl" in retired_routes(root)
+    except Exception:
+        return False
+
+
 def classify_failure(root: Path, nodeid: str, text: str, spectra: Optional[Dict[str, Any]] = None) -> tuple:
     """(goal, reason). reason is "goal" or one of DROP_REASONS (batch 3 coverage report).
 
@@ -573,7 +583,8 @@ def classify_failure(root: Path, nodeid: str, text: str, spectra: Optional[Dict[
                                          min_score=2.0, cap_tokens=reply_max())
             if strong is not None and fits_reply(root, strong):
                 return strong, "goal"
-            suspect = None if _test_imports_only_protected(root, nodeid) else _sbfl_target(root, nodeid, spectra, text)
+            suspect = None if (_test_imports_only_protected(root, nodeid) or _sbfl_off(root)) \
+                else _sbfl_target(root, nodeid, spectra, text)
             if suspect:
                 sgoal = _goal(root, nodeid, test_file, suspect[0], suspect[1], False, text, via="sbfl")
                 if sgoal is not None:
@@ -589,7 +600,8 @@ def classify_failure(root: Path, nodeid: str, text: str, spectra: Optional[Dict[
                 goal["alt_targets"] = alts
         return goal, "goal"
     large: list = []
-    suspect = None if _test_imports_only_protected(root, nodeid) else _sbfl_target(root, nodeid, spectra, text, large)
+    suspect = None if (_test_imports_only_protected(root, nodeid) or _sbfl_off(root)) \
+        else _sbfl_target(root, nodeid, spectra, text, large)
     if large and (suspect is None or large[0][2] > SPAN_MARGIN * suspect[2]):
         # Batch 6: the most suspicious function is too large to rewrite -> a window in it,
         # anchored on the failure's evidence (else fall back to the best fitting suspect).
@@ -1269,6 +1281,8 @@ def _blocked(root: Path, g: Dict[str, Any], data: Dict[str, Any], now: float,
     tf = g.get("test_file")
     if tf and tf in _quarantined_files(data, now):
         return "file_quarantined"
+    if retire_on() and route_of(g) in retired_routes(root):
+        return "route_retired"
     if route_of(g) in (throttled_routes(root) if thr is None else thr):
         return "route_throttled"
     if n:
@@ -1311,9 +1325,19 @@ def quarantine_report(root: Path, now: Optional[float] = None) -> Dict[str, int]
     return {tf: int(c["n"]) for tf, c in _quarantined_files(load_index(root), now).items()}
 
 
+def type_split_on() -> bool:
+    """Batch 22 (ETHER_ROUTE_TYPE_SPLIT, code default off, host on): mypy goals (kind lint, via type_check) are
+    their own route. Before, route_of mapped every lint-kind goal to "lint" while the trajectory rows of type goals
+    carry via "type_check", so route_share allocated over "lint" only: type_check's record (4 kept of 60, the best
+    real route) never earned it budget and type goals waited behind ruff lint's share (3 of 77)."""
+    return os.getenv("ETHER_ROUTE_TYPE_SPLIT", "0").strip().lower() in ("1", "on", "true", "yes")
+
+
 def route_of(g: Dict[str, Any]) -> str:
     """Same source names as core/agent/scouts.source and learning_summary metrics.by_via."""
     if g.get("kind") == "lint":
+        if g.get("via") == "type_check" and type_split_on():
+            return "type_check"
         return "lint"
     return str(g.get("via") or g.get("kind") or "other")
 
@@ -1418,6 +1442,48 @@ def route_thr(root: Path, rows: List[Dict[str, Any]], data: Dict[str, Any], now:
         return set()
     thr = throttled_routes(root, available=set(per))
     return release_for_min_runnable(root, thr, per)
+
+
+def retire_on() -> bool:
+    """Batch 22 (ETHER_ROUTE_RETIRE, code default off, host on): a route with >= ETHER_ROUTE_RETIRE_N (300) graded
+    attempts in its whole record and 0 keeps is retired: its goals are blocked ("route_retired"), new goals of it
+    are not created (sbfl: classify_failure falls through), and it gets no route_share floor. Live: sbfl 0 of 495,
+    still drawing the 5 % ETHER_ROUTE_MIN_SHARE floor every window. One probe attempt per
+    ETHER_ROUTE_RETIRE_PROBE (200) graded attempts on other routes (0 = never) keeps the record honest: a keep
+    lifts the retirement at once."""
+    return os.getenv("ETHER_ROUTE_RETIRE", "0").strip().lower() in ("1", "on", "true", "yes")
+
+
+def retire_report(rows: List[Dict[str, Any]], n_min: Optional[int] = None,
+                  probe: Optional[int] = None) -> Dict[str, Dict[str, Any]]:
+    """Per route over graded rows: {"n", "kept", "retired", "since_last"} (since_last = graded rows after the
+    route's last attempt). Pure, for tests and the replay."""
+    from core.agent import route_share
+
+    n_min = max(1, int(_env_float("ETHER_ROUTE_RETIRE_N", 300))) if n_min is None else n_min
+    probe = max(0, int(_env_float("ETHER_ROUTE_RETIRE_PROBE", 200))) if probe is None else probe
+    out: Dict[str, Dict[str, Any]] = {}
+    for i, r in enumerate(rows):
+        c = out.setdefault(route_share.via_of(r), {"n": 0, "kept": 0, "last": -1})
+        c["n"] += 1
+        c["kept"] += 1 if route_share.is_keep(r) else 0
+        c["last"] = i
+    for c in out.values():
+        c["since_last"] = len(rows) - 1 - c.pop("last")
+        dead = c["n"] >= n_min and c["kept"] == 0
+        c["retired"] = bool(dead and not (probe and c["since_last"] >= probe))
+        c["probe_due"] = bool(dead and probe and c["since_last"] >= probe)
+    return out
+
+
+def retired_routes(root: Path) -> set:
+    rows = _graded_rows(root)
+    key = ("retire", len(rows), os.getenv("ETHER_ROUTE_RETIRE_N", ""), os.getenv("ETHER_ROUTE_RETIRE_PROBE", ""))
+    if _ROUTE_CACHE.get("retire_key") == key:
+        return _ROUTE_CACHE["retired"]
+    out = {v for v, c in retire_report(rows).items() if c["retired"]}
+    _ROUTE_CACHE.update({"retire_key": key, "retired": out})
+    return out
 
 
 def route_min_runnable() -> int:

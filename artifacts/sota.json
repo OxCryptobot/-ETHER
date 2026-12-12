@@ -110,28 +110,28 @@
     "type_index_batch_phase_d_main",
     "type_index_batch_phase_d__write_scoreboard",
     "type_attr_defined_flywheel_run",
-    "type_index_compare_runners_main"
+    "type_index_compare_runners_main",
+    "type_arg_type_strangle_finalize",
+    "type_union_attr_soft_launch_evaluate"
   ],
   "lessons": [
-    "2026-12-12 fix_test_steady_has_phase3_templates: tests failed",
-    "2026-12-12 fix_test_framing_diagnostics_definition_references: no edit: no change",
     "2026-12-12 type_index_evolution_status_evolution_status: swarm blocked: no change",
     "2026-12-12 fix_test_steady_has_phase3_templates: swarm blocked: reverted before",
     "2026-12-12 type_index_compare_runners_main: tests passed, 0 regressions",
     "2026-12-12 type_attr_defined_tool_runtime_kernel_install: no edit: no change",
     "2026-12-12 type_call_overload_burst__budget_ok: tests failed",
-    "2026-12-12 type_union_attr_first_hour_report_host_view: gate aborted: after-run timeout"
+    "2026-12-12 type_union_attr_first_hour_report_host_view: gate aborted: after-run timeout",
+    "2026-12-12 type_arg_type_strangle_finalize: tests passed, 0 regressions",
+    "2026-12-12 type_union_attr_soft_launch_evaluate: tests passed, 0 regressions"
   ],
   "last": {
-    "goal": "type_union_attr_first_hour_report_host_view",
-    "kept": false,
-    "file": "",
-    "ts": "2026-12-12T16:57:54.401315+00:00"
+    "goal": "type_union_attr_soft_launch_evaluate",
+    "kept": true,
+    "file": "core/soft_launch.py",
+    "ts": "2026-12-12T17:40:49.368264+00:00"
   },
-  "kept_n": 0,
+  "kept_n": 1,
   "files": [
-    "core/loop/stages.py",
-    "core/kernel/context_budget.py",
     "core/spine/state_io.py",
     "core/loop/plan_exec.py",
     "scripts/runner_register.py",
@@ -149,7 +149,9 @@
     "core/operator_surface.py",
     "scripts/batch_phase_d.py",
     "scripts/flywheel.py",
-    "scripts/compare_runners.py"
+    "scripts/compare_runners.py",
+    "core/kernel/strangle.py",
+    "core/soft_launch.py"
   ],
   "skipped": [
     "fix_test_audit_gem_outage_does_not_train_the_bandit_to_punish_go",
@@ -224,12 +226,14 @@
     "type_index_batch_phase_d_main",
     "type_index_batch_phase_d__write_scoreboard",
     "type_attr_defined_flywheel_run",
-    "type_index_compare_runners_main"
+    "type_index_compare_runners_main",
+    "type_arg_type_strangle_finalize",
+    "type_union_attr_soft_launch_evaluate"
   ],
   "score": {
-    "ids": 110,
+    "ids": 112,
     "filler": 80,
-    "ladder": 18,
+    "ladder": 20,
     "real": 7,
     "reverted": 5,
     "share_cap": 0.2,

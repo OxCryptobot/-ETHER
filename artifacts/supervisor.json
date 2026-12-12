@@ -1,17 +1,17 @@
 {
-  "ts": "2026-12-12T16:35:17.450341+00:00",
+  "ts": "2026-12-12T17:24:20.204703+00:00",
   "state": "running",
   "pid": 19388,
   "started": "2026-12-12T14:30:56.079566+00:00",
-  "cycle": 17,
+  "cycle": 20,
   "failures": 0,
   "pull_failures": 0,
   "health": "ok",
   "health_worst": null,
   "health_signals": [],
   "sync": {
-    "note": "merged",
-    "patch": "artifacts/recovered/20261212T162040Z.patch",
+    "note": "not_behind",
+    "patch": "artifacts/recovered/20261212T171945Z.patch",
     "host_restored": [
       "artifacts/app_alive.json",
       "artifacts/ast_edit_kpi.json",
@@ -30,39 +30,26 @@
       "artifacts/host_attach.json",
       "artifacts/host_health.json",
       "artifacts/host_main.json",
-      "artifacts/latency_slo.json",
-      "artifacts/learning_summary.json",
-      "artifacts/live_budget.json",
-      "artifacts/live_fixture_policy.json",
-      "artifacts/microbench.json",
-      "artifacts/ollama_probe.json",
-      "artifacts/phase1_gate.json",
-      "artifacts/phase1d_status.json",
-      "artifacts/pipeline_strangler.json",
-      "artifacts/playbook_limiter.json",
-      "artifacts/pull_diverged.json",
-      "artifacts/push_hygiene.json",
-      "artifacts/runner_watch.json"
+      "artifacts/jobs/pending/gem_energy_publish_20261012.json",
+      "artifacts/jobs/pending/gem_energy_publish_20261020.json",
+      "artifacts/jobs/pending/gem_energy_publish_20261024.json",
+      "artifacts/jobs/pending/gem_energy_publish_20261025.json",
+      "artifacts/jobs/pending/gem_energy_publish_20261027.json",
+      "artifacts/jobs/pending/gem_energy_publish_20261028.json",
+      "artifacts/jobs/pending/gem_energy_publish_20261030.json",
+      "artifacts/jobs/pending/gem_energy_publish_20261031.json",
+      "artifacts/jobs/pending/gem_energy_publish_20261102.json",
+      "artifacts/jobs/pending/gem_energy_publish_20261103.json",
+      "artifacts/jobs/pending/gem_energy_publish_20261104.json",
+      "artifacts/jobs/pending/gem_energy_publish_20261105.json",
+      "artifacts/jobs/pending/gem_energy_publish_20261108.json"
     ],
-    "pushed": false,
-    "push_err": "fatal: unable to access 'https://github.com/OxCryptobot/-ETHER.git/': Could not resolve host: github.com\n",
-    "local_only": 2,
-    "canary": {
-      "before": "7e203e0c0a166605f2fc7296c798ca3caa3362fb",
-      "after": "74dbd72ee0efffbf4871d1e56be00a9bbbd3d000",
-      "smoke_ok": true,
-      "tests": {
-        "n": 122,
-        "failing": 0,
-        "ran": true
-      },
-      "new_failing": [],
-      "ok": true
-    },
+    "pushed": true,
+    "local_only": 1,
     "ok": true,
-    "before": "7e203e0c0a166605f2fc7296c798ca3caa3362fb",
-    "after": "74dbd72ee0efffbf4871d1e56be00a9bbbd3d000",
-    "ts": "2026-12-12T16:27:48.965277+00:00"
+    "before": "bc362ff421d8efc8736bc76cd3c39410f0efad9d",
+    "after": "bc362ff421d8efc8736bc76cd3c39410f0efad9d",
+    "ts": "2026-12-12T17:19:50.969687+00:00"
   },
   "quarantined": [],
   "note": "supervisor heartbeat only; LIVE is judged from app_alive.json; health = worst signal",
@@ -84,13 +71,13 @@
     }
   ],
   "last": {
-    "cycle": 17,
+    "cycle": 20,
     "pull": {
       "mode": "reconcile",
-      "before": "7e203e0c0a166605f2fc7296c798ca3caa3362fb",
+      "before": "bc362ff421d8efc8736bc76cd3c39410f0efad9d",
       "cleared_index_lock": false,
-      "note": "merged",
-      "patch": "artifacts/recovered/20261212T162040Z.patch",
+      "note": "not_behind",
+      "patch": "artifacts/recovered/20261212T171945Z.patch",
       "host_restored": [
         "artifacts/app_alive.json",
         "artifacts/ast_edit_kpi.json",
@@ -109,39 +96,26 @@
         "artifacts/host_attach.json",
         "artifacts/host_health.json",
         "artifacts/host_main.json",
-        "artifacts/latency_slo.json",
-        "artifacts/learning_summary.json",
-        "artifacts/live_budget.json",
-        "artifacts/live_fixture_policy.json",
-        "artifacts/microbench.json",
-        "artifacts/ollama_probe.json",
-        "artifacts/phase1_gate.json",
-        "artifacts/phase1d_status.json",
-        "artifacts/pipeline_strangler.json",
-        "artifacts/playbook_limiter.json",
-        "artifacts/pull_diverged.json",
-        "artifacts/push_hygiene.json",
-        "artifacts/runner_watch.json"
+        "artifacts/jobs/pending/gem_energy_publish_20261012.json",
+        "artifacts/jobs/pending/gem_energy_publish_20261020.json",
+        "artifacts/jobs/pending/gem_energy_publish_20261024.json",
+        "artifacts/jobs/pending/gem_energy_publish_20261025.json",
+        "artifacts/jobs/pending/gem_energy_publish_20261027.json",
+        "artifacts/jobs/pending/gem_energy_publish_20261028.json",
+        "artifacts/jobs/pending/gem_energy_publish_20261030.json",
+        "artifacts/jobs/pending/gem_energy_publish_20261031.json",
+        "artifacts/jobs/pending/gem_energy_publish_20261102.json",
+        "artifacts/jobs/pending/gem_energy_publish_20261103.json",
+        "artifacts/jobs/pending/gem_energy_publish_20261104.json",
+        "artifacts/jobs/pending/gem_energy_publish_20261105.json",
+        "artifacts/jobs/pending/gem_energy_publish_20261108.json"
       ],
       "aborted": [],
-      "pushed": false,
-      "push_err": "fatal: unable to access 'https://github.com/OxCryptobot/-ETHER.git/': Could not resolve host: github.com\n",
-      "local_only": 2,
+      "pushed": true,
+      "local_only": 1,
       "ok": true,
-      "after": "74dbd72ee0efffbf4871d1e56be00a9bbbd3d000",
-      "moved": true,
-      "canary": {
-        "before": "7e203e0c0a166605f2fc7296c798ca3caa3362fb",
-        "after": "74dbd72ee0efffbf4871d1e56be00a9bbbd3d000",
-        "smoke_ok": true,
-        "tests": {
-          "n": 122,
-          "failing": 0,
-          "ran": true
-        },
-        "new_failing": [],
-        "ok": true
-      }
+      "after": "bc362ff421d8efc8736bc76cd3c39410f0efad9d",
+      "moved": false
     },
     "ollama": {
       "ok": true
@@ -149,7 +123,7 @@
     "pass": {
       "rc": 0,
       "ok": true,
-      "secs": 448.3,
+      "secs": 269.1,
       "err_tail": "",
       "tree": true
     },

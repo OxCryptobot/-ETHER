@@ -1,22 +1,22 @@
 {
-  "ts": "2026-12-10T04:43:15.405287+00:00",
+  "ts": "2026-12-12T13:59:04.815600+00:00",
   "root": "C:\\Users\\Otcde\\ETHER",
   "os": "nt",
   "pass_budget_s": 1440.0,
   "stages": {
     "start": 0.0,
-    "selfcheck": 1.0,
-    "publish_start": 3.4,
-    "runner": 6.5,
-    "ollama_attach": 8.8,
-    "live_drain": 8.9,
-    "autopilot": 8.9,
-    "refill": 9.0,
-    "queue": 9.1,
-    "sota": 151.1,
-    "learn_done": 151.4,
-    "day_learn_proactive": 151.4,
-    "service_unison": 151.6
+    "selfcheck": 0.9,
+    "publish_start": 2.8,
+    "runner": 5.6,
+    "ollama_attach": 7.2,
+    "live_drain": 7.3,
+    "autopilot": 7.3,
+    "refill": 7.4,
+    "queue": 7.4,
+    "sota": 333.6,
+    "learn_done": 333.9,
+    "day_learn_proactive": 333.9,
+    "service_unison": 334.1
   },
   "config": {
     "defaults": 45,
@@ -47,36 +47,24 @@
   },
   "alive": {
     "alive": true,
-    "ts": "2026-12-10T04:43:24.217653+00:00",
+    "ts": "2026-12-12T13:59:12.059646+00:00",
     "root": "C:\\Users\\Otcde\\ETHER",
     "ollama": true,
     "bin": "C:\\Users\\Otcde\\AppData\\Local\\Programs\\Ollama\\ollama.EXE"
   },
   "publish": {
-    "ts": "2026-12-10T04:45:47.053456+00:00",
+    "ts": "2026-12-12T13:59:06.288885+00:00",
     "os": "nt",
     "ok": true,
     "refused_code": [],
     "refused_unchanged": 18,
     "urgent": false,
-    "ahead": 0,
-    "add_rc": 0,
-    "commit_rc": 0,
-    "sync": {
-      "ok": true,
-      "hard_reset": false,
-      "ahead": 1,
-      "dirty": true,
-      "note": "stash_rebase"
-    },
-    "via": "gh_token_url",
-    "push_rc": 0,
-    "stderr": "ota.json', CRLF will be replaced by LF the next time Git touches it\nwarning: in the working copy of 'artifacts/supervisor.json', CRLF will be replaced by LF the next time Git touches it\nwarning: in the working copy of 'artifacts/unison.json', CRLF will be replaced by LF the next time Git touches it\n",
-    "last_push_ts": "2026-12-10T04:45:47.053456+00:00",
+    "note": "throttled",
+    "last_push_ts": "2026-12-12T13:31:50.913440+00:00",
     "fail_streak": 0
   },
   "heal": {
-    "ts": "2026-12-10T04:43:18.855407+00:00",
+    "ts": "2026-12-12T13:59:07.598342+00:00",
     "os": "nt",
     "ok": true,
     "armed": true,
@@ -117,7 +105,7 @@
     "note": "supervisor_owns_loop"
   },
   "keepalive": {
-    "ts": "2026-12-10T04:43:21.940418+00:00",
+    "ts": "2026-12-12T13:59:10.377070+00:00",
     "os": "nt",
     "ok": true,
     "armed": true,
@@ -150,7 +138,7 @@
   },
   "ollama_start": true,
   "attach": {
-    "updated": "2026-12-10T04:43:24.058180+00:00",
+    "updated": "2026-12-12T13:59:11.934426+00:00",
     "ok": true,
     "fast_lane": "matrix-worker",
     "live_lane": "ollama_4b",
@@ -183,7 +171,7 @@
     "healthy_h": 9.54,
     "note": "auto",
     "baseline_kpgh": 0.1929,
-    "b_gpu_hours": 2.185,
+    "b_gpu_hours": 2.478,
     "b_kpgh": null,
     "judged": false,
     "events": [
@@ -196,27 +184,27 @@
     ]
   },
   "self_drive": {
-    "ts": "2026-12-10T04:43:24+00:00",
-    "selectable_before": 9,
+    "ts": "2026-12-12T13:59:12+00:00",
+    "selectable_before": 10,
     "steps": [],
-    "last_attempt_age_s": 27,
+    "last_attempt_age_s": 24,
     "dry_streak": 0,
     "ran": false,
     "why": "selectable",
-    "selectable": 9,
+    "selectable": 10,
     "widened": false
   },
-  "next_goal": "type_attr_defined_bandit_sim_run_one",
+  "next_goal": "fix_test_offbox_register_does_not_stamp_alive__alt_runner_register__runner_dir",
   "lost_kept": 0,
   "seed_depth": 0,
   "real_queue": {
-    "open": 126,
+    "open": 129,
     "done": 11,
     "dropped": 34,
-    "scan_ts": "2026-12-10T04:41:10.079984+00:00",
-    "selectable": 9,
+    "scan_ts": "2026-12-12T13:36:16.644192+00:00",
+    "selectable": 10,
     "blocked": {
-      "exhausted": 40,
+      "exhausted": 42,
       "route_throttled": 77
     },
     "abort_reasons": {
@@ -227,15 +215,22 @@
     "next_retry": "2026-12-11T21:59:15+00:00"
   },
   "sota": {
-    "goal": "type_attr_defined_flywheel_cycle",
-    "kind": "lint",
-    "file": "scripts/flywheel.py",
+    "goal": "fix_test_offbox_register_does_not_stamp_alive__alt_runner_register__windows",
+    "kind": "fix_test",
+    "file": "scripts/runner_register.py",
     "ok": false,
     "honest": false,
-    "note": "no edit: no change",
+    "note": "tests failed",
+    "regressions": 0,
+    "siblings_failing": 0,
+    "regressions_unknown": true,
+    "gate_stage": "target",
+    "restored": [
+      "scripts/runner_register.py"
+    ],
     "learn": {
-      "arm": "repair_heavy",
-      "bucket": "gen|simple",
+      "arm": "no_context",
+      "bucket": "repair_logic|complex",
       "kind": "fail",
       "reward": -0.9,
       "promote": {
@@ -245,21 +240,29 @@
     },
     "batch": [],
     "tried": [
-      "type_attr_defined_bandit_sim_run_one",
-      "type_attr_defined_flywheel_cycle"
+      "fix_test_offbox_register_does_not_stamp_alive__alt_runner_register__runner_dir",
+      "fix_test_offbox_register_does_not_stamp_alive__alt_runner_register__windows"
     ],
     "kept_n": 0,
     "batch_size": 3,
+    "scan": {
+      "ok": true,
+      "files": 8,
+      "failing": 3,
+      "added": 0,
+      "goals": 129,
+      "secs": 217.4
+    },
     "scouts": {
       "ran": false,
-      "selectable": 9,
+      "selectable": 10,
       "why": "enough"
     },
     "sota_score": 8
   },
   "learning": {
-    "trajectories": 1410,
-    "graded": 1224,
+    "trajectories": 1413,
+    "graded": 1227,
     "passes": 59,
     "spoiler_share": 0.068,
     "promoted": {},
@@ -274,19 +277,19 @@
   },
   "learning_published": {
     "ok": true,
-    "bytes": 15474,
-    "graded": 1224
+    "bytes": 15499,
+    "graded": 1227
   },
   "env": {
-    "ts": "2026-12-10T04:45:46.791516+00:00",
+    "ts": "2026-12-12T14:04:38.691381+00:00",
     "os": "nt",
     "root": "C:\\Users\\Otcde\\ETHER",
-    "disk_free_gb": 133.5,
+    "disk_free_gb": 147.3,
     "disk_total_gb": 475.3,
     "ollama": true,
-    "alive_ts": "2026-12-10T04:43:24.217653+00:00",
+    "alive_ts": "2026-12-12T13:59:12.059646+00:00",
     "kept": 108,
-    "last_goal": "type_attr_defined_flywheel_cycle",
+    "last_goal": "fix_test_offbox_register_does_not_stamp_alive__alt_runner_register__windows",
     "last_kept": false,
     "batch_size": 0
   },
@@ -297,7 +300,7 @@
   "day_learn": {
     "ok": true,
     "skipped": true,
-    "day": "2026-12-10",
+    "day": "2026-12-12",
     "preserved": {
       "root_cause": "unknown",
       "evidence": "{\"ts\": \"2026-10-02T19:42:55.580534+00:00\", \"model\": \"qwen3.5:4b-q4_K_M\", \"ok\": false, \"honest\": false, \"note\": \"smoke only. generate is not an honest tool-path PASS\", \"response_tail\": \"\"}\n",
@@ -318,7 +321,7 @@
   "unison": {
     "ok": true
   },
-  "pass_secs": 168.0,
+  "pass_secs": 334.1,
   "health": "ok",
   "health_worst": null,
   "health_signals": []

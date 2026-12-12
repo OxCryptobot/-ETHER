@@ -64,8 +64,15 @@ def functions(limit_files: int = 400):
         except Exception:
             continue
         for node in tree.body:
-            if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)) and 12 <= node.end_lineno - node.lineno <= 120:
-                yield str(p.relative_to(ROOT)), src, node
+            if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                lineno = node.lineno
+                end_lineno = getattr(node, 'end_lineno', None)
+                if end_lineno is not None:
+                    line_count = end_lineno - lineno
+                    if 12 <= line_count <= 120:
+                        yield str(p.relative_to(ROOT)), src, node
+                else:
+                    continue
 
 
 def _tokens(text: str):

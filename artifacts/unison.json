@@ -7,7 +7,7 @@
     "watch": 7843,
     "retired": 8787
   },
-  "app_alive_ts": "2026-12-13T22:59:05.538995+00:00",
+  "app_alive_ts": "2026-12-13T23:36:55.643818+00:00",
   "ollama": true,
   "stale": false,
   "goal": "index",
@@ -73,8 +73,8 @@
     "2026-11-05 ignore: tests passed",
     "2026-11-05 index: tests passed"
   ],
-  "sota_goal": "type_call_overload_burst__budget_ok",
-  "sota_kept": true,
+  "sota_goal": "type_arg_type_tool_runtime__default_rose_call",
+  "sota_kept": false,
   "sota_goals": [
     "packed_count",
     "fits_empty",
@@ -217,68 +217,8 @@
     "type_call_overload_burst__budget_ok"
   ],
   "env_kept": 139,
-  "env_disk": 128.3,
+  "env_disk": 128.2,
   "env_history": [
-    {
-      "ts": "2026-12-13T19:50:00.938722+00:00",
-      "kept": 138,
-      "disk": 133.8
-    },
-    {
-      "ts": "2026-12-13T19:57:22.662061+00:00",
-      "kept": 138,
-      "disk": 133.7
-    },
-    {
-      "ts": "2026-12-13T20:00:46.516145+00:00",
-      "kept": 138,
-      "disk": 133.8
-    },
-    {
-      "ts": "2026-12-13T20:23:18.171725+00:00",
-      "kept": 138,
-      "disk": 133.9
-    },
-    {
-      "ts": "2026-12-13T20:29:13.660324+00:00",
-      "kept": 138,
-      "disk": 133.7
-    },
-    {
-      "ts": "2026-12-13T20:31:02.981220+00:00",
-      "kept": 138,
-      "disk": 133.7
-    },
-    {
-      "ts": "2026-12-13T20:34:44.111914+00:00",
-      "kept": 138,
-      "disk": 133.7
-    },
-    {
-      "ts": "2026-12-13T20:37:02.718769+00:00",
-      "kept": 138,
-      "disk": 133.7
-    },
-    {
-      "ts": "2026-12-13T20:38:52.949061+00:00",
-      "kept": 138,
-      "disk": 133.8
-    },
-    {
-      "ts": "2026-12-13T20:39:43.773154+00:00",
-      "kept": 138,
-      "disk": 133.8
-    },
-    {
-      "ts": "2026-12-13T20:42:33.683431+00:00",
-      "kept": 138,
-      "disk": 131.3
-    },
-    {
-      "ts": "2026-12-13T20:46:51.069082+00:00",
-      "kept": 138,
-      "disk": 131.2
-    },
     {
       "ts": "2026-12-13T20:48:13.948029+00:00",
       "kept": 138,
@@ -458,6 +398,66 @@
       "ts": "2026-12-13T23:08:13.609714+00:00",
       "kept": 139,
       "disk": 128.3
+    },
+    {
+      "ts": "2026-12-13T23:17:37.432516+00:00",
+      "kept": 139,
+      "disk": 128.1
+    },
+    {
+      "ts": "2026-12-13T23:19:33.718594+00:00",
+      "kept": 139,
+      "disk": 128.1
+    },
+    {
+      "ts": "2026-12-13T23:21:48.348033+00:00",
+      "kept": 139,
+      "disk": 128.1
+    },
+    {
+      "ts": "2026-12-13T23:23:19.344412+00:00",
+      "kept": 139,
+      "disk": 128.1
+    },
+    {
+      "ts": "2026-12-13T23:24:44.382938+00:00",
+      "kept": 139,
+      "disk": 128.1
+    },
+    {
+      "ts": "2026-12-13T23:26:48.451488+00:00",
+      "kept": 139,
+      "disk": 128.2
+    },
+    {
+      "ts": "2026-12-13T23:29:41.483961+00:00",
+      "kept": 139,
+      "disk": 128.2
+    },
+    {
+      "ts": "2026-12-13T23:31:01.525418+00:00",
+      "kept": 139,
+      "disk": 128.2
+    },
+    {
+      "ts": "2026-12-13T23:32:27.688807+00:00",
+      "kept": 139,
+      "disk": 128.2
+    },
+    {
+      "ts": "2026-12-13T23:34:01.590665+00:00",
+      "kept": 139,
+      "disk": 128.2
+    },
+    {
+      "ts": "2026-12-13T23:36:33.001652+00:00",
+      "kept": 139,
+      "disk": 128.2
+    },
+    {
+      "ts": "2026-12-13T23:39:01.275838+00:00",
+      "kept": 139,
+      "disk": 128.2
     }
   ],
   "skills": [
@@ -467,16 +467,16 @@
   "learning": {
     "present": true,
     "schema": 2,
-    "generated": "2026-12-13T23:08:12.791967+00:00",
+    "generated": "2026-12-13T23:39:00.720822+00:00",
     "stale": false,
-    "attempts": 1803,
-    "kept": 48,
-    "kept_per_attempt": 0.0266,
-    "kept_per_gpu_hour": 0.432,
-    "revert_rate": 0.4232,
-    "dup_share": 0.2781,
-    "filler_rate": 0.04,
-    "regressions_caught": 290,
+    "attempts": 1809,
+    "kept": 47,
+    "kept_per_attempt": 0.026,
+    "kept_per_gpu_hour": 0.426,
+    "revert_rate": 0.4245,
+    "dup_share": 0.2847,
+    "filler_rate": 0.0,
+    "regressions_caught": 289,
     "arms": {},
     "top_arm_share": null,
     "bandit_algo": {
@@ -485,9 +485,9 @@
     },
     "real_queue": {
       "blocked": {
-        "exhausted": 33,
+        "exhausted": 40,
         "route_retired": 58,
-        "route_throttled": 42
+        "route_throttled": 41
       },
       "done": 42,
       "dropped": {
@@ -499,26 +499,26 @@
         "too_many_sites": 3
       },
       "exhausted_detail": {
-        "cooling": 11,
+        "cooling": 17,
         "due": 0,
-        "final": 22
+        "final": 23
       },
-      "next_retry": "2026-12-17T17:27:06+00:00",
-      "open": 180,
+      "next_retry": "2026-12-15T23:24:30+00:00",
+      "open": 181,
       "released_routes": [
         "type_check"
       ],
-      "runnable_under_budget": 89,
-      "selectable": 47
+      "runnable_under_budget": 83,
+      "selectable": 42
     },
     "exemplars": {
-      "kept_per_attempt_other": 0.0214,
-      "kept_per_attempt_shown": 0.0483,
+      "kept_per_attempt_other": 0.0207,
+      "kept_per_attempt_shown": 0.0471,
       "kept_when_shown": 17,
       "library": 47,
       "mode": "record",
       "reuse_rate": 0.766,
-      "shown": 352
+      "shown": 361
     }
   },
   "health": {
@@ -528,7 +528,7 @@
     "worst": null,
     "pull_failures": 0,
     "pull_fix": null,
-    "supervisor_ts": "2026-12-13T22:58:42.960305+00:00",
+    "supervisor_ts": "2026-12-13T23:36:34.765990+00:00",
     "supervisor_stale": false
   },
   "capabilities": {

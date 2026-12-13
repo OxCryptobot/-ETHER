@@ -1,22 +1,22 @@
 {
-  "ts": "2026-12-13T16:48:39.091536+00:00",
+  "ts": "2026-12-13T17:36:12.230503+00:00",
   "root": "C:\\Users\\Otcde\\ETHER",
   "os": "nt",
   "pass_budget_s": 1440.0,
   "stages": {
     "start": 0.0,
-    "selfcheck": 1.0,
-    "publish_start": 2.8,
+    "selfcheck": 0.9,
+    "publish_start": 2.9,
     "runner": 5.5,
-    "ollama_attach": 7.2,
+    "ollama_attach": 7.1,
     "live_drain": 7.7,
-    "autopilot": 7.9,
-    "refill": 8.2,
+    "autopilot": 7.8,
+    "refill": 8.1,
     "queue": 8.3,
-    "sota": 1336.3,
-    "learn_done": 1336.9,
-    "day_learn_proactive": 1336.9,
-    "service_unison": 1337.1
+    "sota": 271.1,
+    "learn_done": 271.7,
+    "day_learn_proactive": 271.7,
+    "service_unison": 271.8
   },
   "config": {
     "defaults": 61,
@@ -47,24 +47,24 @@
   },
   "alive": {
     "alive": true,
-    "ts": "2026-12-13T16:48:46.285673+00:00",
+    "ts": "2026-12-13T17:36:19.371903+00:00",
     "root": "C:\\Users\\Otcde\\ETHER",
     "ollama": true,
     "bin": "C:\\Users\\Otcde\\AppData\\Local\\Programs\\Ollama\\ollama.EXE"
   },
   "publish": {
-    "ts": "2026-12-13T16:48:40.595717+00:00",
+    "ts": "2026-12-13T17:40:44.077758+00:00",
     "os": "nt",
     "ok": true,
     "refused_code": [],
     "refused_unchanged": 2,
     "urgent": false,
     "note": "throttled",
-    "last_push_ts": "2026-12-13T16:32:54.813368+00:00",
+    "last_push_ts": "2026-12-13T17:10:56.158017+00:00",
     "fail_streak": 0
   },
   "heal": {
-    "ts": "2026-12-13T16:48:41.891890+00:00",
+    "ts": "2026-12-13T17:36:15.131108+00:00",
     "os": "nt",
     "ok": true,
     "armed": true,
@@ -105,7 +105,7 @@
     "note": "supervisor_owns_loop"
   },
   "keepalive": {
-    "ts": "2026-12-13T16:48:44.570099+00:00",
+    "ts": "2026-12-13T17:36:17.714816+00:00",
     "os": "nt",
     "ok": true,
     "armed": true,
@@ -138,7 +138,7 @@
   },
   "ollama_start": true,
   "attach": {
-    "updated": "2026-12-13T16:48:46.131704+00:00",
+    "updated": "2026-12-13T17:36:19.268844+00:00",
     "ok": true,
     "fast_lane": "matrix-worker",
     "live_lane": "ollama_4b",
@@ -182,7 +182,7 @@
     "healthy_h": 9.54,
     "note": "auto",
     "baseline_kpgh": 0.1929,
-    "b_gpu_hours": 19.755,
+    "b_gpu_hours": 20.345,
     "b_kpgh": 1.8239,
     "judged": true,
     "events": [
@@ -202,58 +202,61 @@
     ]
   },
   "self_drive": {
-    "ts": "2026-12-13T16:48:47+00:00",
-    "selectable_before": 56,
+    "ts": "2026-12-13T17:36:20+00:00",
+    "selectable_before": 38,
     "steps": [],
     "last_attempt_age_s": 26,
     "dry_streak": 0,
     "floor": {
       "floor": 4,
-      "selectable_in": 56,
+      "selectable_in": 38,
       "readmit_due": 0,
-      "selectable": 56
+      "selectable": 38
     },
     "ran": false,
     "why": "selectable",
-    "selectable": 56,
+    "selectable": 38,
     "widened": false
   },
-  "next_goal": "type_union_attr_first_hour_report_host_view",
+  "next_goal": "fix_test_honest_gate_unchanged",
   "lost_kept": 0,
   "seed_depth": 0,
   "real_queue": {
     "open": 182,
     "done": 40,
     "dropped": 89,
-    "scan_ts": "2026-12-13T16:31:30.804820+00:00",
-    "selectable": 56,
+    "scan_ts": "2026-12-13T17:33:00.294062+00:00",
+    "selectable": 38,
     "blocked": {
-      "route_throttled": 64,
       "route_retired": 58,
-      "exhausted": 4
+      "exhausted": 6,
+      "route_throttled": 80
     },
     "abort_reasons": {
       "baseline timeout": 3
     },
-    "secs_per_file": 9.675,
-    "gate_timeout_s": 310,
+    "secs_per_file": 12.889,
+    "gate_timeout_s": 412,
+    "next_retry": "2026-12-17T17:27:06+00:00",
     "exhausted_detail": {
       "due": 0,
-      "cooling": 0,
+      "cooling": 2,
       "final": 4
     }
   },
   "sota": {
-    "goal": "type_union_attr_first_hour_report_host_view",
+    "goal": "type_arg_type_batch23_replay_baseline",
     "kind": "lint",
-    "file": "scripts/first_hour_report.py",
+    "file": "scripts/batch23_replay.py",
     "ok": false,
     "honest": false,
-    "note": "gate aborted: after-run timeout",
+    "note": "tests failed",
     "regressions": 0,
     "siblings_failing": 0,
+    "regressions_unknown": true,
+    "gate_stage": "target",
     "restored": [
-      "scripts/first_hour_report.py"
+      "scripts/batch23_replay.py"
     ],
     "learn": {
       "arm": "repair_heavy",
@@ -265,37 +268,25 @@
         "arm": "default"
       }
     },
-    "budget_stop": {
-      "remaining_s": 103.8,
-      "need_s": 240.0,
-      "budget_s": 1440.0
-    },
     "batch": [],
     "tried": [
-      "type_union_attr_first_hour_report_host_view"
+      "fix_test_honest_gate_unchanged",
+      "type_arg_type_batch23_replay_baseline"
     ],
     "kept_n": 0,
     "batch_size": 3,
-    "scan": {
-      "ok": true,
-      "files": 8,
-      "failing": 3,
-      "added": 0,
-      "goals": 183,
-      "secs": 121.3
-    },
     "scouts": {
       "ran": false,
-      "selectable": 56,
+      "selectable": 38,
       "why": "enough"
     },
     "sota_score": 8
   },
   "learning": {
-    "trajectories": 1898,
-    "graded": 1707,
+    "trajectories": 1912,
+    "graded": 1721,
     "passes": 89,
-    "spoiler_share": 0.049,
+    "spoiler_share": 0.048,
     "promoted": {},
     "explore_legacy": false,
     "explore_real": true,
@@ -308,19 +299,19 @@
   },
   "learning_published": {
     "ok": true,
-    "bytes": 15906,
-    "graded": 1707
+    "bytes": 15933,
+    "graded": 1721
   },
   "env": {
-    "ts": "2026-12-13T17:10:55.958346+00:00",
+    "ts": "2026-12-13T17:40:43.901407+00:00",
     "os": "nt",
     "root": "C:\\Users\\Otcde\\ETHER",
-    "disk_free_gb": 139.3,
+    "disk_free_gb": 137.8,
     "disk_total_gb": 475.3,
     "ollama": true,
-    "alive_ts": "2026-12-13T16:48:46.285673+00:00",
+    "alive_ts": "2026-12-13T17:36:19.371903+00:00",
     "kept": 137,
-    "last_goal": "type_union_attr_first_hour_report_host_view",
+    "last_goal": "type_arg_type_batch23_replay_baseline",
     "last_kept": false,
     "batch_size": 0
   },
@@ -352,7 +343,7 @@
   "unison": {
     "ok": true
   },
-  "pass_secs": 1337.1,
+  "pass_secs": 273.3,
   "health": "ok",
   "health_worst": null,
   "health_signals": []

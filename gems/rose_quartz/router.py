@@ -101,7 +101,9 @@ class RoseQuartz:
         primary_model: str | None = None,
         fallback_model: str = "",
     ):
-        self.ollama_base_url = (ollama_base_url or os.getenv("OLLAMA_BASE_URL", "http://localhost:11434")).rstrip("/")
+        if ollama_base_url is None:
+            ollama_base_url = os.getenv("OLLAMA_BASE_URL", "http://localhost:11434")
+        self.ollama_base_url = ollama_base_url.rstrip("/") if ollama_base_url else ""
         try:
             from core.model_select import resolved_fallback, resolved_primary
 

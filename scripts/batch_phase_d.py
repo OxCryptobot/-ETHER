@@ -193,12 +193,15 @@ def _run_pipeline(
             try:
                 from core.loop.handlers.tool_runtime_gate import is_honest_tool_path_pass
 
-                if row.get("ok") and not is_honest_tool_path_pass(row):
+                row_ok = row.get("ok")
+                if row_ok and isinstance(row_ok, bool) and not is_honest_tool_path_pass(row):
                     row["ok"] = False
                     row["honest_tool_path"] = False
-                    row.setdefault("degraded", []).append({"reason": "honest_tool_path_reject"})
+                    degraded_list = getattr(result, "degraded", []) or []
+                    if isinstance(degraded_list, list):
+                        degraded_list.append({"reason": "honest_tool_path_reject"})
                 else:
-                    row["honest_tool_path"] = bool(row.get("ok"))
+                    row["honest_tool_path"] = bool(row_ok)
             except Exception:
                 row["honest_tool_path"] = None
         if not row.get("ok"):

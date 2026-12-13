@@ -421,8 +421,8 @@ def main(argv: Optional[List[str]] = None) -> int:
         by: Dict[str, Dict[str, Any]] = {}
         for r in rows:
             fixture: str = r.get("fixture") or ""
-            arm: str = r.get("arm") or ""
-            by.setdefault(fixture, {})[arm] = r
+            arm_name: str = r.get("arm") or ""
+            by.setdefault(fixture, {})[arm_name] = r
         print(
             f"{'fixture':10} "
             + " ".join(f"{a:10}" for a in ("direct", "pipeline", "bare")),

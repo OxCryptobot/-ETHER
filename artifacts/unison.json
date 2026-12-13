@@ -7,7 +7,7 @@
     "watch": 7843,
     "retired": 8787
   },
-  "app_alive_ts": "2026-12-13T03:23:16.768550+00:00",
+  "app_alive_ts": "2026-12-13T03:51:57.485314+00:00",
   "ollama": true,
   "stale": false,
   "goal": "index",
@@ -73,7 +73,7 @@
     "2026-11-05 ignore: tests passed",
     "2026-11-05 index: tests passed"
   ],
-  "sota_goal": "fix_test_verify_paths_equivalent",
+  "sota_goal": "type_no_redef_repo_fail__useful_body",
   "sota_kept": false,
   "sota_goals": [
     "packed_count",
@@ -204,38 +204,8 @@
     "type_arg_type_lazy_baseline_replay_replay"
   ],
   "env_kept": 126,
-  "env_disk": 145.5,
+  "env_disk": 145.4,
   "env_history": [
-    {
-      "ts": "2026-12-12T20:53:11.583011+00:00",
-      "kept": 116,
-      "disk": 146.7
-    },
-    {
-      "ts": "2026-12-12T21:09:10.762455+00:00",
-      "kept": 117,
-      "disk": 146.7
-    },
-    {
-      "ts": "2026-12-12T21:13:59.561856+00:00",
-      "kept": 117,
-      "disk": 146.6
-    },
-    {
-      "ts": "2026-12-12T21:23:50.205429+00:00",
-      "kept": 117,
-      "disk": 146.7
-    },
-    {
-      "ts": "2026-12-12T21:31:31.566622+00:00",
-      "kept": 117,
-      "disk": 146.7
-    },
-    {
-      "ts": "2026-12-12T21:34:56.086473+00:00",
-      "kept": 117,
-      "disk": 146.7
-    },
     {
       "ts": "2026-12-12T21:35:57.084673+00:00",
       "kept": 117,
@@ -445,6 +415,36 @@
       "ts": "2026-12-13T03:25:57.713040+00:00",
       "kept": 126,
       "disk": 145.5
+    },
+    {
+      "ts": "2026-12-13T03:33:55.384668+00:00",
+      "kept": 126,
+      "disk": 145.5
+    },
+    {
+      "ts": "2026-12-13T03:38:36.490675+00:00",
+      "kept": 126,
+      "disk": 145.4
+    },
+    {
+      "ts": "2026-12-13T03:42:26.333936+00:00",
+      "kept": 126,
+      "disk": 145.4
+    },
+    {
+      "ts": "2026-12-13T03:45:41.901003+00:00",
+      "kept": 126,
+      "disk": 145.4
+    },
+    {
+      "ts": "2026-12-13T03:51:34.038419+00:00",
+      "kept": 126,
+      "disk": 145.4
+    },
+    {
+      "ts": "2026-12-13T03:56:26.209635+00:00",
+      "kept": 126,
+      "disk": 145.4
     }
   ],
   "skills": [
@@ -454,16 +454,16 @@
   "learning": {
     "present": true,
     "schema": 2,
-    "generated": "2026-12-13T03:25:57.193340+00:00",
+    "generated": "2026-12-13T03:56:25.670830+00:00",
     "stale": false,
-    "attempts": 1326,
+    "attempts": 1338,
     "kept": 34,
-    "kept_per_attempt": 0.0256,
-    "kept_per_gpu_hour": 0.347,
-    "revert_rate": 0.4374,
-    "dup_share": 0.1719,
+    "kept_per_attempt": 0.0254,
+    "kept_per_gpu_hour": 0.346,
+    "revert_rate": 0.438,
+    "dup_share": 0.1728,
     "filler_rate": 0.5584,
-    "regressions_caught": 278,
+    "regressions_caught": 279,
     "arms": {},
     "top_arm_share": null,
     "bandit_algo": {
@@ -474,12 +474,12 @@
       "blocked": {
         "exhausted": 21,
         "route_retired": 58,
-        "route_throttled": 58
+        "route_throttled": 31
       },
       "done": 29,
       "dropped": {
         "infra": 1,
-        "no_repo_target": 51,
+        "no_repo_target": 54,
         "protected_target": 16,
         "source_text_assert": 10,
         "too_large": 2,
@@ -493,19 +493,19 @@
       "next_retry": "2026-12-15T01:27:18+00:00",
       "open": 171,
       "released_routes": [
-        "test_import"
+        "type_check"
       ],
       "runnable_under_budget": 92,
-      "selectable": 34
+      "selectable": 61
     },
     "exemplars": {
-      "kept_per_attempt_other": 0.0197,
-      "kept_per_attempt_shown": 0.0688,
+      "kept_per_attempt_other": 0.0196,
+      "kept_per_attempt_shown": 0.0667,
       "kept_when_shown": 11,
       "library": 34,
       "mode": "record",
-      "reuse_rate": 0.6176,
-      "shown": 160
+      "reuse_rate": 0.6471,
+      "shown": 165
     }
   },
   "health": {
@@ -515,7 +515,7 @@
     "worst": null,
     "pull_failures": 0,
     "pull_fix": null,
-    "supervisor_ts": "2026-12-13T03:22:55.843134+00:00",
+    "supervisor_ts": "2026-12-13T03:51:35.779044+00:00",
     "supervisor_stale": false
   },
   "capabilities": {

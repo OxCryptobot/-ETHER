@@ -121,6 +121,7 @@ def sandbox_selftest(code: str, timeout: int = 30) -> Dict[str, Any]:
             "stderr": getattr(payload, "stderr", "")[:500],
         }
     except Exception as e:
+        print(e)
         try:
             compile(code, "<tool>", "exec")
             return {"ok": True, "exit_code": 0, "stdout": "compile_ok_local", "stderr": ""}

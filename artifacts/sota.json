@@ -137,27 +137,27 @@
     "type_arg_type_pull_canary_run_tests",
     "type_union_attr_unison_snapshot",
     "type_index_span_replay_replay",
-    "type_no_redef_batch_phase_d_main"
+    "type_no_redef_batch_phase_d_main",
+    "lint_F841_fabricate_sandbox_selftest"
   ],
   "lessons": [
-    "2026-12-13 type_attr_defined_tool_runtime_kernel_install: duplicate reply",
-    "2026-12-13 fix_test_correct_code_passes_the_gate__alt_flywheel_run_pipeline_once: structure blocked: run_pipeline_once() shrinks 29 -> 8 lines",
-    "2026-12-13 fix_test_verify_paths_equivalent__alt_shadow_runner__run_verify_legacy: structure blocked: _run_verify_legacy() shrinks 29 -> 8 lines",
-    "2026-12-13 fix_test_verify_paths_equivalent__alt_shadow_runner__verify_observable: no edit: no change",
-    "2026-12-13 fix_test_offbox_register_does_not_stamp_alive__alt_runner_register__count: swarm blocked: reverted before",
-    "2026-12-13 fix_test_offbox_register_does_not_stamp_alive__alt_runner_register__runner_dir: swarm blocked: lint: F821:Undefined name `ROOT`; F821:Undefined name `_venv",
-    "2026-12-13 fix_test_offbox_register_does_not_stamp_alive__alt_runner_register__windows: no function",
-    "2026-12-13 fix_test_snapshot_shows_learning_health_and_capabilities__alt_unison__read: swarm blocked: no change"
+    "2026-12-13 type_arg_type_es_replay_bench_greedy: swarm blocked: reverted before",
+    "2026-12-13 type_arg_type_memory_bus_record_critique: swarm blocked: reverted before",
+    "2026-12-13 type_assignment_pull_canary_run_tests: swarm blocked: reverted before",
+    "2026-12-13 type_attr_defined_flywheel_cycle: tests failed",
+    "2026-12-13 lint_F841_fabricate_sandbox_selftest: tests passed, 0 regressions",
+    "2026-12-13 fix_test_auto_fabricate_success_and_failure_paths_agree: tests failed",
+    "2026-12-13 fix_test_context_over_budget_without_compress: swarm blocked: no change",
+    "2026-12-13 fix_test_ungraded_result_falls_back_to_real_grading: no edit: no change"
   ],
   "last": {
-    "goal": "fix_test_snapshot_shows_learning_health_and_capabilities__alt_unison__read",
+    "goal": "fix_test_ungraded_result_falls_back_to_real_grading",
     "kept": false,
     "file": "",
-    "ts": "2026-12-13T19:15:45.907147+00:00"
+    "ts": "2026-12-13T19:49:59.467142+00:00"
   },
   "kept_n": 0,
   "files": [
-    "scripts/compare_runners.py",
     "core/kernel/strangle.py",
     "core/soft_launch.py",
     "scripts/lazy_baseline_replay.py",
@@ -176,12 +176,10 @@
     "core/loop/generate_retry_loop.py",
     "core/loop/plan_exec.py",
     "scripts/pull_canary.py",
-    "scripts/batch_phase_d.py"
+    "scripts/batch_phase_d.py",
+    "gems/grandidierite/fabricate.py"
   ],
   "skipped": [
-    "type_union_attr_holdout_grade_against_holdout",
-    "fix_test_grandidierite_gated",
-    "fix_test_auto_fabricate_success_and_failure_paths_agree",
     "fix_test_steady_has_phase3_templates",
     "fix_test_correct_implementation_is_scored_a_pass",
     "fix_test_wrong_implementation_is_scored_a_fail",
@@ -218,7 +216,10 @@
     "type_arg_type_gem_topo__one",
     "fix_test_whats_next_signals",
     "fix_test_bench_holdouts_discriminate__alt_holdout_strip_module_level_asserts",
-    "fix_test_verify_paths_equivalent__alt_shadow_runner__verify_observable"
+    "fix_test_verify_paths_equivalent__alt_shadow_runner__verify_observable",
+    "type_attr_defined_unison_snapshot",
+    "type_attr_defined_flywheel_cycle",
+    "fix_test_ungraded_result_falls_back_to_real_grading"
   ],
   "filler_retired": 80,
   "goals_real": [
@@ -278,18 +279,19 @@
     "type_arg_type_pull_canary_run_tests",
     "type_union_attr_unison_snapshot",
     "type_index_span_replay_replay",
-    "type_no_redef_batch_phase_d_main"
+    "type_no_redef_batch_phase_d_main",
+    "lint_F841_fabricate_sandbox_selftest"
   ],
   "score": {
-    "ids": 137,
+    "ids": 138,
     "filler": 80,
     "ladder": 45,
-    "real": 7,
+    "real": 8,
     "reverted": 5,
     "share_cap": 0.2,
-    "nonreal_allowed": 1,
-    "nonreal_counted": 1,
-    "score": 8,
-    "real_share": 0.875
+    "nonreal_allowed": 2,
+    "nonreal_counted": 2,
+    "score": 10,
+    "real_share": 0.8
   }
 }

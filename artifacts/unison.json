@@ -7,7 +7,7 @@
     "watch": 7843,
     "retired": 8787
   },
-  "app_alive_ts": "2026-12-13T08:03:49.897641+00:00",
+  "app_alive_ts": "2026-12-13T08:27:03.339414+00:00",
   "ollama": true,
   "stale": false,
   "goal": "index",
@@ -73,8 +73,8 @@
     "2026-11-05 ignore: tests passed",
     "2026-11-05 index: tests passed"
   ],
-  "sota_goal": "type_arg_type_pull_canary_run_tests",
-  "sota_kept": true,
+  "sota_goal": "type_assignment_pull_canary_run_tests",
+  "sota_kept": false,
   "sota_goals": [
     "packed_count",
     "fits_empty",
@@ -212,13 +212,8 @@
     "type_arg_type_pull_canary_run_tests"
   ],
   "env_kept": 134,
-  "env_disk": 145.2,
+  "env_disk": 145.0,
   "env_history": [
-    {
-      "ts": "2026-12-13T01:52:16.464766+00:00",
-      "kept": 124,
-      "disk": 145.4
-    },
     {
       "ts": "2026-12-13T01:55:25.871731+00:00",
       "kept": 124,
@@ -453,6 +448,11 @@
       "ts": "2026-12-13T08:22:15.003516+00:00",
       "kept": 134,
       "disk": 145.2
+    },
+    {
+      "ts": "2026-12-13T08:43:02.700289+00:00",
+      "kept": 134,
+      "disk": 145.0
     }
   ],
   "skills": [
@@ -462,14 +462,14 @@
   "learning": {
     "present": true,
     "schema": 2,
-    "generated": "2026-12-13T08:22:14.413539+00:00",
+    "generated": "2026-12-13T08:43:02.102677+00:00",
     "stale": false,
-    "attempts": 1397,
+    "attempts": 1399,
     "kept": 42,
-    "kept_per_attempt": 0.0301,
-    "kept_per_gpu_hour": 0.415,
-    "revert_rate": 0.4374,
-    "dup_share": 0.1834,
+    "kept_per_attempt": 0.03,
+    "kept_per_gpu_hour": 0.414,
+    "revert_rate": 0.4375,
+    "dup_share": 0.183,
     "filler_rate": 0.5059,
     "regressions_caught": 280,
     "arms": {},
@@ -480,9 +480,9 @@
     },
     "real_queue": {
       "blocked": {
-        "exhausted": 33,
+        "exhausted": 34,
         "route_retired": 58,
-        "route_throttled": 43
+        "route_throttled": 26
       },
       "done": 37,
       "dropped": {
@@ -494,17 +494,17 @@
         "too_many_sites": 3
       },
       "exhausted_detail": {
-        "cooling": 31,
+        "cooling": 32,
         "due": 0,
         "final": 2
       },
       "next_retry": "2026-12-15T01:27:18+00:00",
-      "open": 164,
+      "open": 165,
       "released_routes": [
-        "test_import"
+        "type_check"
       ],
       "runnable_under_budget": 73,
-      "selectable": 30
+      "selectable": 47
     },
     "exemplars": {
       "kept_per_attempt_other": 0.0231,
@@ -523,7 +523,7 @@
     "worst": null,
     "pull_failures": 0,
     "pull_fix": null,
-    "supervisor_ts": "2026-12-13T08:03:29.107620+00:00",
+    "supervisor_ts": "2026-12-13T08:22:17.144853+00:00",
     "supervisor_stale": false
   },
   "capabilities": {

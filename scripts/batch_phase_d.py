@@ -196,7 +196,7 @@ def _run_pipeline(
                 if row.get("ok") and not is_honest_tool_path_pass(row):
                     row["ok"] = False
                     row["honest_tool_path"] = False
-                    row.setdefault("degraded", []).append("honest_tool_path_reject")
+                    row.setdefault("degraded", []).append({"reason": "honest_tool_path_reject"})
                 else:
                     row["honest_tool_path"] = bool(row.get("ok"))
             except Exception:

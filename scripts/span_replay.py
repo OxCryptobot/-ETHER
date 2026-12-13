@@ -156,7 +156,13 @@ def replay(rows: List[Dict[str, Any]], goals: Dict[str, Any], ref: str = "HEAD")
         entry = goals.get(r["goal"]) or {}
         g_old, g_new = reconstruct(entry, False), reconstruct(entry, True)
         row = {"ts": r["ts"], "goal": r["goal"], "via": r.get("via")}
-        if g_old is None:
+        entry = goals.get(r["goal"]) or {}
+        g_old, g_new = reconstruct(entry, False), reconstruct(entry, True)
+        if not isinstance(g_old, dict):
+            out.append({**row, "case": "no_goal"})
+            out[-1]["after"] = {"ok": None}
+            continue
+        if not isinstance(g_new, dict):
             out.append({**row, "case": "no_goal"})
             out[-1]["after"] = {"ok": None}
             continue

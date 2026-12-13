@@ -134,8 +134,29 @@ def learning_view(root: Path) -> Dict[str, Any]:
     ls = _read(root / "artifacts" / "learning_summary.json")
     if not ls:
         return {"present": False}
-    m = ls.get("metrics") if isinstance(ls.get("metrics"), dict) else {}
-    arms_in = ls.get("arms") if isinstance(ls.get("arms"), dict) else {}
+    m = {}
+    arms_in = {}
+    bandit = {}
+    gen = ""
+    schema = None
+    real_queue = None
+    exemplars = None
+    attempts = 0
+    kept = 0
+    kept_per_attempt = 0.0
+    kept_per_gpu_hour = 0.0
+    revert_rate = 0.0
+    dup_share = 0.0
+    filler_rate = 0.0
+    regressions_caught = 0
+    if isinstance(ls, dict):
+        m = ls.get("metrics") or {}
+        arms_in = ls.get("arms") or {}
+        bandit = ls.get("bandit") or {}
+        gen = str(ls.get("generated") or "")
+        schema = ls.get("schema")
+        real_queue = ls.get("real_queue")
+        exemplars = ls.get("exemplars")
     arms: Dict[str, Dict[str, Any]] = {}
     for kind, cells in arms_in.items():
         if not isinstance(cells, dict):
@@ -144,26 +165,34 @@ def learning_view(root: Path) -> Dict[str, Any]:
             if isinstance(cell, dict):
                 arms.setdefault(str(kind), {})[str(arm)] = {"pulls": cell.get("pulls"), "pass_rate": cell.get("pass_rate")}
     pulls = [c.get("pulls") or 0 for cs in arms.values() for c in cs.values()]
-    bandit = ls.get("bandit") if isinstance(ls.get("bandit"), dict) else {}
-    gen = str(ls.get("generated") or "")
+    if isinstance(m, dict):
+        attempts = m.get("attempts") or 0
+        kept = m.get("kept") or 0
+        kept_per_attempt = m.get("kept_per_attempt") or 0.0
+        kept_per_gpu_hour = m.get("kept_per_gpu_hour") or 0.0
+        revert_rate = m.get("revert_rate") or 0.0
+        dup_share = m.get("dup_share") or 0.0
+        filler_rate = m.get("filler_rate") or 0.0
+        regressions_caught = m.get("regressions_caught") or 0
+    bandit_algo = bandit.get("algo") if isinstance(bandit, dict) else None
     return {
         "present": True,
-        "schema": ls.get("schema"),
+        "schema": schema,
         "generated": gen or None,
         "stale": _stale(gen),
-        "attempts": m.get("attempts"),
-        "kept": m.get("kept"),
-        "kept_per_attempt": m.get("kept_per_attempt"),
-        "kept_per_gpu_hour": m.get("kept_per_gpu_hour"),
-        "revert_rate": m.get("revert_rate"),
-        "dup_share": m.get("dup_share"),
-        "filler_rate": m.get("filler_rate"),
-        "regressions_caught": m.get("regressions_caught"),
+        "attempts": attempts,
+        "kept": kept,
+        "kept_per_attempt": kept_per_attempt,
+        "kept_per_gpu_hour": kept_per_gpu_hour,
+        "revert_rate": revert_rate,
+        "dup_share": dup_share,
+        "filler_rate": filler_rate,
+        "regressions_caught": regressions_caught,
         "arms": arms,
         "top_arm_share": round(max(pulls) / sum(pulls), 3) if pulls and sum(pulls) else None,
-        "bandit_algo": bandit.get("algo"),
-        "real_queue": ls.get("real_queue") if isinstance(ls.get("real_queue"), dict) else None,
-        "exemplars": ls.get("exemplars") if isinstance(ls.get("exemplars"), dict) else None,
+        "bandit_algo": bandit_algo,
+        "real_queue": real_queue,
+        "exemplars": exemplars,
     }
 
 

@@ -7,7 +7,7 @@
     "watch": 7843,
     "retired": 8787
   },
-  "app_alive_ts": "2026-12-13T10:19:50.004738+00:00",
+  "app_alive_ts": "2026-12-13T10:54:08.297432+00:00",
   "ollama": true,
   "stale": false,
   "goal": "index",
@@ -73,7 +73,7 @@
     "2026-11-05 ignore: tests passed",
     "2026-11-05 index: tests passed"
   ],
-  "sota_goal": "type_attr_defined_infra_status__docker_probe",
+  "sota_goal": "type_attr_defined_memory_Citrine__connect",
   "sota_kept": false,
   "sota_goals": [
     "packed_count",
@@ -212,38 +212,8 @@
     "type_arg_type_pull_canary_run_tests"
   ],
   "env_kept": 134,
-  "env_disk": 143.0,
+  "env_disk": 143.1,
   "env_history": [
-    {
-      "ts": "2026-12-13T05:07:27.775127+00:00",
-      "kept": 129,
-      "disk": 145.4
-    },
-    {
-      "ts": "2026-12-13T05:12:31.747306+00:00",
-      "kept": 129,
-      "disk": 145.3
-    },
-    {
-      "ts": "2026-12-13T05:21:09.830582+00:00",
-      "kept": 129,
-      "disk": 145.2
-    },
-    {
-      "ts": "2026-12-13T05:31:18.722819+00:00",
-      "kept": 129,
-      "disk": 145.3
-    },
-    {
-      "ts": "2026-12-13T05:51:52.296517+00:00",
-      "kept": 130,
-      "disk": 145.3
-    },
-    {
-      "ts": "2026-12-13T06:06:35.417239+00:00",
-      "kept": 131,
-      "disk": 145.3
-    },
     {
       "ts": "2026-12-13T06:22:59.025521+00:00",
       "kept": 132,
@@ -453,6 +423,36 @@
       "ts": "2026-12-13T10:26:24.513594+00:00",
       "kept": 134,
       "disk": 143.0
+    },
+    {
+      "ts": "2026-12-13T10:28:50.307948+00:00",
+      "kept": 134,
+      "disk": 143.0
+    },
+    {
+      "ts": "2026-12-13T10:38:41.632924+00:00",
+      "kept": 134,
+      "disk": 143.1
+    },
+    {
+      "ts": "2026-12-13T10:43:05.547309+00:00",
+      "kept": 134,
+      "disk": 143.1
+    },
+    {
+      "ts": "2026-12-13T10:46:33.466678+00:00",
+      "kept": 134,
+      "disk": 143.1
+    },
+    {
+      "ts": "2026-12-13T10:53:45.972732+00:00",
+      "kept": 134,
+      "disk": 143.1
+    },
+    {
+      "ts": "2026-12-13T11:01:29.813018+00:00",
+      "kept": 134,
+      "disk": 143.1
     }
   ],
   "skills": [
@@ -462,16 +462,16 @@
   "learning": {
     "present": true,
     "schema": 2,
-    "generated": "2026-12-13T10:26:24.026038+00:00",
+    "generated": "2026-12-13T11:01:29.343395+00:00",
     "stale": false,
-    "attempts": 1445,
+    "attempts": 1457,
     "kept": 42,
-    "kept_per_attempt": 0.0291,
-    "kept_per_gpu_hour": 0.409,
-    "revert_rate": 0.4408,
-    "dup_share": 0.1947,
+    "kept_per_attempt": 0.0288,
+    "kept_per_gpu_hour": 0.408,
+    "revert_rate": 0.4399,
+    "dup_share": 0.1969,
     "filler_rate": 0.5059,
-    "regressions_caught": 282,
+    "regressions_caught": 283,
     "arms": {},
     "top_arm_share": null,
     "bandit_algo": {
@@ -480,9 +480,9 @@
     },
     "real_queue": {
       "blocked": {
-        "exhausted": 55,
+        "exhausted": 61,
         "route_retired": 58,
-        "route_throttled": 52
+        "route_throttled": 47
       },
       "done": 37,
       "dropped": {
@@ -494,24 +494,24 @@
         "too_many_sites": 3
       },
       "exhausted_detail": {
-        "cooling": 53,
+        "cooling": 59,
         "due": 0,
         "final": 2
       },
       "next_retry": "2026-12-15T01:27:18+00:00",
-      "open": 169,
+      "open": 170,
       "released_routes": [],
-      "runnable_under_budget": 56,
+      "runnable_under_budget": 51,
       "selectable": 4
     },
     "exemplars": {
-      "kept_per_attempt_other": 0.0226,
-      "kept_per_attempt_shown": 0.0686,
+      "kept_per_attempt_other": 0.0225,
+      "kept_per_attempt_shown": 0.0664,
       "kept_when_shown": 14,
       "library": 42,
       "mode": "record",
-      "reuse_rate": 0.6905,
-      "shown": 204
+      "reuse_rate": 0.7143,
+      "shown": 211
     }
   },
   "health": {
@@ -521,7 +521,7 @@
     "worst": null,
     "pull_failures": 0,
     "pull_fix": null,
-    "supervisor_ts": "2026-12-13T10:19:29.244816+00:00",
+    "supervisor_ts": "2026-12-13T10:53:47.660158+00:00",
     "supervisor_stale": false
   },
   "capabilities": {

@@ -698,12 +698,30 @@ class RouterClient:
         self, messages: Sequence[Dict[str, str]], max_tokens: int = MAX_TOKENS
     ) -> Dict[str, Any]:
         from core.schemas import ChatMessage, Envelope, RoseQuartzRequest, RoseQuartzResponse
+        from typing import Literal
+
+        valid_roles: set[Literal["system", "user", "assistant", "tool"]] = {
+            "system",
+            "user",
+            "assistant",
+            "tool",
+        }
+
+        processed_messages = []
+        for m in messages:
+            role = m.get("role")
+            if not isinstance(role, str) or role not in valid_roles:
+                continue
+            content = m.get("content")
+            if not isinstance(content, str):
+                continue
+            processed_messages.append(ChatMessage(role=role, content=content))
 
         env = Envelope(
             task_id=uuid4(),
             target_gem="rose-quartz",
             payload=RoseQuartzRequest(
-                messages=[ChatMessage(role=m["role"], content=m["content"]) for m in messages],
+                messages=processed_messages,
                 prefer_local=True,
                 max_tokens=max_tokens,
             ),

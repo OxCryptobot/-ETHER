@@ -55,26 +55,48 @@ def snapshot() -> Dict[str, Any]:
     root = _root()
     alive = _read(root / "artifacts" / "app_alive.json")
     evolve = _read(root / "artifacts" / "evolve.json")
-    skills = evolve.get("skills") if isinstance(evolve.get("skills"), dict) else {}
-    auditor = skills.get("super-auditor") if isinstance(skills.get("super-auditor"), dict) else {}
-    goal = evolve.get("goal") if isinstance(evolve.get("goal"), dict) else {}
-    ts = str(alive.get("ts") or "")
+    skills = {}
+    if isinstance(evolve, dict):
+        skills = evolve.get("skills", {})
+    auditor = {}
+    if isinstance(skills, dict):
+        auditor = skills.get("super-auditor", {})
+    goal = ""
+    if isinstance(evolve, dict):
+        goal = str(evolve.get("goal", ""))
+    ts = ""
+    if isinstance(alive, dict):
+        ts = str(alive.get("ts") or "")
     stale = _stale(ts)
-    gaps = [str(g) for g in (auditor.get("gaps") or [])]
+    gaps = []
+    if isinstance(auditor, dict):
+        gaps = [str(g) for g in auditor.get("gaps", [])]
     if stale and "app_alive_stale" not in gaps:
         gaps.append("app_alive_stale")
-    learn = skills.get("learn") if isinstance(skills.get("learn"), dict) else {}
+    learn = {}
+    if isinstance(skills, dict):
+        learn = skills.get("learn", {})
     live = _read(root / "artifacts" / "live_edit_tx.json")
     growth = _read(root / "artifacts" / "growth.json")
     fail = _read(root / "artifacts" / "repo_fail.json")
     runtime = _read(root / "artifacts" / "runtime.json")
     sota = _read(root / "artifacts" / "sota.json")
-    sota_last = sota.get("last") if isinstance(sota.get("last"), dict) else {}
+    sota_last = {}
+    if isinstance(sota, dict):
+        sota_last = sota.get("last", {})
     host = _read(root / "artifacts" / "host_main.json")
-    trace = fail.get("trace") if isinstance(fail.get("trace"), dict) else {}
-    last = runtime.get("last") if isinstance(runtime.get("last"), dict) else {}
-    run_row = host.get("runtime") if isinstance(host.get("runtime"), dict) else {}
-    goals = [str(item) for item in (runtime.get("goals") or [])]
+    trace = {}
+    if isinstance(fail, dict):
+        trace = fail.get("trace", {})
+    last = {}
+    if isinstance(runtime, dict):
+        last = runtime.get("last", {})
+    run_row = {}
+    if isinstance(host, dict):
+        run_row = host.get("runtime", {})
+    goals = []
+    if isinstance(runtime, dict):
+        goals = [str(item) for item in runtime.get("goals", [])]
     queue: list = []
     current = None
     try:

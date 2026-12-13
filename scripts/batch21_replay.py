@@ -128,10 +128,10 @@ def validate(seed: int = 21) -> Dict[str, Any]:
         misses += [(rel, e) for e in sorted(errs) if e not in allowed]
     # runtime: break 6 modules at once; run every test file outside their impact sets; any new failure = a miss
     six = sample[:6]
-    allowed: set = set()
+    allowed_set: set = set()
     for rel in six:
-        allowed |= set(impact.impact(wt, rel)["all"])
-    rest = [t for t in g["tests"] if t not in allowed]
+        allowed_set |= set(impact.impact(wt, rel)["all"])
+    rest = [t for t in g["tests"] if t not in allowed_set]
     origs = {rel: (wt / rel).read_text(encoding="utf-8") for rel in six}
     try:
         for rel in six:

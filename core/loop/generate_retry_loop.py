@@ -98,7 +98,11 @@ def run_generate_retry_loop(
         ):
             repo_map_txt = repo_map_block()
         context_block = workspace_block() if behaviour.use_workspace_context else ""
-        # Report what actually reached the model, not what was fetched.
+        # Ensure strings are valid before measuring length.
+        exp_txt = str(exp_txt) if exp_txt is not None else ""
+        few_shot_txt = str(few_shot_txt) if few_shot_txt is not None else ""
+        context_block = str(context_block) if context_block is not None else ""
+
         result.experience_chars = len(exp_txt)
         result.few_shot_chars = len(few_shot_txt)
         result.context_chars = len(context_block)

@@ -1,17 +1,17 @@
 {
-  "ts": "2026-12-13T05:31:20.334019+00:00",
+  "ts": "2026-12-13T06:06:37.239874+00:00",
   "state": "running",
   "pid": 19388,
   "started": "2026-12-12T14:30:56.079566+00:00",
-  "cycle": 112,
+  "cycle": 114,
   "failures": 0,
   "pull_failures": 0,
   "health": "ok",
   "health_worst": null,
   "health_signals": [],
   "sync": {
-    "note": "not_behind",
-    "patch": "artifacts/recovered/20261213T052121Z.patch",
+    "note": "merged",
+    "patch": "artifacts/recovered/20261213T055216Z.patch",
     "host_restored": [
       "artifacts/app_alive.json",
       "artifacts/ast_edit_kpi.json",
@@ -44,11 +44,12 @@
       "artifacts/jobs/pending/gem_energy_publish_20261105.json",
       "artifacts/jobs/pending/gem_energy_publish_20261108.json"
     ],
-    "local_only": 0,
+    "pushed": true,
+    "local_only": 2,
     "ok": true,
-    "before": "0514c3600c0b79fecaac7784c23897c5e0a739c2",
-    "after": "0514c3600c0b79fecaac7784c23897c5e0a739c2",
-    "ts": "2026-12-13T05:21:24.078755+00:00"
+    "before": "a6b97c88fce38995ca3917f25a4bb7fd2c0c8f69",
+    "after": "87e6107beb3e09b7b6dcb4224068427ef642dc5f",
+    "ts": "2026-12-13T05:52:23.471469+00:00"
   },
   "quarantined": [],
   "note": "supervisor heartbeat only; LIVE is judged from app_alive.json; health = worst signal",
@@ -70,13 +71,13 @@
     }
   ],
   "last": {
-    "cycle": 112,
+    "cycle": 114,
     "pull": {
       "mode": "reconcile",
-      "before": "0514c3600c0b79fecaac7784c23897c5e0a739c2",
+      "before": "a6b97c88fce38995ca3917f25a4bb7fd2c0c8f69",
       "cleared_index_lock": false,
-      "note": "not_behind",
-      "patch": "artifacts/recovered/20261213T052121Z.patch",
+      "note": "merged",
+      "patch": "artifacts/recovered/20261213T055216Z.patch",
       "host_restored": [
         "artifacts/app_alive.json",
         "artifacts/ast_edit_kpi.json",
@@ -110,10 +111,11 @@
         "artifacts/jobs/pending/gem_energy_publish_20261108.json"
       ],
       "aborted": [],
-      "local_only": 0,
+      "pushed": true,
+      "local_only": 2,
       "ok": true,
-      "after": "0514c3600c0b79fecaac7784c23897c5e0a739c2",
-      "moved": false
+      "after": "87e6107beb3e09b7b6dcb4224068427ef642dc5f",
+      "moved": true
     },
     "ollama": {
       "ok": true
@@ -121,7 +123,7 @@
     "pass": {
       "rc": 0,
       "ok": true,
-      "secs": 596.1,
+      "secs": 853.5,
       "err_tail": "",
       "tree": true
     },

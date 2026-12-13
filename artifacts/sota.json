@@ -130,28 +130,28 @@
     "type_union_attr_router_RoseQuartz___init__",
     "type_operator_batch23_replay_scout_backoff",
     "type_union_attr_unison_learning_view",
-    "type_arg_type_ablation_RouterClient_complete"
+    "type_arg_type_ablation_RouterClient_complete",
+    "type_arg_type_tool_runtime_ToolRuntime_run",
+    "type_arg_type_generate_retry_loop_run_generate_retry_loop"
   ],
   "lessons": [
-    "2026-12-13 type_no_redef_batch_phase_d_main: no edit: no change",
-    "2026-12-13 type_arg_type_batch23_replay_scout_backoff: swarm blocked: no change",
-    "2026-12-13 fix_test_handler_audit_approved: swarm blocked: no change",
-    "2026-12-13 type_arg_type_batch23_replay_scout_backoff: tests failed",
     "2026-12-13 type_operator_batch20_replay_memory: swarm blocked: no change",
     "2026-12-13 fix_test_new_modules_importable: regression",
     "2026-12-13 type_assignment_bandit_sim_run_one: swarm blocked: no change",
-    "2026-12-13 type_arg_type_ablation_RouterClient_complete: tests passed, 0 regressions"
+    "2026-12-13 type_arg_type_ablation_RouterClient_complete: tests passed, 0 regressions",
+    "2026-12-13 fix_test_grandidierite_gated: tests failed",
+    "2026-12-13 type_arg_type_tool_runtime_ToolRuntime_run: tests passed, 0 regressions",
+    "2026-12-13 type_union_attr_tool_runtime_ToolRuntime_run: tests failed",
+    "2026-12-13 type_arg_type_generate_retry_loop_run_generate_retry_loop: tests passed, 0 regressions"
   ],
   "last": {
-    "goal": "type_arg_type_ablation_RouterClient_complete",
+    "goal": "type_arg_type_generate_retry_loop_run_generate_retry_loop",
     "kept": true,
-    "file": "scripts/ablation.py",
-    "ts": "2026-12-13T05:51:48.419486+00:00"
+    "file": "core/loop/generate_retry_loop.py",
+    "ts": "2026-12-13T06:22:57.933385+00:00"
   },
   "kept_n": 1,
   "files": [
-    "core/loop/handlers/verify.py",
-    "scripts/gate_replay.py",
     "core/operator_surface.py",
     "scripts/batch_phase_d.py",
     "scripts/flywheel.py",
@@ -169,11 +169,11 @@
     "scripts/batch21_replay.py",
     "gems/rose_quartz/router.py",
     "scripts/unison.py",
-    "scripts/ablation.py"
+    "scripts/ablation.py",
+    "core/tool_runtime.py",
+    "core/loop/generate_retry_loop.py"
   ],
   "skipped": [
-    "type_arg_type_batch23_replay_temp",
-    "type_index_evolution_status_evolution_status",
     "fix_test_code_that_always_crashes_exits_non_zero_async_only_",
     "fix_test_code_that_always_crashes_exits_non_zero_class_only_",
     "fix_test_snapshot_shows_learning_health_and_capabilities",
@@ -211,7 +211,9 @@
     "type_arg_type_batch23_replay_baseline",
     "type_attr_defined_hard_live_boot_patch_runtime",
     "type_no_redef_batch_phase_d_main",
-    "type_arg_type_batch23_replay_scout_backoff"
+    "type_arg_type_batch23_replay_scout_backoff",
+    "fix_test_grandidierite_gated",
+    "type_union_attr_tool_runtime_ToolRuntime_run"
   ],
   "filler_retired": 80,
   "goals_real": [
@@ -264,12 +266,14 @@
     "type_union_attr_router_RoseQuartz___init__",
     "type_operator_batch23_replay_scout_backoff",
     "type_union_attr_unison_learning_view",
-    "type_arg_type_ablation_RouterClient_complete"
+    "type_arg_type_ablation_RouterClient_complete",
+    "type_arg_type_tool_runtime_ToolRuntime_run",
+    "type_arg_type_generate_retry_loop_run_generate_retry_loop"
   ],
   "score": {
-    "ids": 130,
+    "ids": 132,
     "filler": 80,
-    "ladder": 38,
+    "ladder": 40,
     "real": 7,
     "reverted": 5,
     "share_cap": 0.2,

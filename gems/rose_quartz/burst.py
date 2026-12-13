@@ -30,20 +30,23 @@ def burst_enabled() -> bool:
 
 
 def _budget_ok() -> bool:
-    max_calls = int(os.getenv("ETHER_BURST_MAX_CALLS", "40"))
+    max_calls: int = int(os.getenv("ETHER_BURST_MAX_CALLS", "40"))
     STATE.parent.mkdir(parents=True, exist_ok=True)
     day = datetime.now(timezone.utc).strftime("%Y-%m-%d")
-    st = {"day": day, "calls": 0}
+    st: dict[str, int] = {"day": day, "calls": 0}
     if STATE.exists():
         try:
-            st = json.loads(STATE.read_text(encoding="utf-8"))
+            data = json.loads(STATE.read_text(encoding="utf-8"))
+            if isinstance(data, dict):
+                st = data
         except Exception:
             pass
     if st.get("day") != day:
         st = {"day": day, "calls": 0}
-    if int(st.get("calls") or 0) >= max_calls:
+    calls = int(st.get("calls", 0))
+    if calls >= max_calls:
         return False
-    st["calls"] = int(st.get("calls") or 0) + 1
+    st["calls"] = calls + 1
     STATE.write_text(json.dumps(st, indent=2), encoding="utf-8")
     return True
 

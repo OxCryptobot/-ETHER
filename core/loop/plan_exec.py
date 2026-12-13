@@ -70,7 +70,7 @@ def execute_dispatched(rows: List[Dict[str, Optional[str]]]) -> List[Dict[str, A
     for row in dispatch_walked(rows) if rows and "dispatched" not in rows[0] else rows:
         result = execute_tool(row.get("tool"))
         item = dict(row)
-        item["result_ok"] = bool(result.get("ok"))
-        item["executed"] = row.get("tool") is not None
+        item["result_ok"] = str(bool(result.get("ok")))
+        item["executed"] = str(row.get("tool") is not None)
         out.append(item)
     return out

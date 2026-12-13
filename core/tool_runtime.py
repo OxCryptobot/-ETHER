@@ -418,7 +418,7 @@ class ToolRuntime:
                     if isinstance(decision.get("args"), dict)
                     else {}
                 )
-                obs = self._execute(tool, args)
+                obs = self._execute(tool, args or {})
                 try:
                     from core.loop.stream_obs import stream_observation
                     stream_observation(tool, {"ok": bool(obs.get("ok")), "error": obs.get("error", "")}, job_id=self.run_id)

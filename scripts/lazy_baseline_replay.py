@@ -81,7 +81,7 @@ def replay(rows: List[Dict[str, Any]], baseline_s: Optional[float] = None,
     rows = [r for r in rows if r.get("note") is not None]
     present = [float(r.get("secs") or 0) for r in rows if classify(r) == "present" and float(r.get("secs") or 0) > 0]
     b = baseline_s if baseline_s is not None else (statistics.median(present) if present else 0.0)
-    nofn = [float(r.get("secs") or 0) for r in rows if _norm(r.get("note")).startswith("no function")]
+    nofn = [float(r.get("secs") or 0) for r in rows if _norm(r.get("note") or "").startswith("no function")]
     m = model_s if model_s is not None else max(0.0, (statistics.median(nofn) if nofn else b) - b)
     classes: Dict[str, int] = {}
     before = after = 0.0

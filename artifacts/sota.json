@@ -125,23 +125,24 @@
     "type_operator_batch23_replay_temp",
     "type_arg_type_batch_phase_d__run_pipeline",
     "type_union_attr_batch_phase_d__run_pipeline",
-    "type_no_redef_batch21_replay_validate"
+    "type_no_redef_batch21_replay_validate",
+    "type_arg_type_lazy_baseline_replay_replay"
   ],
   "lessons": [
-    "2026-12-13 type_no_redef_batch21_replay_validate: tests passed, 0 regressions",
-    "2026-12-13 fix_test_wrong_implementation_is_scored_a_fail: tests failed",
-    "2026-12-13 fix_test_correct_implementation_is_scored_a_pass: tests failed",
-    "2026-12-13 fix_test_wrong_implementation_is_scored_a_fail: no function",
-    "2026-12-13 type_assignment_router_RoseQuartz___init__: tests failed",
-    "2026-12-13 type_arg_type_pull_canary_run_tests: gate aborted: after-run timeout",
     "2026-12-13 fix_test_ungraded_result_falls_back_to_real_grading: tests failed",
-    "2026-12-13 type_attr_defined_flywheel_cycle: tests failed"
+    "2026-12-13 type_attr_defined_flywheel_cycle: tests failed",
+    "2026-12-13 type_union_attr_first_hour_report_host_view: tests failed",
+    "2026-12-13 type_arg_type_lazy_baseline_replay_replay: tests passed, 0 regressions",
+    "2026-12-13 fix_test_flex_replace_exact_and_stripped: tests failed",
+    "2026-12-13 fix_test_code_that_always_crashes_exits_non_zero_crash_with_asse: tests failed",
+    "2026-12-13 fix_test_correct_code_passes_the_gate: tests failed",
+    "2026-12-13 fix_test_verify_paths_equivalent: tests failed"
   ],
   "last": {
-    "goal": "type_attr_defined_flywheel_cycle",
+    "goal": "fix_test_verify_paths_equivalent",
     "kept": false,
     "file": "",
-    "ts": "2026-12-13T02:53:30.156846+00:00"
+    "ts": "2026-12-13T03:25:56.639318+00:00"
   },
   "kept_n": 0,
   "files": [
@@ -167,10 +168,6 @@
     "scripts/batch21_replay.py"
   ],
   "skipped": [
-    "type_call_overload_batch23_replay_temp",
-    "type_union_attr_unison_learning_view",
-    "fix_test_context_over_budget_without_compress",
-    "type_union_attr_unison_snapshot",
     "fix_test_grading_does_not_write_to_the_host__alt_holdout_strip_module_level_asserts",
     "fix_test_auto_fabricate_success_and_failure_paths_agree__alt_fail_streak__load",
     "fix_test_auto_fabricate_success_and_failure_paths_agree__alt_fail_streak__save",
@@ -206,7 +203,11 @@
     "fix_test_correct_implementation_is_scored_a_pass",
     "type_assignment_router_RoseQuartz___init__",
     "fix_test_ungraded_result_falls_back_to_real_grading",
-    "type_attr_defined_flywheel_cycle"
+    "type_attr_defined_flywheel_cycle",
+    "type_union_attr_first_hour_report_host_view",
+    "fix_test_code_that_always_crashes_exits_non_zero_crash_with_asse",
+    "fix_test_correct_code_passes_the_gate",
+    "fix_test_verify_paths_equivalent"
   ],
   "filler_retired": 80,
   "goals_real": [
@@ -254,12 +255,13 @@
     "type_operator_batch23_replay_temp",
     "type_arg_type_batch_phase_d__run_pipeline",
     "type_union_attr_batch_phase_d__run_pipeline",
-    "type_no_redef_batch21_replay_validate"
+    "type_no_redef_batch21_replay_validate",
+    "type_arg_type_lazy_baseline_replay_replay"
   ],
   "score": {
-    "ids": 125,
+    "ids": 126,
     "filler": 80,
-    "ladder": 33,
+    "ladder": 34,
     "real": 7,
     "reverted": 5,
     "share_cap": 0.2,

@@ -133,27 +133,27 @@
     "type_arg_type_ablation_RouterClient_complete",
     "type_arg_type_tool_runtime_ToolRuntime_run",
     "type_arg_type_generate_retry_loop_run_generate_retry_loop",
-    "type_assignment_plan_exec_execute_dispatched"
+    "type_assignment_plan_exec_execute_dispatched",
+    "type_arg_type_pull_canary_run_tests"
   ],
   "lessons": [
-    "2026-12-13 type_arg_type_gem_topo__one: swarm blocked: no edit",
-    "2026-12-13 type_assignment_plan_exec_execute_dispatched: tests passed, 0 regressions",
-    "2026-12-13 type_attr_defined_bandit_sim_run_one: swarm blocked: no change",
-    "2026-12-13 fix_test_correct_code_passes_the_gate: tests failed",
-    "2026-12-13 type_arg_type_span_replay_replay: no edit: syntax: unexpected indent",
-    "2026-12-13 fix_test_verify_paths_equivalent: tests failed",
-    "2026-12-13 type_attr_defined_tool_runtime_kernel_install: no edit: no change",
-    "2026-12-13 type_dict_item_ether_role_run_tools: swarm blocked: no change"
+    "2026-12-13 type_call_overload_burst__budget_ok: tests failed",
+    "2026-12-13 type_assignment_close_run_close_run: no edit: syntax: unexpected indent",
+    "2026-12-13 type_arg_type_es_replay_bench_greedy: swarm blocked: no change",
+    "2026-12-13 fix_test_whats_next_signals: tests failed",
+    "2026-12-13 type_arg_type_memory_bus_record_critique: no edit: syntax: invalid syntax",
+    "2026-12-13 type_arg_type_pull_canary_run_tests: tests passed, 0 regressions",
+    "2026-12-13 fix_test_offbox_register_does_not_stamp_alive: tests failed",
+    "2026-12-13 type_assignment_pull_canary_run_tests: swarm blocked: no change"
   ],
   "last": {
-    "goal": "type_dict_item_ether_role_run_tools",
+    "goal": "type_assignment_pull_canary_run_tests",
     "kept": false,
     "file": "",
-    "ts": "2026-12-13T07:59:26.956002+00:00"
+    "ts": "2026-12-13T08:43:01.559056+00:00"
   },
   "kept_n": 0,
   "files": [
-    "scripts/batch_phase_d.py",
     "scripts/flywheel.py",
     "scripts/compare_runners.py",
     "core/kernel/strangle.py",
@@ -172,14 +172,10 @@
     "scripts/ablation.py",
     "core/tool_runtime.py",
     "core/loop/generate_retry_loop.py",
-    "core/loop/plan_exec.py"
+    "core/loop/plan_exec.py",
+    "scripts/pull_canary.py"
   ],
   "skipped": [
-    "type_attr_defined_flywheel_cycle",
-    "type_union_attr_first_hour_report_host_view",
-    "fix_test_code_that_always_crashes_exits_non_zero_crash_with_asse",
-    "fix_test_correct_code_passes_the_gate",
-    "fix_test_verify_paths_equivalent",
     "type_arg_type_repo_fail_run",
     "type_arg_type_tool_runtime__default_rose_call",
     "type_assignment_build_calibrated_build_document",
@@ -214,7 +210,12 @@
     "type_index_evolution_status_evolution_status",
     "type_arg_type_gem_topo__one",
     "type_arg_type_span_replay_replay",
-    "type_attr_defined_tool_runtime_kernel_install"
+    "type_attr_defined_tool_runtime_kernel_install",
+    "type_call_overload_burst__budget_ok",
+    "type_assignment_close_run_close_run",
+    "fix_test_whats_next_signals",
+    "type_arg_type_memory_bus_record_critique",
+    "fix_test_offbox_register_does_not_stamp_alive"
   ],
   "filler_retired": 80,
   "goals_real": [
@@ -270,12 +271,13 @@
     "type_arg_type_ablation_RouterClient_complete",
     "type_arg_type_tool_runtime_ToolRuntime_run",
     "type_arg_type_generate_retry_loop_run_generate_retry_loop",
-    "type_assignment_plan_exec_execute_dispatched"
+    "type_assignment_plan_exec_execute_dispatched",
+    "type_arg_type_pull_canary_run_tests"
   ],
   "score": {
-    "ids": 133,
+    "ids": 134,
     "filler": 80,
-    "ladder": 41,
+    "ladder": 42,
     "real": 7,
     "reverted": 5,
     "share_cap": 0.2,

@@ -52,7 +52,14 @@ def run_tests(base: Path, timeout: Optional[int] = None) -> Dict[str, Any]:
     files = test_files(base)
     if not files:
         return {"ok": True, "failing": [], "n": 0, "files": 0}
-    t = int(timeout or os.getenv("ETHER_CANARY_TIMEOUT_S", "900"))
+    env_timeout: Optional[int] = os.getenv("ETHER_CANARY_TIMEOUT_S")
+    if env_timeout is None:
+        t = timeout
+    else:
+        try:
+            t = int(env_timeout)
+        except ValueError:
+            t = timeout
     res = gs.run_pytest(base, files, timeout=t, clean_env=True)
     status = res.get("status") or {}
     ran = bool(status) and not res.get("timeout") and not res.get("sandbox_error")

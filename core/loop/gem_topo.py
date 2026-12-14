@@ -31,6 +31,16 @@ TOPO: List[str] = [
 
 
 def _one(registry: Any, name: str, payload: Any, timeout: int = 8) -> Dict[str, Any]:
+    from core.schemas import Envelope
+    from typing import Literal
+    
+    valid_target_gems: set[Literal["clear-quartz", "rose-quartz", "citrine", "selenite", "amethyst", "black-tourmaline", "labradorite", "grandidierite"]] = {
+        "clear-quartz", "rose-quartz", "citrine", "selenite", "amethyst", "black-tourmaline", "labradorite", "grandidierite"
+    }
+    
+    if name not in valid_target_gems:
+        raise ValueError(f"Invalid target_gem: {name}")
+    
     env = Envelope(task_id=uuid4(), target_gem=name, payload=payload, timeout_seconds=timeout)
     try:
         res = registry.execute(env)

@@ -1,28 +1,17 @@
 {
-  "ts": "2026-12-14T08:07:08.656003+00:00",
-  "state": "backoff",
+  "ts": "2026-12-14T08:37:05.715346+00:00",
+  "state": "running",
   "pid": 19388,
   "started": "2026-12-12T14:30:56.079566+00:00",
-  "cycle": 474,
-  "failures": 1,
+  "cycle": 494,
+  "failures": 0,
   "pull_failures": 0,
-  "health": "failing",
-  "health_worst": "writer_pass: host_main pass rc -9: timeout",
-  "health_signals": [
-    {
-      "name": "writer_pass",
-      "level": "failing",
-      "detail": "host_main pass rc -9: timeout"
-    },
-    {
-      "name": "learning_error",
-      "level": "degraded",
-      "detail": "MemoryError: "
-    }
-  ],
+  "health": "ok",
+  "health_worst": null,
+  "health_signals": [],
   "sync": {
     "note": "not_behind",
-    "patch": "artifacts/recovered/20261214T073704Z.patch",
+    "patch": "artifacts/recovered/20261214T083537Z.patch",
     "host_restored": [
       "artifacts/app_alive.json",
       "artifacts/ast_edit_kpi.json",
@@ -31,6 +20,7 @@
       "artifacts/env.json",
       "artifacts/env_history.json",
       "artifacts/evolve.json",
+      "artifacts/exe_writer.json",
       "artifacts/gem_energy.json",
       "artifacts/git_push.json",
       "artifacts/honest_kpi.json",
@@ -52,14 +42,13 @@
       "artifacts/jobs/pending/gem_energy_publish_20261103.json",
       "artifacts/jobs/pending/gem_energy_publish_20261104.json",
       "artifacts/jobs/pending/gem_energy_publish_20261105.json",
-      "artifacts/jobs/pending/gem_energy_publish_20261108.json",
-      "artifacts/jobs/pending/gem_energy_publish_20261109.json"
+      "artifacts/jobs/pending/gem_energy_publish_20261108.json"
     ],
     "local_only": 0,
     "ok": true,
-    "before": "5a7f64f5b4a7c48707c34bc7eb566e578c7f6900",
-    "after": "5a7f64f5b4a7c48707c34bc7eb566e578c7f6900",
-    "ts": "2026-12-14T07:37:08.214789+00:00"
+    "before": "5f1e53de90b8097a0ddb2920bd7861c0e40a5de2",
+    "after": "5f1e53de90b8097a0ddb2920bd7861c0e40a5de2",
+    "ts": "2026-12-14T08:35:40.291388+00:00"
   },
   "quarantined": [],
   "note": "supervisor heartbeat only; LIVE is judged from app_alive.json; health = worst signal",
@@ -81,13 +70,13 @@
     }
   ],
   "last": {
-    "cycle": 474,
+    "cycle": 494,
     "pull": {
       "mode": "reconcile",
-      "before": "5a7f64f5b4a7c48707c34bc7eb566e578c7f6900",
+      "before": "5f1e53de90b8097a0ddb2920bd7861c0e40a5de2",
       "cleared_index_lock": false,
       "note": "not_behind",
-      "patch": "artifacts/recovered/20261214T073704Z.patch",
+      "patch": "artifacts/recovered/20261214T083537Z.patch",
       "host_restored": [
         "artifacts/app_alive.json",
         "artifacts/ast_edit_kpi.json",
@@ -96,6 +85,7 @@
         "artifacts/env.json",
         "artifacts/env_history.json",
         "artifacts/evolve.json",
+        "artifacts/exe_writer.json",
         "artifacts/gem_energy.json",
         "artifacts/git_push.json",
         "artifacts/honest_kpi.json",
@@ -117,34 +107,26 @@
         "artifacts/jobs/pending/gem_energy_publish_20261103.json",
         "artifacts/jobs/pending/gem_energy_publish_20261104.json",
         "artifacts/jobs/pending/gem_energy_publish_20261105.json",
-        "artifacts/jobs/pending/gem_energy_publish_20261108.json",
-        "artifacts/jobs/pending/gem_energy_publish_20261109.json"
+        "artifacts/jobs/pending/gem_energy_publish_20261108.json"
       ],
       "aborted": [],
       "local_only": 0,
       "ok": true,
-      "after": "5a7f64f5b4a7c48707c34bc7eb566e578c7f6900",
+      "after": "5f1e53de90b8097a0ddb2920bd7861c0e40a5de2",
       "moved": false
     },
     "ollama": {
       "ok": true
     },
     "pass": {
-      "rc": -9,
-      "ok": false,
-      "secs": 1800.2,
-      "err_tail": "timeout",
-      "tree": true,
-      "stage": "selfcheck",
-      "stage_elapsed_s": 0.9,
-      "stage_ts": "2026-12-14T07:37:09.774896+00:00",
-      "stages": {
-        "start": 0.0,
-        "selfcheck": 0.9
-      }
+      "rc": 0,
+      "ok": true,
+      "secs": 85.2,
+      "err_tail": "",
+      "tree": true
     },
-    "health": "failing"
+    "health": "ok"
   },
-  "next_in_s": 15.0,
+  "next_in_s": 10.0,
   "dry_streak": 0
 }

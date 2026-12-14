@@ -1,22 +1,22 @@
 {
-  "ts": "2026-12-14T04:54:03.299557+00:00",
+  "ts": "2026-12-14T05:26:35.852153+00:00",
   "root": "C:\\Users\\Otcde\\ETHER",
   "os": "nt",
   "pass_budget_s": 1440.0,
   "stages": {
     "start": 0.0,
-    "selfcheck": 0.7,
-    "publish_start": 2.7,
-    "runner": 5.4,
-    "ollama_attach": 7.0,
-    "live_drain": 7.2,
-    "autopilot": 7.4,
-    "refill": 7.6,
-    "queue": 7.9,
-    "sota": 168.1,
-    "learn_done": 168.7,
-    "day_learn_proactive": 168.7,
-    "service_unison": 168.9
+    "selfcheck": 0.8,
+    "publish_start": 3.3,
+    "runner": 6.1,
+    "ollama_attach": 8.1,
+    "live_drain": 8.6,
+    "autopilot": 8.9,
+    "refill": 9.2,
+    "queue": 9.4,
+    "sota": 1286.9,
+    "learn_done": 1287.5,
+    "day_learn_proactive": 1287.5,
+    "service_unison": 1287.6
   },
   "config": {
     "defaults": 61,
@@ -47,24 +47,24 @@
   },
   "alive": {
     "alive": true,
-    "ts": "2026-12-14T04:54:10.314086+00:00",
+    "ts": "2026-12-14T05:26:43.958046+00:00",
     "root": "C:\\Users\\Otcde\\ETHER",
     "ollama": true,
     "bin": "C:\\Users\\Otcde\\AppData\\Local\\Programs\\Ollama\\ollama.EXE"
   },
   "publish": {
-    "ts": "2026-12-14T04:54:04.632065+00:00",
+    "ts": "2026-12-14T05:26:37.355799+00:00",
     "os": "nt",
     "ok": true,
     "refused_code": [],
     "refused_unchanged": 2,
     "urgent": false,
     "note": "throttled",
-    "last_push_ts": "2026-12-14T04:25:59.130118+00:00",
+    "last_push_ts": "2026-12-14T04:56:52.214719+00:00",
     "fail_streak": 0
   },
   "heal": {
-    "ts": "2026-12-14T04:54:05.987105+00:00",
+    "ts": "2026-12-14T05:26:39.128521+00:00",
     "os": "nt",
     "ok": true,
     "armed": true,
@@ -105,7 +105,7 @@
     "note": "supervisor_owns_loop"
   },
   "keepalive": {
-    "ts": "2026-12-14T04:54:08.667243+00:00",
+    "ts": "2026-12-14T05:26:41.928544+00:00",
     "os": "nt",
     "ok": true,
     "armed": true,
@@ -138,7 +138,7 @@
   },
   "ollama_start": true,
   "attach": {
-    "updated": "2026-12-14T04:54:10.199028+00:00",
+    "updated": "2026-12-14T05:26:43.828822+00:00",
     "ok": true,
     "fast_lane": "matrix-worker",
     "live_lane": "ollama_4b",
@@ -171,7 +171,7 @@
       "medic_hb": 56
     },
     "n": 95,
-    "pending_left": 3,
+    "pending_left": 4,
     "live_kept": 0,
     "alive": true
   },
@@ -182,7 +182,7 @@
     "healthy_h": 9.54,
     "note": "auto",
     "baseline_kpgh": 0.1929,
-    "b_gpu_hours": 16.408,
+    "b_gpu_hours": 15.352,
     "b_kpgh": 1.8239,
     "judged": true,
     "events": [
@@ -202,56 +202,62 @@
     ]
   },
   "self_drive": {
-    "ts": "2026-12-14T04:54:10+00:00",
-    "selectable_before": 6,
+    "ts": "2026-12-14T05:26:44+00:00",
+    "selectable_before": 85,
     "steps": [],
     "last_attempt_age_s": 26,
     "dry_streak": 0,
     "floor": {
       "floor": 4,
-      "selectable_in": 6,
+      "selectable_in": 85,
       "readmit_due": 0,
-      "selectable": 6
+      "selectable": 85
     },
     "ran": false,
     "why": "selectable",
-    "selectable": 6,
+    "selectable": 85,
     "widened": false
   },
-  "next_goal": "lint_F841_es_replay_bench_one_seed",
+  "next_goal": "type_union_attr_first_hour_report_host_view",
   "lost_kept": 0,
   "seed_depth": 0,
   "real_queue": {
     "open": 180,
     "done": 43,
     "dropped": 89,
-    "scan_ts": "2026-12-14T04:49:41.992611+00:00",
-    "selectable": 6,
+    "scan_ts": "2026-12-14T05:24:46.993831+00:00",
+    "selectable": 85,
     "blocked": {
-      "route_throttled": 112,
+      "route_throttled": 31,
       "route_retired": 58,
-      "exhausted": 4
+      "exhausted": 6
     },
     "abort_reasons": {
       "baseline timeout": 3
     },
-    "secs_per_file": 19.065,
-    "gate_timeout_s": 600,
+    "secs_per_file": 12.587,
+    "gate_timeout_s": 403,
     "exhausted_detail": {
       "due": 0,
       "cooling": 0,
-      "final": 4
+      "final": 6
     }
   },
   "sota": {
-    "goal": "lint_F821_product_loop_extract_functions",
+    "goal": "type_union_attr_first_hour_report_host_view",
     "kind": "lint",
-    "file": "core/kernel/product_loop.py",
+    "file": "scripts/first_hour_report.py",
     "ok": false,
     "honest": false,
-    "note": "swarm blocked: reverted before",
+    "note": "keep guard: parent run: timeout",
+    "regressions": 0,
+    "siblings_failing": 0,
+    "gate_stage": "full",
+    "restored": [
+      "scripts/first_hour_report.py"
+    ],
     "learn": {
-      "arm": "default",
+      "arm": "repair_heavy",
       "bucket": "gen|simple",
       "kind": "fail",
       "reward": -0.9,
@@ -260,24 +266,20 @@
         "arm": "default"
       }
     },
+    "budget_stop": {
+      "remaining_s": 153.4,
+      "need_s": 252.0,
+      "budget_s": 1440.0
+    },
     "batch": [],
     "tried": [
-      "lint_F841_es_replay_bench_one_seed",
-      "lint_F821_product_loop_extract_functions"
+      "type_union_attr_first_hour_report_host_view"
     ],
     "kept_n": 0,
     "batch_size": 3,
-    "supply": {
-      "ran": true,
-      "candidates": 51,
-      "added": 0,
-      "by_source": {},
-      "ids": [],
-      "secs": 7.55
-    },
     "scouts": {
       "ran": false,
-      "selectable": 6,
+      "selectable": 85,
       "why": "enough"
     },
     "sota_score": 10
@@ -298,19 +300,19 @@
   },
   "learning_published": {
     "ok": true,
-    "bytes": 16049,
+    "bytes": 16102,
     "graded": 1810
   },
   "env": {
-    "ts": "2026-12-14T04:56:52.029592+00:00",
+    "ts": "2026-12-14T05:48:03.296965+00:00",
     "os": "nt",
     "root": "C:\\Users\\Otcde\\ETHER",
-    "disk_free_gb": 125.9,
+    "disk_free_gb": 126.0,
     "disk_total_gb": 475.3,
     "ollama": true,
-    "alive_ts": "2026-12-14T04:54:10.314086+00:00",
+    "alive_ts": "2026-12-14T05:26:43.958046+00:00",
     "kept": 140,
-    "last_goal": "lint_F821_product_loop_extract_functions",
+    "last_goal": "type_union_attr_first_hour_report_host_view",
     "last_kept": false,
     "batch_size": 0
   },
@@ -342,7 +344,7 @@
   "unison": {
     "ok": true
   },
-  "pass_secs": 168.9,
+  "pass_secs": 1287.6,
   "health": "ok",
   "health_worst": null,
   "health_signals": []

@@ -93,7 +93,7 @@ def extract_functions(text: str) -> Dict[str, str]:
     Import lines directly above a function stay with it. They are not the body,
     and dropping them turns a cross-file call into a NameError.
     """
-    raw = (text or "").replace("```python", "").replace("```", "")
+    raw = (text or "").replace("", "").replace("", "")
     lines = raw.splitlines()
     starts = [i for i, line in enumerate(lines) if line.startswith("def ")]
     found: Dict[str, str] = {}
@@ -106,7 +106,7 @@ def extract_functions(text: str) -> Dict[str, str]:
         src = "\n".join(body).strip() + "\n"
         if "return " not in src:
             continue
-        picked: List[str] = []
+        picked: list[str] = []
         i = start - 1
         while i >= 0 and not lines[i].strip():
             i -= 1

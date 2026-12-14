@@ -142,20 +142,20 @@
     "type_call_overload_burst__budget_ok"
   ],
   "lessons": [
-    "2026-12-14 lint_F841_compare_runners_main: tests failed",
-    "2026-12-14 type_arg_type_bandit_sim_run_one: swarm blocked: reverted before",
-    "2026-12-14 fix_test_code_that_always_crashes_exits_non_zero_async_only_: swarm blocked: reverted before",
-    "2026-12-14 fix_test_correct_code_passes_holdout: duplicate reply",
-    "2026-12-14 fix_test_code_that_always_crashes_exits_non_zero_class_only_: structure blocked: deletes 36% of core/confidence.py (66 -> 42 lines); adds undefined name verification_score",
+    "2026-12-14 fix_test_correct_code_passes_holdout: swarm blocked: reverted before",
     "2026-12-14 fix_test_wrong_code_fails_holdout: swarm blocked: reverted before",
-    "2026-12-14 fix_test_code_that_always_crashes_exits_non_zero_crash_with_asse: swarm blocked: reverted before",
-    "2026-12-14 fix_test_code_that_always_crashes_exits_non_zero_function_no_arg: swarm blocked: reverted before"
+    "2026-12-14 type_assignment_bandit_sim_run_one: swarm blocked: reverted before",
+    "2026-12-14 type_attr_defined_bandit_sim_run_one: swarm blocked: reverted before",
+    "2026-12-14 type_union_attr_holdout_grade_against_holdout: no edit: no change",
+    "2026-12-14 type_union_attr_holdout_grade_against_holdout: swarm blocked: reverted before",
+    "2026-12-14 fix_test_steady_has_phase3_templates: tests failed",
+    "2026-12-14 fix_test_correct_implementation_is_scored_a_pass: tests failed"
   ],
   "last": {
-    "goal": "fix_test_code_that_always_crashes_exits_non_zero_function_no_arg",
+    "goal": "fix_test_correct_implementation_is_scored_a_pass",
     "kept": false,
     "file": "",
-    "ts": "2026-12-14T03:18:39.343070+00:00"
+    "ts": "2026-12-14T03:51:41.288221+00:00"
   },
   "kept_n": 0,
   "files": [
@@ -181,9 +181,6 @@
     "gems/rose_quartz/burst.py"
   ],
   "skipped": [
-    "type_operator_build_calibrated_power_note",
-    "fix_test_grading_runs_the_code_it_was_given",
-    "type_assignment_memory_Citrine__connect",
     "type_operator_gate_replay_code_trees",
     "fix_test_arm_set_is_small_and_every_arm_has_a_behaviour",
     "type_assignment_learning_replay_simulate",
@@ -220,7 +217,10 @@
     "fix_test_code_that_always_crashes_exits_non_zero_private_only_",
     "lint_F811_compare_runners_main",
     "fix_test_handler_scan_dirty_and_audit_rejected_clamps",
-    "lint_F841_compare_runners_main"
+    "lint_F841_compare_runners_main",
+    "type_union_attr_holdout_grade_against_holdout",
+    "fix_test_steady_has_phase3_templates",
+    "fix_test_correct_implementation_is_scored_a_pass"
   ],
   "filler_retired": 80,
   "goals_real": [

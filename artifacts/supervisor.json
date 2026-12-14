@@ -1,17 +1,28 @@
 {
-  "ts": "2026-12-14T07:27:31.631978+00:00",
-  "state": "running",
+  "ts": "2026-12-14T08:07:08.656003+00:00",
+  "state": "backoff",
   "pid": 19388,
   "started": "2026-12-12T14:30:56.079566+00:00",
-  "cycle": 471,
-  "failures": 0,
+  "cycle": 474,
+  "failures": 1,
   "pull_failures": 0,
-  "health": "ok",
-  "health_worst": null,
-  "health_signals": [],
+  "health": "failing",
+  "health_worst": "writer_pass: host_main pass rc -9: timeout",
+  "health_signals": [
+    {
+      "name": "writer_pass",
+      "level": "failing",
+      "detail": "host_main pass rc -9: timeout"
+    },
+    {
+      "name": "learning_error",
+      "level": "degraded",
+      "detail": "MemoryError: "
+    }
+  ],
   "sync": {
     "note": "not_behind",
-    "patch": "artifacts/recovered/20261214T072541Z.patch",
+    "patch": "artifacts/recovered/20261214T073704Z.patch",
     "host_restored": [
       "artifacts/app_alive.json",
       "artifacts/ast_edit_kpi.json",
@@ -46,9 +57,9 @@
     ],
     "local_only": 0,
     "ok": true,
-    "before": "2a93f0c6900d8b41dc1f8dcbacd6d95ef17967b2",
-    "after": "2a93f0c6900d8b41dc1f8dcbacd6d95ef17967b2",
-    "ts": "2026-12-14T07:25:44.630257+00:00"
+    "before": "5a7f64f5b4a7c48707c34bc7eb566e578c7f6900",
+    "after": "5a7f64f5b4a7c48707c34bc7eb566e578c7f6900",
+    "ts": "2026-12-14T07:37:08.214789+00:00"
   },
   "quarantined": [],
   "note": "supervisor heartbeat only; LIVE is judged from app_alive.json; health = worst signal",
@@ -70,13 +81,13 @@
     }
   ],
   "last": {
-    "cycle": 471,
+    "cycle": 474,
     "pull": {
       "mode": "reconcile",
-      "before": "2a93f0c6900d8b41dc1f8dcbacd6d95ef17967b2",
+      "before": "5a7f64f5b4a7c48707c34bc7eb566e578c7f6900",
       "cleared_index_lock": false,
       "note": "not_behind",
-      "patch": "artifacts/recovered/20261214T072541Z.patch",
+      "patch": "artifacts/recovered/20261214T073704Z.patch",
       "host_restored": [
         "artifacts/app_alive.json",
         "artifacts/ast_edit_kpi.json",
@@ -112,21 +123,28 @@
       "aborted": [],
       "local_only": 0,
       "ok": true,
-      "after": "2a93f0c6900d8b41dc1f8dcbacd6d95ef17967b2",
+      "after": "5a7f64f5b4a7c48707c34bc7eb566e578c7f6900",
       "moved": false
     },
     "ollama": {
       "ok": true
     },
     "pass": {
-      "rc": 0,
-      "ok": true,
-      "secs": 106.9,
-      "err_tail": "",
-      "tree": true
+      "rc": -9,
+      "ok": false,
+      "secs": 1800.2,
+      "err_tail": "timeout",
+      "tree": true,
+      "stage": "selfcheck",
+      "stage_elapsed_s": 0.9,
+      "stage_ts": "2026-12-14T07:37:09.774896+00:00",
+      "stages": {
+        "start": 0.0,
+        "selfcheck": 0.9
+      }
     },
-    "health": "ok"
+    "health": "failing"
   },
-  "next_in_s": 10.0,
+  "next_in_s": 15.0,
   "dry_streak": 0
 }

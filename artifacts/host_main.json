@@ -1,22 +1,22 @@
 {
-  "ts": "2026-12-14T07:27:45.337471+00:00",
+  "ts": "2026-12-14T07:33:33.348640+00:00",
   "root": "C:\\Users\\Otcde\\ETHER",
   "os": "nt",
   "pass_budget_s": 1440.0,
   "stages": {
     "start": 0.0,
-    "selfcheck": 0.8,
-    "publish_start": 2.6,
-    "runner": 5.2,
-    "ollama_attach": 6.9,
-    "live_drain": 7.1,
-    "autopilot": 7.2,
-    "refill": 7.5,
-    "queue": 7.7,
-    "sota": 322.7,
-    "learn_done": 323.3,
-    "day_learn_proactive": 323.4,
-    "service_unison": 323.5
+    "selfcheck": 0.9,
+    "publish_start": 3.3,
+    "runner": 6.0,
+    "ollama_attach": 8.1,
+    "live_drain": 8.6,
+    "autopilot": 8.7,
+    "refill": 9.0,
+    "queue": 9.2,
+    "sota": 201.1,
+    "learn_done": 201.1,
+    "day_learn_proactive": 201.1,
+    "service_unison": 201.3
   },
   "config": {
     "defaults": 61,
@@ -47,24 +47,24 @@
   },
   "alive": {
     "alive": true,
-    "ts": "2026-12-14T07:27:52.284544+00:00",
+    "ts": "2026-12-14T07:33:41.421605+00:00",
     "root": "C:\\Users\\Otcde\\ETHER",
     "ollama": true,
     "bin": "C:\\Users\\Otcde\\AppData\\Local\\Programs\\Ollama\\ollama.EXE"
   },
   "publish": {
-    "ts": "2026-12-14T07:27:46.655932+00:00",
+    "ts": "2026-12-14T07:33:34.974133+00:00",
     "os": "nt",
     "ok": true,
     "refused_code": [],
     "refused_unchanged": 2,
     "urgent": false,
     "note": "throttled",
-    "last_push_ts": "2026-12-14T07:00:58.299809+00:00",
+    "last_push_ts": "2026-12-14T07:33:08.876701+00:00",
     "fail_streak": 0
   },
   "heal": {
-    "ts": "2026-12-14T07:27:47.972365+00:00",
+    "ts": "2026-12-14T07:33:36.625172+00:00",
     "os": "nt",
     "ok": true,
     "armed": true,
@@ -105,7 +105,7 @@
     "note": "supervisor_owns_loop"
   },
   "keepalive": {
-    "ts": "2026-12-14T07:27:50.544101+00:00",
+    "ts": "2026-12-14T07:33:39.300871+00:00",
     "os": "nt",
     "ok": true,
     "armed": true,
@@ -138,7 +138,7 @@
   },
   "ollama_start": true,
   "attach": {
-    "updated": "2026-12-14T07:27:52.161564+00:00",
+    "updated": "2026-12-14T07:33:41.284642+00:00",
     "ok": true,
     "fast_lane": "matrix-worker",
     "live_lane": "ollama_4b",
@@ -182,7 +182,7 @@
     "healthy_h": 9.54,
     "note": "auto",
     "baseline_kpgh": 0.1929,
-    "b_gpu_hours": 12.749,
+    "b_gpu_hours": 12.628,
     "b_kpgh": 1.8239,
     "judged": true,
     "events": [
@@ -202,23 +202,23 @@
     ]
   },
   "self_drive": {
-    "ts": "2026-12-14T07:27:52+00:00",
-    "selectable_before": 50,
+    "ts": "2026-12-14T07:33:42+00:00",
+    "selectable_before": 34,
     "steps": [],
-    "last_attempt_age_s": 23,
+    "last_attempt_age_s": 35,
     "dry_streak": 0,
     "floor": {
       "floor": 4,
-      "selectable_in": 50,
+      "selectable_in": 34,
       "readmit_due": 0,
-      "selectable": 50
+      "selectable": 34
     },
     "ran": false,
     "why": "selectable",
-    "selectable": 50,
+    "selectable": 34,
     "widened": false
   },
-  "next_goal": "type_assignment_batch_phase_d_main",
+  "next_goal": "fix_test_offbox_register_does_not_stamp_alive__alt_runner_register__count",
   "lost_kept": 0,
   "seed_depth": 0,
   "real_queue": {
@@ -226,9 +226,9 @@
     "done": 44,
     "dropped": 89,
     "scan_ts": "2026-12-14T07:14:09.888496+00:00",
-    "selectable": 50,
+    "selectable": 34,
     "blocked": {
-      "route_throttled": 62,
+      "route_throttled": 78,
       "route_retired": 58,
       "exhausted": 8
     },
@@ -244,73 +244,54 @@
     }
   },
   "sota": {
-    "goal": "fix_test_handler_audit_approved",
+    "goal": "fix_test_grandidierite_gated",
     "kind": "fix_test",
-    "file": "core/learning.py",
+    "file": "gems/protocol.py",
     "ok": false,
     "honest": false,
-    "note": "no edit: no change",
-    "learn": {
-      "arm": "repair_heavy",
-      "bucket": "repair_logic|complex",
-      "kind": "fail",
-      "reward": -0.9,
-      "promote": {
-        "action": "hold",
-        "arm": "default"
-      }
-    },
+    "note": "no function",
+    "learn_error": "MemoryError",
     "batch": [],
     "tried": [
-      "type_assignment_batch_phase_d_main",
-      "fix_test_handler_audit_approved"
+      "fix_test_offbox_register_does_not_stamp_alive__alt_runner_register__count",
+      "fix_test_grandidierite_gated"
     ],
     "kept_n": 0,
     "batch_size": 3,
-    "prune": {
+    "scan": {
+      "ok": true,
+      "files": 8,
+      "failing": 7,
+      "added": 0,
+      "goals": 179,
+      "secs": 117.9
+    },
+    "supply": {
       "ran": true,
-      "pending": 78,
-      "nodes": 12,
-      "secs": 140.3,
-      "n_dropped": 0,
-      "dropped": []
+      "candidates": 50,
+      "added": 0,
+      "by_source": {},
+      "ids": [],
+      "secs": 8.75
     },
     "scouts": {
       "ran": false,
-      "selectable": 50,
+      "selectable": 34,
       "why": "enough"
     },
     "sota_score": 11
   },
-  "learning": {
-    "trajectories": 2000,
-    "graded": 1809,
-    "passes": 45,
-    "spoiler_share": 0.0,
-    "promoted": {},
-    "explore_legacy": false,
-    "explore_real": true,
-    "by_kind": {
-      "fix_test": 6,
-      "grow_test": 1,
-      "lint": 38
-    }
-  },
-  "learning_published": {
-    "ok": true,
-    "bytes": 16233,
-    "graded": 1809
-  },
+  "learning_error": "MemoryError: ",
   "env": {
-    "ts": "2026-12-14T07:33:08.671016+00:00",
+    "ts": "2026-12-14T07:36:54.446868+00:00",
     "os": "nt",
     "root": "C:\\Users\\Otcde\\ETHER",
-    "disk_free_gb": 125.8,
+    "disk_free_gb": 125.7,
     "disk_total_gb": 475.3,
     "ollama": true,
-    "alive_ts": "2026-12-14T07:27:52.284544+00:00",
+    "alive_ts": "2026-12-14T07:33:41.421605+00:00",
     "kept": 141,
-    "last_goal": "fix_test_handler_audit_approved",
+    "last_goal": "fix_test_grandidierite_gated",
     "last_kept": false,
     "batch_size": 0
   },
@@ -336,14 +317,22 @@
     "queued": false
   },
   "service": {
-    "ok": true,
-    "note": "observe_only"
+    "ok": false,
+    "error": "create_failed",
+    "rc": 3221225794
   },
   "unison": {
     "ok": true
   },
-  "pass_secs": 323.5,
-  "health": "ok",
-  "health_worst": null,
-  "health_signals": []
+  "pass_secs": 201.3,
+  "health": "degraded",
+  "health_worst": "learning_error: MemoryError: ",
+  "health_signals": [
+    {
+      "name": "learning_error",
+      "level": "degraded",
+      "detail": "MemoryError: "
+    }
+  ],
+  "publish_error": "OSError: [WinError 1455] The paging file is too small for this operation to complete"
 }

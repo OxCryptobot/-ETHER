@@ -1,9 +1,9 @@
 {
-  "ts": "2026-12-14T02:13:21.131317+00:00",
+  "ts": "2026-12-14T02:47:17.482929+00:00",
   "state": "running",
   "pid": 19388,
   "started": "2026-12-12T14:30:56.079566+00:00",
-  "cycle": 391,
+  "cycle": 400,
   "failures": 0,
   "pull_failures": 0,
   "health": "ok",
@@ -11,7 +11,7 @@
   "health_signals": [],
   "sync": {
     "note": "not_behind",
-    "patch": "artifacts/recovered/20261214T020927Z.patch",
+    "patch": "artifacts/recovered/20261214T024251Z.patch",
     "host_restored": [
       "artifacts/app_alive.json",
       "artifacts/ast_edit_kpi.json",
@@ -46,9 +46,9 @@
     ],
     "local_only": 0,
     "ok": true,
-    "before": "13eae4a4773dcfabb630533063bfa42e1f786afb",
-    "after": "13eae4a4773dcfabb630533063bfa42e1f786afb",
-    "ts": "2026-12-14T02:09:30.885204+00:00"
+    "before": "083fe66ef93e4d4ebfca6b540e4e2115eea1ed0f",
+    "after": "083fe66ef93e4d4ebfca6b540e4e2115eea1ed0f",
+    "ts": "2026-12-14T02:42:54.484585+00:00"
   },
   "quarantined": [],
   "note": "supervisor heartbeat only; LIVE is judged from app_alive.json; health = worst signal",
@@ -70,13 +70,13 @@
     }
   ],
   "last": {
-    "cycle": 391,
+    "cycle": 400,
     "pull": {
       "mode": "reconcile",
-      "before": "13eae4a4773dcfabb630533063bfa42e1f786afb",
+      "before": "083fe66ef93e4d4ebfca6b540e4e2115eea1ed0f",
       "cleared_index_lock": false,
       "note": "not_behind",
-      "patch": "artifacts/recovered/20261214T020927Z.patch",
+      "patch": "artifacts/recovered/20261214T024251Z.patch",
       "host_restored": [
         "artifacts/app_alive.json",
         "artifacts/ast_edit_kpi.json",
@@ -112,7 +112,7 @@
       "aborted": [],
       "local_only": 0,
       "ok": true,
-      "after": "13eae4a4773dcfabb630533063bfa42e1f786afb",
+      "after": "083fe66ef93e4d4ebfca6b540e4e2115eea1ed0f",
       "moved": false
     },
     "ollama": {
@@ -121,7 +121,7 @@
     "pass": {
       "rc": 0,
       "ok": true,
-      "secs": 230.0,
+      "secs": 262.8,
       "err_tail": "",
       "tree": true
     },

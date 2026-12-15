@@ -1,9 +1,9 @@
 {
-  "ts": "2026-12-15T22:33:15.108414+00:00",
+  "ts": "2026-12-15T23:05:18.476422+00:00",
   "state": "running",
   "pid": 24400,
   "started": "2026-12-15T21:33:22.761106+00:00",
-  "cycle": 17,
+  "cycle": 27,
   "failures": 0,
   "pull_failures": 0,
   "health": "ok",
@@ -11,7 +11,7 @@
   "health_signals": [],
   "sync": {
     "note": "not_behind",
-    "patch": "artifacts/recovered/20261215T223142Z.patch",
+    "patch": "artifacts/recovered/20261215T230331Z.patch",
     "host_restored": [
       "artifacts/app_alive.json",
       "artifacts/ast_edit_kpi.json",
@@ -46,9 +46,9 @@
     ],
     "local_only": 0,
     "ok": true,
-    "before": "64ebd1a921757454291032607318216900958260",
-    "after": "64ebd1a921757454291032607318216900958260",
-    "ts": "2026-12-15T22:31:45.724483+00:00"
+    "before": "5b6d88dea5d72c60a88344cd947c67f72c8ba68d",
+    "after": "5b6d88dea5d72c60a88344cd947c67f72c8ba68d",
+    "ts": "2026-12-15T23:03:33.981201+00:00"
   },
   "quarantined": [],
   "note": "supervisor heartbeat only; LIVE is judged from app_alive.json; health = worst signal",
@@ -80,13 +80,13 @@
     }
   ],
   "last": {
-    "cycle": 17,
+    "cycle": 27,
     "pull": {
       "mode": "reconcile",
-      "before": "64ebd1a921757454291032607318216900958260",
+      "before": "5b6d88dea5d72c60a88344cd947c67f72c8ba68d",
       "cleared_index_lock": false,
       "note": "not_behind",
-      "patch": "artifacts/recovered/20261215T223142Z.patch",
+      "patch": "artifacts/recovered/20261215T230331Z.patch",
       "host_restored": [
         "artifacts/app_alive.json",
         "artifacts/ast_edit_kpi.json",
@@ -122,7 +122,7 @@
       "aborted": [],
       "local_only": 0,
       "ok": true,
-      "after": "64ebd1a921757454291032607318216900958260",
+      "after": "5b6d88dea5d72c60a88344cd947c67f72c8ba68d",
       "moved": false
     },
     "ollama": {
@@ -131,7 +131,7 @@
     "pass": {
       "rc": 0,
       "ok": true,
-      "secs": 89.2,
+      "secs": 104.3,
       "err_tail": "",
       "tree": true
     },

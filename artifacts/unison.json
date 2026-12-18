@@ -7,7 +7,7 @@
     "watch": 7843,
     "retired": 8787
   },
-  "app_alive_ts": "2026-12-18T20:09:12.824726+00:00",
+  "app_alive_ts": "2026-12-18T20:25:10.028278+00:00",
   "ollama": true,
   "stale": false,
   "goal": "index",
@@ -73,7 +73,7 @@
     "2026-11-05 ignore: tests passed",
     "2026-11-05 index: tests passed"
   ],
-  "sota_goal": "fix_test_pipeline_reselects_the_arm_on_retry_with_the_observed_f",
+  "sota_goal": "fix_test_handler_critique_wrong_payload_type",
   "sota_kept": false,
   "sota_goals": [
     "packed_count",
@@ -219,13 +219,8 @@
     "lint_F821_product_loop_extract_functions"
   ],
   "env_kept": 141,
-  "env_disk": 136.2,
+  "env_disk": 135.8,
   "env_history": [
-    {
-      "ts": "2026-12-16T00:19:19.000168+00:00",
-      "kept": 141,
-      "disk": 136.0
-    },
     {
       "ts": "2026-12-16T00:21:56.896885+00:00",
       "kept": 141,
@@ -460,6 +455,11 @@
       "ts": "2026-12-18T20:11:22.241029+00:00",
       "kept": 141,
       "disk": 136.2
+    },
+    {
+      "ts": "2026-12-18T20:26:33.460363+00:00",
+      "kept": 141,
+      "disk": 135.8
     }
   ],
   "skills": [
@@ -469,16 +469,16 @@
   "learning": {
     "present": true,
     "schema": 2,
-    "generated": "2026-12-18T20:11:21.727767+00:00",
+    "generated": "2026-12-18T20:26:32.844245+00:00",
     "stale": false,
     "attempts": 1817,
     "kept": 42,
     "kept_per_attempt": 0.0231,
-    "kept_per_gpu_hour": 0.595,
-    "revert_rate": 0.4095,
-    "dup_share": 0.4548,
+    "kept_per_gpu_hour": 0.594,
+    "revert_rate": 0.4084,
+    "dup_share": 0.4554,
     "filler_rate": 0.0,
-    "regressions_caught": 151,
+    "regressions_caught": 149,
     "arms": {},
     "top_arm_share": null,
     "bandit_algo": {
@@ -487,7 +487,7 @@
     },
     "real_queue": {
       "blocked": {
-        "exhausted": 100,
+        "exhausted": 101,
         "route_retired": 33,
         "target_exhausted": 10
       },
@@ -500,7 +500,7 @@
         "too_many_sites": 3
       },
       "exhausted_detail": {
-        "cooling": 16,
+        "cooling": 17,
         "due": 0,
         "final": 84
       },
@@ -509,8 +509,8 @@
       "released_routes": [
         "sbfl"
       ],
-      "runnable_under_budget": 36,
-      "selectable": 36
+      "runnable_under_budget": 35,
+      "selectable": 35
     },
     "exemplars": {
       "kept_per_attempt_other": 0.0187,
@@ -526,10 +526,10 @@
     "health": "degraded",
     "supervisor": "degraded",
     "host": "ok",
-    "worst": "pull: git pull failed (rc None), 1 cycle(s) in a row; the host is not receiving updates",
-    "pull_failures": 1,
+    "worst": "pull: git pull failed (rc None), 2 cycle(s) in a row; the host is not receiving updates",
+    "pull_failures": 2,
     "pull_fix": null,
-    "supervisor_ts": "2026-12-18T20:08:54.062188+00:00",
+    "supervisor_ts": "2026-12-18T20:11:23.851305+00:00",
     "supervisor_stale": false
   },
   "capabilities": {

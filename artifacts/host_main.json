@@ -1,22 +1,22 @@
 {
-  "ts": "2026-12-18T21:25:17.638032+00:00",
+  "ts": "2026-12-18T21:54:32.930900+00:00",
   "root": "C:\\Users\\Otcde\\ETHER",
   "os": "nt",
   "pass_budget_s": 1440.0,
   "stages": {
     "start": 0.0,
     "selfcheck": 0.7,
-    "publish_start": 2.8,
-    "runner": 5.5,
-    "ollama_attach": 7.3,
-    "live_drain": 7.9,
-    "autopilot": 8.1,
-    "refill": 8.5,
-    "queue": 8.7,
-    "sota": 100.3,
-    "learn_done": 100.9,
-    "day_learn_proactive": 101.0,
-    "service_unison": 101.1
+    "publish_start": 2.9,
+    "runner": 5.9,
+    "ollama_attach": 7.5,
+    "live_drain": 7.6,
+    "autopilot": 7.9,
+    "refill": 8.2,
+    "queue": 8.4,
+    "sota": 324.3,
+    "learn_done": 325.1,
+    "day_learn_proactive": 325.1,
+    "service_unison": 325.2
   },
   "config": {
     "defaults": 61,
@@ -47,24 +47,24 @@
   },
   "alive": {
     "alive": true,
-    "ts": "2026-12-18T21:25:24.923947+00:00",
+    "ts": "2026-12-18T21:54:40.403387+00:00",
     "root": "C:\\Users\\Otcde\\ETHER",
     "ollama": true,
     "bin": "C:\\Users\\Otcde\\AppData\\Local\\Programs\\Ollama\\ollama.EXE"
   },
   "publish": {
-    "ts": "2026-12-18T21:25:18.970583+00:00",
+    "ts": "2026-12-18T21:54:34.207250+00:00",
     "os": "nt",
     "ok": true,
     "refused_code": [],
     "refused_unchanged": 2,
     "urgent": false,
     "note": "throttled",
-    "last_push_ts": "2026-12-18T20:56:41.303979+00:00",
+    "last_push_ts": "2026-12-18T21:26:58.725205+00:00",
     "fail_streak": 0
   },
   "heal": {
-    "ts": "2026-12-18T21:25:20.400780+00:00",
+    "ts": "2026-12-18T21:54:35.808302+00:00",
     "os": "nt",
     "ok": true,
     "armed": true,
@@ -105,7 +105,7 @@
     "note": "supervisor_owns_loop"
   },
   "keepalive": {
-    "ts": "2026-12-18T21:25:23.170401+00:00",
+    "ts": "2026-12-18T21:54:38.813315+00:00",
     "os": "nt",
     "ok": true,
     "armed": true,
@@ -138,7 +138,7 @@
   },
   "ollama_start": true,
   "attach": {
-    "updated": "2026-12-18T21:25:24.802597+00:00",
+    "updated": "2026-12-18T21:54:40.271403+00:00",
     "ok": true,
     "fast_lane": "matrix-worker",
     "live_lane": "ollama_4b",
@@ -182,7 +182,7 @@
     "healthy_h": 9.54,
     "note": "auto",
     "baseline_kpgh": 0.1929,
-    "b_gpu_hours": -17.459,
+    "b_gpu_hours": -18.133,
     "b_kpgh": 1.8239,
     "judged": true,
     "events": [
@@ -202,66 +202,59 @@
     ]
   },
   "self_drive": {
-    "ts": "2026-12-18T21:25:25+00:00",
-    "selectable_before": 73,
+    "ts": "2026-12-18T21:54:40+00:00",
+    "selectable_before": 52,
     "steps": [],
-    "last_attempt_age_s": 24,
+    "last_attempt_age_s": 69,
     "dry_streak": 0,
     "floor": {
       "floor": 4,
-      "selectable_in": 73,
+      "selectable_in": 52,
       "readmit_due": 0,
-      "selectable": 73
+      "selectable": 52
     },
     "ran": false,
     "why": "selectable",
-    "selectable": 73,
+    "selectable": 52,
     "widened": false
   },
-  "next_goal": "fix_test_context_over_budget_without_compress",
+  "next_goal": "type_union_attr_holdout_grade_against_holdout",
   "lost_kept": 0,
   "seed_depth": 0,
   "real_queue": {
     "open": 204,
     "done": 44,
-    "dropped": 67,
-    "scan_ts": "2026-12-18T21:16:26.363777+00:00",
-    "selectable": 73,
+    "dropped": 65,
+    "scan_ts": "2026-12-18T21:38:35.002351+00:00",
+    "selectable": 52,
     "blocked": {
-      "route_throttled": 69,
+      "route_throttled": 87,
+      "exhausted": 5,
       "route_retired": 57,
-      "exhausted": 2,
       "target_exhausted": 3
     },
     "abort_reasons": {
       "baseline produced no test results": 2,
       "baseline timeout": 3
     },
-    "secs_per_file": 13.767,
-    "gate_timeout_s": 441,
+    "secs_per_file": 11.781,
+    "gate_timeout_s": 377,
     "exhausted_detail": {
       "due": 0,
       "cooling": 0,
-      "final": 2
+      "final": 5
     }
   },
   "sota": {
-    "goal": "fix_test_steady_has_phase3_templates",
-    "kind": "fix_test",
-    "file": "scripts/foreman.py",
+    "goal": "lint_F811_gem_topo__one",
+    "kind": "lint",
+    "file": "core/loop/gem_topo.py",
     "ok": false,
     "honest": false,
-    "note": "tests failed",
-    "regressions": 0,
-    "siblings_failing": 0,
-    "regressions_unknown": true,
-    "gate_stage": "target",
-    "restored": [
-      "scripts/foreman.py"
-    ],
+    "note": "duplicate reply",
     "learn": {
       "arm": "repair_heavy",
-      "bucket": "repair_logic|complex",
+      "bucket": "gen|simple",
       "kind": "fail",
       "reward": -0.9,
       "promote": {
@@ -271,14 +264,30 @@
     },
     "batch": [],
     "tried": [
-      "fix_test_context_over_budget_without_compress",
-      "fix_test_steady_has_phase3_templates"
+      "type_union_attr_holdout_grade_against_holdout",
+      "lint_F811_gem_topo__one"
     ],
     "kept_n": 0,
     "batch_size": 3,
+    "scan": {
+      "ok": true,
+      "files": 8,
+      "failing": 2,
+      "added": 0,
+      "goals": 205,
+      "secs": 165.4
+    },
+    "supply": {
+      "ran": true,
+      "candidates": 50,
+      "added": 0,
+      "by_source": {},
+      "ids": [],
+      "secs": 10.66
+    },
     "scouts": {
       "ran": false,
-      "selectable": 73,
+      "selectable": 52,
       "why": "enough"
     },
     "sota_score": 11
@@ -299,19 +308,19 @@
   },
   "learning_published": {
     "ok": true,
-    "bytes": 16072,
+    "bytes": 16044,
     "graded": 1819
   },
   "env": {
-    "ts": "2026-12-18T21:26:58.580464+00:00",
+    "ts": "2026-12-18T21:59:57.973584+00:00",
     "os": "nt",
     "root": "C:\\Users\\Otcde\\ETHER",
     "disk_free_gb": 136.1,
     "disk_total_gb": 475.3,
     "ollama": true,
-    "alive_ts": "2026-12-18T21:25:24.923947+00:00",
+    "alive_ts": "2026-12-18T21:54:40.403387+00:00",
     "kept": 141,
-    "last_goal": "fix_test_steady_has_phase3_templates",
+    "last_goal": "lint_F811_gem_topo__one",
     "last_kept": false,
     "batch_size": 0
   },
@@ -343,7 +352,7 @@
   "unison": {
     "ok": true
   },
-  "pass_secs": 101.1,
+  "pass_secs": 325.2,
   "health": "ok",
   "health_worst": null,
   "health_signals": []

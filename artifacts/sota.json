@@ -144,20 +144,20 @@
     "lint_F821_product_loop_extract_functions"
   ],
   "lessons": [
-    "2026-12-18 fix_test_vault_is_bounded: tests failed",
-    "2026-12-18 fix_test_default_off_lets_the_gate_decide: duplicate reply",
-    "2026-12-18 fix_test_offbox_is_observe_only: duplicate reply",
-    "2026-12-18 fix_test_auto_fabricate_on_fail_path_reports_success_when_it_wor: no edit: no change",
-    "2026-12-18 lint_F811_gem_topo__one: no edit: no change",
-    "2026-12-18 type_attr_defined_bandit_sim_run_one: duplicate reply",
     "2026-12-18 lint_F811_gem_topo__one: duplicate reply",
-    "2026-12-18 lint_F841_pipeline_Pipeline_run: structure blocked: adds undefined name RunResult, Tool"
+    "2026-12-18 lint_F841_pipeline_Pipeline_run: structure blocked: adds undefined name RunResult, Tool",
+    "2026-12-18 fix_test_loop_runner_default_off_backward_compatible: regression",
+    "2026-12-18 fix_test_grandidierite_gated: tests failed",
+    "2026-12-18 fix_test_honest_gate_rejects_generate_fallback: regression",
+    "2026-12-18 fix_test_auto_fabricate_success_and_failure_paths_agree: tests failed",
+    "2026-12-18 fix_test_context_over_budget_without_compress: duplicate reply",
+    "2026-12-18 fix_test_steady_has_phase3_templates: tests failed"
   ],
   "last": {
-    "goal": "lint_F841_pipeline_Pipeline_run",
+    "goal": "fix_test_steady_has_phase3_templates",
     "kept": false,
     "file": "",
-    "ts": "2026-12-18T20:56:21.639885+00:00"
+    "ts": "2026-12-18T21:26:57.444931+00:00"
   },
   "kept_n": 0,
   "files": [
@@ -183,9 +183,6 @@
     "core/kernel/product_loop.py"
   ],
   "skipped": [
-    "fix_test_code_that_always_crashes_exits_non_zero_class_only_",
-    "fix_test_grading_does_not_write_to_the_host",
-    "fix_test_code_that_always_crashes_exits_non_zero_crash_with_asse",
     "fix_test_grading_runs_the_code_it_was_given",
     "type_attr_defined_unison_snapshot",
     "type_arg_type_tool_runtime__default_rose_call",
@@ -222,7 +219,10 @@
     "fix_test_correct_code_is_not_failed_by_argument_guessing_default",
     "fix_test_run_on_a_local_llama_model_is_not_flagged_as_burst",
     "fix_test_auto_fabricate_on_fail_path_reports_success_when_it_wor",
-    "lint_F811_gem_topo__one"
+    "lint_F811_gem_topo__one",
+    "fix_test_grandidierite_gated",
+    "fix_test_auto_fabricate_success_and_failure_paths_agree",
+    "fix_test_steady_has_phase3_templates"
   ],
   "filler_retired": 80,
   "goals_real": [

@@ -7,7 +7,7 @@
     "watch": 7843,
     "retired": 8787
   },
-  "app_alive_ts": "2026-12-19T15:26:30.616233+00:00",
+  "app_alive_ts": "2026-12-19T16:38:04.947805+00:00",
   "ollama": true,
   "stale": false,
   "goal": "index",
@@ -73,7 +73,7 @@
     "2026-11-05 ignore: tests passed",
     "2026-11-05 index: tests passed"
   ],
-  "sota_goal": "fix_test_block_fits_the_context_budget_and_passes_the_spoiler_gu",
+  "sota_goal": "fix_test_every_arm_produces_a_distinguishable_prompt",
   "sota_kept": false,
   "sota_goals": [
     "packed_count",
@@ -226,56 +226,12 @@
     "lint_B905_build_calibrated_simulate_power",
     "lint_B905_build_headroom_dynamic_gates",
     "lint_B905_gate_replay_estimate",
-    "lint_F541_compare_runners_main"
+    "lint_F541_compare_runners_main",
+    "type_union_attr_first_hour_report_host_view"
   ],
-  "env_kept": 151,
-  "env_disk": 132.7,
+  "env_kept": 152,
+  "env_disk": 133.1,
   "env_history": [
-    {
-      "ts": "2026-12-19T14:51:57.460968+00:00",
-      "kept": 151,
-      "disk": 132.8
-    },
-    {
-      "ts": "2026-12-19T14:52:35.546445+00:00",
-      "kept": 151,
-      "disk": 132.8
-    },
-    {
-      "ts": "2026-12-19T14:53:34.646358+00:00",
-      "kept": 151,
-      "disk": 132.8
-    },
-    {
-      "ts": "2026-12-19T14:54:09.835997+00:00",
-      "kept": 151,
-      "disk": 132.8
-    },
-    {
-      "ts": "2026-12-19T14:54:44.346233+00:00",
-      "kept": 151,
-      "disk": 132.8
-    },
-    {
-      "ts": "2026-12-19T14:55:17.857690+00:00",
-      "kept": 151,
-      "disk": 132.8
-    },
-    {
-      "ts": "2026-12-19T14:55:59.228493+00:00",
-      "kept": 151,
-      "disk": 132.8
-    },
-    {
-      "ts": "2026-12-19T14:56:36.924865+00:00",
-      "kept": 151,
-      "disk": 132.8
-    },
-    {
-      "ts": "2026-12-19T14:57:12.391548+00:00",
-      "kept": 151,
-      "disk": 132.8
-    },
     {
       "ts": "2026-12-19T14:57:49.065011+00:00",
       "kept": 151,
@@ -470,6 +426,51 @@
       "ts": "2026-12-19T15:28:03.109484+00:00",
       "kept": 151,
       "disk": 132.7
+    },
+    {
+      "ts": "2026-12-19T16:04:06.917539+00:00",
+      "kept": 151,
+      "disk": 132.9
+    },
+    {
+      "ts": "2026-12-19T16:05:15.061422+00:00",
+      "kept": 151,
+      "disk": 132.9
+    },
+    {
+      "ts": "2026-12-19T16:07:00.360422+00:00",
+      "kept": 151,
+      "disk": 132.9
+    },
+    {
+      "ts": "2026-12-19T16:09:41.507189+00:00",
+      "kept": 151,
+      "disk": 133.1
+    },
+    {
+      "ts": "2026-12-19T16:11:46.143377+00:00",
+      "kept": 151,
+      "disk": 133.1
+    },
+    {
+      "ts": "2026-12-19T16:13:29.481289+00:00",
+      "kept": 151,
+      "disk": 133.1
+    },
+    {
+      "ts": "2026-12-19T16:16:19.411059+00:00",
+      "kept": 151,
+      "disk": 133.1
+    },
+    {
+      "ts": "2026-12-19T16:36:19.220121+00:00",
+      "kept": 152,
+      "disk": 133.1
+    },
+    {
+      "ts": "2026-12-19T16:52:46.399886+00:00",
+      "kept": 152,
+      "disk": 133.1
     }
   ],
   "skills": [
@@ -479,16 +480,16 @@
   "learning": {
     "present": true,
     "schema": 2,
-    "generated": "2026-12-19T15:28:02.541281+00:00",
+    "generated": "2026-12-19T16:52:45.804896+00:00",
     "stale": false,
     "attempts": 1276,
-    "kept": 26,
-    "kept_per_attempt": 0.0204,
-    "kept_per_gpu_hour": 0.846,
+    "kept": 22,
+    "kept_per_attempt": 0.0172,
+    "kept_per_gpu_hour": 0.735,
     "revert_rate": 0.3527,
-    "dup_share": 0.6347,
+    "dup_share": 0.6357,
     "filler_rate": 0.0,
-    "regressions_caught": 29,
+    "regressions_caught": 28,
     "arms": {},
     "top_arm_share": null,
     "bandit_algo": {
@@ -497,39 +498,46 @@
     },
     "real_queue": {
       "blocked": {
-        "route_throttled": 53
+        "exhausted": 7,
+        "route_throttled": 19
       },
-      "done": 0,
+      "done": 1,
       "dropped": {
+        "no_repo_target": 1,
         "protected_target": 23,
-        "spec_drift": 40
+        "spec_drift": 50
       },
-      "next_retry": null,
-      "open": 64,
+      "exhausted_detail": {
+        "cooling": 7,
+        "due": 0,
+        "final": 0
+      },
+      "next_retry": "2026-12-21T16:04:05+00:00",
+      "open": 69,
       "released_routes": [
-        "sbfl"
+        "type_check"
       ],
-      "runnable_under_budget": 64,
-      "selectable": 11
+      "runnable_under_budget": 62,
+      "selectable": 43
     },
     "exemplars": {
-      "kept_per_attempt_other": 0.017,
-      "kept_per_attempt_shown": 0.0255,
-      "kept_when_shown": 13,
-      "library": 59,
+      "kept_per_attempt_other": 0.0131,
+      "kept_per_attempt_shown": 0.0235,
+      "kept_when_shown": 12,
+      "library": 60,
       "mode": "record",
-      "reuse_rate": 0.6441,
+      "reuse_rate": 0.6167,
       "shown": 510
     }
   },
   "health": {
-    "health": "degraded",
-    "supervisor": "degraded",
-    "host": "degraded",
-    "worst": "sota_stale: no learning attempt recorded for 31434 s (sota.json last.ts)",
+    "health": "ok",
+    "supervisor": "ok",
+    "host": "ok",
+    "worst": null,
     "pull_failures": 0,
-    "pull_fix": null,
-    "supervisor_ts": "2026-12-19T15:26:11.190532+00:00",
+    "pull_fix": "Local branch is 1 commit(s) ahead / 0 behind origin/main and the local-only commits touch code (scripts/first_hour_report.py). Do NOT reset: inspect them (`git log -p origin/main..HEAD`), push or re-apply the code on origin, then reconcile by hand.",
+    "supervisor_ts": "2026-12-19T16:36:47.009688+00:00",
     "supervisor_stale": false
   },
   "capabilities": {

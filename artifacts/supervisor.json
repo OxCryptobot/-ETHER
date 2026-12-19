@@ -1,23 +1,17 @@
 {
-  "ts": "2026-12-19T15:58:17.612235+00:00",
-  "state": "backoff",
+  "ts": "2026-12-19T16:36:47.009688+00:00",
+  "state": "running",
   "pid": 5872,
   "started": "2026-12-18T18:39:04.281039+00:00",
-  "cycle": 739,
-  "failures": 1,
+  "cycle": 747,
+  "failures": 0,
   "pull_failures": 0,
-  "health": "failing",
-  "health_worst": "writer_pass: host_main pass rc -9: timeout",
-  "health_signals": [
-    {
-      "name": "writer_pass",
-      "level": "failing",
-      "detail": "host_main pass rc -9: timeout"
-    }
-  ],
+  "health": "ok",
+  "health_worst": null,
+  "health_signals": [],
   "sync": {
     "note": "not_behind",
-    "patch": "artifacts/recovered/20261219T152815Z.patch",
+    "patch": "artifacts/recovered/20261219T161631Z.patch",
     "host_restored": [
       "artifacts/app_alive.json",
       "artifacts/ast_edit_kpi.json",
@@ -52,9 +46,9 @@
     ],
     "local_only": 0,
     "ok": true,
-    "before": "c3030ba7ec4b693a881ee3f0c31c4eabf82c44a4",
-    "after": "c3030ba7ec4b693a881ee3f0c31c4eabf82c44a4",
-    "ts": "2026-12-19T15:28:17.273713+00:00"
+    "before": "1149602993c87909b69f600f2bc5ac09008a882b",
+    "after": "1149602993c87909b69f600f2bc5ac09008a882b",
+    "ts": "2026-12-19T16:16:33.885810+00:00"
   },
   "quarantined": [],
   "note": "supervisor heartbeat only; LIVE is judged from app_alive.json; health = worst signal",
@@ -96,13 +90,13 @@
     }
   ],
   "last": {
-    "cycle": 739,
+    "cycle": 747,
     "pull": {
       "mode": "reconcile",
-      "before": "c3030ba7ec4b693a881ee3f0c31c4eabf82c44a4",
+      "before": "1149602993c87909b69f600f2bc5ac09008a882b",
       "cleared_index_lock": false,
       "note": "not_behind",
-      "patch": "artifacts/recovered/20261219T152815Z.patch",
+      "patch": "artifacts/recovered/20261219T161631Z.patch",
       "host_restored": [
         "artifacts/app_alive.json",
         "artifacts/ast_edit_kpi.json",
@@ -138,37 +132,21 @@
       "aborted": [],
       "local_only": 0,
       "ok": true,
-      "after": "c3030ba7ec4b693a881ee3f0c31c4eabf82c44a4",
+      "after": "1149602993c87909b69f600f2bc5ac09008a882b",
       "moved": false
     },
     "ollama": {
       "ok": true
     },
     "pass": {
-      "rc": -9,
-      "ok": false,
-      "secs": 1800.1,
-      "err_tail": "timeout",
-      "tree": true,
-      "stage": "day_learn_proactive",
-      "stage_elapsed_s": 89.8,
-      "stage_ts": "2026-12-19T15:29:47.675390+00:00",
-      "stages": {
-        "start": 0.0,
-        "selfcheck": 0.6,
-        "publish_start": 2.6,
-        "runner": 4.9,
-        "ollama_attach": 6.3,
-        "live_drain": 6.3,
-        "autopilot": 6.3,
-        "refill": 6.6,
-        "queue": 6.7,
-        "learn_done": 89.8,
-        "day_learn_proactive": 89.8
-      }
+      "rc": 0,
+      "ok": true,
+      "secs": 1212.9,
+      "err_tail": "",
+      "tree": true
     },
-    "health": "failing"
+    "health": "ok"
   },
-  "next_in_s": 15.0,
+  "next_in_s": 10.0,
   "dry_streak": 0
 }

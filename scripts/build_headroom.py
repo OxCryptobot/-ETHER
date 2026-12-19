@@ -2994,7 +2994,6 @@ def dynamic_gates(
         mutants = generate_mutants(s["reference"], s["title"])
         if len(mutants) < MIN_MUTANTS:
             problems.append(f"{tag}: only {len(mutants)} mutants, need >= {MIN_MUTANTS}")
-
         # `holdout` is bound here rather than closed over: `s` is the loop
         # variable, and a lambda that reads it would grade whichever task the
         # loop had reached by the time the pool got round to running.
@@ -3004,7 +3003,7 @@ def dynamic_gates(
                 pool.map(lambda m, h=holdout: _grade(m, h, MUTANT_TIMEOUT), mutants)
             )
 
-        survivors = [m for m, ok in zip(mutants, results) if ok]
+        survivors = [m for m, ok in zip(mutants, results, strict=True) if ok]
         killed = len(mutants) - len(survivors)
         score = killed / len(mutants) if mutants else 0.0
 

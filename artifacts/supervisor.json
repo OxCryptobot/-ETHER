@@ -1,21 +1,61 @@
 {
-  "ts": "2026-12-19T22:09:53.678707+00:00",
+  "ts": "2026-12-19T23:05:57.548897+00:00",
   "state": "running",
   "pid": 1656,
   "started": "2026-12-19T22:09:53.547185+00:00",
-  "cycle": 0,
+  "cycle": 7,
   "failures": 0,
   "pull_failures": 0,
   "health": "ok",
   "health_worst": null,
   "health_signals": [],
-  "sync": {},
+  "sync": {
+    "note": "not_behind",
+    "patch": "artifacts/recovered/20261219T225843Z.patch",
+    "host_restored": [
+      "artifacts/app_alive.json",
+      "artifacts/ast_edit_kpi.json",
+      "artifacts/context_budget.json",
+      "artifacts/cowork_board.json",
+      "artifacts/env.json",
+      "artifacts/env_history.json",
+      "artifacts/evolve.json",
+      "artifacts/gem_energy.json",
+      "artifacts/git_push.json",
+      "artifacts/honest_kpi.json",
+      "artifacts/honest_live_rates.json",
+      "artifacts/honest_path_progress.json",
+      "artifacts/honest_sparkline.json",
+      "artifacts/host_attach.json",
+      "artifacts/host_health.json",
+      "artifacts/host_main.json",
+      "artifacts/jobs/pending/medic_hb_20261219_041530.json",
+      "artifacts/latency_slo.json",
+      "artifacts/learning_summary.json",
+      "artifacts/live_budget.json",
+      "artifacts/live_fixture_policy.json",
+      "artifacts/lora/adapter.json",
+      "artifacts/microbench.json",
+      "artifacts/ollama_probe.json",
+      "artifacts/phase1_gate.json",
+      "artifacts/phase1d_status.json",
+      "artifacts/pipeline_strangler.json",
+      "artifacts/playbook_limiter.json",
+      "artifacts/pull_diverged.json",
+      "artifacts/push_hygiene.json"
+    ],
+    "local_only": 0,
+    "ok": true,
+    "before": "ad0fa81bc9b3250123aed0408fcc03d95c63c539",
+    "after": "ad0fa81bc9b3250123aed0408fcc03d95c63c539",
+    "ts": "2026-12-19T22:58:46.667304+00:00"
+  },
   "quarantined": [],
   "note": "supervisor heartbeat only; LIVE is judged from app_alive.json; health = worst signal",
   "watchdog": {
     "on": true,
     "stall_s": 3600.0,
-    "stage": "start"
+    "stage": "after_pass"
   },
   "gaps": [
     {
@@ -58,5 +98,65 @@
       "boot_s": 161.4,
       "rebooted": true
     }
-  ]
+  ],
+  "last": {
+    "cycle": 7,
+    "pull": {
+      "mode": "reconcile",
+      "before": "ad0fa81bc9b3250123aed0408fcc03d95c63c539",
+      "cleared_index_lock": false,
+      "note": "not_behind",
+      "patch": "artifacts/recovered/20261219T225843Z.patch",
+      "host_restored": [
+        "artifacts/app_alive.json",
+        "artifacts/ast_edit_kpi.json",
+        "artifacts/context_budget.json",
+        "artifacts/cowork_board.json",
+        "artifacts/env.json",
+        "artifacts/env_history.json",
+        "artifacts/evolve.json",
+        "artifacts/gem_energy.json",
+        "artifacts/git_push.json",
+        "artifacts/honest_kpi.json",
+        "artifacts/honest_live_rates.json",
+        "artifacts/honest_path_progress.json",
+        "artifacts/honest_sparkline.json",
+        "artifacts/host_attach.json",
+        "artifacts/host_health.json",
+        "artifacts/host_main.json",
+        "artifacts/jobs/pending/medic_hb_20261219_041530.json",
+        "artifacts/latency_slo.json",
+        "artifacts/learning_summary.json",
+        "artifacts/live_budget.json",
+        "artifacts/live_fixture_policy.json",
+        "artifacts/lora/adapter.json",
+        "artifacts/microbench.json",
+        "artifacts/ollama_probe.json",
+        "artifacts/phase1_gate.json",
+        "artifacts/phase1d_status.json",
+        "artifacts/pipeline_strangler.json",
+        "artifacts/playbook_limiter.json",
+        "artifacts/pull_diverged.json",
+        "artifacts/push_hygiene.json"
+      ],
+      "aborted": [],
+      "local_only": 0,
+      "ok": true,
+      "after": "ad0fa81bc9b3250123aed0408fcc03d95c63c539",
+      "moved": false
+    },
+    "ollama": {
+      "ok": true
+    },
+    "pass": {
+      "rc": 0,
+      "ok": true,
+      "secs": 430.6,
+      "err_tail": "",
+      "tree": true
+    },
+    "health": "ok"
+  },
+  "next_in_s": 10.0,
+  "dry_streak": 0
 }

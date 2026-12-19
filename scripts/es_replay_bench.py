@@ -37,7 +37,7 @@ def greedy(pol, buckets):
     out = {}
     for b in buckets:
         scores = {a: pol.score(b, a) for a in pol.arms}
-        top = max(scores, key=scores.get)
+        top = max(scores, key=lambda x: scores[x])
         out[b] = {a: (1.0 if a == top else 0.0) for a in pol.arms}
     return out
 

@@ -1,17 +1,22 @@
 {
-  "ts": "2026-12-19T10:12:31.155693+00:00",
+  "ts": "2026-12-19T16:37:09.504458+00:00",
   "pull": {
     "rc": null,
     "err": "fatal: unable to access 'https://github.com/OxCryptobot/-ETHER.git/': Could not resolve host: github.com\n",
     "error": null,
-    "before": "0f5a4d6009d6d23c82ef908512ce92b3b5ec7fec"
+    "before": "7bbd3c7c3ed225e1809d2f4d810e65db59b626c2"
   },
   "streak": 1,
   "ok": true,
-  "ahead": 0,
+  "ahead": 1,
   "behind": 0,
   "diverged": false,
-  "local_only_commits": [],
-  "local_only_files": [],
-  "artifacts_only": false
+  "local_only_commits": [
+    "7bbd3c7c3e ether keep: type_union_attr_first_hour_report_host_view"
+  ],
+  "local_only_files": [
+    "scripts/first_hour_report.py"
+  ],
+  "artifacts_only": false,
+  "fix": "Local branch is 1 commit(s) ahead / 0 behind origin/main and the local-only commits touch code (scripts/first_hour_report.py). Do NOT reset: inspect them (`git log -p origin/main..HEAD`), push or re-apply the code on origin, then reconcile by hand."
 }

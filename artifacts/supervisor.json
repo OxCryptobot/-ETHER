@@ -1,23 +1,23 @@
 {
-  "ts": "2026-12-19T14:38:52.497549+00:00",
+  "ts": "2026-12-19T15:13:13.716609+00:00",
   "state": "running",
   "pid": 5872,
   "started": "2026-12-18T18:39:04.281039+00:00",
-  "cycle": 678,
+  "cycle": 721,
   "failures": 0,
   "pull_failures": 0,
   "health": "degraded",
-  "health_worst": "sota_stale: no learning attempt recorded for 28595 s (sota.json last.ts)",
+  "health_worst": "sota_stale: no learning attempt recorded for 30656 s (sota.json last.ts)",
   "health_signals": [
     {
       "name": "sota_stale",
       "level": "degraded",
-      "detail": "no learning attempt recorded for 28595 s (sota.json last.ts)"
+      "detail": "no learning attempt recorded for 30656 s (sota.json last.ts)"
     }
   ],
   "sync": {
     "note": "not_behind",
-    "patch": "artifacts/recovered/20261219T143827Z.patch",
+    "patch": "artifacts/recovered/20261219T151250Z.patch",
     "host_restored": [
       "artifacts/app_alive.json",
       "artifacts/ast_edit_kpi.json",
@@ -52,9 +52,9 @@
     ],
     "local_only": 0,
     "ok": true,
-    "before": "d4aa8e2da8dee651b7981823eedbb32382bc6a21",
-    "after": "d4aa8e2da8dee651b7981823eedbb32382bc6a21",
-    "ts": "2026-12-19T14:38:29.444731+00:00"
+    "before": "063c5a83a815b0dfe314e20e6f29374b9fde4d05",
+    "after": "063c5a83a815b0dfe314e20e6f29374b9fde4d05",
+    "ts": "2026-12-19T15:12:52.799449+00:00"
   },
   "quarantined": [],
   "note": "supervisor heartbeat only; LIVE is judged from app_alive.json; health = worst signal",
@@ -96,13 +96,13 @@
     }
   ],
   "last": {
-    "cycle": 678,
+    "cycle": 721,
     "pull": {
       "mode": "reconcile",
-      "before": "d4aa8e2da8dee651b7981823eedbb32382bc6a21",
+      "before": "063c5a83a815b0dfe314e20e6f29374b9fde4d05",
       "cleared_index_lock": false,
       "note": "not_behind",
-      "patch": "artifacts/recovered/20261219T143827Z.patch",
+      "patch": "artifacts/recovered/20261219T151250Z.patch",
       "host_restored": [
         "artifacts/app_alive.json",
         "artifacts/ast_edit_kpi.json",
@@ -138,7 +138,7 @@
       "aborted": [],
       "local_only": 0,
       "ok": true,
-      "after": "d4aa8e2da8dee651b7981823eedbb32382bc6a21",
+      "after": "063c5a83a815b0dfe314e20e6f29374b9fde4d05",
       "moved": false
     },
     "ollama": {
@@ -147,7 +147,7 @@
     "pass": {
       "rc": 0,
       "ok": true,
-      "secs": 22.9,
+      "secs": 20.7,
       "err_tail": "",
       "tree": true
     },

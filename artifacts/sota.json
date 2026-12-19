@@ -147,28 +147,28 @@
     "lint_F541_burst_ablation_main",
     "lint_B905_reply_repair_bench_bench",
     "lint_B007_span_replay_build_fixture",
-    "lint_B905_rl_sim_main"
+    "lint_B905_rl_sim_main",
+    "lint_B905_build_calibrated_simulate_power",
+    "lint_B905_build_headroom_dynamic_gates"
   ],
   "lessons": [
-    "2026-12-19 lint_F541_graph__introspect: gate aborted: after-run timeout",
-    "2026-12-19 lint_B905_reply_repair_bench_bench: tests passed, 0 regressions",
-    "2026-12-19 lint_B023_route_share_replay_simulate: no edit: no change",
     "2026-12-19 lint_B007_span_replay_build_fixture: tests passed, 0 regressions",
     "2026-12-19 lint_B905_rl_sim_main: tests passed, 0 regressions",
     "2026-12-19 lint_B007_context_compress_text: no edit: no change",
     "2026-12-19 lint_B904_state_io_state_lock: regression",
-    "2026-12-19 lint_B007_symbol_index_format_block: no edit: no change"
+    "2026-12-19 lint_B007_symbol_index_format_block: no edit: no change",
+    "2026-12-19 lint_B905_build_calibrated_simulate_power: tests passed, 0 regressions",
+    "2026-12-19 lint_B905_build_calibrated_wilcoxon_p: gate aborted: after-run timeout",
+    "2026-12-19 lint_B905_build_headroom_dynamic_gates: tests passed, 0 regressions"
   ],
   "last": {
-    "goal": "lint_B023_route_share_replay_simulate",
-    "kept": false,
-    "file": "",
-    "ts": "2026-12-19T05:27:47.977337+00:00"
+    "goal": "lint_B905_build_headroom_dynamic_gates",
+    "kept": true,
+    "file": "scripts/build_headroom.py",
+    "ts": "2026-12-19T06:07:44.408514+00:00"
   },
-  "kept_n": 0,
+  "kept_n": 1,
   "files": [
-    "scripts/span_replay.py",
-    "scripts/es_replay_bench.py",
     "core/hard_live_playbook.py",
     "gems/citrine/memory.py",
     "scripts/batch21_replay.py",
@@ -186,7 +186,9 @@
     "core/kernel/product_loop.py",
     "gems/selenite/graph.py",
     "scripts/burst_ablation.py",
-    "scripts/rl_sim.py"
+    "scripts/rl_sim.py",
+    "scripts/build_calibrated.py",
+    "scripts/build_headroom.py"
   ],
   "skipped": [
     "type_assignment_learning_replay_simulate",
@@ -298,18 +300,20 @@
     "lint_F541_burst_ablation_main",
     "lint_B905_reply_repair_bench_bench",
     "lint_B007_span_replay_build_fixture",
-    "lint_B905_rl_sim_main"
+    "lint_B905_rl_sim_main",
+    "lint_B905_build_calibrated_simulate_power",
+    "lint_B905_build_headroom_dynamic_gates"
   ],
   "score": {
-    "ids": 147,
+    "ids": 149,
     "filler": 80,
     "ladder": 48,
-    "real": 14,
+    "real": 16,
     "reverted": 5,
     "share_cap": 0.2,
-    "nonreal_allowed": 3,
-    "nonreal_counted": 3,
-    "score": 17,
-    "real_share": 0.8235
+    "nonreal_allowed": 4,
+    "nonreal_counted": 4,
+    "score": 20,
+    "real_share": 0.8
   }
 }

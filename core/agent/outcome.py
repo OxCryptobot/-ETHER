@@ -359,6 +359,13 @@ def record(root: Path, pick: Pick, result: Dict[str, Any]) -> Dict[str, Any]:
         row["reward01"] = r01
     _append(root, row)
     if r01 is not None:
+        try:  # batch 24: durable lifetime route ledger (survives MAX_TRAJ=2000 rotation)
+            from core.agent import route_ledger
+
+            if route_ledger.enabled() and not result.get("planted"):
+                route_ledger.observe(root, row)
+        except Exception:
+            pass
         try:
             from core.agent import bandit
 

@@ -28,6 +28,10 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional
 
 LINT_EXT_RULES = ("F823", "F632", "F601", "F602", "F631", "F702", "F704", "F706", "B006", "PLE")
+# Batch 24 (ETHER_SUPPLY_LINT_V2, code default off, host on): high-yield function-scoped static-bug rules
+# (B007 unused loop var, B018 useless expr, B023 loop var closure bug, B904 raise without from,
+# B905 zip without strict, F541 f-string without placeholders). Adds 15+ real lint goals on the repo.
+LINT_EXT_RULES_V2 = ("B007", "B018", "B023", "B904", "B905", "F541")
 
 
 def enabled() -> bool:
@@ -49,9 +53,18 @@ def every_s() -> float:
     return max(0.0, _f("ETHER_SUPPLY_EVERY_S", 1800))
 
 
+def lint_v2_on() -> bool:
+    return os.getenv("ETHER_SUPPLY_LINT_V2", "0").strip().lower() in ("1", "on", "true", "yes")
+
+
 def lint_rules() -> List[str]:
-    raw = os.getenv("ETHER_SUPPLY_LINT_RULES", ",".join(LINT_EXT_RULES))
-    return [r.strip() for r in raw.split(",") if r.strip()]
+    raw = os.getenv("ETHER_SUPPLY_LINT_RULES")
+    if raw is not None:
+        return [r.strip() for r in raw.split(",") if r.strip()]
+    base = list(LINT_EXT_RULES)
+    if lint_v2_on():
+        base += [r for r in LINT_EXT_RULES_V2 if r not in base]
+    return base
 
 
 def _vid(parent: str, rel: str, sym: str) -> str:

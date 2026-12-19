@@ -86,6 +86,22 @@ def all_mutants() -> bool:
     return os.getenv("ETHER_GROW_ALL_MUTANTS", "0").strip().lower() in ("1", "on", "true", "yes")
 
 
+def context_on() -> bool:
+    """Batch 24 (ETHER_GROW_CONTEXT, code default off, host on): include module-level constants and helpers
+    referenced by the target function in the test_growth prompt, and skip candidates calling side-effect helpers."""
+    return os.getenv("ETHER_GROW_CONTEXT", "0").strip().lower() in ("1", "on", "true", "yes")
+
+
+def retry_on() -> bool:
+    """Batch 24 (ETHER_GROW_RETRY, code default off, host on): one repair retry when a generated test fails
+    at the static or stable stage (27/31 live failures), feeding back the exact pytest failure tail. Honest gate
+    unchanged (3x stability + >=50% mutant kill + 0 regressions)."""
+    return os.getenv("ETHER_GROW_RETRY", "0").strip().lower() in ("1", "on", "true", "yes")
+
+
+SIDE_EFFECT_CALLS = ("chat_post(", "subprocess.", "urllib.", "requests.", "socket.", "sqlite3.", "shutil.")
+
+
 # ---------------------------------------------------------------- candidates
 
 def _test_words(root: Path) -> Set[str]:
@@ -115,6 +131,8 @@ def _eligible(fn: ast.FunctionDef, seg: str) -> bool:
         return False
     n = (fn.end_lineno or fn.lineno) - fn.lineno + 1
     if not (3 <= n <= 60) or any(t in seg for t in IO_TOKENS):
+        return False
+    if context_on() and any(t in seg for t in SIDE_EFFECT_CALLS):
         return False
     if not any(isinstance(x, ast.Return) and x.value is not None for x in ast.walk(fn)):
         return False
@@ -380,15 +398,64 @@ def check(croot: Path, goal: Dict[str, Any], test_src: str, live_root: Optional[
 
 # ---------------------------------------------------------------- prompt + attempt
 
-def prompt(croot: Path, goal: Dict[str, Any]) -> str:
+def referenced_context(src: str, tree: ast.Module, fn: ast.FunctionDef, max_chars: Optional[int] = None) -> str:
+    """Top-level constants and helper functions from the same module that fn references, capped to max_chars."""
+    cap = _i("ETHER_GROW_CONTEXT_CHARS", 1200) if max_chars is None else max(0, int(max_chars))
+    if cap <= 0:
+        return ""
+    params = {a.arg for a in (fn.args.args + fn.args.kwonlyargs + fn.args.posonlyargs)}
+    if fn.args.vararg:
+        params.add(fn.args.vararg.arg)
+    if fn.args.kwarg:
+        params.add(fn.args.kwarg.arg)
+    used = {n.id for n in ast.walk(fn) if isinstance(n, ast.Name) and isinstance(n.ctx, ast.Load)
+            and n.id not in params and n.id != fn.name}
+    if not used:
+        return ""
+    chunks: List[str] = []
+    total = 0
+    for node in tree.body:
+        if node is fn:
+            continue
+        names: Set[str] = set()
+        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+            names.add(node.name)
+        elif isinstance(node, ast.Assign):
+            for t in node.targets:
+                if isinstance(t, ast.Name):
+                    names.add(t.id)
+        elif isinstance(node, ast.AnnAssign) and isinstance(node.target, ast.Name):
+            names.add(node.target.id)
+        if not (names & used):
+            continue
+        seg = ast.get_source_segment(src, node) or ""
+        if not seg:
+            continue
+        if total + len(seg) > cap:
+            rem = cap - total
+            if rem > 80:
+                chunks.append(seg[:rem].rstrip() + "\n# ... truncated")
+            break
+        chunks.append(seg)
+        total += len(seg) + 1
+    return "\n\n".join(chunks)
+
+
+def prompt(croot: Path, goal: Dict[str, Any], feedback: str = "") -> str:
     src = (Path(croot) / goal["file"]).read_text(encoding="utf-8")
     tree = ast.parse(src)
     fn = next(n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == goal["symbol"])
     seg = ast.get_source_segment(src, fn) or ""
     mod = _module(goal["file"])
     imp = "from " + mod + " import " + goal["symbol"]
+    ctx_block = ""
+    if context_on():
+        ctx = referenced_context(src, tree, fn)
+        if ctx:
+            ctx_block = f"\nModule definitions used by {goal['symbol']}:\n{ctx}\n"
+    fb_block = f"\nPrevious attempt failed — fix the test:\n{feedback[:600]}\n" if feedback else ""
     return (f"Goal: write a new pytest file that tests {mod}.{goal['symbol']}. No test covers it yet.\n"
-            f"{goal['file']} (current):\n{seg}\n\n"
+            f"{goal['file']} (current):\n{seg}\n{ctx_block}{fb_block}\n"
             f"Rules: start with: {imp}\nCall it with concrete inputs and assert the exact results the code above "
             "returns (include edge cases, e.g. both sides of each comparison). "
             "No mocks, no skips, no try/except, no files except tmp_path.\n"
@@ -421,6 +488,23 @@ def attempt(root: Path, ask: Any, goal: Dict[str, Any], pick: Any = None) -> Dic
         t_gate = time.monotonic()
         v = check(croot, goal, extract_test(text or ""), live_root=root)
         trace["t_gate_s"] = round(time.monotonic() - t_gate, 2)
+        if not v["ok"] and retry_on() and v.get("stage") in ("static", "stable"):
+            fb = str(v.get("why") or "failed")
+            if v.get("tail"):
+                fb += "\n" + str(v["tail"])[-350:]
+            p2 = prompt(croot, goal, feedback=fb)
+            trace["grow_retried"] = True
+            t_m2 = time.monotonic()
+            try:
+                text2 = ask(p2, n=_i("ETHER_GROW_REPLY", 700))
+            except Exception:
+                text2 = ""
+            trace["t_model_s"] = round(float(trace.get("t_model_s") or 0.0) + time.monotonic() - t_m2, 2)
+            if text2:
+                trace["reply"] = text2[-200:]
+                t_g2 = time.monotonic()
+                v = check(croot, goal, extract_test(text2), live_root=root)
+                trace["t_gate_s"] = round(float(trace.get("t_gate_s") or 0.0) + time.monotonic() - t_g2, 2)
         trace["grow"] = {k: v.get(k) for k in ("stage", "runs", "mutants", "killed", "regressions", "why")}
         trace["target_pass"] = v.get("runs", 0) >= runs()
         if not v["ok"]:

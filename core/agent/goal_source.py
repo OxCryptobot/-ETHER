@@ -1511,11 +1511,18 @@ def retire_report(rows: List[Dict[str, Any]], n_min: Optional[int] = None,
 
 
 def retired_routes(root: Path) -> set:
+    from core.agent import route_ledger
+
     rows = _graded_rows(root)
-    key = ("retire", len(rows), os.getenv("ETHER_ROUTE_RETIRE_N", ""), os.getenv("ETHER_ROUTE_RETIRE_PROBE", ""))
+    led = route_ledger.enabled()
+    lpath = route_ledger.ledger_path(root) if led else None
+    lst = lpath.stat() if lpath and lpath.is_file() else None
+    key = ("retire", len(rows), os.getenv("ETHER_ROUTE_RETIRE_N", ""), os.getenv("ETHER_ROUTE_RETIRE_PROBE", ""),
+           led, lst.st_mtime_ns if lst else 0, lst.st_size if lst else 0)
     if _ROUTE_CACHE.get("retire_key") == key:
         return _ROUTE_CACHE["retired"]
-    out = {v for v, c in retire_report(rows).items() if c["retired"]}
+    rep = route_ledger.report(root, rows) if led else retire_report(rows)
+    out = {v for v, c in rep.items() if c["retired"]}
     _ROUTE_CACHE.update({"retire_key": key, "retired": out})
     return out
 
@@ -1729,6 +1736,15 @@ def mark(root: Path, goal_id: str, kept: bool) -> None:
         tries = data.setdefault("tries", {})
         tries[goal_id] = int(tries.get(goal_id, 0)) + 1
         data.setdefault("tries_ts", {})[goal_id] = _now()
+    save_index(root, data)
+
+
+def mark_exhausted(root: Path, goal_id: str) -> None:
+    """Batch 24: move a goal stuck in duplicate_reply / no_change directly to MAX_TRIES cooldown."""
+    data = load_index(root)
+    tries = data.setdefault("tries", {})
+    tries[goal_id] = max(int(tries.get(goal_id, 0)), MAX_TRIES)
+    data.setdefault("tries_ts", {})[goal_id] = _now()
     save_index(root, data)
 
 

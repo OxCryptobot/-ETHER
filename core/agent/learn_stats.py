@@ -81,8 +81,12 @@ def report(root: Path, rows: List[Dict[str, Any]]) -> Dict[str, Any]:
     if ab.get("mem") and ab.get("ctl"):
         out["memory_ab_p_mem_better"] = p_better(ab["mem"]["kept"], ab["mem"]["n"], ab["ctl"]["kept"], ab["ctl"]["n"])
         out["memory_ab_mem_share"] = experience.mem_share(rows)
+    from core.agent import route_ledger
+
     graded = route_share.graded_real(rows)
-    rep = goal_source.retire_report(graded)
+    rep = route_ledger.report(root, graded) if route_ledger.enabled() else goal_source.retire_report(graded)
     out["routes"] = {v: c for v, c in sorted(rep.items()) if c["n"] >= 20 or c["retired"]}
     out["retire_on"] = goal_source.retire_on()
+    if route_ledger.enabled():
+        out["route_ledger"] = True
     return out

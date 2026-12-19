@@ -1,0 +1,86 @@
+{
+  "live": {
+    "generated": "2026-12-18T21:39:42-05:00",
+    "window_rows": 2000,
+    "graded": 1827,
+    "kept": 42,
+    "kpgh": 0.668,
+    "dup_share": 0.509,
+    "sbfl_window": [
+      272,
+      0
+    ],
+    "variant_window": [
+      301,
+      0
+    ],
+    "test_growth": {
+      "n": 31,
+      "kept": 1,
+      "stable_fail": 27,
+      "mutation_fail": 3
+    }
+  },
+  "route_ledger": {
+    "window_only_pre": {
+      "sbfl": {
+        "n": 495,
+        "retired": false
+      },
+      "variant": {
+        "n": 301,
+        "retired": true
+      }
+    },
+    "window_only_post_rotation": {
+      "sbfl": {
+        "n": 272,
+        "retired": false
+      },
+      "variant": {
+        "n": 290,
+        "retired": false
+      }
+    },
+    "ledger_post_rotation": {
+      "sbfl": {
+        "n": 495,
+        "retired": true
+      },
+      "variant": {
+        "n": 301,
+        "retired": true
+      }
+    },
+    "resurrections_prevented": 2
+  },
+  "dedup_retry": {
+    "live_dup_share": 0.509,
+    "arms_before_rotation": 5,
+    "arms_remaining_untried": 4,
+    "prior_feedback_chars": 152,
+    "stuck_count_after_2_dups": 2,
+    "early_cooled_at_n": 2,
+    "gpu_calls_saved_per_stuck_goal": 1
+  },
+  "test_growth": {
+    "candidates_before": 30,
+    "candidates_after_side_effect_filter": 29,
+    "side_effect_filtered": 1,
+    "candidates_with_referenced_context": 16,
+    "share_enriched": 0.552,
+    "median_context_chars": 750
+  },
+  "lint_ext_v2": {
+    "goals_before": 0,
+    "goals_after": 15,
+    "added_goals": 15,
+    "by_rule": {
+      "B905": 7,
+      "B007": 3,
+      "F541": 3,
+      "B904": 1,
+      "B023": 1
+    }
+  }
+}

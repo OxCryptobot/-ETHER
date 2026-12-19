@@ -341,3 +341,15 @@ set user-wide it emptied the queue; remove it from the Windows user environment.
 | `ETHER_JOBS_PRUNE_HEARTBEAT` | medic_hb | heartbeat job families |
 | `ETHER_JOBS_PRUNE_SUPERSEDE` | gem_energy_publish | families where only the newest pending job stays |
 | `ETHER_JOBS_PRUNE_MAX` | 200 | most jobs moved per pass |
+
+## Batch 24 (docs/BATCH24.md)
+
+| flag | default | effect |
+|---|---|---|
+| `ETHER_ROUTE_LEDGER` | 0 (host 1) | durable lifetime route ledger (memory/learning/route_ledger.json): cumulative per-route counts and retired_ever state survive MAX_TRAJ=2000 trajectory rotation; only a real probe keep lifts retirement |
+| `ETHER_DEDUP_RETRY` | 0 (host 1) | break T=0.0 duplicate_reply / no_change loops: rotate bandit.choose to untried arms on retries, seed prior failure feedback on tries >= 2, and early-cool goals stuck in consecutive duplicate/no_change outcomes |
+| `ETHER_DEDUP_STUCK_N` | 2 | consecutive duplicate_reply / no_change fails before a goal is cooled early to MAX_TRIES |
+| `ETHER_GROW_CONTEXT` | 0 (host 1) | test_growth prompt includes referenced top-level constants and helpers from the target module (capped to ETHER_GROW_CONTEXT_CHARS) and skips candidates calling side-effect helpers |
+| `ETHER_GROW_CONTEXT_CHARS` | 1200 | max characters of referenced module definitions appended to a test_growth prompt |
+| `ETHER_GROW_RETRY` | 0 (host 1) | test_growth gets one repair retry when the first generated test fails at the static or stable stage, feeding back the exact pytest failure tail (honest gate unchanged) |
+| `ETHER_SUPPLY_LINT_V2` | 0 (host 1) | append high-yield static-bug ruff rules (B007, B018, B023, B904, B905, F541) to goal_supply lint_ext |

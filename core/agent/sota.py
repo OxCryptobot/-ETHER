@@ -736,6 +736,16 @@ def _attempt_real_in(root: Path, croot: Path, ask: Callable[..., str], goal: Dic
     from core.agent import sampling
 
     tries_before = int((gs.load_index(root).get("tries") or {}).get(goal["id"], 0))
+    if sampling.dedup_retry_on() and tries_before > 0 and not feedback:
+        try:  # batch 24: seed prior attempt failure note so T=0.0 retries do not repeat identical replies
+            from core.agent.outcome import trajectories
+
+            pf = sampling.prior_feedback(trajectories(root), goal["id"])
+            if pf:
+                feedback = pf
+                trace["prior_feedback"] = True
+        except Exception:
+            pass
     from core.agent.tree_guard import TreeGuard
     from core.agent import pillars
 
@@ -1000,8 +1010,21 @@ def _attempt_real_in(root: Path, croot: Path, ask: Callable[..., str], goal: Dic
             regression_retried = True
             tries += 1
             trace["regression_retry"] = True
-    gs.mark(root, goal["id"], kept=False)
-    remember(root, goal["id"], str(last.get("note") or "tests failed"), kept=False)
+    note_final = str(last.get("note") or "tests failed")
+    stuck_cooled = False
+    if sampling.dedup_retry_on() and sampling.is_stuck_note(note_final):
+        try:  # batch 24: early-cool goals stuck in repeated duplicate_reply / no_change loops
+            from core.agent.outcome import trajectories
+
+            if sampling.stuck_count(trajectories(root), goal["id"], current_note=note_final) >= sampling.stuck_n():
+                gs.mark_exhausted(root, goal["id"])
+                stuck_cooled = True
+                trace["stuck_cooled"] = True
+        except Exception:
+            pass
+    if not stuck_cooled:
+        gs.mark(root, goal["id"], kept=False)
+    remember(root, goal["id"], note_final, kept=False)
     return last
 
 

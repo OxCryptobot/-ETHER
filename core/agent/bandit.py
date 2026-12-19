@@ -583,6 +583,20 @@ def choose(root: Path, kind: str, bucket: str, goal: Optional[Dict[str, Any]] = 
             trace["route_suspended"] = sus
             trace["route_probe"] = probe
             arm_list = live
+    try:  # batch 24: on retry at T=0.0, rotate away from arms that already failed on this goal
+        from core.agent import sampling
+
+        if sampling.dedup_retry_on() and tries > 0 and goal and goal.get("id"):
+            from core.agent.outcome import trajectories
+
+            tried = sampling.prior_arms(trajectories(root), str(goal["id"]))
+            fresh = [a for a in arm_list if a not in tried]
+            if fresh and len(fresh) < len(arm_list):
+                arm_list = fresh
+                trace["arm_rotated"] = True
+                trace["tried_arms"] = tried
+    except Exception:
+        pass
     arm, reason = select(name, stats, arm_list, rng, cost_aware())
     seed = rng.randrange(1 << 30)
     prop = propensity(name, stats, arm_list, arm, seed=seed, cost=cost_aware())

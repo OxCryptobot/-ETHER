@@ -54,6 +54,76 @@ def dedup_on() -> bool:
     return os.getenv("ETHER_DEDUP_REPLY", "0") == "1"
 
 
+def dedup_retry_on() -> bool:
+    """Batch 24 (ETHER_DEDUP_RETRY, code default off, host on): break T=0.0 duplicate_reply / no_change loops.
+    Live 2026-12-18: dup_share hit 50.9% because retries at T=0.0 re-selected the same arm with empty feedback.
+    With this flag: bandit.choose rotates to untried arms for the goal, sota seeds prior failure feedback on
+    tries >= 2, and goals stuck in >= ETHER_DEDUP_STUCK_N consecutive duplicate/no_change outcomes cool early."""
+    return os.getenv("ETHER_DEDUP_RETRY", "0").strip().lower() in ("1", "on", "true", "yes")
+
+
+def stuck_n() -> int:
+    try:
+        return max(1, int(os.getenv("ETHER_DEDUP_STUCK_N", "2")))
+    except ValueError:
+        return 2
+
+
+def prior_arms(rows: List[Dict[str, Any]], goal_id: str) -> List[str]:
+    """Arms already tried on goal_id in graded failed attempts (ordered most recent last)."""
+    if not goal_id:
+        return []
+    out: List[str] = []
+    for r in rows:
+        if r.get("goal") == goal_id and r.get("kind") == "fail" and r.get("arm"):
+            a = str(r["arm"])
+            if a not in out:
+                out.append(a)
+    return out
+
+
+def prior_feedback(rows: List[Dict[str, Any]], goal_id: str, limit: int = 2) -> str:
+    """Concise 1-line summary of prior failed attempts on goal_id to break identical T=0.0 retries."""
+    if not goal_id:
+        return ""
+    notes: List[str] = []
+    for r in reversed(rows):
+        if r.get("goal") != goal_id or r.get("kind") != "fail":
+            continue
+        n = str(r.get("note") or "").strip()
+        if n and n not in notes:
+            notes.append(n)
+        if len(notes) >= limit:
+            break
+    if not notes:
+        return ""
+    return ("Prior attempt(s) on this goal failed (" + "; ".join(notes)
+            + "). Write a DIFFERENT fix; do not repeat an unchanged or previously failed edit.")
+
+
+def is_stuck_note(note: str) -> bool:
+    s = (note or "").strip().lower()
+    return s == "duplicate reply" or s.startswith("no edit: no change")
+
+
+def stuck_count(rows: List[Dict[str, Any]], goal_id: str, current_note: str = "") -> int:
+    """Consecutive trailing duplicate/no_change fails on goal_id (including current_note if given)."""
+    if not goal_id:
+        return 0
+    n = 0
+    if current_note:
+        if not is_stuck_note(current_note):
+            return 0
+        n = 1
+    for r in reversed(rows):
+        if r.get("goal") != goal_id or r.get("kind") not in ("pass", "fail"):
+            continue
+        if r.get("kind") == "pass" or not is_stuck_note(str(r.get("note") or "")):
+            break
+        n += 1
+    return n
+
+
 def accepts_temperature(fn: Callable[..., Any]) -> bool:
     flag = getattr(fn, "accepts_temperature", None)
     if flag is not None:

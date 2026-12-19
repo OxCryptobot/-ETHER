@@ -1,17 +1,23 @@
 {
-  "ts": "2026-12-19T12:13:57.500435+00:00",
+  "ts": "2026-12-19T12:44:08.271366+00:00",
   "state": "running",
   "pid": 5872,
   "started": "2026-12-18T18:39:04.281039+00:00",
-  "cycle": 520,
+  "cycle": 564,
   "failures": 0,
   "pull_failures": 0,
-  "health": "ok",
-  "health_worst": null,
-  "health_signals": [],
+  "health": "degraded",
+  "health_worst": "sota_stale: no learning attempt recorded for 21711 s (sota.json last.ts)",
+  "health_signals": [
+    {
+      "name": "sota_stale",
+      "level": "degraded",
+      "detail": "no learning attempt recorded for 21711 s (sota.json last.ts)"
+    }
+  ],
   "sync": {
     "note": "not_behind",
-    "patch": "artifacts/recovered/20261219T121329Z.patch",
+    "patch": "artifacts/recovered/20261219T124346Z.patch",
     "host_restored": [
       "artifacts/app_alive.json",
       "artifacts/ast_edit_kpi.json",
@@ -46,9 +52,9 @@
     ],
     "local_only": 0,
     "ok": true,
-    "before": "599880516f32396136f41151eb05d24beed7981e",
-    "after": "599880516f32396136f41151eb05d24beed7981e",
-    "ts": "2026-12-19T12:13:31.814103+00:00"
+    "before": "07f40e30a91bfd74b8212230d9046ab8abdfd47f",
+    "after": "07f40e30a91bfd74b8212230d9046ab8abdfd47f",
+    "ts": "2026-12-19T12:43:48.189993+00:00"
   },
   "quarantined": [],
   "note": "supervisor heartbeat only; LIVE is judged from app_alive.json; health = worst signal",
@@ -90,13 +96,13 @@
     }
   ],
   "last": {
-    "cycle": 520,
+    "cycle": 564,
     "pull": {
       "mode": "reconcile",
-      "before": "599880516f32396136f41151eb05d24beed7981e",
+      "before": "07f40e30a91bfd74b8212230d9046ab8abdfd47f",
       "cleared_index_lock": false,
       "note": "not_behind",
-      "patch": "artifacts/recovered/20261219T121329Z.patch",
+      "patch": "artifacts/recovered/20261219T124346Z.patch",
       "host_restored": [
         "artifacts/app_alive.json",
         "artifacts/ast_edit_kpi.json",
@@ -132,7 +138,7 @@
       "aborted": [],
       "local_only": 0,
       "ok": true,
-      "after": "599880516f32396136f41151eb05d24beed7981e",
+      "after": "07f40e30a91bfd74b8212230d9046ab8abdfd47f",
       "moved": false
     },
     "ollama": {
@@ -141,11 +147,11 @@
     "pass": {
       "rc": 0,
       "ok": true,
-      "secs": 25.5,
+      "secs": 19.9,
       "err_tail": "",
       "tree": true
     },
-    "health": "ok"
+    "health": "degraded"
   },
   "next_in_s": 10.0,
   "dry_streak": 0

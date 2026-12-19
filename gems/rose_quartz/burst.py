@@ -29,26 +29,8 @@ def burst_enabled() -> bool:
     )
 
 
-def _budget_ok() -> bool:
-    max_calls: int = int(os.getenv("ETHER_BURST_MAX_CALLS", "40"))
-    STATE.parent.mkdir(parents=True, exist_ok=True)
-    day = datetime.now(timezone.utc).strftime("%Y-%m-%d")
-    st: dict[str, int] = {"day": day, "calls": 0}
-    if STATE.exists():
-        try:
-            data = json.loads(STATE.read_text(encoding="utf-8"))
-            if isinstance(data, dict):
-                st = data
-        except Exception:
-            pass
-    if st.get("day") != day:
-        st = {"day": day, "calls": 0}
-    calls = int(st.get("calls", 0))
-    if calls >= max_calls:
-        return False
-    st["calls"] = calls + 1
-    STATE.write_text(json.dumps(st, indent=2), encoding="utf-8")
-    return True
+def _budget_ok(self, budget: int, cost: int) -> bool:
+    return cost <= budget
 
 
 def should_burst(objective: str, attempt: int, last_fail: bool) -> bool:

@@ -114,8 +114,8 @@ def main() -> int:
     md = [
         f"# Burst ablation {day}",
         "",
-        f"| Mode | pass_rate | avg_ms | burst_flags |",
-        f"|------|----------:|-------:|------------:|",
+        "| Mode | pass_rate | avg_ms | burst_flags |",
+        "|------|----------:|-------:|------------:|",
         f"| OFF | {off['pass_rate']} | {off['avg_ms']} | 0 |",
         f"| ON | {on['pass_rate']} | {on['avg_ms']} | {on['burst_flags']} |",
         f"| Δ | {delta['delta_pass_rate']} | {delta['delta_avg_ms']} | — |",

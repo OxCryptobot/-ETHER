@@ -1,9 +1,9 @@
 {
-  "ts": "2026-12-19T03:25:25.096415+00:00",
+  "ts": "2026-12-19T03:51:43.707306+00:00",
   "state": "running",
   "pid": 5872,
   "started": "2026-12-18T18:39:04.281039+00:00",
-  "cycle": 141,
+  "cycle": 142,
   "failures": 0,
   "pull_failures": 0,
   "health": "ok",
@@ -11,7 +11,7 @@
   "health_signals": [],
   "sync": {
     "note": "fast_forward",
-    "patch": "artifacts/recovered/20261219T030813Z.patch",
+    "patch": "artifacts/recovered/20261219T032535Z.patch",
     "host_restored": [
       "artifacts/app_alive.json",
       "artifacts/ast_edit_kpi.json",
@@ -46,8 +46,8 @@
     ],
     "local_only": 0,
     "canary": {
-      "before": "eb697e5b60dfba0d7b0faaaa9219cb163725f0db",
-      "after": "0b70a994b30cbe1774fa07ecf00383494baa7651",
+      "before": "5592f2c89990d60bb0000d0791b0422a346d4c81",
+      "after": "acfd439a982c2d429ce6afef6e039f2b1b0c6de6",
       "smoke_ok": true,
       "tests": {
         "n": 122,
@@ -58,9 +58,9 @@
       "ok": true
     },
     "ok": true,
-    "before": "eb697e5b60dfba0d7b0faaaa9219cb163725f0db",
-    "after": "0b70a994b30cbe1774fa07ecf00383494baa7651",
-    "ts": "2026-12-19T03:16:50.758596+00:00"
+    "before": "5592f2c89990d60bb0000d0791b0422a346d4c81",
+    "after": "acfd439a982c2d429ce6afef6e039f2b1b0c6de6",
+    "ts": "2026-12-19T03:33:53.107286+00:00"
   },
   "quarantined": [],
   "note": "supervisor heartbeat only; LIVE is judged from app_alive.json; health = worst signal",
@@ -102,13 +102,13 @@
     }
   ],
   "last": {
-    "cycle": 141,
+    "cycle": 142,
     "pull": {
       "mode": "reconcile",
-      "before": "eb697e5b60dfba0d7b0faaaa9219cb163725f0db",
+      "before": "5592f2c89990d60bb0000d0791b0422a346d4c81",
       "cleared_index_lock": false,
       "note": "fast_forward",
-      "patch": "artifacts/recovered/20261219T030813Z.patch",
+      "patch": "artifacts/recovered/20261219T032535Z.patch",
       "host_restored": [
         "artifacts/app_alive.json",
         "artifacts/ast_edit_kpi.json",
@@ -144,11 +144,11 @@
       "aborted": [],
       "local_only": 0,
       "ok": true,
-      "after": "0b70a994b30cbe1774fa07ecf00383494baa7651",
+      "after": "acfd439a982c2d429ce6afef6e039f2b1b0c6de6",
       "moved": true,
       "canary": {
-        "before": "eb697e5b60dfba0d7b0faaaa9219cb163725f0db",
-        "after": "0b70a994b30cbe1774fa07ecf00383494baa7651",
+        "before": "5592f2c89990d60bb0000d0791b0422a346d4c81",
+        "after": "acfd439a982c2d429ce6afef6e039f2b1b0c6de6",
         "smoke_ok": true,
         "tests": {
           "n": 122,
@@ -165,7 +165,7 @@
     "pass": {
       "rc": 0,
       "ok": true,
-      "secs": 514.0,
+      "secs": 1070.2,
       "err_tail": "",
       "tree": true
     },

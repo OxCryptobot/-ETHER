@@ -1,17 +1,17 @@
 {
-  "ts": "2026-12-19T04:41:04.993014+00:00",
+  "ts": "2026-12-19T05:22:10.863377+00:00",
   "state": "running",
   "pid": 5872,
   "started": "2026-12-18T18:39:04.281039+00:00",
-  "cycle": 144,
+  "cycle": 147,
   "failures": 0,
   "pull_failures": 0,
   "health": "ok",
   "health_worst": null,
   "health_signals": [],
   "sync": {
-    "note": "merged",
-    "patch": "artifacts/recovered/20261219T042245Z.patch",
+    "note": "not_behind",
+    "patch": "artifacts/recovered/20261219T051347Z.patch",
     "host_restored": [
       "artifacts/app_alive.json",
       "artifacts/ast_edit_kpi.json",
@@ -29,6 +29,7 @@
       "artifacts/host_attach.json",
       "artifacts/host_health.json",
       "artifacts/host_main.json",
+      "artifacts/jobs/pending/medic_hb_20261219_041530.json",
       "artifacts/latency_slo.json",
       "artifacts/learning_summary.json",
       "artifacts/live_budget.json",
@@ -41,15 +42,14 @@
       "artifacts/pipeline_strangler.json",
       "artifacts/playbook_limiter.json",
       "artifacts/pull_diverged.json",
-      "artifacts/push_hygiene.json",
-      "artifacts/runner_watch.json"
+      "artifacts/push_hygiene.json"
     ],
     "pushed": true,
-    "local_only": 2,
+    "local_only": 1,
     "ok": true,
-    "before": "e62bcfef19207a4116f7f7611d2e62ab4c760aea",
-    "after": "4d9fb1333769541b537dcdb53cd077b49ff86899",
-    "ts": "2026-12-19T04:22:51.238975+00:00"
+    "before": "ec97ca4df90868204e3255447927ee552ff5b304",
+    "after": "ec97ca4df90868204e3255447927ee552ff5b304",
+    "ts": "2026-12-19T05:13:52.736786+00:00"
   },
   "quarantined": [],
   "note": "supervisor heartbeat only; LIVE is judged from app_alive.json; health = worst signal",
@@ -91,13 +91,13 @@
     }
   ],
   "last": {
-    "cycle": 144,
+    "cycle": 147,
     "pull": {
       "mode": "reconcile",
-      "before": "e62bcfef19207a4116f7f7611d2e62ab4c760aea",
+      "before": "ec97ca4df90868204e3255447927ee552ff5b304",
       "cleared_index_lock": false,
-      "note": "merged",
-      "patch": "artifacts/recovered/20261219T042245Z.patch",
+      "note": "not_behind",
+      "patch": "artifacts/recovered/20261219T051347Z.patch",
       "host_restored": [
         "artifacts/app_alive.json",
         "artifacts/ast_edit_kpi.json",
@@ -115,6 +115,7 @@
         "artifacts/host_attach.json",
         "artifacts/host_health.json",
         "artifacts/host_main.json",
+        "artifacts/jobs/pending/medic_hb_20261219_041530.json",
         "artifacts/latency_slo.json",
         "artifacts/learning_summary.json",
         "artifacts/live_budget.json",
@@ -127,15 +128,14 @@
         "artifacts/pipeline_strangler.json",
         "artifacts/playbook_limiter.json",
         "artifacts/pull_diverged.json",
-        "artifacts/push_hygiene.json",
-        "artifacts/runner_watch.json"
+        "artifacts/push_hygiene.json"
       ],
       "aborted": [],
       "pushed": true,
-      "local_only": 2,
+      "local_only": 1,
       "ok": true,
-      "after": "4d9fb1333769541b537dcdb53cd077b49ff86899",
-      "moved": true
+      "after": "ec97ca4df90868204e3255447927ee552ff5b304",
+      "moved": false
     },
     "ollama": {
       "ok": true
@@ -143,7 +143,7 @@
     "pass": {
       "rc": 0,
       "ok": true,
-      "secs": 1093.5,
+      "secs": 497.9,
       "err_tail": "",
       "tree": true
     },

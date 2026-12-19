@@ -1,26 +1,66 @@
 {
-  "ts": "2026-12-19T03:08:03.233642+00:00",
+  "ts": "2026-12-19T03:25:25.096415+00:00",
   "state": "running",
   "pid": 5872,
   "started": "2026-12-18T18:39:04.281039+00:00",
-  "cycle": 140,
+  "cycle": 141,
   "failures": 0,
-  "pull_failures": 1,
-  "health": "degraded",
-  "health_worst": "pull: git pull failed (rc None), 1 cycle(s) in a row; the host is not receiving updates",
-  "health_signals": [
-    {
-      "name": "pull",
-      "level": "degraded",
-      "detail": "git pull failed (rc None), 1 cycle(s) in a row; the host is not receiving updates"
-    }
-  ],
+  "pull_failures": 0,
+  "health": "ok",
+  "health_worst": null,
+  "health_signals": [],
   "sync": {
-    "note": "fetch_failed",
-    "ok": false,
+    "note": "fast_forward",
+    "patch": "artifacts/recovered/20261219T030813Z.patch",
+    "host_restored": [
+      "artifacts/app_alive.json",
+      "artifacts/ast_edit_kpi.json",
+      "artifacts/context_budget.json",
+      "artifacts/cowork_board.json",
+      "artifacts/env.json",
+      "artifacts/env_history.json",
+      "artifacts/evolve.json",
+      "artifacts/gem_energy.json",
+      "artifacts/git_push.json",
+      "artifacts/honest_kpi.json",
+      "artifacts/honest_live_rates.json",
+      "artifacts/honest_path_progress.json",
+      "artifacts/honest_sparkline.json",
+      "artifacts/host_attach.json",
+      "artifacts/host_health.json",
+      "artifacts/host_main.json",
+      "artifacts/jobs/pending/gem_energy_publish_20261012.json",
+      "artifacts/jobs/pending/gem_energy_publish_20261020.json",
+      "artifacts/jobs/pending/gem_energy_publish_20261024.json",
+      "artifacts/jobs/pending/gem_energy_publish_20261025.json",
+      "artifacts/jobs/pending/gem_energy_publish_20261027.json",
+      "artifacts/jobs/pending/gem_energy_publish_20261028.json",
+      "artifacts/jobs/pending/gem_energy_publish_20261030.json",
+      "artifacts/jobs/pending/gem_energy_publish_20261031.json",
+      "artifacts/jobs/pending/gem_energy_publish_20261102.json",
+      "artifacts/jobs/pending/gem_energy_publish_20261103.json",
+      "artifacts/jobs/pending/gem_energy_publish_20261104.json",
+      "artifacts/jobs/pending/gem_energy_publish_20261105.json",
+      "artifacts/jobs/pending/gem_energy_publish_20261108.json",
+      "artifacts/jobs/pending/gem_energy_publish_20261109.json"
+    ],
+    "local_only": 0,
+    "canary": {
+      "before": "eb697e5b60dfba0d7b0faaaa9219cb163725f0db",
+      "after": "0b70a994b30cbe1774fa07ecf00383494baa7651",
+      "smoke_ok": true,
+      "tests": {
+        "n": 122,
+        "failing": 0,
+        "ran": true
+      },
+      "new_failing": [],
+      "ok": true
+    },
+    "ok": true,
     "before": "eb697e5b60dfba0d7b0faaaa9219cb163725f0db",
-    "after": "",
-    "ts": "2026-12-19T03:07:04.868520+00:00"
+    "after": "0b70a994b30cbe1774fa07ecf00383494baa7651",
+    "ts": "2026-12-19T03:16:50.758596+00:00"
   },
   "quarantined": [],
   "note": "supervisor heartbeat only; LIVE is judged from app_alive.json; health = worst signal",
@@ -62,20 +102,61 @@
     }
   ],
   "last": {
-    "cycle": 140,
+    "cycle": 141,
     "pull": {
       "mode": "reconcile",
       "before": "eb697e5b60dfba0d7b0faaaa9219cb163725f0db",
       "cleared_index_lock": false,
-      "note": "fetch_failed",
+      "note": "fast_forward",
+      "patch": "artifacts/recovered/20261219T030813Z.patch",
+      "host_restored": [
+        "artifacts/app_alive.json",
+        "artifacts/ast_edit_kpi.json",
+        "artifacts/context_budget.json",
+        "artifacts/cowork_board.json",
+        "artifacts/env.json",
+        "artifacts/env_history.json",
+        "artifacts/evolve.json",
+        "artifacts/gem_energy.json",
+        "artifacts/git_push.json",
+        "artifacts/honest_kpi.json",
+        "artifacts/honest_live_rates.json",
+        "artifacts/honest_path_progress.json",
+        "artifacts/honest_sparkline.json",
+        "artifacts/host_attach.json",
+        "artifacts/host_health.json",
+        "artifacts/host_main.json",
+        "artifacts/jobs/pending/gem_energy_publish_20261012.json",
+        "artifacts/jobs/pending/gem_energy_publish_20261020.json",
+        "artifacts/jobs/pending/gem_energy_publish_20261024.json",
+        "artifacts/jobs/pending/gem_energy_publish_20261025.json",
+        "artifacts/jobs/pending/gem_energy_publish_20261027.json",
+        "artifacts/jobs/pending/gem_energy_publish_20261028.json",
+        "artifacts/jobs/pending/gem_energy_publish_20261030.json",
+        "artifacts/jobs/pending/gem_energy_publish_20261031.json",
+        "artifacts/jobs/pending/gem_energy_publish_20261102.json",
+        "artifacts/jobs/pending/gem_energy_publish_20261103.json",
+        "artifacts/jobs/pending/gem_energy_publish_20261104.json",
+        "artifacts/jobs/pending/gem_energy_publish_20261105.json",
+        "artifacts/jobs/pending/gem_energy_publish_20261108.json",
+        "artifacts/jobs/pending/gem_energy_publish_20261109.json"
+      ],
       "aborted": [],
-      "ok": false,
-      "err": "fatal: Out of memory, malloc failed (tried to allocate 1048576 bytes)\n",
-      "after": "",
-      "moved": false,
-      "diverged": {
-        "ok": false,
-        "error": "rc 3221225773"
+      "local_only": 0,
+      "ok": true,
+      "after": "0b70a994b30cbe1774fa07ecf00383494baa7651",
+      "moved": true,
+      "canary": {
+        "before": "eb697e5b60dfba0d7b0faaaa9219cb163725f0db",
+        "after": "0b70a994b30cbe1774fa07ecf00383494baa7651",
+        "smoke_ok": true,
+        "tests": {
+          "n": 122,
+          "failing": 0,
+          "ran": true
+        },
+        "new_failing": [],
+        "ok": true
       }
     },
     "ollama": {
@@ -84,11 +165,11 @@
     "pass": {
       "rc": 0,
       "ok": true,
-      "secs": 58.0,
+      "secs": 514.0,
       "err_tail": "",
       "tree": true
     },
-    "health": "degraded"
+    "health": "ok"
   },
   "next_in_s": 10.0,
   "dry_streak": 0

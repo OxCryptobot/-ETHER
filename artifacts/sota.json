@@ -142,27 +142,27 @@
     "type_call_overload_burst__budget_ok",
     "type_arg_type_gem_topo__one",
     "lint_F821_product_loop_extract_functions",
-    "type_arg_type_es_replay_bench_greedy"
+    "type_arg_type_es_replay_bench_greedy",
+    "lint_B905_graph__introspect"
   ],
   "lessons": [
-    "2026-12-19 type_call_overload_batch23_replay_temp: tests failed",
-    "2026-12-19 type_union_attr_health_check_check_sandbox_smoke: no edit: no change",
-    "2026-12-19 type_index_evolution_status_evolution_status: no edit: no change",
-    "2026-12-19 type_assignment_batch_phase_d_main: no edit: no change",
     "2026-12-19 type_dict_item_ether_app_spawn_writer: no edit: no change",
     "2026-12-19 fix_test_supervisor_git_pull_recovers_by_itself: no edit: no change",
     "2026-12-19 type_attr_defined_bandit_sim_run_one: no edit: no change",
-    "2026-12-19 fix_test_one_experience_row_per_attempt: tests failed"
+    "2026-12-19 fix_test_one_experience_row_per_attempt: tests failed",
+    "2026-12-19 lint_B007_context_compress_text: no edit: no change",
+    "2026-12-19 lint_B904_state_io_state_lock: tests failed",
+    "2026-12-19 lint_B007_symbol_index_format_block: no edit: no change",
+    "2026-12-19 lint_B905_graph__introspect: tests passed, 0 regressions"
   ],
   "last": {
-    "goal": "fix_test_one_experience_row_per_attempt",
-    "kept": false,
-    "file": "",
-    "ts": "2026-12-19T03:07:59.549906+00:00"
+    "goal": "lint_B905_graph__introspect",
+    "kept": true,
+    "file": "gems/selenite/graph.py",
+    "ts": "2026-12-19T03:51:24.602413+00:00"
   },
-  "kept_n": 0,
+  "kept_n": 1,
   "files": [
-    "scripts/batch23_replay.py",
     "core/hard_live_boot.py",
     "scripts/reply_repair_bench.py",
     "scripts/span_replay.py",
@@ -181,12 +181,10 @@
     "gems/grandidierite/fabricate.py",
     "gems/rose_quartz/burst.py",
     "core/loop/gem_topo.py",
-    "core/kernel/product_loop.py"
+    "core/kernel/product_loop.py",
+    "gems/selenite/graph.py"
   ],
   "skipped": [
-    "type_union_attr_verifier__run_probe",
-    "type_attr_defined_memory_Citrine__connect",
-    "type_operator_gate_replay_code_trees",
     "fix_test_same_objective_different_code_is_kept",
     "type_assignment_learning_replay_simulate",
     "type_arg_type_extension_Grandidierite_execute",
@@ -223,7 +221,10 @@
     "type_dict_item_ether_app_spawn_writer",
     "fix_test_supervisor_git_pull_recovers_by_itself",
     "type_attr_defined_bandit_sim_run_one",
-    "fix_test_one_experience_row_per_attempt"
+    "fix_test_one_experience_row_per_attempt",
+    "lint_B007_context_compress_text",
+    "lint_B904_state_io_state_lock",
+    "lint_B007_symbol_index_format_block"
   ],
   "filler_retired": 80,
   "goals_real": [
@@ -288,18 +289,19 @@
     "type_call_overload_burst__budget_ok",
     "type_arg_type_gem_topo__one",
     "lint_F821_product_loop_extract_functions",
-    "type_arg_type_es_replay_bench_greedy"
+    "type_arg_type_es_replay_bench_greedy",
+    "lint_B905_graph__introspect"
   ],
   "score": {
-    "ids": 142,
+    "ids": 143,
     "filler": 80,
     "ladder": 48,
-    "real": 9,
+    "real": 10,
     "reverted": 5,
     "share_cap": 0.2,
     "nonreal_allowed": 2,
     "nonreal_counted": 2,
-    "score": 11,
-    "real_share": 0.8182
+    "score": 12,
+    "real_share": 0.8333
   }
 }

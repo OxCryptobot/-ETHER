@@ -196,7 +196,7 @@ def bench(n: int = 600, seed: int = 18):
     rnd = random.Random(seed)
     weights = recorded_weights()
     span_w = {k: v for k, v in weights.items() if k in set(SPAN_CLASSES.values())}
-    classes, wts = zip(*sorted(span_w.items()))
+    classes, wts = zip(*sorted(span_w.items()), strict=True)
     funcs = list(functions())
     rnd.shuffle(funcs)
     span = {c: Counter() for c in classes}

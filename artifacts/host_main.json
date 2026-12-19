@@ -1,22 +1,22 @@
 {
-  "ts": "2026-12-19T21:42:33.048382+00:00",
+  "ts": "2026-12-19T22:10:33.889063+00:00",
   "root": "C:\\Users\\Otcde\\ETHER",
   "os": "nt",
   "pass_budget_s": 1440.0,
   "stages": {
     "start": 0.0,
-    "selfcheck": 0.7,
-    "publish_start": 2.9,
-    "runner": 5.3,
-    "ollama_attach": 7.0,
-    "live_drain": 7.1,
-    "autopilot": 7.1,
-    "refill": 7.3,
-    "queue": 7.4,
-    "sota": 202.1,
-    "learn_done": 202.8,
-    "day_learn_proactive": 202.8,
-    "service_unison": 203.0
+    "selfcheck": 2.5,
+    "publish_start": 5.2,
+    "runner": 8.0,
+    "ollama_attach": 9.9,
+    "live_drain": 10.0,
+    "autopilot": 10.0,
+    "refill": 10.4,
+    "queue": 10.6,
+    "sota": 1655.5,
+    "learn_done": 1656.3,
+    "day_learn_proactive": 1656.3,
+    "service_unison": 1656.5
   },
   "config": {
     "defaults": 74,
@@ -47,24 +47,24 @@
   },
   "alive": {
     "alive": true,
-    "ts": "2026-12-19T21:42:40.087460+00:00",
+    "ts": "2026-12-19T22:10:43.890392+00:00",
     "root": "C:\\Users\\Otcde\\ETHER",
     "ollama": true,
     "bin": "C:\\Users\\Otcde\\AppData\\Local\\Programs\\Ollama\\ollama.EXE"
   },
   "publish": {
-    "ts": "2026-12-19T21:42:34.424924+00:00",
+    "ts": "2026-12-19T22:10:37.189483+00:00",
     "os": "nt",
     "ok": true,
     "refused_code": [],
     "refused_unchanged": 2,
     "urgent": false,
     "note": "throttled",
-    "last_push_ts": "2026-12-19T21:13:06.813767+00:00",
+    "last_push_ts": "2026-12-19T21:46:12.394147+00:00",
     "fail_streak": 0
   },
   "heal": {
-    "ts": "2026-12-19T21:42:35.924516+00:00",
+    "ts": "2026-12-19T22:10:39.106161+00:00",
     "os": "nt",
     "ok": true,
     "armed": true,
@@ -105,7 +105,7 @@
     "note": "supervisor_owns_loop"
   },
   "keepalive": {
-    "ts": "2026-12-19T21:42:38.367006+00:00",
+    "ts": "2026-12-19T22:10:41.932535+00:00",
     "os": "nt",
     "ok": true,
     "armed": true,
@@ -138,7 +138,7 @@
   },
   "ollama_start": true,
   "attach": {
-    "updated": "2026-12-19T21:42:39.968779+00:00",
+    "updated": "2026-12-19T22:10:43.740438+00:00",
     "ok": true,
     "fast_lane": "matrix-worker",
     "live_lane": "ollama_4b",
@@ -181,7 +181,7 @@
     "healthy_h": 9.54,
     "note": "auto",
     "baseline_kpgh": 0.1929,
-    "b_gpu_hours": -57.714,
+    "b_gpu_hours": -57.752,
     "b_kpgh": 1.8239,
     "judged": true,
     "events": [
@@ -201,33 +201,33 @@
     ]
   },
   "self_drive": {
-    "ts": "2026-12-19T21:42:40+00:00",
-    "selectable_before": 28,
+    "ts": "2026-12-19T22:10:43+00:00",
+    "selectable_before": 24,
     "steps": [],
-    "last_attempt_age_s": 24,
+    "last_attempt_age_s": 462,
     "dry_streak": 0,
     "floor": {
       "floor": 4,
-      "selectable_in": 28,
+      "selectable_in": 24,
       "readmit_due": 0,
-      "selectable": 28
+      "selectable": 24
     },
     "ran": false,
     "why": "selectable",
-    "selectable": 28,
+    "selectable": 24,
     "widened": false
   },
-  "next_goal": "type_assignment_build_calibrated_build_document",
+  "next_goal": "type_arg_type_batch23_replay_baseline",
   "lost_kept": 0,
   "seed_depth": 0,
   "real_queue": {
     "open": 68,
     "done": 5,
-    "dropped": 85,
-    "scan_ts": "2026-12-19T21:27:32.830807+00:00",
-    "selectable": 28,
+    "dropped": 101,
+    "scan_ts": "2026-12-19T22:05:56.985290+00:00",
+    "selectable": 24,
     "blocked": {
-      "exhausted": 34,
+      "exhausted": 38,
       "target_exhausted": 6
     },
     "abort_reasons": {},
@@ -236,19 +236,26 @@
     "next_retry": "2026-12-21T16:04:05+00:00",
     "exhausted_detail": {
       "due": 0,
-      "cooling": 34,
+      "cooling": 38,
       "final": 0
     }
   },
   "sota": {
-    "goal": "type_assignment_repo_fail_act",
+    "goal": "type_arg_type_batch23_replay_scout_backoff",
     "kind": "lint",
-    "file": "core/kernel/repo_fail.py",
+    "file": "scripts/batch23_replay.py",
     "ok": false,
     "honest": false,
-    "note": "no function",
+    "note": "tests failed",
+    "regressions": 0,
+    "siblings_failing": 0,
+    "regressions_unknown": true,
+    "gate_stage": "target",
+    "restored": [
+      "scripts/batch23_replay.py"
+    ],
     "learn": {
-      "arm": "default",
+      "arm": "repair_heavy",
       "bucket": "gen|simple",
       "kind": "fail",
       "reward": -0.9,
@@ -259,29 +266,21 @@
     },
     "batch": [],
     "tried": [
-      "type_assignment_build_calibrated_build_document",
-      "type_assignment_repo_fail_act"
+      "type_arg_type_batch23_replay_baseline",
+      "type_arg_type_batch23_replay_scout_backoff"
     ],
     "kept_n": 0,
     "batch_size": 3,
-    "scan": {
-      "ok": true,
-      "files": 8,
-      "failing": 16,
-      "added": 0,
-      "goals": 68,
-      "secs": 119.7
-    },
     "scouts": {
       "ran": false,
-      "selectable": 28,
+      "selectable": 24,
       "why": "enough"
     },
     "sota_score": 25
   },
   "learning": {
     "trajectories": 2000,
-    "graded": 1266,
+    "graded": 1265,
     "passes": 22,
     "spoiler_share": 0.0,
     "promoted": {},
@@ -295,19 +294,19 @@
   },
   "learning_published": {
     "ok": true,
-    "bytes": 15818,
-    "graded": 1266
+    "bytes": 15785,
+    "graded": 1265
   },
   "env": {
-    "ts": "2026-12-19T21:45:55.849376+00:00",
+    "ts": "2026-12-19T22:38:10.201070+00:00",
     "os": "nt",
     "root": "C:\\Users\\Otcde\\ETHER",
-    "disk_free_gb": 133.8,
+    "disk_free_gb": 137.4,
     "disk_total_gb": 475.3,
     "ollama": true,
-    "alive_ts": "2026-12-19T21:42:40.087460+00:00",
+    "alive_ts": "2026-12-19T22:10:43.890392+00:00",
     "kept": 156,
-    "last_goal": "type_assignment_repo_fail_act",
+    "last_goal": "type_arg_type_batch23_replay_scout_backoff",
     "last_kept": false,
     "batch_size": 0
   },
@@ -339,9 +338,8 @@
   "unison": {
     "ok": true
   },
-  "pass_secs": 203.3,
+  "pass_secs": 1656.5,
   "health": "ok",
   "health_worst": null,
-  "health_signals": [],
-  "publish_error": "OSError: [WinError 1455] The paging file is too small for this operation to complete"
+  "health_signals": []
 }

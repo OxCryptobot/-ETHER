@@ -406,13 +406,13 @@
   "route_suspend": true
  },
  "exemplars": {
-  "kept_per_attempt_other": 0.0265,
-  "kept_per_attempt_shown": 0.0385,
+  "kept_per_attempt_other": 0.0255,
+  "kept_per_attempt_shown": 0.0389,
   "kept_when_shown": 24,
   "library": 59,
   "mode": "record",
   "reuse_rate": 0.678,
-  "shown": 623
+  "shown": 617
  },
  "explore": {
   "legacy": false,
@@ -424,101 +424,100 @@
    "file_partial": 81,
    "file_stored": 20,
    "hit": 1,
-   "lazy_skip": 1850,
-   "miss": 1,
-   "stored": 7
+   "lazy_skip": 1861,
+   "stored": 4
   },
-  "kept": 48,
+  "kept": 47,
   "last": [
    [
-    "12-19T11:09",
+    "12-19T11:40",
     "infra:_HTTPError",
-    10.4,
+    13.3,
     null,
-    5.69,
+    9.94,
     null,
     null,
     "lazy_skip"
    ],
    [
-    "12-19T11:11",
+    "12-19T11:41",
     "infra:_HTTPError",
-    10.1,
+    14.1,
     null,
-    6.05,
+    10.22,
     null,
     null,
     "lazy_skip"
    ],
    [
-    "12-19T11:12",
+    "12-19T11:41",
     "infra:_HTTPError",
-    8.9,
+    9.1,
     null,
-    5.05,
+    5.25,
     null,
     null,
     "lazy_skip"
    ],
    [
-    "12-19T11:12",
+    "12-19T11:42",
     "infra:_HTTPError",
-    9.9,
+    6.3,
     null,
-    5.88,
+    2.16,
     null,
     null,
     "lazy_skip"
    ],
    [
-    "12-19T11:13",
+    "12-19T11:42",
     "infra:_HTTPError",
-    9.3,
+    12.4,
     null,
-    5.53,
+    8.48,
     null,
     null,
     "lazy_skip"
    ],
    [
-    "12-19T11:13",
+    "12-19T11:43",
     "infra:_HTTPError",
-    8.9,
+    11.5,
     null,
-    5.3,
+    7.97,
     null,
     null,
     "lazy_skip"
    ],
    [
-    "12-19T11:14",
+    "12-19T11:44",
     "infra:_HTTPError",
-    13.8,
+    10.2,
     null,
-    8.49,
+    5.48,
     null,
     null,
     "lazy_skip"
    ],
    [
-    "12-19T11:14",
+    "12-19T11:44",
     "infra:_HTTPError",
-    13.4,
+    15.6,
     null,
-    9.12,
+    11.83,
     null,
     null,
     "lazy_skip"
    ]
   ],
-  "n": 1968,
+  "n": 1975,
   "reject_stage": {
-   "core": 16,
-   "full": 21,
-   "target": 525
+   "core": 15,
+   "full": 20,
+   "target": 509
   },
   "replies": {
-   "n": 1545,
+   "n": 1503,
    "repair_kinds": {
     "align_first": 2,
     "close": 27,
@@ -530,34 +529,35 @@
    "repaired": 89,
    "repaired_kept": 3,
    "repaired_reached_gate": 46,
-   "retried": 100,
+   "retried": 97,
    "retried_kept": 3,
    "retried_still_unparsed": 57,
-   "stop_known": 1545,
-   "truncated": 106
+   "stop_known": 1503,
+   "truncated": 101
   },
   "retry": {
    "kept": 0,
-   "n": 43,
+   "n": 41,
    "other": 8,
-   "still_regression": 35
+   "still_regression": 33
   },
-  "secs_median": 44.8,
+  "secs_median": 42.8,
   "timed": {
-   "baseline_median": 235.9,
-   "baseline_runs": 118,
+   "baseline_median": 234.8,
+   "baseline_runs": 114,
    "gate_median": 11.2,
-   "model_median": 27.4,
-   "n": 1955,
-   "secs_median": 45.1
+   "model_median": 25.8,
+   "n": 1962,
+   "secs_median": 43.5
   }
  },
- "generated": "2026-12-19T11:14:53.444210+00:00",
+ "generated": "2026-12-19T11:44:45.796926+00:00",
  "impact": {
   "complete": 0,
   "reused_files": 0,
   "used": {
-   "capped": 200
+   "capped": 199,
+   "guard": 1
   }
  },
  "keep_audit": {
@@ -638,7 +638,7 @@
    "kept": 44
   },
   "memory_ab_mem_share": 0.5,
-  "memory_ab_p_mem_better": 0.7868,
+  "memory_ab_p_mem_better": 0.8148,
   "pregate_repair_7d": {
    "kept": 0,
    "triggered": 0
@@ -648,28 +648,28 @@
   "routes": {
    "lint": {
     "kept": 11,
-    "n": 96,
+    "n": 95,
     "probe_due": false,
     "retired": false,
     "since_last": 0
    },
    "sbfl": {
     "kept": 0,
-    "n": 159,
+    "n": 155,
     "probe_due": false,
     "retired": false,
     "since_last": 1
    },
    "test_growth": {
-    "kept": 1,
-    "n": 31,
+    "kept": 0,
+    "n": 24,
     "probe_due": false,
     "retired": false,
     "since_last": 179
    },
    "test_import": {
     "kept": 0,
-    "n": 329,
+    "n": 320,
     "probe_due": false,
     "retired": true,
     "since_last": 30
@@ -682,21 +682,21 @@
     "since_last": 192
    },
    "type_check": {
-    "kept": 36,
-    "n": 626,
+    "kept": 35,
+    "n": 608,
     "probe_due": false,
     "retired": false,
     "since_last": 22
    },
    "variant": {
     "kept": 0,
-    "n": 285,
+    "n": 276,
     "probe_due": false,
     "retired": false,
     "since_last": 187
    }
   },
-  "spec_drift_blocked": 18,
+  "spec_drift_blocked": 20,
   "test_growth_7d": {
    "attempts": 24,
    "kept": 0,
@@ -706,37 +706,37 @@
  "memory_ab": {
   "ctl": {
    "avoid_shown": 0,
-   "gate_reached": 372,
-   "keep_rate": 0.0279,
-   "kept": 23,
-   "n": 824,
+   "gate_reached": 357,
+   "keep_rate": 0.0276,
+   "kept": 22,
+   "n": 796,
    "shown": 0,
-   "target_pass": 53
+   "target_pass": 50
   },
   "mem": {
-   "avoid_shown": 645,
-   "gate_reached": 322,
-   "keep_rate": 0.0351,
+   "avoid_shown": 638,
+   "gate_reached": 317,
+   "keep_rate": 0.0358,
    "kept": 25,
-   "n": 712,
-   "shown": 623,
+   "n": 699,
+   "shown": 617,
    "target_pass": 51
   }
  },
  "metrics": {
   "arm_entropy_bits": {
-   "fix_test": 1.5813,
+   "fix_test": 1.5928,
    "grow_test": -0.0,
-   "lint": 1.1839
+   "lint": 1.1534
   },
-  "attempts": 1567,
+  "attempts": 1519,
   "by_temp": {
    "0.0": {
-    "attempts": 1534,
-    "kept": 48
+    "attempts": 1494,
+    "kept": 47
    },
    "0.7": {
-    "attempts": 2,
+    "attempts": 1,
     "kept": 0
    }
   },
@@ -746,7 +746,7 @@
     "kept": 0
    },
    "lint": {
-    "attempts": 96,
+    "attempts": 95,
     "kept": 11
    },
    "planted": {
@@ -754,15 +754,15 @@
     "kept": 1
    },
    "sbfl": {
-    "attempts": 159,
+    "attempts": 155,
     "kept": 0
    },
    "test_growth": {
-    "attempts": 31,
-    "kept": 1
+    "attempts": 24,
+    "kept": 0
    },
    "test_import": {
-    "attempts": 329,
+    "attempts": 320,
     "kept": 0
    },
    "test_import_assign": {
@@ -770,23 +770,23 @@
     "kept": 0
    },
    "type_check": {
-    "attempts": 626,
-    "kept": 36
+    "attempts": 608,
+    "kept": 35
    },
    "variant": {
-    "attempts": 285,
+    "attempts": 276,
     "kept": 0
    }
   },
   "demotions": 15,
-  "dup_share": 0.571,
+  "dup_share": 0.5795,
   "filler_rate": 0.0,
   "filler_rate_real": 0.0,
-  "gpu_hours": 42.601,
-  "kept": 49,
-  "kept_per_attempt": 0.0313,
-  "kept_per_gpu_hour": 1.15,
-  "kept_per_session": 6.125,
+  "gpu_hours": 41.404,
+  "kept": 47,
+  "kept_per_attempt": 0.0309,
+  "kept_per_gpu_hour": 1.135,
+  "kept_per_session": 5.875,
   "last_24h": {
    "attempts": 288,
    "kept": 10,
@@ -796,10 +796,10 @@
   "planted_attempts": 3,
   "planted_kept": 1,
   "promotions": 15,
-  "real_attempts": 1564,
-  "real_kept": 48,
-  "regressions_caught": 35,
-  "revert_rate": 0.3574,
+  "real_attempts": 1516,
+  "real_kept": 46,
+  "regressions_caught": 33,
+  "revert_rate": 0.3568,
   "sessions": {
    "2026-12-12": {
     "attempts": 131,
@@ -831,14 +831,9 @@
    }
   },
   "swarm": {
-   "attempts": 1518,
-   "model_calls": 1520,
-   "valid": 944
-  },
-  "swarm_shadow": {
-   "n": 16,
-   "would_reject": 4,
-   "would_reject_kept": 0
+   "attempts": 1493,
+   "model_calls": 1495,
+   "valid": 929
   },
   "tool_edits": 0
  },
@@ -850,26 +845,26 @@
    "nodes": 0,
    "pending": 2,
    "secs": null,
-   "ts": "2026-12-19T11:13:30.960049+00:00"
+   "ts": "2026-12-19T11:43:52.480293+00:00"
   },
-  "last_ts": "2026-12-19T11:13:30.960049+00:00",
+  "last_ts": "2026-12-19T11:43:52.480293+00:00",
   "total": 0
  },
  "real_queue": {
   "blocked": {
-   "route_throttled": 10
+   "route_throttled": 16
   },
   "done": 0,
   "dropped": {
    "protected_target": 2,
-   "spec_drift": 18
+   "spec_drift": 20
   },
   "next_retry": null,
-  "open": 15,
+  "open": 21,
   "released_routes": [
    "sbfl"
   ],
-  "runnable_under_budget": 15,
+  "runnable_under_budget": 21,
   "selectable": 5
  },
  "recent": [],
@@ -878,40 +873,37 @@
   "last": {
    "added": 6,
    "by_source": {
-    "grow": 2,
-    "lint_ext": 2,
-    "type": 2
+    "lint_ext": 3,
+    "type": 3
    },
-   "candidates": 54,
-   "secs": 7.2
+   "candidates": 53,
+   "secs": 4.83
   },
-  "last_ts": "2026-12-19T11:09:00.895305+00:00",
+  "last_ts": "2026-12-19T11:39:01.425726+00:00",
   "open_by_source": {
    "grow": 2,
-   "lint_ext": 2,
-   "type": 2
+   "lint_ext": 5,
+   "type": 5
   },
-  "total": 6,
-  "variant_attempts": 285,
+  "total": 12,
+  "variant_attempts": 276,
   "variant_kept": 0
  },
  "test_growth": {
-  "kept": 1,
-  "killed": 5,
-  "mutants": 12,
-  "n": 31,
+  "kept": 0,
+  "killed": 0,
+  "mutants": 0,
+  "n": 24,
   "stages": {
-   "kept": 1,
-   "mutation": 3,
-   "stable": 27
+   "stable": 24
   }
  },
  "totals": {
-  "graded": 1567,
-  "passes": 49,
-  "real_graded": 1567,
-  "real_passes": 49,
-  "regressions_reverted": 35,
+  "graded": 1519,
+  "passes": 47,
+  "real_graded": 1519,
+  "real_passes": 47,
+  "regressions_reverted": 33,
   "spoiler_share": 0.0,
   "trajectories": 2000
  }

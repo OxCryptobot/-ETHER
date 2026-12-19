@@ -352,6 +352,10 @@ def record(root: Path, pick: Pick, result: Dict[str, Any]) -> Dict[str, Any]:
         row["temp_asked"] = pick.trace["temp_policy"].get("asked")
     if pick.trace.get("dedup_skipped"):
         row["dedup_skipped_from_cache"] = True
+    if pick.trace.get("pregate_repair"):
+        row["pregate_repair"] = True  # batch 26: telemetry for Batch 25 pre-gate self-repair
+    if pick.trace.get("grow_retried"):
+        row["grow_retried"] = True  # batch 26: telemetry for Batch 24 test_growth repair retry
     if "exemplar_eligible" in (pick.trace.get("bandit") or {}):
         row["exemplar_eligible"] = bool(pick.trace["bandit"]["exemplar_eligible"])
     r01 = reward01(kind, result) if pick.kind in ("fix_test", "lint", "grow_test") else None

@@ -89,4 +89,42 @@ def report(root: Path, rows: List[Dict[str, Any]]) -> Dict[str, Any]:
     out["retire_on"] = goal_source.retire_on()
     if route_ledger.enabled():
         out["route_ledger"] = True
+    if v2_on():  # batch 26: 7-day telemetry for Batch 24-26 subsystems
+        out.update(v2_window(root, rows))
     return out
+
+
+def v2_on() -> bool:
+    return os.getenv("ETHER_LEARN_STATS_V2", "0").strip().lower() in ("1", "on", "true", "yes")
+
+
+def v2_window(root: Path, rows: List[Dict[str, Any]], days: float = 7.0,
+              now: Optional[datetime] = None) -> Dict[str, Any]:
+    now = now or datetime.now(timezone.utc)
+    lo = now - timedelta(days=days)
+    win = [r for r in rows if r.get("kind") in ("pass", "fail") and (r.get("goal_kind") or "legacy") != "legacy"
+           and (_ts(r) or lo - timedelta(seconds=1)) >= lo]
+    dup_rows = [r for r in win if "dup" in r]
+    dups = sum(1 for r in dup_rows if r.get("dup"))
+    pg = [r for r in win if r.get("pregate_repair")]
+    pg_kept = sum(1 for r in pg if r.get("kind") == "pass" and r.get("tests_ok") and not int(r.get("regressions") or 0))
+    tg = [r for r in win if r.get("goal_kind") == "grow_test"]
+    tg_kept = sum(1 for r in tg if r.get("kind") == "pass" and r.get("tests_ok") and not int(r.get("regressions") or 0))
+    tg_retried = sum(1 for r in tg if r.get("grow_retried"))
+    sd_blocked = 0
+    try:
+        from core.agent import goal_source as gs
+
+        why = gs.why_blocked(root)
+        sd_blocked = int((why.get("blocked") or {}).get("spec_drift") or 0)
+        dropped = gs.load_index(root).get("dropped") or {}
+        sd_blocked += sum(1 for v in dropped.values() if v == "spec_drift")
+    except Exception:
+        pass
+    return {
+        "dup_share_7d": {"n": len(dup_rows), "dups": dups,
+                         "rate": round(dups / len(dup_rows), 4) if dup_rows else 0.0},
+        "pregate_repair_7d": {"triggered": len(pg), "kept": pg_kept},
+        "test_growth_7d": {"attempts": len(tg), "kept": tg_kept, "retried": tg_retried},
+        "spec_drift_blocked": sd_blocked,
+    }

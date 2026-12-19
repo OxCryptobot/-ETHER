@@ -361,6 +361,40 @@ def file_cache_on() -> bool:
     return _on("ETHER_BASELINE_FILE_CACHE", "0")
 
 
+def dynamic_cache_on() -> bool:
+    """Batch 26 (ETHER_BASELINE_DYNAMIC_CACHE, code default off, host on): safely cache script-run / glob /
+    uncertain test files that have NO live network or live-artifact dependencies by fingerprinting every
+    explicitly referenced repo file and repo subtree (core/, scripts/, docs/, config/, gems/) into the key."""
+    return _on("ETHER_BASELINE_DYNAMIC_CACHE", "0") and file_cache_on()
+
+
+_DYN_BLOCKERS = ("http://", "https://", "ollama", "urllib", "requests.", "socket.",
+                 "artifacts/learning_summary", "artifacts/supervisor", "artifacts/host_main")
+_DYN_SUBTREES = ("core", "scripts", "docs", "config", "gems")
+_DYN_EXTS = (".py", ".json", ".md", ".txt", ".toml", ".cfg", ".ini")
+
+
+def _dynamic_deps(croot: Path, g: Dict[str, Any], t: str) -> Optional[List[str]]:
+    """None = stays uncacheable (external network / live artifacts); else sorted repo files to fingerprint."""
+    croot = Path(croot)
+    closure = _closure(g, t)
+    try:
+        test_txt = (croot / t).read_text(encoding="utf-8", errors="ignore")
+    except OSError:
+        return None
+    if any(b in test_txt for b in _DYN_BLOCKERS):
+        return None
+    extra: set = set(closure)
+    for sub_dir in _DYN_SUBTREES:
+        if (sub_dir + "/") in test_txt or f'"{sub_dir}"' in test_txt or f"'{sub_dir}'" in test_txt:
+            d = croot / sub_dir
+            if d.is_dir():
+                for q in d.rglob("*"):
+                    if q.is_file() and q.suffix in _DYN_EXTS and "__pycache__" not in q.parts:
+                        extra.add(q.relative_to(croot).as_posix())
+    return sorted(extra)
+
+
 def _fhash(p: Path) -> str:
     try:
         st = p.stat()
@@ -414,11 +448,19 @@ def _closure(g: Dict[str, Any], t: str) -> List[str]:
 
 
 def file_key(croot: Path, g: Dict[str, Any], t: str, glob_h: str) -> str:
-    """'' = not cacheable (not a test file in the graph, or its closure has an unresolved dynamic import)."""
-    if t not in g["files"] or t in g["uncertain"] or not t.startswith("tests/"):
+    """'' = not cacheable (not a test file in the graph, or uncacheable dynamic import)."""
+    if t not in g["files"] or not t.startswith("tests/"):
         return ""
+    if t in g["uncertain"]:
+        if not dynamic_cache_on():
+            return ""
+        deps = _dynamic_deps(Path(croot), g, t)
+        if deps is None:
+            return ""
+    else:
+        deps = _closure(g, t)
     h = hashlib.sha1(b"file\0" + t.encode("utf-8") + b"\0" + glob_h.encode())
-    for f in _closure(g, t):
+    for f in deps:
         h.update(f.encode("utf-8") + b"\0" + _fhash(Path(croot) / f).encode() + b"\0")
     return h.hexdigest()
 

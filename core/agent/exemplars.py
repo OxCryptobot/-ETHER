@@ -179,6 +179,7 @@ def record_kept(root: Path, goal: Dict[str, Any], before_file: str, after_file: 
         "file": goal.get("file"),
         "symbol": symbol,
         "nodeid": goal.get("nodeid"),
+        "rule": goal.get("rule"),  # batch 26: exact mypy/ruff error code for memory sharpening
         "error_kind": goal.get("error_kind"),
         "error": str(goal.get("error") or "")[-200:],
         "span": bool(goal.get("span")),

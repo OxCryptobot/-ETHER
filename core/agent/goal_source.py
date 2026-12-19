@@ -1864,6 +1864,15 @@ def build_prompt(root: Path, goal: Dict[str, Any], behaviour: Any = None, feedba
         if constants_enabled() and "." not in goal["symbol"]:
             tail += ("If the fix also needs a module-level constant changed, add the complete new "
                      "`NAME = ...` line(s) before the function.\n")
+    try:  # batch 26: optional coordinated 2-file type_check edit hint
+        from core.agent import cross_file_type as _cft
+
+        if _cft.enabled():
+            sec = _cft.callee_target(croot, goal)
+            if sec is not None:
+                tail += _cft.prompt_hint(goal, sec)
+    except Exception:
+        pass
     try:  # batch 20: reply format lock (ETHER_REPLY_FORMAT); '' when off
         from core.agent import reply_format as _rf
 

@@ -117,3 +117,10 @@ The memory A/B needs about 200 graded attempts per arm before its keep rate mean
 A RAM upgrade to 32-64 GB would let a larger mixture-of-experts model (active parameters about 3-4B) run with CPU
 offload at usable speed. That is a likely step up in fix quality at similar GPU memory. This is a note only; the plan
 above assumes the current 11.8 GB.
+
+## Batch 26 (shipped)
+- Safe dynamic baseline caching (`ETHER_BASELINE_DYNAMIC_CACHE`, `core/agent/gate_stages.py`): 8/15 uncertain test files safely cached (95.5% -> 97.9% coverage), 0 false hits.
+- Coordinated 2-file `type_check` edits (`ETHER_CROSS_FILE_TYPE_FIX`, `core/agent/cross_file_type.py`): optional atomic 2-file caller+callee edits under the full unchanged honest gate.
+- Error-code-matched memory sharpening (`ETHER_MEMORY_SHARPEN`, `core/agent/experience.py` & `exemplars.py`): +0.25 exact mypy/ruff error-code boost + redundant avoid-rule deduplication.
+- Live Batch 24-26 7-day telemetry (`ETHER_LEARN_STATS_V2`, `core/agent/learn_stats.py` & `outcome.py`): `dup_share_7d`, `pregate_repair_7d`, `test_growth_7d`, `spec_drift_blocked`.
+- See `docs/BATCH26.md` and `docs/results/batch26/replay.json`.

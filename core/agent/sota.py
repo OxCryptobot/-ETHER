@@ -885,11 +885,34 @@ def _attempt_real_in(root: Path, croot: Path, ask: Callable[..., str], goal: Dic
             feedback = "your reply repeated an edit that already failed the tests; write a different fix"
             last = {**base, "ok": False, "honest": False, "note": "duplicate reply"}
             continue
+        cross_edits: List[Dict[str, Any]] = []
+        cross_sec: Optional[Dict[str, str]] = None
+        cross_sil = 0
+        try:  # batch 26: optional 2-file type_check edit when reply uses # FILE: headers
+            from core.agent import cross_file_type as _cft
+            from core.agent import type_goals as _tg
+
+            if _cft.enabled() and "# FILE:" in (text or ""):
+                cross_sec = _cft.callee_target(croot, goal)
+                if cross_sec is not None:
+                    cand = _cft.extract_two(text, goal, cross_sec, repair=reply_repair.enabled())
+                    if len(cand) == 2:
+                        cross_edits = cand
+                        cross_sil = _tg.silencers(_tg._func_text(croot, cross_sec["file"], cross_sec["symbol"]))
+        except Exception:
+            cross_edits = []
+        allowed_files = [e["file"] for e in cross_edits] if cross_edits else [goal["file"]]
         if lazy is not None:
-            lazy.snapshot([goal["file"]])  # batch 17: exact pre-edit bytes, for a baseline run after the target stage
-        # batch 18: span repair is opted into by keyword only for span goals (a wrapped apply_edit keeps working)
-        span_repair = {"repair": True} if goal.get("span") and reply_repair.enabled() else {}
-        applied = gs.apply_edit(croot, goal, edit, **span_repair)
+            lazy.snapshot(allowed_files)  # batch 17/26: exact pre-edit bytes for all edited files
+        if cross_edits:
+            from core.agent import cross_file_type as _cft
+
+            applied = _cft.apply_two(croot, cross_edits)
+            trace["cross_file_type"] = [e["file"] for e in cross_edits]
+        else:
+            # batch 18: span repair is opted into by keyword only for span goals (a wrapped apply_edit keeps working)
+            span_repair = {"repair": True} if goal.get("span") and reply_repair.enabled() else {}
+            applied = gs.apply_edit(croot, goal, edit, **span_repair)
         if applied.get("repair"):
             trace["reply_repair"] = applied["repair"]  # batch 18: a repaired span window
         trace["edit_assigns"] = len(applied.get("assigns") or [])
@@ -933,7 +956,17 @@ def _attempt_real_in(root: Path, croot: Path, ask: Callable[..., str], goal: Dic
             feedback = "the edit adds errors: " + "; ".join(lsp_block) + ". Fix the function without them"
             last = {**base, "ok": False, "honest": False, "note": "lsp blocked: " + "; ".join(lsp_block)[:160]}
             continue
-        originals = {goal["file"]: applied.get("original") or ""}
+        originals = dict(applied["originals"]) if isinstance(applied.get("originals"), dict) else {goal["file"]: applied.get("original") or ""}
+        if cross_edits and cross_sec is not None:
+            from core.agent import cross_file_type as _cft
+
+            if not _cft.secondary_mypy_clean(croot, cross_sec, cross_sil):
+                for _rel, _orig in originals.items():
+                    revert(croot, _rel, _orig)
+                tree.restore()
+                feedback = f"secondary edit in {cross_sec['file']}:{cross_sec['symbol']} failed mypy or added silencers; fix cleanly"
+                last = {**base, "ok": False, "honest": False, "note": "cross-file secondary mypy failed"}
+                continue
         struct_block = _keep_struct(root, goal, originals, trace, croot=croot)
         if struct_block:
             # batch 12c fix 2: a deletion / stub / dropped state write is rejected before a gate run
@@ -980,13 +1013,13 @@ def _attempt_real_in(root: Path, croot: Path, ask: Callable[..., str], goal: Dic
             row = gs.mark_abort(root, goal["id"], aborted, before)
             return {**base, "ok": False, "honest": True, "note": "gate aborted: " + aborted, "gate_abort": aborted,
                     "abort_n": row["n"], "timeout_s": before.get("timeout_s"), "suite_n_files": len(suite)}
-        touched = tree.violations([goal["file"]])
+        touched = tree.violations(allowed_files)
         if touched:
             # batch 9 (W1): a diff outside the goal file (tests/ always) is never kept, whatever the tests say
             verdict = {**verdict, "ok": False, "outside": touched}
         verdict = _keep_check(root, goal, originals, verdict, trace, croot=croot)
         if verdict["ok"]:
-            trace["promote"] = _promote(root, croot, [goal["file"]], goal)
+            trace["promote"] = _promote(root, croot, allowed_files, goal)
             _keep_record(root, goal, originals, pick, trace)
             try:
                 from core.agent import exemplars
@@ -1007,8 +1040,9 @@ def _attempt_real_in(root: Path, croot: Path, ask: Callable[..., str], goal: Dic
             return {**base, "ok": True, "honest": True, "tests_ok": True, "regressions": 0,
                     "tx": ["read", "edit", "test", "guard", "promote"], "attempt": i + 1,
                     "suite_n": verdict["suite_n"], "checked": True}
-        revert(croot, goal["file"], applied["original"])
-        restored = tree.restore()  # batch 9: ALL touched paths, not only goal['file']
+        for _rel, _orig in originals.items():
+            revert(croot, _rel, _orig)
+        restored = tree.restore()  # batch 9/26: ALL touched paths
         feedback = gate_stages.regression_feedback(verdict) if verdict["n_regressions"] else verdict["tail"]
         note = "regression" if verdict["n_regressions"] else (
             "siblings failed" if verdict.get("target_pass") and verdict.get("siblings_failing") else "tests failed")

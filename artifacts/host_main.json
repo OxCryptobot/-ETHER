@@ -1,10 +1,22 @@
 {
-  "ts": "2026-12-19T08:42:08.675189+00:00",
+  "ts": "2026-12-19T09:41:57.743715+00:00",
   "root": "C:\\Users\\Otcde\\ETHER",
   "os": "nt",
   "pass_budget_s": 1440.0,
   "stages": {
-    "start": 0.0
+    "start": 0.0,
+    "selfcheck": 0.7,
+    "publish_start": 2.6,
+    "runner": 4.3,
+    "ollama_attach": 5.8,
+    "live_drain": 5.9,
+    "autopilot": 5.9,
+    "refill": 6.3,
+    "queue": 6.6,
+    "sota": 20.7,
+    "learn_done": 21.5,
+    "day_learn_proactive": 21.5,
+    "service_unison": 21.7
   },
   "config": {
     "defaults": 74,
@@ -17,18 +29,310 @@
     }
   },
   "selfcheck": {
-    "ok": false,
-    "broken": [
-      "scripts.host_selfcheck: MemoryError: "
-    ],
-    "n_broken": 1,
+    "ok": true,
+    "checked": 325,
+    "modules": 59,
+    "broken": [],
+    "n_broken": 0,
     "ruff": true,
     "gate_jail": {
       "mode": "auto",
-      "backend": "none",
-      "net": ""
+      "backend": "job",
+      "net": "open"
     }
   },
-  "health": "degraded",
-  "selfcheck_error": "scripts.host_selfcheck: MemoryError: "
+  "attempt_tree": {
+    "removed": [],
+    "reset": true
+  },
+  "alive": {
+    "alive": true,
+    "ts": "2026-12-19T09:42:03.580508+00:00",
+    "root": "C:\\Users\\Otcde\\ETHER",
+    "ollama": true,
+    "bin": "C:\\Users\\Otcde\\AppData\\Local\\Programs\\Ollama\\ollama.EXE"
+  },
+  "publish": {
+    "ts": "2026-12-19T09:42:19.451706+00:00",
+    "os": "nt",
+    "ok": true,
+    "refused_code": [],
+    "refused_unchanged": 2,
+    "urgent": false,
+    "note": "throttled",
+    "last_push_ts": "2026-12-19T09:12:29.085535+00:00",
+    "fail_streak": 0
+  },
+  "heal": {
+    "ts": "2026-12-19T09:42:00.303973+00:00",
+    "os": "nt",
+    "ok": true,
+    "armed": true,
+    "note": "runner_watch",
+    "stopped": {
+      "ETHER-Ensure": 1,
+      "ETHER-keepalive": 1,
+      "ETHER-keepalive-5m": 1,
+      "ETHER-keepalive-boot": 1,
+      "ETHER-Daemon": 1,
+      "ETHER-Keepalive-Logon": 1,
+      "ETHER-Writer": 1,
+      "ETHER-App": 1
+    },
+    "installed": [
+      "runner_watch.py",
+      "start_runner.py",
+      "win_quiet.py"
+    ],
+    "watch": {
+      "ok": true,
+      "task": "ETHER-RunnerWatch",
+      "rc": 0
+    },
+    "register": {
+      "ok": true,
+      "note": "already_registered",
+      "runners": 1
+    }
+  },
+  "runner": {
+    "ok": true,
+    "task_rc": 1,
+    "spawned_hidden": true
+  },
+  "daemon": {
+    "ok": true,
+    "note": "supervisor_owns_loop"
+  },
+  "keepalive": {
+    "ts": "2026-12-19T09:42:02.007874+00:00",
+    "os": "nt",
+    "ok": true,
+    "armed": true,
+    "note": "runner_watch",
+    "stopped": {
+      "ETHER-Ensure": 1,
+      "ETHER-keepalive": 1,
+      "ETHER-keepalive-5m": 1,
+      "ETHER-keepalive-boot": 1,
+      "ETHER-Daemon": 1,
+      "ETHER-Keepalive-Logon": 1,
+      "ETHER-Writer": 1,
+      "ETHER-App": 1
+    },
+    "installed": [
+      "runner_watch.py",
+      "start_runner.py",
+      "win_quiet.py"
+    ],
+    "watch": {
+      "ok": true,
+      "task": "ETHER-RunnerWatch",
+      "rc": 0
+    },
+    "register": {
+      "ok": true,
+      "note": "already_registered",
+      "runners": 1
+    }
+  },
+  "ollama_start": true,
+  "attach": {
+    "updated": "2026-12-19T09:42:03.484898+00:00",
+    "ok": true,
+    "fast_lane": "matrix-worker",
+    "live_lane": "ollama_4b",
+    "living_ok": true,
+    "ollama": true,
+    "grok_bus": false,
+    "cmd": "attach",
+    "consumed": true,
+    "clobber": false,
+    "note": "Starts ollama serve when binary exists. Else grok_bus.",
+    "writer": "exe",
+    "bin": "C:\\Users\\Otcde\\AppData\\Local\\Programs\\Ollama\\ollama.EXE",
+    "path": "C:\\Users\\Otcde\\ETHER\\artifacts\\host_attach.json"
+  },
+  "ollama": true,
+  "plan": {
+    "next": "edit",
+    "stale": false,
+    "ollama": true
+  },
+  "live": {
+    "ok": true,
+    "n": 0,
+    "jobs": []
+  },
+  "jobs_prune": {
+    "ran": true,
+    "moved": {
+      "medic_hb": 1
+    },
+    "n": 1,
+    "pending_left": 5,
+    "live_kept": 0,
+    "alive": true
+  },
+  "autopilot": {
+    "phase": "B",
+    "swarm": "1",
+    "healthy": true,
+    "healthy_h": 9.54,
+    "note": "auto",
+    "baseline_kpgh": 0.1929,
+    "b_gpu_hours": -40.14,
+    "b_kpgh": 1.8239,
+    "judged": true,
+    "events": [
+      {
+        "ts": "2026-12-10T01:20:33+00:00",
+        "event": "promote",
+        "baseline_kpgh": 0.1929,
+        "healthy_h": 9.54
+      },
+      {
+        "ts": "2026-12-12T20:09:48+00:00",
+        "event": "confirm",
+        "b_kpgh": 1.8239,
+        "baseline_kpgh": 0.1929,
+        "b_kept": 11
+      }
+    ]
+  },
+  "self_drive": {
+    "ts": "2026-12-19T09:42:03+00:00",
+    "selectable_before": 69,
+    "steps": [],
+    "last_attempt_age_s": 10787,
+    "dry_streak": 0,
+    "floor": {
+      "floor": 4,
+      "selectable_in": 69,
+      "readmit_due": 0,
+      "selectable": 69
+    },
+    "ran": false,
+    "why": "selectable",
+    "selectable": 69,
+    "widened": false
+  },
+  "next_goal": "fix_test_correct_code_passes_holdout",
+  "lost_kept": 0,
+  "seed_depth": 0,
+  "real_queue": {
+    "open": 196,
+    "done": 56,
+    "dropped": 104,
+    "scan_ts": "2026-12-19T09:33:06.369559+00:00",
+    "selectable": 69,
+    "blocked": {
+      "route_retired": 67,
+      "exhausted": 12,
+      "route_throttled": 43,
+      "target_exhausted": 5
+    },
+    "abort_reasons": {
+      "baseline produced no test results": 4,
+      "baseline timeout": 3
+    },
+    "secs_per_file": 23.569,
+    "gate_timeout_s": 600,
+    "next_retry": "2026-12-21T05:18:00+00:00",
+    "exhausted_detail": {
+      "due": 0,
+      "cooling": 4,
+      "final": 8
+    }
+  },
+  "sota": {
+    "ok": false,
+    "honest": true,
+    "infra": true,
+    "goal": "fix_test_correct_code_passes_holdout",
+    "note": "infra: HTTPError",
+    "learn": {
+      "arm": "repair_heavy",
+      "bucket": "repair_logic|complex",
+      "kind": "infra",
+      "reward": null,
+      "promote": null
+    },
+    "batch": [],
+    "tried": [
+      "fix_test_correct_code_passes_holdout"
+    ],
+    "kept_n": 0,
+    "batch_size": 5,
+    "scouts": {
+      "ran": false,
+      "selectable": 69,
+      "why": "enough"
+    },
+    "sota_score": 22
+  },
+  "learning": {
+    "trajectories": 2000,
+    "graded": 1661,
+    "passes": 49,
+    "spoiler_share": 0.0,
+    "promoted": {},
+    "explore_legacy": false,
+    "explore_real": true,
+    "by_kind": {
+      "fix_test": 1,
+      "grow_test": 1,
+      "lint": 47
+    }
+  },
+  "learning_published": {
+    "ok": true,
+    "bytes": 15878,
+    "graded": 1661
+  },
+  "env": {
+    "ts": "2026-12-19T09:42:19.280424+00:00",
+    "os": "nt",
+    "root": "C:\\Users\\Otcde\\ETHER",
+    "disk_free_gb": 133.6,
+    "disk_total_gb": 475.3,
+    "ollama": true,
+    "alive_ts": "2026-12-19T09:42:03.580508+00:00",
+    "kept": 151,
+    "last_goal": "lint_F541_compare_runners_main",
+    "last_kept": true,
+    "batch_size": 0
+  },
+  "agent": {
+    "ok": true,
+    "note": "runtime owns the edit"
+  },
+  "day_learn": {
+    "ok": true,
+    "skipped": true,
+    "day": "2026-12-19",
+    "preserved": {
+      "root_cause": "unknown",
+      "evidence": "{\"ts\": \"2026-10-02T19:42:55.580534+00:00\", \"model\": \"qwen3.5:4b-q4_K_M\", \"ok\": false, \"honest\": false, \"note\": \"smoke only. generate is not an honest tool-path PASS\", \"response_tail\": \"\"}\n",
+      "smallest_experiment": "re-run targeted kernel pytest after one surgical patch",
+      "confidence": 0.45,
+      "job_id": "live_generate_probe_20261002",
+      "schema": "ether_mem_v1"
+    }
+  },
+  "proactive": {
+    "ok": true,
+    "queued": false
+  },
+  "service": {
+    "ok": true,
+    "note": "observe_only"
+  },
+  "unison": {
+    "ok": true
+  },
+  "pass_secs": 23.0,
+  "health": "ok",
+  "health_worst": null,
+  "health_signals": []
 }

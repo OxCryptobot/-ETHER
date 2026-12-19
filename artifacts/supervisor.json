@@ -1,28 +1,17 @@
 {
-  "ts": "2026-12-19T09:12:08.579821+00:00",
-  "state": "backoff",
+  "ts": "2026-12-19T09:42:20.835868+00:00",
+  "state": "running",
   "pid": 5872,
   "started": "2026-12-18T18:39:04.281039+00:00",
-  "cycle": 293,
-  "failures": 1,
+  "cycle": 331,
+  "failures": 0,
   "pull_failures": 0,
-  "health": "failing",
-  "health_worst": "writer_pass: host_main pass rc -9: timeout",
-  "health_signals": [
-    {
-      "name": "writer_pass",
-      "level": "failing",
-      "detail": "host_main pass rc -9: timeout"
-    },
-    {
-      "name": "selfcheck",
-      "level": "failing",
-      "detail": "scripts.host_selfcheck: MemoryError: "
-    }
-  ],
+  "health": "ok",
+  "health_worst": null,
+  "health_signals": [],
   "sync": {
     "note": "not_behind",
-    "patch": "artifacts/recovered/20261219T084206Z.patch",
+    "patch": "artifacts/recovered/20261219T094154Z.patch",
     "host_restored": [
       "artifacts/app_alive.json",
       "artifacts/ast_edit_kpi.json",
@@ -57,9 +46,9 @@
     ],
     "local_only": 0,
     "ok": true,
-    "before": "142b5f790a096f0eef786ad3380e47f18fdf0f17",
-    "after": "142b5f790a096f0eef786ad3380e47f18fdf0f17",
-    "ts": "2026-12-19T08:42:08.161921+00:00"
+    "before": "fe4282ca6581f122133b0d17592b4bcc760f1936",
+    "after": "fe4282ca6581f122133b0d17592b4bcc760f1936",
+    "ts": "2026-12-19T09:41:57.186792+00:00"
   },
   "quarantined": [],
   "note": "supervisor heartbeat only; LIVE is judged from app_alive.json; health = worst signal",
@@ -101,13 +90,13 @@
     }
   ],
   "last": {
-    "cycle": 293,
+    "cycle": 331,
     "pull": {
       "mode": "reconcile",
-      "before": "142b5f790a096f0eef786ad3380e47f18fdf0f17",
+      "before": "fe4282ca6581f122133b0d17592b4bcc760f1936",
       "cleared_index_lock": false,
       "note": "not_behind",
-      "patch": "artifacts/recovered/20261219T084206Z.patch",
+      "patch": "artifacts/recovered/20261219T094154Z.patch",
       "host_restored": [
         "artifacts/app_alive.json",
         "artifacts/ast_edit_kpi.json",
@@ -143,37 +132,21 @@
       "aborted": [],
       "local_only": 0,
       "ok": true,
-      "after": "142b5f790a096f0eef786ad3380e47f18fdf0f17",
+      "after": "fe4282ca6581f122133b0d17592b4bcc760f1936",
       "moved": false
     },
     "ollama": {
       "ok": true
     },
     "pass": {
-      "rc": -9,
-      "ok": false,
-      "secs": 1800.2,
-      "err_tail": "timeout",
-      "tree": true,
-      "stage": "day_learn_proactive",
-      "stage_elapsed_s": 9.6,
-      "stage_ts": "2026-12-19T08:42:18.246577+00:00",
-      "stages": {
-        "start": 0.0,
-        "selfcheck": 0.2,
-        "publish_start": 0.3,
-        "runner": 1.3,
-        "ollama_attach": 1.9,
-        "live_drain": 1.9,
-        "autopilot": 1.9,
-        "refill": 3.1,
-        "queue": 3.8,
-        "learn_done": 9.6,
-        "day_learn_proactive": 9.6
-      }
+      "rc": 0,
+      "ok": true,
+      "secs": 23.5,
+      "err_tail": "",
+      "tree": true
     },
-    "health": "failing"
+    "health": "ok"
   },
-  "next_in_s": 15.0,
+  "next_in_s": 10.0,
   "dry_streak": 0
 }

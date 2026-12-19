@@ -1,17 +1,17 @@
 {
-  "ts": "2026-12-19T03:51:43.707306+00:00",
+  "ts": "2026-12-19T04:41:04.993014+00:00",
   "state": "running",
   "pid": 5872,
   "started": "2026-12-18T18:39:04.281039+00:00",
-  "cycle": 142,
+  "cycle": 144,
   "failures": 0,
   "pull_failures": 0,
   "health": "ok",
   "health_worst": null,
   "health_signals": [],
   "sync": {
-    "note": "fast_forward",
-    "patch": "artifacts/recovered/20261219T032535Z.patch",
+    "note": "merged",
+    "patch": "artifacts/recovered/20261219T042245Z.patch",
     "host_restored": [
       "artifacts/app_alive.json",
       "artifacts/ast_edit_kpi.json",
@@ -29,38 +29,27 @@
       "artifacts/host_attach.json",
       "artifacts/host_health.json",
       "artifacts/host_main.json",
-      "artifacts/jobs/pending/gem_energy_publish_20261012.json",
-      "artifacts/jobs/pending/gem_energy_publish_20261020.json",
-      "artifacts/jobs/pending/gem_energy_publish_20261024.json",
-      "artifacts/jobs/pending/gem_energy_publish_20261025.json",
-      "artifacts/jobs/pending/gem_energy_publish_20261027.json",
-      "artifacts/jobs/pending/gem_energy_publish_20261028.json",
-      "artifacts/jobs/pending/gem_energy_publish_20261030.json",
-      "artifacts/jobs/pending/gem_energy_publish_20261031.json",
-      "artifacts/jobs/pending/gem_energy_publish_20261102.json",
-      "artifacts/jobs/pending/gem_energy_publish_20261103.json",
-      "artifacts/jobs/pending/gem_energy_publish_20261104.json",
-      "artifacts/jobs/pending/gem_energy_publish_20261105.json",
-      "artifacts/jobs/pending/gem_energy_publish_20261108.json",
-      "artifacts/jobs/pending/gem_energy_publish_20261109.json"
+      "artifacts/latency_slo.json",
+      "artifacts/learning_summary.json",
+      "artifacts/live_budget.json",
+      "artifacts/live_fixture_policy.json",
+      "artifacts/lora/adapter.json",
+      "artifacts/microbench.json",
+      "artifacts/ollama_probe.json",
+      "artifacts/phase1_gate.json",
+      "artifacts/phase1d_status.json",
+      "artifacts/pipeline_strangler.json",
+      "artifacts/playbook_limiter.json",
+      "artifacts/pull_diverged.json",
+      "artifacts/push_hygiene.json",
+      "artifacts/runner_watch.json"
     ],
-    "local_only": 0,
-    "canary": {
-      "before": "5592f2c89990d60bb0000d0791b0422a346d4c81",
-      "after": "acfd439a982c2d429ce6afef6e039f2b1b0c6de6",
-      "smoke_ok": true,
-      "tests": {
-        "n": 122,
-        "failing": 0,
-        "ran": true
-      },
-      "new_failing": [],
-      "ok": true
-    },
+    "pushed": true,
+    "local_only": 2,
     "ok": true,
-    "before": "5592f2c89990d60bb0000d0791b0422a346d4c81",
-    "after": "acfd439a982c2d429ce6afef6e039f2b1b0c6de6",
-    "ts": "2026-12-19T03:33:53.107286+00:00"
+    "before": "e62bcfef19207a4116f7f7611d2e62ab4c760aea",
+    "after": "4d9fb1333769541b537dcdb53cd077b49ff86899",
+    "ts": "2026-12-19T04:22:51.238975+00:00"
   },
   "quarantined": [],
   "note": "supervisor heartbeat only; LIVE is judged from app_alive.json; health = worst signal",
@@ -102,13 +91,13 @@
     }
   ],
   "last": {
-    "cycle": 142,
+    "cycle": 144,
     "pull": {
       "mode": "reconcile",
-      "before": "5592f2c89990d60bb0000d0791b0422a346d4c81",
+      "before": "e62bcfef19207a4116f7f7611d2e62ab4c760aea",
       "cleared_index_lock": false,
-      "note": "fast_forward",
-      "patch": "artifacts/recovered/20261219T032535Z.patch",
+      "note": "merged",
+      "patch": "artifacts/recovered/20261219T042245Z.patch",
       "host_restored": [
         "artifacts/app_alive.json",
         "artifacts/ast_edit_kpi.json",
@@ -126,38 +115,27 @@
         "artifacts/host_attach.json",
         "artifacts/host_health.json",
         "artifacts/host_main.json",
-        "artifacts/jobs/pending/gem_energy_publish_20261012.json",
-        "artifacts/jobs/pending/gem_energy_publish_20261020.json",
-        "artifacts/jobs/pending/gem_energy_publish_20261024.json",
-        "artifacts/jobs/pending/gem_energy_publish_20261025.json",
-        "artifacts/jobs/pending/gem_energy_publish_20261027.json",
-        "artifacts/jobs/pending/gem_energy_publish_20261028.json",
-        "artifacts/jobs/pending/gem_energy_publish_20261030.json",
-        "artifacts/jobs/pending/gem_energy_publish_20261031.json",
-        "artifacts/jobs/pending/gem_energy_publish_20261102.json",
-        "artifacts/jobs/pending/gem_energy_publish_20261103.json",
-        "artifacts/jobs/pending/gem_energy_publish_20261104.json",
-        "artifacts/jobs/pending/gem_energy_publish_20261105.json",
-        "artifacts/jobs/pending/gem_energy_publish_20261108.json",
-        "artifacts/jobs/pending/gem_energy_publish_20261109.json"
+        "artifacts/latency_slo.json",
+        "artifacts/learning_summary.json",
+        "artifacts/live_budget.json",
+        "artifacts/live_fixture_policy.json",
+        "artifacts/lora/adapter.json",
+        "artifacts/microbench.json",
+        "artifacts/ollama_probe.json",
+        "artifacts/phase1_gate.json",
+        "artifacts/phase1d_status.json",
+        "artifacts/pipeline_strangler.json",
+        "artifacts/playbook_limiter.json",
+        "artifacts/pull_diverged.json",
+        "artifacts/push_hygiene.json",
+        "artifacts/runner_watch.json"
       ],
       "aborted": [],
-      "local_only": 0,
+      "pushed": true,
+      "local_only": 2,
       "ok": true,
-      "after": "acfd439a982c2d429ce6afef6e039f2b1b0c6de6",
-      "moved": true,
-      "canary": {
-        "before": "5592f2c89990d60bb0000d0791b0422a346d4c81",
-        "after": "acfd439a982c2d429ce6afef6e039f2b1b0c6de6",
-        "smoke_ok": true,
-        "tests": {
-          "n": 122,
-          "failing": 0,
-          "ran": true
-        },
-        "new_failing": [],
-        "ok": true
-      }
+      "after": "4d9fb1333769541b537dcdb53cd077b49ff86899",
+      "moved": true
     },
     "ollama": {
       "ok": true
@@ -165,7 +143,7 @@
     "pass": {
       "rc": 0,
       "ok": true,
-      "secs": 1070.2,
+      "secs": 1093.5,
       "err_tail": "",
       "tree": true
     },

@@ -63,7 +63,7 @@ def main() -> int:
 
     for t in tasks:
         if not isinstance(t, dict):
-            print(f"Skipping non-dictionary task entry", file=sys.stderr)
+            print("Skipping non-dictionary task entry", file=sys.stderr)
             continue
 
         tid = t.get("id")

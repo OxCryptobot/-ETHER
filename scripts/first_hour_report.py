@@ -53,12 +53,26 @@ def _entropy(counts: List[int]) -> float:
 def host_view(hm: Optional[Dict[str, Any]]) -> Dict[str, Any]:
     if not hm:
         return {"present": False}
-    sota = hm.get("sota") if isinstance(hm.get("sota"), dict) else {}
-    return {"present": True, "ts": hm.get("ts"), "health": hm.get("health", "n/a (pre-batch-5 host)"),
-            "selfcheck_error": hm.get("selfcheck_error"), "plan_error": hm.get("plan_error"),
-            "next_goal": hm.get("next_goal"), "seed_depth": hm.get("seed_depth"),
-            "sota_note": sota.get("note"), "sota_ok": sota.get("ok"), "kept_n": sota.get("kept_n"),
-            "real_queue": hm.get("real_queue")}
+    sota = {}
+    try:
+        sota_data = hm.get("sota")
+        if isinstance(sota_data, dict):
+            sota = sota_data
+    except Exception:
+        pass
+    return {
+        "present": True,
+        "ts": hm.get("ts"),
+        "health": hm.get("health", "n/a (pre-batch-5 host)"),
+        "selfcheck_error": hm.get("selfcheck_error"),
+        "plan_error": hm.get("plan_error"),
+        "next_goal": hm.get("next_goal"),
+        "seed_depth": hm.get("seed_depth"),
+        "sota_note": sota.get("note", None) if isinstance(sota, dict) else None,
+        "sota_ok": sota.get("ok", None) if isinstance(sota, dict) else None,
+        "kept_n": sota.get("kept_n", None) if isinstance(sota, dict) else None,
+        "real_queue": hm.get("real_queue"),
+    }
 
 
 def learning_view(ls: Optional[Dict[str, Any]]) -> Dict[str, Any]:

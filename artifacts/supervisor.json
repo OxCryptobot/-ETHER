@@ -1,23 +1,28 @@
 {
-  "ts": "2026-12-19T12:44:08.271366+00:00",
-  "state": "running",
+  "ts": "2026-12-19T13:42:38.604914+00:00",
+  "state": "backoff",
   "pid": 5872,
   "started": "2026-12-18T18:39:04.281039+00:00",
-  "cycle": 564,
-  "failures": 0,
+  "cycle": 604,
+  "failures": 1,
   "pull_failures": 0,
-  "health": "degraded",
-  "health_worst": "sota_stale: no learning attempt recorded for 21711 s (sota.json last.ts)",
+  "health": "failing",
+  "health_worst": "writer_pass: host_main pass rc -9: timeout",
   "health_signals": [
+    {
+      "name": "writer_pass",
+      "level": "failing",
+      "detail": "host_main pass rc -9: timeout"
+    },
     {
       "name": "sota_stale",
       "level": "degraded",
-      "detail": "no learning attempt recorded for 21711 s (sota.json last.ts)"
+      "detail": "no learning attempt recorded for 25221 s (sota.json last.ts)"
     }
   ],
   "sync": {
     "note": "not_behind",
-    "patch": "artifacts/recovered/20261219T124346Z.patch",
+    "patch": "artifacts/recovered/20261219T131236Z.patch",
     "host_restored": [
       "artifacts/app_alive.json",
       "artifacts/ast_edit_kpi.json",
@@ -52,9 +57,9 @@
     ],
     "local_only": 0,
     "ok": true,
-    "before": "07f40e30a91bfd74b8212230d9046ab8abdfd47f",
-    "after": "07f40e30a91bfd74b8212230d9046ab8abdfd47f",
-    "ts": "2026-12-19T12:43:48.189993+00:00"
+    "before": "1a2a17eb574130f8491c6b41782d8ae5db493c44",
+    "after": "1a2a17eb574130f8491c6b41782d8ae5db493c44",
+    "ts": "2026-12-19T13:12:38.239354+00:00"
   },
   "quarantined": [],
   "note": "supervisor heartbeat only; LIVE is judged from app_alive.json; health = worst signal",
@@ -96,13 +101,13 @@
     }
   ],
   "last": {
-    "cycle": 564,
+    "cycle": 604,
     "pull": {
       "mode": "reconcile",
-      "before": "07f40e30a91bfd74b8212230d9046ab8abdfd47f",
+      "before": "1a2a17eb574130f8491c6b41782d8ae5db493c44",
       "cleared_index_lock": false,
       "note": "not_behind",
-      "patch": "artifacts/recovered/20261219T124346Z.patch",
+      "patch": "artifacts/recovered/20261219T131236Z.patch",
       "host_restored": [
         "artifacts/app_alive.json",
         "artifacts/ast_edit_kpi.json",
@@ -138,21 +143,30 @@
       "aborted": [],
       "local_only": 0,
       "ok": true,
-      "after": "07f40e30a91bfd74b8212230d9046ab8abdfd47f",
+      "after": "1a2a17eb574130f8491c6b41782d8ae5db493c44",
       "moved": false
     },
     "ollama": {
       "ok": true
     },
     "pass": {
-      "rc": 0,
-      "ok": true,
-      "secs": 19.9,
-      "err_tail": "",
-      "tree": true
+      "rc": -9,
+      "ok": false,
+      "secs": 1800.2,
+      "err_tail": "timeout",
+      "tree": true,
+      "stage": "runner",
+      "stage_elapsed_s": 3.3,
+      "stage_ts": "2026-12-19T13:12:42.060346+00:00",
+      "stages": {
+        "start": 0.0,
+        "selfcheck": 0.7,
+        "publish_start": 2.8,
+        "runner": 3.3
+      }
     },
-    "health": "degraded"
+    "health": "failing"
   },
-  "next_in_s": 10.0,
+  "next_in_s": 15.0,
   "dry_streak": 0
 }

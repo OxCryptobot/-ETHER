@@ -7,7 +7,7 @@
     "watch": 7843,
     "retired": 8787
   },
-  "app_alive_ts": "2026-12-19T17:30:56.487679+00:00",
+  "app_alive_ts": "2026-12-19T18:04:32.287547+00:00",
   "ollama": true,
   "stale": false,
   "goal": "index",
@@ -73,8 +73,8 @@
     "2026-11-05 ignore: tests passed",
     "2026-11-05 index: tests passed"
   ],
-  "sota_goal": "lint_F841_es_replay_bench_one_seed",
-  "sota_kept": false,
+  "sota_goal": "lint_B905_build_calibrated_wilcoxon_p",
+  "sota_kept": true,
   "sota_goals": [
     "packed_count",
     "fits_empty",
@@ -227,31 +227,13 @@
     "lint_B905_build_headroom_dynamic_gates",
     "lint_B905_gate_replay_estimate",
     "lint_F541_compare_runners_main",
-    "type_union_attr_first_hour_report_host_view"
+    "type_union_attr_first_hour_report_host_view",
+    "lint_F541_graph__introspect",
+    "lint_B905_build_calibrated_wilcoxon_p"
   ],
-  "env_kept": 152,
-  "env_disk": 133.1,
+  "env_kept": 154,
+  "env_disk": 132.9,
   "env_history": [
-    {
-      "ts": "2026-12-19T15:12:39.016953+00:00",
-      "kept": 151,
-      "disk": 132.8
-    },
-    {
-      "ts": "2026-12-19T15:13:12.047598+00:00",
-      "kept": 151,
-      "disk": 132.8
-    },
-    {
-      "ts": "2026-12-19T15:13:47.404524+00:00",
-      "kept": 151,
-      "disk": 132.8
-    },
-    {
-      "ts": "2026-12-19T15:14:31.068946+00:00",
-      "kept": 151,
-      "disk": 132.8
-    },
     {
       "ts": "2026-12-19T15:15:04.139393+00:00",
       "kept": 151,
@@ -471,6 +453,26 @@
       "ts": "2026-12-19T17:41:10.881307+00:00",
       "kept": 152,
       "disk": 133.1
+    },
+    {
+      "ts": "2026-12-19T17:46:18.322067+00:00",
+      "kept": 152,
+      "disk": 132.7
+    },
+    {
+      "ts": "2026-12-19T17:56:15.446300+00:00",
+      "kept": 153,
+      "disk": 133.1
+    },
+    {
+      "ts": "2026-12-19T18:04:10.835306+00:00",
+      "kept": 153,
+      "disk": 133.1
+    },
+    {
+      "ts": "2026-12-19T18:21:38.004540+00:00",
+      "kept": 154,
+      "disk": 132.9
     }
   ],
   "skills": [
@@ -480,16 +482,16 @@
   "learning": {
     "present": true,
     "schema": 2,
-    "generated": "2026-12-19T17:41:10.212307+00:00",
+    "generated": "2026-12-19T18:21:37.483591+00:00",
     "stale": false,
     "attempts": 1266,
-    "kept": 20,
-    "kept_per_attempt": 0.0158,
-    "kept_per_gpu_hour": 0.688,
-    "revert_rate": 0.3444,
-    "dup_share": 0.6432,
+    "kept": 21,
+    "kept_per_attempt": 0.0166,
+    "kept_per_gpu_hour": 0.721,
+    "revert_rate": 0.3436,
+    "dup_share": 0.6448,
     "filler_rate": 0.0,
-    "regressions_caught": 28,
+    "regressions_caught": 29,
     "arms": {},
     "top_arm_share": null,
     "bandit_algo": {
@@ -498,45 +500,45 @@
     },
     "real_queue": {
       "blocked": {
-        "exhausted": 13,
-        "route_throttled": 43,
+        "exhausted": 16,
+        "route_throttled": 42,
         "target_exhausted": 6
       },
-      "done": 1,
+      "done": 3,
       "dropped": {
         "no_repo_target": 1,
         "protected_target": 23,
         "spec_drift": 51
       },
       "exhausted_detail": {
-        "cooling": 13,
+        "cooling": 16,
         "due": 0,
         "final": 0
       },
       "next_retry": "2026-12-21T16:04:05+00:00",
-      "open": 71,
+      "open": 69,
       "released_routes": [],
-      "runnable_under_budget": 52,
-      "selectable": 9
+      "runnable_under_budget": 47,
+      "selectable": 5
     },
     "exemplars": {
-      "kept_per_attempt_other": 0.0118,
+      "kept_per_attempt_other": 0.0131,
       "kept_per_attempt_shown": 0.0219,
       "kept_when_shown": 11,
-      "library": 60,
+      "library": 62,
       "mode": "record",
-      "reuse_rate": 0.6,
-      "shown": 502
+      "reuse_rate": 0.5806,
+      "shown": 503
     }
   },
   "health": {
-    "health": "degraded",
-    "supervisor": "degraded",
+    "health": "ok",
+    "supervisor": "ok",
     "host": "ok",
-    "worst": "pull: git pull failed (rc None), 1 cycle(s) in a row; the host is not receiving updates. Local branch is 1 commit(s) ahead / 0 behind origin/main and the local-only commits touch only artifacts/. Manual fix on the host (not automatic): `git log origin/main..HEAD --name-only` to confirm, then `git reset --",
-    "pull_failures": 1,
+    "worst": null,
+    "pull_failures": 0,
     "pull_fix": null,
-    "supervisor_ts": "2026-12-19T17:30:32.951372+00:00",
+    "supervisor_ts": "2026-12-19T18:04:12.755829+00:00",
     "supervisor_stale": false
   },
   "capabilities": {

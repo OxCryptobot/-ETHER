@@ -152,25 +152,27 @@
     "lint_B905_build_headroom_dynamic_gates",
     "lint_B905_gate_replay_estimate",
     "lint_F541_compare_runners_main",
-    "type_union_attr_first_hour_report_host_view"
+    "type_union_attr_first_hour_report_host_view",
+    "lint_F541_graph__introspect",
+    "lint_B905_build_calibrated_wilcoxon_p"
   ],
   "lessons": [
-    "2026-12-19 fix_test_framing_diagnostics_definition_references__alt_winhide_enabled: no edit: no change",
-    "2026-12-19 fix_test_framing_diagnostics_definition_references__alt_winhide_enabled: duplicate reply",
-    "2026-12-19 fix_test_framing_diagnostics_definition_references__alt_winhide_hidden_kwargs: no edit: no change",
-    "2026-12-19 lint_F811_gem_topo__one: structure blocked: adds undefined name Literal, amethyst, black, citrine, clear",
-    "2026-12-19 lint_B007_context_compress_text: no edit: no change",
-    "2026-12-19 lint_F811_compare_runners_main: no edit: no change",
-    "2026-12-19 lint_B904_state_io_state_lock: gate aborted: after-run timeout",
-    "2026-12-19 lint_F841_es_replay_bench_one_seed: no edit: no change"
+    "2026-12-19 lint_B007_symbol_index_format_block: no edit: no change",
+    "2026-12-19 lint_B023_route_share_replay_simulate: no edit: no change",
+    "2026-12-19 lint_F841_gate_replay_estimate: no edit: syntax: unexpected indent",
+    "2026-12-19 lint_F541_graph__introspect: tests passed, 0 regressions",
+    "2026-12-19 lint_F811_gem_topo__one: no edit: no change",
+    "2026-12-19 lint_B904_state_io_state_lock: regression",
+    "2026-12-19 fix_test_every_arm_produces_a_distinguishable_prompt: tests failed",
+    "2026-12-19 lint_B905_build_calibrated_wilcoxon_p: tests passed, 0 regressions"
   ],
   "last": {
-    "goal": "lint_F841_es_replay_bench_one_seed",
-    "kept": false,
-    "file": "",
-    "ts": "2026-12-19T17:41:09.366395+00:00"
+    "goal": "lint_B905_build_calibrated_wilcoxon_p",
+    "kept": true,
+    "file": "scripts/build_calibrated.py",
+    "ts": "2026-12-19T18:21:37.050434+00:00"
   },
-  "kept_n": 0,
+  "kept_n": 1,
   "files": [
     "gems/rose_quartz/router.py",
     "scripts/unison.py",
@@ -194,8 +196,6 @@
     "scripts/first_hour_report.py"
   ],
   "skipped": [
-    "fix_test_offbox_register_does_not_stamp_alive",
-    "type_union_attr_holdout_grade_against_holdout",
     "type_union_attr_hard_live_playbook_wrap_live_decide",
     "type_union_attr_repo_fail_run",
     "fix_test_pipeline_happy_path_mocked",
@@ -233,7 +233,9 @@
     "fix_test_framing_diagnostics_definition_references__alt_winhide_enabled",
     "fix_test_framing_diagnostics_definition_references__alt_winhide_hidden_kwargs",
     "lint_F811_compare_runners_main",
-    "lint_F841_es_replay_bench_one_seed"
+    "lint_F841_es_replay_bench_one_seed",
+    "lint_F841_gate_replay_estimate",
+    "lint_F811_gem_topo__one"
   ],
   "filler_retired": 80,
   "goals_real": [
@@ -308,18 +310,20 @@
     "lint_B905_build_headroom_dynamic_gates",
     "lint_B905_gate_replay_estimate",
     "lint_F541_compare_runners_main",
-    "type_union_attr_first_hour_report_host_view"
+    "type_union_attr_first_hour_report_host_view",
+    "lint_F541_graph__introspect",
+    "lint_B905_build_calibrated_wilcoxon_p"
   ],
   "score": {
-    "ids": 152,
+    "ids": 154,
     "filler": 80,
     "ladder": 49,
-    "real": 18,
+    "real": 20,
     "reverted": 5,
     "share_cap": 0.2,
-    "nonreal_allowed": 4,
-    "nonreal_counted": 4,
-    "score": 22,
-    "real_share": 0.8182
+    "nonreal_allowed": 5,
+    "nonreal_counted": 5,
+    "score": 25,
+    "real_share": 0.8
   }
 }

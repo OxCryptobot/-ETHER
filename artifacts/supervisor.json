@@ -1,54 +1,26 @@
 {
-  "ts": "2026-12-19T17:22:26.287791+00:00",
+  "ts": "2026-12-19T17:30:32.951372+00:00",
   "state": "running",
   "pid": 5872,
   "started": "2026-12-18T18:39:04.281039+00:00",
-  "cycle": 764,
+  "cycle": 767,
   "failures": 0,
-  "pull_failures": 0,
-  "health": "ok",
-  "health_worst": null,
-  "health_signals": [],
+  "pull_failures": 1,
+  "health": "degraded",
+  "health_worst": "pull: git pull failed (rc None), 1 cycle(s) in a row; the host is not receiving updates. Local branch is 1 commit(s) ahead / 0 behind origin/main and the local-only commits touch only artifacts/. Manual fix on the host (not automatic): `git log origin/main..HEAD --name-only` to confirm, then `git reset --",
+  "health_signals": [
+    {
+      "name": "pull",
+      "level": "degraded",
+      "detail": "git pull failed (rc None), 1 cycle(s) in a row; the host is not receiving updates. Local branch is 1 commit(s) ahead / 0 behind origin/main and the local-only commits touch only artifacts/. Manual fix on the host (not automatic): `git log origin/main..HEAD --name-only` to confirm, then `git reset --"
+    }
+  ],
   "sync": {
-    "note": "not_behind",
-    "patch": "artifacts/recovered/20261219T172043Z.patch",
-    "host_restored": [
-      "artifacts/app_alive.json",
-      "artifacts/ast_edit_kpi.json",
-      "artifacts/context_budget.json",
-      "artifacts/cowork_board.json",
-      "artifacts/env.json",
-      "artifacts/env_history.json",
-      "artifacts/evolve.json",
-      "artifacts/gem_energy.json",
-      "artifacts/git_push.json",
-      "artifacts/honest_kpi.json",
-      "artifacts/honest_live_rates.json",
-      "artifacts/honest_path_progress.json",
-      "artifacts/honest_sparkline.json",
-      "artifacts/host_attach.json",
-      "artifacts/host_health.json",
-      "artifacts/host_main.json",
-      "artifacts/jobs/pending/medic_hb_20261219_041530.json",
-      "artifacts/latency_slo.json",
-      "artifacts/learning_summary.json",
-      "artifacts/live_budget.json",
-      "artifacts/live_fixture_policy.json",
-      "artifacts/lora/adapter.json",
-      "artifacts/microbench.json",
-      "artifacts/ollama_probe.json",
-      "artifacts/phase1_gate.json",
-      "artifacts/phase1d_status.json",
-      "artifacts/pipeline_strangler.json",
-      "artifacts/playbook_limiter.json",
-      "artifacts/pull_diverged.json",
-      "artifacts/push_hygiene.json"
-    ],
-    "local_only": 0,
-    "ok": true,
-    "before": "0368b56dcc73a2e4537185dd6e2c893afa2480b0",
-    "after": "0368b56dcc73a2e4537185dd6e2c893afa2480b0",
-    "ts": "2026-12-19T17:20:45.915877+00:00"
+    "note": "fetch_failed",
+    "ok": false,
+    "before": "31ec8c6b86d01d13cf3452a8489346666253c110",
+    "after": "31ec8c6b86d01d13cf3452a8489346666253c110",
+    "ts": "2026-12-19T17:27:47.261280+00:00"
   },
   "quarantined": [],
   "note": "supervisor heartbeat only; LIVE is judged from app_alive.json; health = worst signal",
@@ -90,50 +62,39 @@
     }
   ],
   "last": {
-    "cycle": 764,
+    "cycle": 767,
     "pull": {
       "mode": "reconcile",
-      "before": "0368b56dcc73a2e4537185dd6e2c893afa2480b0",
+      "before": "31ec8c6b86d01d13cf3452a8489346666253c110",
       "cleared_index_lock": false,
-      "note": "not_behind",
-      "patch": "artifacts/recovered/20261219T172043Z.patch",
-      "host_restored": [
-        "artifacts/app_alive.json",
-        "artifacts/ast_edit_kpi.json",
-        "artifacts/context_budget.json",
-        "artifacts/cowork_board.json",
-        "artifacts/env.json",
-        "artifacts/env_history.json",
-        "artifacts/evolve.json",
-        "artifacts/gem_energy.json",
-        "artifacts/git_push.json",
-        "artifacts/honest_kpi.json",
-        "artifacts/honest_live_rates.json",
-        "artifacts/honest_path_progress.json",
-        "artifacts/honest_sparkline.json",
-        "artifacts/host_attach.json",
-        "artifacts/host_health.json",
-        "artifacts/host_main.json",
-        "artifacts/jobs/pending/medic_hb_20261219_041530.json",
-        "artifacts/latency_slo.json",
-        "artifacts/learning_summary.json",
-        "artifacts/live_budget.json",
-        "artifacts/live_fixture_policy.json",
-        "artifacts/lora/adapter.json",
-        "artifacts/microbench.json",
-        "artifacts/ollama_probe.json",
-        "artifacts/phase1_gate.json",
-        "artifacts/phase1d_status.json",
-        "artifacts/pipeline_strangler.json",
-        "artifacts/playbook_limiter.json",
-        "artifacts/pull_diverged.json",
-        "artifacts/push_hygiene.json"
-      ],
+      "note": "fetch_failed",
       "aborted": [],
-      "local_only": 0,
-      "ok": true,
-      "after": "0368b56dcc73a2e4537185dd6e2c893afa2480b0",
-      "moved": false
+      "ok": false,
+      "err": "fatal: unable to access 'https://github.com/OxCryptobot/-ETHER.git/': Could not resolve host: github.com\n",
+      "after": "31ec8c6b86d01d13cf3452a8489346666253c110",
+      "moved": false,
+      "diverged": {
+        "ok": true,
+        "ahead": 1,
+        "behind": 0,
+        "diverged": false,
+        "local_only_commits": [
+          "31ec8c6b86 1650 host_main"
+        ],
+        "local_only_files": [
+          "artifacts/app_alive.json",
+          "artifacts/env.json",
+          "artifacts/git_push.json",
+          "artifacts/host_main.json",
+          "artifacts/learning_summary.json",
+          "artifacts/pull_diverged.json",
+          "artifacts/sota.json",
+          "artifacts/supervisor.json",
+          "artifacts/unison.json"
+        ],
+        "artifacts_only": true,
+        "fix": "Local branch is 1 commit(s) ahead / 0 behind origin/main and the local-only commits touch only artifacts/. Manual fix on the host (not automatic): `git log origin/main..HEAD --name-only` to confirm, then `git reset --keep origin/main`."
+      }
     },
     "ollama": {
       "ok": true
@@ -141,11 +102,11 @@
     "pass": {
       "rc": 0,
       "ok": true,
-      "secs": 100.2,
+      "secs": 165.5,
       "err_tail": "",
       "tree": true
     },
-    "health": "ok"
+    "health": "degraded"
   },
   "next_in_s": 10.0,
   "dry_streak": 0

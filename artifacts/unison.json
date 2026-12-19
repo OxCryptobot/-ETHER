@@ -7,7 +7,7 @@
     "watch": 7843,
     "retired": 8787
   },
-  "app_alive_ts": "2026-12-19T17:21:18.891514+00:00",
+  "app_alive_ts": "2026-12-19T17:30:56.487679+00:00",
   "ollama": true,
   "stale": false,
   "goal": "index",
@@ -73,7 +73,7 @@
     "2026-11-05 ignore: tests passed",
     "2026-11-05 index: tests passed"
   ],
-  "sota_goal": "lint_F811_gem_topo__one",
+  "sota_goal": "lint_F841_es_replay_bench_one_seed",
   "sota_kept": false,
   "sota_goals": [
     "packed_count",
@@ -230,28 +230,8 @@
     "type_union_attr_first_hour_report_host_view"
   ],
   "env_kept": 152,
-  "env_disk": 132.7,
+  "env_disk": 133.1,
   "env_history": [
-    {
-      "ts": "2026-12-19T15:10:21.697045+00:00",
-      "kept": 151,
-      "disk": 132.8
-    },
-    {
-      "ts": "2026-12-19T15:10:57.631063+00:00",
-      "kept": 151,
-      "disk": 132.8
-    },
-    {
-      "ts": "2026-12-19T15:11:28.380996+00:00",
-      "kept": 151,
-      "disk": 132.8
-    },
-    {
-      "ts": "2026-12-19T15:12:02.928819+00:00",
-      "kept": 151,
-      "disk": 132.8
-    },
     {
       "ts": "2026-12-19T15:12:39.016953+00:00",
       "kept": 151,
@@ -471,6 +451,26 @@
       "ts": "2026-12-19T17:22:24.566370+00:00",
       "kept": 152,
       "disk": 132.7
+    },
+    {
+      "ts": "2026-12-19T17:25:01.484053+00:00",
+      "kept": 152,
+      "disk": 132.7
+    },
+    {
+      "ts": "2026-12-19T17:26:57.309940+00:00",
+      "kept": 152,
+      "disk": 132.7
+    },
+    {
+      "ts": "2026-12-19T17:30:31.233551+00:00",
+      "kept": 152,
+      "disk": 132.7
+    },
+    {
+      "ts": "2026-12-19T17:41:10.881307+00:00",
+      "kept": 152,
+      "disk": 133.1
     }
   ],
   "skills": [
@@ -480,14 +480,14 @@
   "learning": {
     "present": true,
     "schema": 2,
-    "generated": "2026-12-19T17:22:23.941917+00:00",
+    "generated": "2026-12-19T17:41:10.212307+00:00",
     "stale": false,
-    "attempts": 1268,
+    "attempts": 1266,
     "kept": 20,
     "kept_per_attempt": 0.0158,
-    "kept_per_gpu_hour": 0.689,
-    "revert_rate": 0.3454,
-    "dup_share": 0.6421,
+    "kept_per_gpu_hour": 0.688,
+    "revert_rate": 0.3444,
+    "dup_share": 0.6432,
     "filler_rate": 0.0,
     "regressions_caught": 28,
     "arms": {},
@@ -498,7 +498,7 @@
     },
     "real_queue": {
       "blocked": {
-        "exhausted": 10,
+        "exhausted": 13,
         "route_throttled": 43,
         "target_exhausted": 6
       },
@@ -509,34 +509,34 @@
         "spec_drift": 51
       },
       "exhausted_detail": {
-        "cooling": 10,
+        "cooling": 13,
         "due": 0,
         "final": 0
       },
       "next_retry": "2026-12-21T16:04:05+00:00",
       "open": 71,
       "released_routes": [],
-      "runnable_under_budget": 55,
-      "selectable": 12
+      "runnable_under_budget": 52,
+      "selectable": 9
     },
     "exemplars": {
-      "kept_per_attempt_other": 0.0117,
-      "kept_per_attempt_shown": 0.022,
+      "kept_per_attempt_other": 0.0118,
+      "kept_per_attempt_shown": 0.0219,
       "kept_when_shown": 11,
       "library": 60,
       "mode": "record",
       "reuse_rate": 0.6,
-      "shown": 501
+      "shown": 502
     }
   },
   "health": {
-    "health": "failing",
-    "supervisor": "failing",
+    "health": "degraded",
+    "supervisor": "degraded",
     "host": "ok",
-    "worst": "pull: git pull failed (rc None), 4 cycle(s) in a row; the host is not receiving updates",
-    "pull_failures": 4,
+    "worst": "pull: git pull failed (rc None), 1 cycle(s) in a row; the host is not receiving updates. Local branch is 1 commit(s) ahead / 0 behind origin/main and the local-only commits touch only artifacts/. Manual fix on the host (not automatic): `git log origin/main..HEAD --name-only` to confirm, then `git reset --",
+    "pull_failures": 1,
     "pull_fix": null,
-    "supervisor_ts": "2026-12-19T17:20:33.264849+00:00",
+    "supervisor_ts": "2026-12-19T17:30:32.951372+00:00",
     "supervisor_stale": false
   },
   "capabilities": {

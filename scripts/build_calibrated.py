@@ -5641,7 +5641,7 @@ def wilcoxon_p(diffs: Sequence[float]) -> float:
         tie_groups.append(j - i + 1)
         i = j + 1
 
-    w_plus = sum(r for r, d in zip(ranks, nonzero) if d > 0)
+    w_plus = sum(r for r, d in zip(ranks, nonzero, strict=True) if d > 0)
     mean = n * (n + 1) / 4.0
     correction = sum(t ** 3 - t for t in tie_groups) / 2.0
     variance = (n * (n + 1) * (2 * n + 1) - correction) / 24.0

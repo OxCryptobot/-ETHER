@@ -122,7 +122,7 @@ def estimate(rows: List[Dict[str, Any]], timing: Dict[str, Any]) -> Dict[str, An
     trees = code_trees(rows)
     last: Dict[str, tuple] = {}
     hits = attempts = to_avoided = 0
-    for r, tree in zip(rows, trees):
+    for r, tree in zip(rows, trees, strict=True):
         if r.get("kind") == "infra" or r.get("goal_kind") not in ("fix_test", "lint"):
             continue
         attempts += 1

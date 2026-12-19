@@ -124,7 +124,7 @@ def _introspect(state: PlanState) -> str:
     answers.append(f"2. Self-improve via Labradorite structured critique + smallest_experiment under training wheels.")
     answers.append(f"3. Surpass limitations by keeping rank small, VRAM-aware, and never unrestricted weight updates.")
     answers.append(f"4. Need to do: run lora_prep → dry_run_report → only then consider ETHER_LORA_TRAIN=1. Current root_cause={rc}, hyp={hyp[:60]}")
-    return "INTROSPECTION:\n" + "\n".join(f"Q: {q}\nA: {a}" for q, a in zip(questions, answers))
+    return "INTROSPECTION:\n" + "\n".join(f"Q: {q}\nA: {a}" for q, a in zip(questions, answers, strict=True))
 
 
 def _save_checkpoint(thread_id: str, state: PlanState) -> None:

@@ -241,36 +241,14 @@ def build_fixture(rows: List[Dict[str, Any]]) -> Dict[str, Any]:
     need: Dict[str, List[str]] = {}
     for gid in ids:
         status, scan = here.get(gid, [None, None])
-        out[gid] = {"nodeid": nodeids.get(gid), "status": status, "seed": seed.get(gid), "scan": scan,
-                    "scan_tree": "base" if scan else None}
-        if not scan and gid in nodeids:
-            last = [r["ts"] for r in stale if r["goal"] == gid][-1]
-            sha = _git("log", "-1", "--format=%H", f"--before={_iso(last)}", "HEAD", "--").strip()
-            need.setdefault(sha, []).append(gid)
-    for sha, gids in need.items():
-        wt = Path(tempfile.mkdtemp(prefix="b15host_")) / "t"
-        subprocess.run(["git", "-C", str(ROOT), "worktree", "add", "-q", "--detach", str(wt), sha], capture_output=True)
-        try:
-            got = _classify(wt, {g: nodeids[g] for g in gids})
-        finally:
-            subprocess.run(["git", "-C", str(ROOT), "worktree", "remove", "--force", str(wt)], capture_output=True)
-        for gid in gids:
-            status, scan = got.get(gid, [None, None])
-            if scan:
-                out[gid].update({"scan": scan, "scan_tree": sha[:10], "status_host": status})
-    for gid, e in out.items():
-        s = e.get("seed") or {}
-        if s.get("span") or not e.get("scan"):
-            continue
-        # no committed prior span: the index entry before the re-scan is reconstructed as a span on the same
-        # target in this tree's (pre-leak) file, anchored on the test's assert evidence (flagged)
-        sc = e["scan"]
-        prior = span_edit.make_span(ROOT, {k: v for k, v in sc.items() if k != "span"}, "",
-                                    gs._test_source(ROOT, e["nodeid"]), cap_tokens=gs.reply_max())
-        if prior and prior.get("span") and not gs.fits_reply(ROOT, {k: v for k, v in sc.items() if k != "span"}):
-            e["prior"] = {"file": prior["file"], "symbol": prior["symbol"], "span": prior["span"]}
-            e["prior_reconstructed"] = True
-    return {"base": _git("rev-parse", "--short=10", "HEAD").strip(), "goals": out}
+    out[gid] = {"nodeid": nodeids.get(gid), "status": status, "seed": seed.get(gid), "scan": scan,
+                "scan_tree": "base" if scan else None}
+    if not scan and gid in nodeids:
+        last = [r["ts"] for r in stale if r["goal"] == gid][-1]
+        sha = _git("log", "-1", "--format=%H", f"--before={_iso(last)}", "HEAD", "--").strip()
+        need.setdefault(sha, []).append(gid)
+    else:
+        out[gid]["scan_tree"] = "base" if scan else None
 
 
 def main(argv: Optional[List[str]] = None) -> int:

@@ -120,9 +120,9 @@ def _introspect(state: PlanState) -> str:
     answers = []
     rc = state.get("root_cause") or "none"
     hyp = state.get("hypothesis") or "none"
-    answers.append(f"1. Get better by measuring (scoreboards) → preference pairs → gated adapter only after clean data.")
-    answers.append(f"2. Self-improve via Labradorite structured critique + smallest_experiment under training wheels.")
-    answers.append(f"3. Surpass limitations by keeping rank small, VRAM-aware, and never unrestricted weight updates.")
+    answers.append("1. Get better by measuring (scoreboards) → preference pairs → gated adapter only after clean data.")
+    answers.append("2. Self-improve via Labradorite structured critique + smallest_experiment under training wheels.")
+    answers.append("3. Surpass limitations by keeping rank small, VRAM-aware, and never unrestricted weight updates.")
     answers.append(f"4. Need to do: run lora_prep → dry_run_report → only then consider ETHER_LORA_TRAIN=1. Current root_cause={rc}, hyp={hyp[:60]}")
     return "INTROSPECTION:\n" + "\n".join(f"Q: {q}\nA: {a}" for q, a in zip(questions, answers, strict=True))
 

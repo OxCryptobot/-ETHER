@@ -1,9 +1,9 @@
 {
-  "ts": "2026-12-19T20:16:44.862319+00:00",
+  "ts": "2026-12-19T21:07:23.320026+00:00",
   "state": "running",
   "pid": 5872,
   "started": "2026-12-18T18:39:04.281039+00:00",
-  "cycle": 795,
+  "cycle": 801,
   "failures": 0,
   "pull_failures": 0,
   "health": "ok",
@@ -11,11 +11,13 @@
   "health_signals": [],
   "sync": {
     "note": "not_behind",
-    "patch": "artifacts/recovered/20261219T195829Z.patch",
+    "patch": "artifacts/recovered/20261219T210019Z.patch",
     "host_restored": [
+      "artifacts/app_alive.json",
       "artifacts/ast_edit_kpi.json",
       "artifacts/context_budget.json",
       "artifacts/cowork_board.json",
+      "artifacts/env.json",
       "artifacts/env_history.json",
       "artifacts/evolve.json",
       "artifacts/gem_energy.json",
@@ -29,6 +31,7 @@
       "artifacts/host_main.json",
       "artifacts/jobs/pending/medic_hb_20261219_041530.json",
       "artifacts/latency_slo.json",
+      "artifacts/learning_summary.json",
       "artifacts/live_budget.json",
       "artifacts/live_fixture_policy.json",
       "artifacts/lora/adapter.json",
@@ -39,16 +42,13 @@
       "artifacts/pipeline_strangler.json",
       "artifacts/playbook_limiter.json",
       "artifacts/pull_diverged.json",
-      "artifacts/push_hygiene.json",
-      "artifacts/runner_watch.json",
-      "artifacts/scoreboard_latest.json",
-      "artifacts/self_build_role.json"
+      "artifacts/push_hygiene.json"
     ],
     "local_only": 0,
     "ok": true,
-    "before": "fb3702384c745ba7391abbccb929869dc6f637f9",
-    "after": "fb3702384c745ba7391abbccb929869dc6f637f9",
-    "ts": "2026-12-19T19:58:33.077432+00:00"
+    "before": "a9677311b7db89b4f236b880ddc6eb9fe957700f",
+    "after": "a9677311b7db89b4f236b880ddc6eb9fe957700f",
+    "ts": "2026-12-19T21:00:22.415257+00:00"
   },
   "quarantined": [],
   "note": "supervisor heartbeat only; LIVE is judged from app_alive.json; health = worst signal",
@@ -90,17 +90,19 @@
     }
   ],
   "last": {
-    "cycle": 795,
+    "cycle": 801,
     "pull": {
       "mode": "reconcile",
-      "before": "fb3702384c745ba7391abbccb929869dc6f637f9",
+      "before": "a9677311b7db89b4f236b880ddc6eb9fe957700f",
       "cleared_index_lock": false,
       "note": "not_behind",
-      "patch": "artifacts/recovered/20261219T195829Z.patch",
+      "patch": "artifacts/recovered/20261219T210019Z.patch",
       "host_restored": [
+        "artifacts/app_alive.json",
         "artifacts/ast_edit_kpi.json",
         "artifacts/context_budget.json",
         "artifacts/cowork_board.json",
+        "artifacts/env.json",
         "artifacts/env_history.json",
         "artifacts/evolve.json",
         "artifacts/gem_energy.json",
@@ -114,6 +116,7 @@
         "artifacts/host_main.json",
         "artifacts/jobs/pending/medic_hb_20261219_041530.json",
         "artifacts/latency_slo.json",
+        "artifacts/learning_summary.json",
         "artifacts/live_budget.json",
         "artifacts/live_fixture_policy.json",
         "artifacts/lora/adapter.json",
@@ -124,15 +127,12 @@
         "artifacts/pipeline_strangler.json",
         "artifacts/playbook_limiter.json",
         "artifacts/pull_diverged.json",
-        "artifacts/push_hygiene.json",
-        "artifacts/runner_watch.json",
-        "artifacts/scoreboard_latest.json",
-        "artifacts/self_build_role.json"
+        "artifacts/push_hygiene.json"
       ],
       "aborted": [],
       "local_only": 0,
       "ok": true,
-      "after": "fb3702384c745ba7391abbccb929869dc6f637f9",
+      "after": "a9677311b7db89b4f236b880ddc6eb9fe957700f",
       "moved": false
     },
     "ollama": {
@@ -141,7 +141,7 @@
     "pass": {
       "rc": 0,
       "ok": true,
-      "secs": 1091.5,
+      "secs": 420.7,
       "err_tail": "",
       "tree": true
     },

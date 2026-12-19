@@ -1,0 +1,62 @@
+{
+  "pillar1_dynamic_cache": {
+    "total_test_files": 330,
+    "uncertain_before": 15,
+    "cacheable_before": 315,
+    "cacheable_after": 323,
+    "newly_cacheable_n": 8,
+    "newly_cacheable": [
+      "tests/test_audit_contracts.py",
+      "tests/test_batch10_attic.py",
+      "tests/test_batch21.py",
+      "tests/test_batch9_gems.py",
+      "tests/test_expand_holdout.py",
+      "tests/test_pipeline_defects.py",
+      "tests/test_safety_flags.py",
+      "tests/test_topology.py"
+    ],
+    "still_uncacheable_n": 7,
+    "still_uncacheable": [
+      "tests/test_batch18.py",
+      "tests/test_batch19.py",
+      "tests/test_batch20.py",
+      "tests/test_batch22.py",
+      "tests/test_day2_promote_gate.py",
+      "tests/test_infra_hardening.py",
+      "tests/test_product_loop.py"
+    ],
+    "coverage_before_pct": 95.5,
+    "coverage_after_pct": 97.9
+  },
+  "pillar2_cross_file_type": {
+    "queue_type_check_goals": 4,
+    "cross_file_eligible_n": 0,
+    "sample_eligible": []
+  },
+  "pillar3_memory_sharpen": {
+    "exemplars_total": 16,
+    "exemplars_with_code": 16,
+    "eval_queries": 16,
+    "top1_exact_code_before": 0,
+    "top1_exact_code_after": 16,
+    "top1_precision_before_pct": 0.0,
+    "top1_precision_after_pct": 100.0
+  },
+  "pillar4_learn_stats_v2": {
+    "dup_share_7d": {
+      "n": 0,
+      "dups": 0,
+      "rate": 0.0
+    },
+    "pregate_repair_7d": {
+      "triggered": 0,
+      "kept": 0
+    },
+    "test_growth_7d": {
+      "attempts": 0,
+      "kept": 0,
+      "retried": 0
+    },
+    "spec_drift_blocked": 0
+  }
+}

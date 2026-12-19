@@ -363,3 +363,12 @@ set user-wide it emptied the queue; remove it from the Windows user environment.
 | `ETHER_PREGATE_REPAIR` | 0 (host 1) | for lint/type_check goals, run single-file mypy/ruff after apply_edit before pytest; if still failing, revert and give 1 bounded self-repair call with the exact diagnostic (honest gate unchanged) |
 | `ETHER_SPEC_DRIFT_TRIAGE` | 0 (host 1) | drop/block 0-source-frame test-body AssertionError failures as spec_drift instead of burning test_import GPU attempts on stale spec assertions (core/agent/spec_drift.py) |
 | `ETHER_CPU_GPU_OVERLAP` | 0 (host 1) | single daemon thread pre-warms next goal lookup, AST signature cache, and file hashes (strictly read-only) while Ollama runs on the GPU (core/agent/prefetch.py) |
+
+## Batch 26 (docs/BATCH26.md)
+
+| flag | default | effect |
+|---|---|---|
+| `ETHER_BASELINE_DYNAMIC_CACHE` | 0 (host 1) | safely cache uncertain/script-run/glob test files with no live network or live-artifact dependencies by fingerprinting all referenced repo subtrees (core/, scripts/, docs/, config/, gems/) into the per-file baseline cache key |
+| `ETHER_CROSS_FILE_TYPE_FIX` | 0 (host 1) | allow type_check goals with a local non-protected callee in another repo file to emit an optional atomic 2-file edit (# FILE: <rel>) verified by mypy on both files + full unchanged regression gate (core/agent/cross_file_type.py) |
+| `ETHER_MEMORY_SHARPEN` | 0 (host 1) | prioritize exact mypy/ruff error-code-matched kept diffs (+0.25 bonus) in experience.score() and deduplicate redundant repeat/no-change avoid-rules |
+| `ETHER_LEARN_STATS_V2` | 0 (host 1) | add compact 7-day telemetry (dup_share_7d, pregate_repair_7d, test_growth_7d, spec_drift_blocked) to learning_summary learn_stats |

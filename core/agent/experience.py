@@ -101,6 +101,31 @@ def mem_share(rows: List[Dict[str, Any]]) -> float:
     return 0.8 if p >= 0.95 else (0.2 if p <= 0.05 else 0.5)
 
 
+def sharpen_on() -> bool:
+    """Batch 26 (ETHER_MEMORY_SHARPEN, code default off, host on): prioritize exact error-code-matched
+    kept diffs (+0.25 bonus on mypy/ruff code match) and deduplicate redundant avoid-rules."""
+    return os.getenv("ETHER_MEMORY_SHARPEN", "0").strip().lower() in ("1", "on", "true", "yes")
+
+
+def error_code_of(item: Dict[str, Any]) -> str:
+    """Canonical mypy/ruff error code from rule or goal id (works retroactively on existing exemplars)."""
+    rule = str(item.get("rule") or "").strip().lower()
+    if rule:
+        return rule.split(":", 1)[-1]
+    gid = str(item.get("id") or "").strip().lower()
+    if gid.startswith("type_"):
+        for code in ("arg_type", "attr_defined", "union_attr", "call_arg", "call_overload", "name_defined",
+                     "return_value", "used_before_def", "no_redef", "dict_item", "list_item",
+                     "assignment", "operator", "index"):
+            if gid.startswith("type_" + code + "_"):
+                return code.replace("_", "-")
+    if gid.startswith("lint_"):
+        parts = gid.split("_", 2)
+        if len(parts) >= 2 and parts[1]:
+            return parts[1]
+    return ""
+
+
 def score(goal: Dict[str, Any], row: Dict[str, Any], df: Dict[str, int], n_docs: int) -> float:
     from core.agent import exemplars
 
@@ -111,6 +136,10 @@ def score(goal: Dict[str, Any], row: Dict[str, Any], df: Dict[str, int], n_docs:
         s += 0.06
     if row.get("file") and row.get("file") == goal.get("file"):
         s += 0.08
+    if sharpen_on():
+        gc, rc = error_code_of(goal), error_code_of(row)
+        if gc and gc == rc:
+            s += 0.25
     return round(s, 4)
 
 
@@ -144,6 +173,8 @@ def avoid(goal: Dict[str, Any], trajectories: List[Dict[str, Any]]) -> List[str]
         note = str(t.get("note") or "").replace("_", " ").lower()
         for pre, rule in AVOID:
             if note.startswith(pre) and rule not in out:
+                if sharpen_on() and "repeated" in rule and any("repeated" in x for x in out):
+                    break
                 out.append(rule)
                 break
         if len(out) >= max_avoid():

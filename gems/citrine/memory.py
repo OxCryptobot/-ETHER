@@ -77,7 +77,9 @@ class Citrine:
             from qdrant_client import QdrantClient
 
             self._client = QdrantClient(url=self.qdrant_url, check_compatibility=False)
-            _ = self._client.get_collections()
+            if self._client is None:
+                return False
+            collections = self._client.get_collections()
             self._last_error = None
             for name in CANONICAL_COLLECTIONS:
                 self._ensure_collection(name)

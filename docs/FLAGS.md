@@ -353,3 +353,13 @@ set user-wide it emptied the queue; remove it from the Windows user environment.
 | `ETHER_GROW_CONTEXT_CHARS` | 1200 | max characters of referenced module definitions appended to a test_growth prompt |
 | `ETHER_GROW_RETRY` | 0 (host 1) | test_growth gets one repair retry when the first generated test fails at the static or stable stage, feeding back the exact pytest failure tail (honest gate unchanged) |
 | `ETHER_SUPPLY_LINT_V2` | 0 (host 1) | append high-yield static-bug ruff rules (B007, B018, B023, B904, B905, F541) to goal_supply lint_ext |
+
+## Batch 25 (docs/BATCH25.md)
+
+| flag | default | effect |
+|---|---|---|
+| `ETHER_AGENTIC_CONTEXT` | 0 (host 1) | inject compact signatures/fields of local repo symbols imported and referenced by the target function or error into build_prompt (core/agent/agentic_ctx.py) |
+| `ETHER_AGENTIC_CONTEXT_CHARS` | 900 | max characters of cross-file local symbol signatures added to a prompt |
+| `ETHER_PREGATE_REPAIR` | 0 (host 1) | for lint/type_check goals, run single-file mypy/ruff after apply_edit before pytest; if still failing, revert and give 1 bounded self-repair call with the exact diagnostic (honest gate unchanged) |
+| `ETHER_SPEC_DRIFT_TRIAGE` | 0 (host 1) | drop/block 0-source-frame test-body AssertionError failures as spec_drift instead of burning test_import GPU attempts on stale spec assertions (core/agent/spec_drift.py) |
+| `ETHER_CPU_GPU_OVERLAP` | 0 (host 1) | single daemon thread pre-warms next goal lookup, AST signature cache, and file hashes (strictly read-only) while Ollama runs on the GPU (core/agent/prefetch.py) |

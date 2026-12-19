@@ -755,6 +755,7 @@ def _attempt_real_in(root: Path, croot: Path, ask: Callable[..., str], goal: Dic
     reprompted = False
     regression_retried = False
     trunc_retried = False  # batch 18: one bigger-cap retry after a cut-off / unparseable reply
+    pregate_retried = False  # batch 25: one fast mypy/ruff pre-gate self-repair call
     cap_mult = 1.0
     from core.agent import reply_repair
 
@@ -788,6 +789,13 @@ def _attempt_real_in(root: Path, croot: Path, ask: Callable[..., str], goal: Dic
             return {**base, "ok": False, "honest": True, "note": "rejected: " + ",".join(q["reasons"])}
         t_model = time.monotonic()
         t_model_wall = time.time()
+        try:  # batch 25: read-only CPU prefetch for next goal overlaps the ~36 s GPU call
+            from core.agent import prefetch as _prefetch
+
+            if i == 0 and _prefetch.enabled():
+                _prefetch.start(root, skip=(goal["id"],))
+        except Exception:
+            pass
         try:
             from core.agent.react import react
 
@@ -933,6 +941,23 @@ def _attempt_real_in(root: Path, croot: Path, ask: Callable[..., str], goal: Dic
             feedback = "the edit " + struct_block[:200] + ". Fix the function; do not delete or stub code"
             last = {**base, "ok": False, "honest": False, "note": "structure blocked: " + struct_block[:160]}
             continue
+        if goal.get("kind") == "lint" and not pregate_retried:
+            try:  # batch 25: fast single-file mypy/ruff check before spending 11-30 s on pytest gate
+                from core.agent import agentic_ctx as _ac
+
+                if _ac.pregate_repair_on():
+                    diag = _ac.fast_target_diag(croot, goal)
+                    if diag:
+                        revert(croot, goal["file"], applied["original"])
+                        tree.restore()
+                        pregate_retried = True
+                        tries = _one_more_try(i, tries)
+                        trace["pregate_repair"] = True
+                        feedback = diag + "\nFix the exact diagnostic above without adding type: ignore, cast(), or Any."
+                        last = {**base, "ok": False, "honest": False, "note": "pregate repair: " + diag.splitlines()[0][:60]}
+                        continue
+            except Exception:
+                pass
         t_gate = time.monotonic()
         if lazy is not None:
             verdict = gs.gate(croot, goal, {}, suite, aborts=n_aborts, trace=trace, lazy=lazy)

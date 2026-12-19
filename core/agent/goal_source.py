@@ -435,7 +435,7 @@ def goal_from_failure(root: Path, nodeid: str, text: str,
     return classify_failure(root, nodeid, text, spectra)[0]
 
 
-DROP_REASONS = (
+DROP_REASONS = ("spec_drift", 
     "collection_error", "infra", "protected_target", "source_text_assert", "no_repo_target", "no_symbol",
     "too_large", "too_many_sites", "test_bug",
 )
@@ -588,6 +588,10 @@ def classify_failure(root: Path, nodeid: str, text: str, spectra: Optional[Dict[
                     if alts:
                         goal["alt_targets"] = alts
                 return goal, "goal"
+    from core.agent import spec_drift
+
+    if spec_drift.enabled() and spec_drift.classify(nodeid, text, repo_frames=[])["spec_drift"]:
+        return None, "spec_drift"  # batch 25: 0-source-frame test-body assertion (stale spec)
     target, symbol_hint = _target_from_test(root, nodeid)
     if target and symbol_hint:
         goal = _goal(root, nodeid, test_file, target, symbol_hint, False, text, via="test_import")
@@ -1303,6 +1307,10 @@ def _blocked(root: Path, g: Dict[str, Any], data: Dict[str, Any], now: float,
         return "file_quarantined"
     if retire_on() and route_of(g) in retired_routes(root):
         return "route_retired"
+    from core.agent import spec_drift
+
+    if spec_drift.enabled() and spec_drift.is_spec_drift_goal(root, g):
+        return "spec_drift"  # batch 25: block open 0-source-frame test_import spec-drift goals
     if route_of(g) in (throttled_routes(root) if thr is None else thr):
         return "route_throttled"
     if n:
@@ -1896,6 +1904,18 @@ def build_prompt(root: Path, goal: Dict[str, Any], behaviour: Any = None, feedba
             parts.append(blk)
             LAST_MEMORY.update({"rows": blk.count(_xp.ROW_HEAD), "chars": len(blk),
                                 "rules": len(memory.get("rules") or []) if _xp.AVOID_HEAD in blk else 0})
+    try:  # batch 25: cross-file local symbol signatures (ETHER_AGENTIC_CONTEXT)
+        from core.agent import agentic_ctx as _ac
+
+        if _ac.context_on():
+            keep_c = min(len(current or ""), budget // 2) if (use_ctx or goal.get("span")) else 0
+            room_c = min(_ac.max_context_chars(), max(0, budget - sum(len(p) for p in parts) - len(tail) - len(addon) - keep_c - 60))
+            if room_c >= 120:
+                xctx = _ac.cross_file_context(croot, goal, max_chars=room_c)
+                if xctx:
+                    parts.append(xctx)
+    except Exception:
+        pass
     fixed = sum(len(p) for p in parts) + len(tail) + len(addon) + 40
     room = max(200, budget - fixed)
     if use_ctx or goal.get("span"):

@@ -1,0 +1,38 @@
+{
+  "agentic_context": {
+    "type_goals_checked": 45,
+    "goals_with_cross_file_sigs": 11,
+    "share_enriched": 0.244,
+    "median_sig_chars": 205
+  },
+  "pregate_repair": {
+    "lint_goals_sampled": 5,
+    "diags_caught_pregate": 5,
+    "secs_per_fast_check": 0.01,
+    "live_median_gate_s": 11.5,
+    "est_gate_s_saved_per_caught_fail": 11.49
+  },
+  "spec_drift": {
+    "known_failures_total": 68,
+    "flagged_spec_drift": 61,
+    "kept_non_drift": 7,
+    "share_filtered": 0.897,
+    "by_reason": {
+      "test_body_spec_drift": 61,
+      "runtime_crash": 6,
+      "has_source_frame": 1
+    }
+  },
+  "cpu_gpu_overlap": {
+    "prefetch_ok": true,
+    "prefetched_goal": "lint_F821_product_loop_extract_functions",
+    "cpu_prep_secs_hidden": 0.031,
+    "ctx_chars_warmed": 0,
+    "files_hashed": 1
+  },
+  "jobs_hygiene": {
+    "tracked_pending_before": 108,
+    "tracked_pending_after": 2,
+    "stale_files_removed": 106
+  }
+}

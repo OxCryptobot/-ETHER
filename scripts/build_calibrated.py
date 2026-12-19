@@ -5734,7 +5734,7 @@ def simulate_power(
         diffs = []
         b = 0
         c = 0
-        for pb, pe in zip(p_bare, p_arm):
+        for pb, pe in zip(p_bare, p_arm, strict=True):
             bare_draws = [rng.random() < pb for _ in range(seeds)]
             arm_draws = [rng.random() < pe for _ in range(seeds)]
             diffs.append((sum(arm_draws) - sum(bare_draws)) / seeds)

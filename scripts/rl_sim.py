@@ -419,7 +419,7 @@ def main() -> int:
                     rows = pool.map(run_one, [(sc, gname, aname, tname, a.horizon, s) for s in range(a.seeds)])
                     res.setdefault(exp, {}).setdefault(sc, {})[f"{gname} / {aname} / {tname}"] = summarize(rows)
     doc = {"label": "SIMULATION (assumed pass rates; not host data)", "seeds": a.seeds, "horizon": a.horizon,
-           "scenarios": {k: dict(zip(("A", "B", "sigma", "unfixable_sbfl", "unfixable_other", "dup"), v))
+           "scenarios": {k: dict(zip(("A", "B", "sigma", "unfixable_sbfl", "unfixable_other", "dup"), v, strict=True))
                          for k, v in SCEN.items()},
            "limits": {"MAX_TRIES": MAX_TRIES, "MAX_TARGET_TRIES": MAX_TARGET_TRIES}, "guard_s": GUARD_S,
            "model_s": MODEL_S, "temp_pen": TEMP_PEN, "retry_pen": RETRY_PEN, "goals": len(GOALS),

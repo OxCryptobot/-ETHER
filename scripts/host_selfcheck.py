@@ -13,9 +13,11 @@ Read-only: imports and compile() in memory, never writes the repo.
 from __future__ import annotations
 
 import ast
+import gc
 import importlib
 import json
 import os
+import subprocess
 import sys
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
@@ -123,15 +125,157 @@ def compile_host(root: Optional[Path] = None, rels: Tuple[str, ...] = HOST_MODUL
     return {"ok": not bad, "files": len(files), "bad": bad[:20]}
 
 
+def light_enabled() -> bool:
+    """Batch 27 (ETHER_SELFCHECK_LIGHT, code default off, host on): run import check in a
+    short-lived hidden subprocess so module RAM is reclaimed immediately, falling back to an
+    AST+compile static verifier if the host hits MemoryError under 11.8 GB RAM pressure."""
+    return os.getenv("ETHER_SELFCHECK_LIGHT", "0").strip().lower() in ("1", "on", "true", "yes")
+
+
+def _module_file(root: Path, mod: str) -> Optional[Path]:
+    base = mod.replace(".", "/")
+    for cand in (base + ".py", base + "/__init__.py"):
+        p = Path(root) / cand
+        if p.is_file():
+            return p
+    return None
+
+
+def _defined_symbols(path: Path) -> Tuple[Optional[set], Optional[str]]:
+    try:
+        src = path.read_text(encoding="utf-8")
+        compile(src, str(path), "exec")
+        tree = ast.parse(src)
+    except SyntaxError as exc:
+        return None, f"SyntaxError: {exc.msg} (line {exc.lineno})"
+    except OSError as exc:
+        return None, _err(exc)
+    syms: set = set()
+    for node in tree.body:
+        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+            syms.add(node.name)
+        elif isinstance(node, ast.Assign):
+            for t in node.targets:
+                if isinstance(t, ast.Name):
+                    syms.add(t.id)
+                elif isinstance(t, (ast.Tuple, ast.List)):
+                    for elt in t.elts:
+                        if isinstance(elt, ast.Name):
+                            syms.add(elt.id)
+        elif isinstance(node, ast.AnnAssign) and isinstance(node.target, ast.Name):
+            syms.add(node.target.id)
+        elif isinstance(node, (ast.Import, ast.ImportFrom)):
+            for alias in node.names:
+                if alias.name == "*":
+                    syms.add("*")
+                else:
+                    syms.add((alias.asname or alias.name).split(".")[0])
+        elif isinstance(node, (ast.If, ast.Try, ast.With)):
+            for sub in ast.walk(node):
+                if isinstance(sub, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+                    syms.add(sub.name)
+                elif isinstance(sub, ast.Assign):
+                    for t in sub.targets:
+                        if isinstance(t, ast.Name):
+                            syms.add(t.id)
+                elif isinstance(sub, (ast.Import, ast.ImportFrom)):
+                    for alias in sub.names:
+                        if alias.name == "*":
+                            syms.add("*")
+                        else:
+                            syms.add((alias.asname or alias.name).split(".")[0])
+    return syms, None
+
+
+def check_imports_ast(root: Optional[Path] = None, rels: Tuple[str, ...] = HOST_MODULES,
+                      pkgs: Tuple[str, ...] = PKGS) -> Dict[str, Any]:
+    """Low-memory AST + compile() static import/symbol verifier (<15 MB RAM, zero sys.modules bloat)."""
+    root = Path(root or os.environ.get("ETHER_ROOT") or ROOT_HERE)
+    broken: List[str] = []
+    checked = 0
+    seen: Dict[str, Tuple[Optional[set], Optional[str]]] = {}
+    for rel in rels:
+        p = root / rel
+        if not p.is_file():
+            broken.append(f"{rel}: missing")
+            continue
+        for mod, name, line in imports_of(root, rel, pkgs):
+            checked += 1
+            if mod not in seen:
+                mpath = _module_file(root, mod)
+                if mpath is None:
+                    seen[mod] = (None, f"ModuleNotFoundError: No module named '{mod}'")
+                else:
+                    seen[mod] = _defined_symbols(mpath)
+            syms, err = seen[mod]
+            if err is not None:
+                broken.append(f"{rel}:{line} {mod}: {err}")
+                continue
+            if name and syms is not None and "*" not in syms and name not in syms:
+                if _module_file(root, f"{mod}.{name}") is None:
+                    broken.append(f"{rel}:{line} {mod}.{name}: ImportError: cannot import name '{name}'")
+    gc.collect()
+    uniq = list(dict.fromkeys(broken))
+    return {"ok": not uniq, "checked": checked, "modules": len(seen), "broken": uniq[:20],
+            "n_broken": len(uniq), "mode": "ast"}
+
+
+def check_imports_isolated(root: Optional[Path] = None, rels: Tuple[str, ...] = HOST_MODULES,
+                           pkgs: Tuple[str, ...] = PKGS, *, timeout: int = 30) -> Dict[str, Any]:
+    """Run check_imports in a short-lived hidden subprocess so imported modules never stay in host_main RAM.
+    Falls back to check_imports_ast on MemoryError."""
+    root = Path(root or os.environ.get("ETHER_ROOT") or ROOT_HERE)
+    if rels != HOST_MODULES or pkgs != PKGS:
+        return check_imports_ast(root, rels, pkgs)
+    env = dict(os.environ)
+    env["ETHER_ROOT"] = str(root)
+    env["PYTHONPATH"] = str(root) + (os.pathsep + env["PYTHONPATH"] if env.get("PYTHONPATH") else "")
+    argv = [sys.executable, "-m", "scripts.host_selfcheck", "--inproc"]
+    try:
+        if os.name == "nt":
+            from scripts.win_quiet import run_hidden
+
+            proc = run_hidden(argv, cwd=str(root), timeout=timeout, env=env)
+        else:
+            proc = subprocess.run(argv, cwd=str(root), capture_output=True, text=True, timeout=timeout, env=env)
+        out_txt = (proc.stdout or "").strip()
+        err_txt = (proc.stderr or "").strip()
+        if "MemoryError" in out_txt or "MemoryError" in err_txt:
+            res = check_imports_ast(root, rels, pkgs)
+            res["mode"] = "ast_fallback"
+            res["fallback_reason"] = "MemoryError"
+            return res
+        if out_txt:
+            data = json.loads(out_txt.splitlines()[-1])
+            if isinstance(data, dict) and "ok" in data:
+                data["mode"] = "subprocess"
+                return data
+    except MemoryError:
+        res = check_imports_ast(root, rels, pkgs)
+        res["mode"] = "ast_fallback"
+        res["fallback_reason"] = "MemoryError"
+        return res
+    except Exception:
+        pass
+    return check_imports_ast(root, rels, pkgs)
+
+
 def smoke(root: Optional[Path] = None) -> Dict[str, Any]:
     comp = compile_host(root)
-    imp = check_imports(root)
+    imp = check_imports_isolated(root) if light_enabled() else check_imports(root)
     return {"ok": bool(comp["ok"] and imp["ok"]), "compile": comp, "imports": imp}
 
 
 def main(argv: Optional[List[str]] = None) -> int:
     args = list(sys.argv[1:] if argv is None else argv)
-    out = smoke() if "--smoke" in args else check_imports()
+    if "--inproc" in args:
+        out = check_imports()
+    elif "--ast" in args:
+        out = check_imports_ast()
+    elif "--smoke" in args:
+        out = smoke()
+    else:
+        out = check_imports_isolated() if light_enabled() else check_imports()
     print(json.dumps(out, default=str))
     return 0 if out.get("ok") else 1
 

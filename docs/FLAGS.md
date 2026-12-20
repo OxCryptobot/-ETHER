@@ -372,3 +372,17 @@ set user-wide it emptied the queue; remove it from the Windows user environment.
 | `ETHER_CROSS_FILE_TYPE_FIX` | 0 (host 1) | allow type_check goals with a local non-protected callee in another repo file to emit an optional atomic 2-file edit (# FILE: <rel>) verified by mypy on both files + full unchanged regression gate (core/agent/cross_file_type.py) |
 | `ETHER_MEMORY_SHARPEN` | 0 (host 1) | prioritize exact mypy/ruff error-code-matched kept diffs (+0.25 bonus) in experience.score() and deduplicate redundant repeat/no-change avoid-rules |
 | `ETHER_LEARN_STATS_V2` | 0 (host 1) | add compact 7-day telemetry (dup_share_7d, pregate_repair_7d, test_growth_7d, spec_drift_blocked) to learning_summary learn_stats |
+
+## Batch 27 (docs/BATCH27.md)
+
+| flag | default | effect |
+|---|---|---|
+| `ETHER_OLLAMA_HEAL` | 0 (host 1) | on recoverable Ollama 5xx/OOM in live_edit_tx._ask, retry once with halved num_ctx + trimmed prompt and (if still failing) once after a rate-limited hidden Ollama restart (core/agent/ollama_heal.py) |
+| `ETHER_OLLAMA_RESTART_COOLDOWN_S` | 300 | minimum seconds between automatic hidden Ollama restarts |
+| `ETHER_INFRA_BACKOFF` | 0 (host 1) | track consecutive infra errors per goal in memory/learning/infra_backoff.json; cool poison goals as infra_cooling and rotate once inside sota.run() (core/agent/infra_backoff.py) |
+| `ETHER_INFRA_BACKOFF_N` | 2 | consecutive infra errors on one goal before exponential cooldown starts |
+| `ETHER_INFRA_BACKOFF_S` | 3600 | base cooldown seconds for a cooled poison goal (doubles up to 6 h cap) |
+| `ETHER_SELFCHECK_LIGHT` | 0 (host 1) | run scripts/host_selfcheck in a short-lived hidden subprocess so imported module RAM is reclaimed immediately, falling back to AST+compile verification on MemoryError |
+| `ETHER_ROUTE_LEDGER_SEED` | 0 (host 1) | monotonically seed zero-keep lifetime route counts from bandit_<kind>.json into route_ledger so aged-out dead routes (e.g. sbfl 0/659) stay retired |
+| `ETHER_DUP_TEMP_ESCAPE` | 0 (host 1) | bump only a retry that already hit a duplicate-reply miss at T=0.0 to ETHER_DUP_ESCAPE_TEMP (capped by ETHER_TEMP_HOT_MAX) |
+| `ETHER_DUP_ESCAPE_TEMP` | 0.25 | sampling temperature used for a single duplicate-reply escape retry |

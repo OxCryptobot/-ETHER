@@ -1,0 +1,42 @@
+{
+  "batch": 27,
+  "pillar1_ollama_heal": {
+    "old_note": "infra: HTTPError",
+    "new_note": "infra: HTTPError 500: llama runner process has terminated: exit status 2",
+    "reduced_ctx_recovered": true,
+    "calls_needed": 2
+  },
+  "pillar2_infra_backoff": {
+    "simulated_ticks_7h": 14,
+    "poison_attempts_before": 14,
+    "poison_attempts_after": 4,
+    "wasted_cycles_avoided": 10,
+    "reduction_pct": 71.4
+  },
+  "pillar3_selfcheck_light": {
+    "ast_ok": true,
+    "ast_checked": 333,
+    "ast_modules": 60,
+    "ast_ms": 348.4,
+    "isolated_ok": true,
+    "isolated_mode": "subprocess",
+    "isolated_ms": 636.8
+  },
+  "pillar4_route_seed_and_dup_escape": {
+    "retired_before": [],
+    "retired_after_seed_n150": [
+      "sbfl",
+      "test_import",
+      "variant"
+    ],
+    "sbfl_n_before": 163,
+    "sbfl_n_after_bandit_seed": 659,
+    "window_attempts_on_retired_routes": 615,
+    "live_dup_share_7d": {
+      "dups": 771,
+      "n": 1194,
+      "rate": 0.6457
+    },
+    "escape_temp_default": 0.25
+  }
+}

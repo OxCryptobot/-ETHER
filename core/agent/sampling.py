@@ -69,6 +69,39 @@ def stuck_n() -> int:
         return 2
 
 
+def dup_temp_escape_on() -> bool:
+    """Batch 27 (ETHER_DUP_TEMP_ESCAPE, code default off, host on): when a goal already hit a
+    duplicate-reply miss at T=0.0, bump ONLY that escape retry to ETHER_DUP_ESCAPE_TEMP (0.25)."""
+    return os.getenv("ETHER_DUP_TEMP_ESCAPE", "0").strip().lower() in ("1", "on", "true", "yes")
+
+
+def dup_escape_temp() -> float:
+    try:
+        return min(MAX_TEMP, max(0.05, float(os.getenv("ETHER_DUP_ESCAPE_TEMP", "0.25"))))
+    except ValueError:
+        return 0.25
+
+
+def had_dup_miss(root: Path, goal_id: str, rows: Optional[List[Dict[str, Any]]] = None) -> bool:
+    if not goal_id:
+        return False
+    if rows is None:
+        try:
+            from core.agent.outcome import trajectories
+
+            rows = trajectories(root)
+        except Exception:
+            return False
+    for r in reversed(rows):
+        if r.get("goal") != goal_id:
+            continue
+        if r.get("kind") == "pass":
+            return False
+        if r.get("dup") or r.get("dedup_skipped") or str(r.get("note") or "").strip().lower() == "duplicate reply":
+            return True
+    return False
+
+
 def prior_arms(rows: List[Dict[str, Any]], goal_id: str) -> List[str]:
     """Arms already tried on goal_id in graded failed attempts (ordered most recent last)."""
     if not goal_id:

@@ -28,6 +28,58 @@ def enabled() -> bool:
     return os.getenv("ETHER_ROUTE_LEDGER", "0").strip().lower() in ("1", "on", "true", "yes")
 
 
+def seed_enabled() -> bool:
+    """Batch 27 (ETHER_ROUTE_LEDGER_SEED, code default off, host on): monotonically seed the
+    durable ledger from bandit_<kind>.json lifetime per-route counts so zero-keep routes that aged
+    out of the 2000-row trajectory window (e.g. sbfl 0/659) stay retired immediately."""
+    return os.getenv("ETHER_ROUTE_LEDGER_SEED", "0").strip().lower() in ("1", "on", "true", "yes")
+
+
+def bandit_route_counts(root: Path) -> Dict[str, Dict[str, int]]:
+    out: Dict[str, Dict[str, int]] = {}
+    try:
+        from core.agent import bandit as _bandit
+    except Exception:
+        return out
+    for kind in ("fix_test", "lint", "grow_test"):
+        try:
+            bdata = _bandit.load(Path(root), kind)
+        except Exception:
+            continue
+        for via, rrow in (bdata.get("routes") or {}).items():
+            cells = (rrow or {}).get("arms") or {}
+            n = sum(int((c or {}).get("n") or 0) for c in cells.values())
+            p = sum(int((c or {}).get("passes") or 0) for c in cells.values())
+            if n <= 0:
+                continue
+            cur = out.setdefault(str(via), {"n": 0, "passes": 0})
+            cur["n"] += n
+            cur["passes"] += p
+    return out
+
+
+def merge_bandit_seed(data: Dict[str, Any], bcounts: Dict[str, Dict[str, int]],
+                      n_min: Optional[int] = None) -> Dict[str, Any]:
+    """Pure monotonic seed of zero-keep lifetime route counts from bandit into ledger."""
+    if not bcounts:
+        return data
+    nm = _n_min(n_min)
+    routes = {k: dict(v) for k, v in (data.get("routes") or {}).items()}
+    tot = int(data.get("total_graded") or 0)
+    for via, bc in bcounts.items():
+        bn, bp = int(bc.get("n") or 0), int(bc.get("passes") or 0)
+        if bn <= 0 or bp > 0:
+            continue  # only seed strictly zero-keep routes so we never undercount keeps
+        old = dict(routes.get(via) or {"n": 0, "kept": 0, "last_at": 0, "retired_ever": False})
+        if int(old.get("kept") or 0) > 0:
+            continue
+        n = max(int(old.get("n") or 0), bn)
+        retired_ever = bool(old.get("retired_ever")) or (n >= nm)
+        routes[via] = {"n": n, "kept": 0, "last_at": int(old.get("last_at") or 0), "retired_ever": retired_ever}
+        tot = max(tot, n)
+    return {"schema": 1, "total_graded": tot, "routes": routes}
+
+
 def _n_min(n_min: Optional[int] = None) -> int:
     if n_min is not None:
         return max(1, int(n_min))
@@ -145,6 +197,8 @@ def report(root: Optional[Path], rows: List[Dict[str, Any]],
     nm = _n_min(n_min)
     pr = _probe(probe)
     base = data if data is not None else (load(root) if root is not None else {"schema": 1, "total_graded": 0, "routes": {}})
+    if seed_enabled() and root is not None:
+        base = merge_bandit_seed(base, bandit_route_counts(root), n_min=nm)
     merged = merge_with_window(base, rows, n_min=nm)
     tot = int(merged.get("total_graded") or 0)
     out: Dict[str, Dict[str, Any]] = {}

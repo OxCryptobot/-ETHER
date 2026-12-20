@@ -1,6 +1,7 @@
 """Disk writer kernel. Self-heal, LIVE attach, evolve, publish."""
 from __future__ import annotations
-import json, os, subprocess
+import json
+import os
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict
@@ -76,8 +77,13 @@ def _stage(root: Path, row: Dict[str, Any], name: str) -> None:
 def _selfcheck(root: Path, row: Dict[str, Any]) -> None:
     """Batch 5: every lazy import on the writer path resolves, or host_main.json says which does not."""
     try:
-        from scripts.host_selfcheck import check_imports
-        chk = check_imports(root)
+        from scripts.host_selfcheck import check_imports, check_imports_isolated, light_enabled
+        chk = check_imports_isolated(root) if light_enabled() else check_imports(root)
+    except MemoryError:
+        from scripts.host_selfcheck import check_imports_ast
+        chk = check_imports_ast(root)
+        chk["mode"] = "ast_fallback"
+        chk["fallback_reason"] = "MemoryError"
     except Exception as exc:
         chk = {"ok": False, "broken": [f"scripts.host_selfcheck: {_e(exc)}"], "n_broken": 1}
     try:  # non-fatal tool check: without ruff the lint goal source stays empty on the host

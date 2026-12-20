@@ -414,14 +414,24 @@ def remember(root: Path, goal: str, lesson: str, *, kept: bool, file: str = "") 
 _INFRA_ERRORS = (ConnectionError, TimeoutError, OSError)
 
 
-def _guard(ask: Callable[..., str], seen: Dict[str, str]) -> Callable[..., str]:
-    """Record an infra outage. An outage is not a lesson and must not skip a goal."""
+def _guard(ask: Callable[..., str], seen: Dict[str, Any]) -> Callable[..., str]:
+    """Record an infra outage with HTTP status + sanitized body snippet (Batch 27)."""
 
     def wrapped(prompt: str, n: int = 240, **kw: Any) -> str:
         try:
             return ask(prompt, n=n, **kw)
         except _INFRA_ERRORS as exc:
-            seen.setdefault("error", type(exc).__name__)
+            try:
+                from core.agent.ollama_heal import error_details
+
+                info = error_details(exc)
+                seen.setdefault("error", info["summary"])
+                if info.get("status") is not None:
+                    seen.setdefault("status", info["status"])
+                if info.get("detail"):
+                    seen.setdefault("detail", info["detail"])
+            except Exception:
+                seen.setdefault("error", type(exc).__name__)
             raise
 
     try:
@@ -433,14 +443,17 @@ def _guard(ask: Callable[..., str], seen: Dict[str, str]) -> Callable[..., str]:
     return wrapped
 
 
-def _infra(goal: Dict[str, str], seen: Dict[str, str]) -> Dict[str, Any]:
-    return {
+def _infra(goal: Dict[str, str], seen: Dict[str, Any]) -> Dict[str, Any]:
+    out: Dict[str, Any] = {
         "ok": False,
         "honest": True,
         "infra": True,
         "goal": goal["id"],
         "note": f"infra: {seen.get('error')}",
     }
+    if seen.get("status") is not None:
+        out["http_status"] = seen["status"]
+    return out
 
 
 def _real_dry(root: Path) -> bool:
@@ -478,6 +491,17 @@ def _one(root: Path, ask: Callable[..., str], skip: Any = ()) -> Dict[str, Any]:
     result = _attempt(root, ask, pick, skip, goal=goal)
     if pick is not None:
         pick.trace["secs"] = round(time.monotonic() - t0, 2)  # wall time: guard runs + model calls
+    try:  # batch 27: cool poison goals after consecutive infra failures; clear on healthy completion
+        from core.agent import infra_backoff
+
+        gid_b = str(result.get("goal") or (goal or {}).get("id") or "")
+        if infra_backoff.enabled() and gid_b:
+            if result.get("infra"):
+                result["infra_backoff"] = infra_backoff.record_infra(root, gid_b, str(result.get("note") or ""))
+            elif result.get("note") != "queue empty":
+                infra_backoff.clear_goal(root, gid_b)
+    except Exception:
+        pass
     if pick is not None and result.get("note") != "queue empty":
         try:
             row = record(root, pick, result)
@@ -807,6 +831,14 @@ def _attempt_real_in(root: Path, croot: Path, ask: Callable[..., str], goal: Dic
             from core.agent import temp_policy
 
             temp = temp_policy.apply(root, goal, temp, trace)  # batch 12b: hot only as a bounded probe
+            if temp <= 0.0 and sampling.dup_temp_escape_on():  # batch 27: break T=0.0 duplicate-reply loops
+                dup_prev = bool(trace.get("dedup_skipped")) or (
+                    tries_before > 0 and sampling.had_dup_miss(root, str(goal.get("id") or ""))
+                )
+                if dup_prev:
+                    esc = sampling.dup_escape_temp()
+                    temp = temp_policy.capped(esc) if temp_policy.hot_max() > 0 else esc
+                    trace["dup_temp_escape"] = temp
             ask_i = sampling.with_temp(ask, temp)
             trace["temp"] = temp if ask_i is not ask else 0.0
             from core.agent import swarm
@@ -1410,6 +1442,7 @@ def run(root: Path, ask: Callable[..., str]) -> Dict[str, Any]:
     kept: List[str] = []
     tried: List[str] = []
     real = 0
+    infra_rotations = 0
     last: Dict[str, Any] = {"ok": False, "honest": True, "note": "none"}
     budget_log: List[Dict[str, Any]] = []
     for _ in range(size):
@@ -1434,7 +1467,12 @@ def run(root: Path, ask: Callable[..., str]) -> Dict[str, Any]:
             if real >= real_cap:
                 break
             continue
-        if last.get("infra") or last.get("note") == "queue empty" or not last.get("kind") or real >= real_cap:
+        if last.get("infra"):
+            if (last.get("infra_backoff") or {}).get("cooled") and infra_rotations < 1:
+                infra_rotations += 1
+                continue  # batch 27: poison goal cooled -> rotate once to next healthy goal
+            break
+        if last.get("note") == "queue empty" or not last.get("kind") or real >= real_cap:
             break
     if budget_log:
         last["budget_stop"] = budget_log[-1]

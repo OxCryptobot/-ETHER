@@ -124,3 +124,10 @@ above assumes the current 11.8 GB.
 - Error-code-matched memory sharpening (`ETHER_MEMORY_SHARPEN`, `core/agent/experience.py` & `exemplars.py`): +0.25 exact mypy/ruff error-code boost + redundant avoid-rule deduplication.
 - Live Batch 24-26 7-day telemetry (`ETHER_LEARN_STATS_V2`, `core/agent/learn_stats.py` & `outcome.py`): `dup_share_7d`, `pregate_repair_7d`, `test_growth_7d`, `spec_drift_blocked`.
 - See `docs/BATCH26.md` and `docs/results/batch26/replay.json`.
+
+## Batch 27 (shipped)
+- Rich `HTTPError` diagnostics + bounded Ollama self-healing (`ETHER_OLLAMA_HEAL`, `core/agent/ollama_heal.py`): HTTP status + sanitized body snippet logged on every infra error; reduced-ctx retry + rate-limited hidden Ollama restart.
+- Poison-goal infra backoff & rotation (`ETHER_INFRA_BACKOFF`, `core/agent/infra_backoff.py`): exponential cooldown after 2 consecutive infra errors + 1-goal rotation inside `sota.run()`.
+- Memory-safe `host_selfcheck` (`ETHER_SELFCHECK_LIGHT`, `scripts/host_selfcheck.py`): short-lived hidden subprocess releases 100% of module RAM + automatic AST fallback on `MemoryError`.
+- Bandit-seeded `route_ledger` + duplicate-reply temperature escape (`ETHER_ROUTE_LEDGER_SEED`, `ETHER_ROUTE_RETIRE_N=150`, `ETHER_DUP_TEMP_ESCAPE`): retires `sbfl` (0/659), `test_import` (0/243), and `variant` (0/209) immediately; breaks T=0.0 duplicate-reply loops.
+- See `docs/BATCH27.md` and `docs/results/batch27/replay.json`.

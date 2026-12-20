@@ -1307,8 +1307,10 @@ def _blocked(root: Path, g: Dict[str, Any], data: Dict[str, Any], now: float,
         return "file_quarantined"
     if retire_on() and route_of(g) in retired_routes(root):
         return "route_retired"
-    from core.agent import spec_drift
+    from core.agent import infra_backoff, spec_drift
 
+    if infra_backoff.enabled() and g["id"] in infra_backoff.cooling_goals(root, now=now):
+        return "infra_cooling"  # batch 27: poison goal cooling after consecutive infra errors
     if spec_drift.enabled() and spec_drift.is_spec_drift_goal(root, g):
         return "spec_drift"  # batch 25: block open 0-source-frame test_import spec-drift goals
     if route_of(g) in (throttled_routes(root) if thr is None else thr):
@@ -1689,7 +1691,13 @@ def why_blocked(root: Path, skip: Iterable[str] = ()) -> Dict[str, Any]:
             selectable += 1
             continue
         counts[why] = counts.get(why, 0) + 1
-        if why == "abort_backoff":
+        if why == "infra_cooling":
+            from core.agent import infra_backoff
+
+            t_ic = infra_backoff.soonest_until(root, now=now)
+            if t_ic is not None:
+                soonest = t_ic if soonest is None else min(soonest, t_ic)
+        elif why == "abort_backoff":
             a = (data.get("aborts") or {}).get(g["id"]) or {}
             t = (_ts(a.get("ts")) or now) + abort_backoff_s(int(a.get("n") or 1))
             soonest = t if soonest is None else min(soonest, t)
@@ -1930,7 +1938,7 @@ def build_prompt(root: Path, goal: Dict[str, Any], behaviour: Any = None, feedba
     if use_ctx or goal.get("span"):
         body = (croot / goal["file"]).read_text(encoding="utf-8", errors="ignore")
         if use_ctx and getattr(behaviour, "force_repo_map", False):
-            sig = "\n".join(l for l in body.splitlines() if l.startswith(("def ", "class ", "import ", "from ")))
+            sig = "\n".join(ln for ln in body.splitlines() if ln.startswith(("def ", "class ", "import ", "from ")))
             ctx = (sig + "\n\n" + current)[-room:] if current else slice_to_budget(sig, query=name, cap=room)
         elif goal.get("span"):
             ctx = current[-room:]
@@ -2021,7 +2029,7 @@ def apply_function(root: Path, goal: Dict[str, Any], fn: str, write: bool = True
     if span:
         first = lines[span[0] - 1]
         indent = first[: len(first) - len(first.lstrip())]
-        new_fn = "\n".join((indent + l) if l.strip() else l for l in fn.rstrip("\n").split("\n"))
+        new_fn = "\n".join((indent + ln) if ln.strip() else ln for ln in fn.rstrip("\n").split("\n"))
         new = "\n".join(lines[: span[0] - 1] + new_fn.split("\n") + lines[span[1]:]) + "\n"
     elif "." in goal["symbol"]:
         return {"ok": False, "reason": "method not found"}

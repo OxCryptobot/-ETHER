@@ -38,21 +38,29 @@ def _ask(prompt: str, temperature: float = 0, n: int = 220, edit: bool = False) 
             extra = reply_format.ollama_extra()
         except Exception:
             extra = {}
-    options = {"temperature": temperature, "num_predict": n, "num_ctx": num_ctx(), **(extra.get("options") or {})}
-    doc = {"model": model, "messages": messages(prompt, edit=edit), "stream": False, "think": False,
-           "options": options}
-    if extra.get("format"):
-        doc["format"] = extra["format"]
-    body = json.dumps(doc).encode()
-    req = urllib.request.Request(
-        "http://127.0.0.1:11434/api/chat",
-        data=body,
-        headers={"Content-Type": "application/json"},
-        method="POST",
-    )
-    # 768-token replies on the 1650 can take >120 s; scale the wait with the reply cap.
-    with urllib.request.urlopen(req, timeout=max(120, int(n * 0.25) + 60)) as resp:
-        raw = resp.read().decode()
+    base_ctx = num_ctx()
+    timeout_s = max(120, int(n * 0.25) + 60)
+
+    def _call(p_text: str, ctx_n: int) -> str:
+        options = {"temperature": temperature, "num_predict": n, "num_ctx": ctx_n, **(extra.get("options") or {})}
+        doc = {"model": model, "messages": messages(p_text, edit=edit), "stream": False, "think": False,
+               "options": options}
+        if extra.get("format"):
+            doc["format"] = extra["format"]
+        body = json.dumps(doc).encode()
+        req = urllib.request.Request(
+            "http://127.0.0.1:11434/api/chat",
+            data=body,
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        # 768-token replies on the 1650 can take >120 s; scale the wait with the reply cap.
+        with urllib.request.urlopen(req, timeout=timeout_s) as resp:
+            return resp.read().decode()
+
+    from core.agent import ollama_heal
+
+    raw = ollama_heal.call_with_heal(_call, prompt, base_ctx, root=ROOT)
     try:
         payload = json.loads(raw)
     except json.JSONDecodeError as exc:

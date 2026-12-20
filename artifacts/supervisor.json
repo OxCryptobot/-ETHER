@@ -1,17 +1,17 @@
 {
-  "ts": "2026-12-20T00:42:41.236034+00:00",
+  "ts": "2026-12-20T01:11:18.321863+00:00",
   "state": "running",
   "pid": 1656,
   "started": "2026-12-19T22:09:53.547185+00:00",
-  "cycle": 29,
+  "cycle": 34,
   "failures": 0,
   "pull_failures": 0,
   "health": "ok",
   "health_worst": null,
   "health_signals": [],
   "sync": {
-    "note": "fast_forward",
-    "patch": "artifacts/recovered/20261220T002117Z.patch",
+    "note": "not_behind",
+    "patch": "artifacts/recovered/20261220T010310Z.patch",
     "host_restored": [
       "artifacts/app_alive.json",
       "artifacts/ast_edit_kpi.json",
@@ -29,7 +29,6 @@
       "artifacts/host_attach.json",
       "artifacts/host_health.json",
       "artifacts/host_main.json",
-      "artifacts/jobs/pending/medic_hb_20261219_041530.json",
       "artifacts/latency_slo.json",
       "artifacts/learning_summary.json",
       "artifacts/live_budget.json",
@@ -42,25 +41,14 @@
       "artifacts/pipeline_strangler.json",
       "artifacts/playbook_limiter.json",
       "artifacts/pull_diverged.json",
-      "artifacts/push_hygiene.json"
+      "artifacts/push_hygiene.json",
+      "artifacts/runner_watch.json"
     ],
     "local_only": 0,
-    "canary": {
-      "before": "cf2b22b4c3de067cac8c6267471efa3665dd7131",
-      "after": "af6d2983977728494237f77af59162639a5c45ea",
-      "smoke_ok": true,
-      "tests": {
-        "n": 122,
-        "failing": 0,
-        "ran": true
-      },
-      "new_failing": [],
-      "ok": true
-    },
     "ok": true,
-    "before": "cf2b22b4c3de067cac8c6267471efa3665dd7131",
-    "after": "af6d2983977728494237f77af59162639a5c45ea",
-    "ts": "2026-12-20T00:29:55.698048+00:00"
+    "before": "b75398d817a7f2bebaa0166c0d5a437e0035feaf",
+    "after": "b75398d817a7f2bebaa0166c0d5a437e0035feaf",
+    "ts": "2026-12-20T01:03:13.001789+00:00"
   },
   "quarantined": [],
   "note": "supervisor heartbeat only; LIVE is judged from app_alive.json; health = worst signal",
@@ -112,13 +100,13 @@
     }
   ],
   "last": {
-    "cycle": 29,
+    "cycle": 34,
     "pull": {
       "mode": "reconcile",
-      "before": "cf2b22b4c3de067cac8c6267471efa3665dd7131",
+      "before": "b75398d817a7f2bebaa0166c0d5a437e0035feaf",
       "cleared_index_lock": false,
-      "note": "fast_forward",
-      "patch": "artifacts/recovered/20261220T002117Z.patch",
+      "note": "not_behind",
+      "patch": "artifacts/recovered/20261220T010310Z.patch",
       "host_restored": [
         "artifacts/app_alive.json",
         "artifacts/ast_edit_kpi.json",
@@ -136,7 +124,6 @@
         "artifacts/host_attach.json",
         "artifacts/host_health.json",
         "artifacts/host_main.json",
-        "artifacts/jobs/pending/medic_hb_20261219_041530.json",
         "artifacts/latency_slo.json",
         "artifacts/learning_summary.json",
         "artifacts/live_budget.json",
@@ -149,25 +136,14 @@
         "artifacts/pipeline_strangler.json",
         "artifacts/playbook_limiter.json",
         "artifacts/pull_diverged.json",
-        "artifacts/push_hygiene.json"
+        "artifacts/push_hygiene.json",
+        "artifacts/runner_watch.json"
       ],
       "aborted": [],
       "local_only": 0,
       "ok": true,
-      "after": "af6d2983977728494237f77af59162639a5c45ea",
-      "moved": true,
-      "canary": {
-        "before": "cf2b22b4c3de067cac8c6267471efa3665dd7131",
-        "after": "af6d2983977728494237f77af59162639a5c45ea",
-        "smoke_ok": true,
-        "tests": {
-          "n": 122,
-          "failing": 0,
-          "ran": true
-        },
-        "new_failing": [],
-        "ok": true
-      }
+      "after": "b75398d817a7f2bebaa0166c0d5a437e0035feaf",
+      "moved": false
     },
     "ollama": {
       "ok": true
@@ -175,7 +151,7 @@
     "pass": {
       "rc": 0,
       "ok": true,
-      "secs": 765.1,
+      "secs": 485.2,
       "err_tail": "",
       "tree": true
     },

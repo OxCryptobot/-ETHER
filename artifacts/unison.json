@@ -7,7 +7,7 @@
     "watch": 7843,
     "retired": 8787
   },
-  "app_alive_ts": "2026-12-20T01:48:43.082447+00:00",
+  "app_alive_ts": "2026-12-20T02:23:08.875197+00:00",
   "ollama": true,
   "stale": false,
   "goal": "index",
@@ -73,7 +73,7 @@
     "2026-11-05 ignore: tests passed",
     "2026-11-05 index: tests passed"
   ],
-  "sota_goal": "type_union_attr_tool_reconcile__promotion_gate",
+  "sota_goal": "type_assignment_build_calibrated_build_document",
   "sota_kept": false,
   "sota_goals": [
     "packed_count",
@@ -234,43 +234,8 @@
     "type_dict_item_burst__budget_ok"
   ],
   "env_kept": 156,
-  "env_disk": 137.4,
+  "env_disk": 137.5,
   "env_history": [
-    {
-      "ts": "2026-12-19T21:48:58.039794+00:00",
-      "kept": 156,
-      "disk": 133.8
-    },
-    {
-      "ts": "2026-12-19T21:52:56.832178+00:00",
-      "kept": 156,
-      "disk": 133.8
-    },
-    {
-      "ts": "2026-12-19T21:56:03.611880+00:00",
-      "kept": 156,
-      "disk": 133.8
-    },
-    {
-      "ts": "2026-12-19T21:59:16.175446+00:00",
-      "kept": 156,
-      "disk": 133.8
-    },
-    {
-      "ts": "2026-12-19T22:03:03.405665+00:00",
-      "kept": 156,
-      "disk": 133.7
-    },
-    {
-      "ts": "2026-12-19T22:38:10.201070+00:00",
-      "kept": 156,
-      "disk": 137.4
-    },
-    {
-      "ts": "2026-12-19T22:45:52.503660+00:00",
-      "kept": 156,
-      "disk": 137.7
-    },
     {
       "ts": "2026-12-19T22:48:27.675334+00:00",
       "kept": 156,
@@ -475,6 +440,41 @@
       "ts": "2026-12-20T01:54:57.160623+00:00",
       "kept": 156,
       "disk": 137.4
+    },
+    {
+      "ts": "2026-12-20T02:00:35.272245+00:00",
+      "kept": 156,
+      "disk": 137.4
+    },
+    {
+      "ts": "2026-12-20T02:04:21.860419+00:00",
+      "kept": 156,
+      "disk": 137.4
+    },
+    {
+      "ts": "2026-12-20T02:08:55.150910+00:00",
+      "kept": 156,
+      "disk": 137.4
+    },
+    {
+      "ts": "2026-12-20T02:15:58.617670+00:00",
+      "kept": 156,
+      "disk": 137.5
+    },
+    {
+      "ts": "2026-12-20T02:19:59.763852+00:00",
+      "kept": 156,
+      "disk": 137.5
+    },
+    {
+      "ts": "2026-12-20T02:22:46.369452+00:00",
+      "kept": 156,
+      "disk": 137.5
+    },
+    {
+      "ts": "2026-12-20T02:25:30.919489+00:00",
+      "kept": 156,
+      "disk": 137.5
     }
   ],
   "skills": [
@@ -484,14 +484,14 @@
   "learning": {
     "present": true,
     "schema": 2,
-    "generated": "2026-12-20T01:54:56.385903+00:00",
+    "generated": "2026-12-20T02:25:30.184074+00:00",
     "stale": false,
     "attempts": 1265,
     "kept": 20,
     "kept_per_attempt": 0.0158,
-    "kept_per_gpu_hour": 0.67,
-    "revert_rate": 0.3455,
-    "dup_share": 0.6613,
+    "kept_per_gpu_hour": 0.667,
+    "revert_rate": 0.347,
+    "dup_share": 0.6647,
     "filler_rate": 0.0,
     "regressions_caught": 29,
     "arms": {},
@@ -502,17 +502,17 @@
     },
     "real_queue": {
       "blocked": {
-        "exhausted": 20,
+        "exhausted": 24,
         "route_retired": 11
       },
       "done": 5,
       "dropped": {
-        "no_repo_target": 6,
-        "protected_target": 23,
-        "spec_drift": 112
+        "no_repo_target": 21,
+        "protected_target": 27,
+        "spec_drift": 116
       },
       "exhausted_detail": {
-        "cooling": 20,
+        "cooling": 24,
         "due": 0,
         "final": 0
       },
@@ -521,8 +521,8 @@
       "released_routes": [
         "type_check"
       ],
-      "runnable_under_budget": 38,
-      "selectable": 38
+      "runnable_under_budget": 34,
+      "selectable": 34
     },
     "exemplars": {
       "kept_per_attempt_other": 0.0131,
@@ -531,7 +531,7 @@
       "library": 64,
       "mode": "record",
       "reuse_rate": 0.5625,
-      "shown": 501
+      "shown": 500
     }
   },
   "health": {
@@ -541,7 +541,7 @@
     "worst": null,
     "pull_failures": 0,
     "pull_fix": null,
-    "supervisor_ts": "2026-12-20T01:48:19.380962+00:00",
+    "supervisor_ts": "2026-12-20T02:22:48.180059+00:00",
     "supervisor_stale": false
   },
   "capabilities": {

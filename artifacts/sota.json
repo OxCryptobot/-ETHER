@@ -159,20 +159,20 @@
     "type_dict_item_burst__budget_ok"
   ],
   "lessons": [
-    "2026-12-19 fix_test_framing_diagnostics_definition_references__alt_winhide_enabled: no edit: no change",
-    "2026-12-19 fix_test_framing_diagnostics_definition_references__alt_winhide_hidden_kwargs: no edit: no change",
-    "2026-12-19 fix_test_every_arm_produces_a_distinguishable_prompt: duplicate reply",
-    "2026-12-20 lint_F811_gem_topo__one: no edit: no change",
-    "2026-12-20 lint_B007_context_compress_text: no edit: no change",
-    "2026-12-20 lint_F811_compare_runners_main: no edit: no change",
-    "2026-12-20 fix_test_default_off_lets_the_gate_decide: tests failed",
-    "2026-12-20 lint_B904_state_io_state_lock: regression"
+    "2026-12-20 lint_B904_state_io_state_lock: regression",
+    "2026-12-20 lint_F841_es_replay_bench_one_seed: no edit: no change",
+    "2026-12-20 lint_B007_symbol_index_format_block: no edit: no change",
+    "2026-12-20 lint_B023_route_share_replay_simulate: no edit: no change",
+    "2026-12-20 lint_F841_gate_replay_estimate: structure blocked: adds undefined name gate_s, graded, m, n_tf, nf",
+    "2026-12-20 lint_F841_memory_Citrine__connect: tests failed",
+    "2026-12-20 type_index_evolution_status_evolution_status: no edit: no change",
+    "2026-12-20 type_call_arg_burst_chat: tests failed"
   ],
   "last": {
-    "goal": "lint_B904_state_io_state_lock",
+    "goal": "type_call_arg_burst_chat",
     "kept": false,
     "file": "",
-    "ts": "2026-12-20T00:14:28.853279+00:00"
+    "ts": "2026-12-20T00:47:14.367039+00:00"
   },
   "kept_n": 0,
   "files": [
@@ -198,10 +198,6 @@
     "gems/citrine/memory.py"
   ],
   "skipped": [
-    "type_attr_defined_rl_sim_run_one",
-    "type_union_attr_health_check_check_sandbox_smoke",
-    "type_call_overload_batch23_replay_temp",
-    "type_dict_item_ether_app_spawn_writer",
     "type_assignment_batch_phase_d_main",
     "type_arg_type_bandit_sim_run_one",
     "type_arg_type_memory_bus_record_critique",
@@ -237,7 +233,11 @@
     "lint_F811_gem_topo__one",
     "lint_B007_context_compress_text",
     "lint_F811_compare_runners_main",
-    "fix_test_default_off_lets_the_gate_decide"
+    "fix_test_default_off_lets_the_gate_decide",
+    "lint_F841_es_replay_bench_one_seed",
+    "lint_B007_symbol_index_format_block",
+    "lint_B023_route_share_replay_simulate",
+    "type_index_evolution_status_evolution_status"
   ],
   "filler_retired": 80,
   "goals_real": [

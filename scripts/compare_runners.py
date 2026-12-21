@@ -22,13 +22,6 @@ HOLDOUT = ROOT / "memory" / "quizzes" / "holdout_v1.json"
 
 
 def main() -> int:
-    import argparse
-    import json
-    from pathlib import Path
-    import sys
-    from datetime import datetime, timezone
-    import time
-
     ROOT = Path(__file__).resolve().parents[1]
     HOLDOUT = ROOT / "memory" / "quizzes" / "holdout_v1.json"
 

@@ -157,25 +157,26 @@
     "lint_B905_build_calibrated_wilcoxon_p",
     "type_attr_defined_memory_Citrine__connect",
     "type_dict_item_burst__budget_ok",
-    "type_call_arg_burst_chat"
+    "type_call_arg_burst_chat",
+    "lint_F811_compare_runners_main"
   ],
   "lessons": [
-    "2026-12-21 fix_test_every_arm_produces_a_distinguishable_prompt: no edit: no change",
-    "2026-12-21 fix_test_framing_diagnostics_definition_references: no edit: no change",
-    "2026-12-21 fix_test_framing_diagnostics_definition_references__alt_winhide_enabled: no edit: no change",
-    "2026-12-21 lint_F811_gem_topo__one: no edit: no change",
-    "2026-12-21 lint_B007_context_compress_text: no edit: no change",
-    "2026-12-21 lint_F811_compare_runners_main: structure blocked: adds undefined name args, tasks",
-    "2026-12-21 lint_B904_state_io_state_lock: regression",
-    "2026-12-21 lint_F841_es_replay_bench_one_seed: no edit: no change"
+    "2026-12-21 lint_B023_route_share_replay_simulate: no edit: no change",
+    "2026-12-21 lint_F841_gate_replay_estimate: no edit: syntax: unexpected indent",
+    "2026-12-21 lint_F841_compare_runners_main: no edit: syntax: unexpected indent",
+    "2026-12-21 lint_F841_memory_Citrine__connect: tests failed",
+    "2026-12-21 lint_B904_state_io_state_lock: duplicate reply",
+    "2026-12-21 lint_F841_pipeline_Pipeline_run: no edit: syntax: invalid syntax",
+    "2026-12-21 lint_F811_compare_runners_main: tests passed, 0 regressions",
+    "2026-12-21 lint_F841_compare_runners_main: no edit: no change"
   ],
   "last": {
-    "goal": "lint_F841_es_replay_bench_one_seed",
+    "goal": "lint_F841_compare_runners_main",
     "kept": false,
     "file": "",
-    "ts": "2026-12-21T20:26:26.110758+00:00"
+    "ts": "2026-12-21T21:07:10.912273+00:00"
   },
-  "kept_n": 0,
+  "kept_n": 1,
   "files": [
     "scripts/unison.py",
     "scripts/ablation.py",
@@ -199,8 +200,6 @@
     "gems/citrine/memory.py"
   ],
   "skipped": [
-    "type_union_attr_health_check_check_sandbox_smoke",
-    "type_call_overload_batch23_replay_temp",
     "type_dict_item_ether_app_spawn_writer",
     "type_assignment_batch_phase_d_main",
     "type_arg_type_bandit_sim_run_one",
@@ -238,7 +237,9 @@
     "fix_test_arm_behaviour_changes_the_context",
     "lint_B904_state_io_state_lock",
     "fix_test_every_arm_produces_a_distinguishable_prompt",
-    "fix_test_framing_diagnostics_definition_references__alt_winhide_enabled"
+    "fix_test_framing_diagnostics_definition_references__alt_winhide_enabled",
+    "lint_F841_gate_replay_estimate",
+    "lint_F841_memory_Citrine__connect"
   ],
   "filler_retired": 80,
   "goals_real": [
@@ -318,18 +319,19 @@
     "lint_B905_build_calibrated_wilcoxon_p",
     "type_attr_defined_memory_Citrine__connect",
     "type_dict_item_burst__budget_ok",
-    "type_call_arg_burst_chat"
+    "type_call_arg_burst_chat",
+    "lint_F811_compare_runners_main"
   ],
   "score": {
-    "ids": 157,
+    "ids": 158,
     "filler": 80,
     "ladder": 52,
-    "real": 20,
+    "real": 21,
     "reverted": 5,
     "share_cap": 0.2,
     "nonreal_allowed": 5,
     "nonreal_counted": 5,
-    "score": 25,
-    "real_share": 0.8
+    "score": 26,
+    "real_share": 0.8077
   }
 }

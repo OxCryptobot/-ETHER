@@ -47,7 +47,7 @@ def should_burst(objective: str, attempt: int, last_fail: bool) -> bool:
 
 def chat(messages: List[Dict[str, str]], max_tokens: int = 2048) -> Dict[str, Any]:
     """Call OpenAI-compatible Chat Completions API."""
-    if not _budget_ok():
+    if not _budget_ok("self", "budget", "cost"):
         return {"ok": False, "error": "burst daily budget exhausted"}
 
     base = (

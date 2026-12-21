@@ -7,7 +7,7 @@
     "watch": 7843,
     "retired": 8787
   },
-  "app_alive_ts": "2026-12-21T19:44:21.240324+00:00",
+  "app_alive_ts": "2026-12-21T20:20:23.737739+00:00",
   "ollama": true,
   "stale": false,
   "goal": "index",
@@ -73,7 +73,7 @@
     "2026-11-05 ignore: tests passed",
     "2026-11-05 index: tests passed"
   ],
-  "sota_goal": "lint_F841_compare_runners_main",
+  "sota_goal": "lint_F841_es_replay_bench_one_seed",
   "sota_kept": false,
   "sota_goals": [
     "packed_count",
@@ -235,43 +235,8 @@
     "type_call_arg_burst_chat"
   ],
   "env_kept": 157,
-  "env_disk": 137.8,
+  "env_disk": 138.3,
   "env_history": [
-    {
-      "ts": "2026-12-20T05:40:26.762735+00:00",
-      "kept": 156,
-      "disk": 137.2
-    },
-    {
-      "ts": "2026-12-20T05:47:37.929087+00:00",
-      "kept": 156,
-      "disk": 137.0
-    },
-    {
-      "ts": "2026-12-20T05:50:31.373651+00:00",
-      "kept": 156,
-      "disk": 137.0
-    },
-    {
-      "ts": "2026-12-20T05:54:39.995649+00:00",
-      "kept": 156,
-      "disk": 137.0
-    },
-    {
-      "ts": "2026-12-21T15:32:38.998469+00:00",
-      "kept": 156,
-      "disk": 138.9
-    },
-    {
-      "ts": "2026-12-21T15:35:20.761187+00:00",
-      "kept": 156,
-      "disk": 138.9
-    },
-    {
-      "ts": "2026-12-21T15:38:29.437934+00:00",
-      "kept": 156,
-      "disk": 138.8
-    },
     {
       "ts": "2026-12-21T15:42:31.702966+00:00",
       "kept": 156,
@@ -476,6 +441,41 @@
       "ts": "2026-12-21T19:56:33.277274+00:00",
       "kept": 157,
       "disk": 137.8
+    },
+    {
+      "ts": "2026-12-21T19:57:51.280553+00:00",
+      "kept": 157,
+      "disk": 137.8
+    },
+    {
+      "ts": "2026-12-21T20:00:24.206644+00:00",
+      "kept": 157,
+      "disk": 138.0
+    },
+    {
+      "ts": "2026-12-21T20:04:42.563273+00:00",
+      "kept": 157,
+      "disk": 138.2
+    },
+    {
+      "ts": "2026-12-21T20:12:39.880930+00:00",
+      "kept": 157,
+      "disk": 138.2
+    },
+    {
+      "ts": "2026-12-21T20:16:58.701015+00:00",
+      "kept": 157,
+      "disk": 138.3
+    },
+    {
+      "ts": "2026-12-21T20:19:59.236543+00:00",
+      "kept": 157,
+      "disk": 138.3
+    },
+    {
+      "ts": "2026-12-21T20:26:27.958345+00:00",
+      "kept": 157,
+      "disk": 138.3
     }
   ],
   "skills": [
@@ -485,16 +485,16 @@
   "learning": {
     "present": true,
     "schema": 2,
-    "generated": "2026-12-21T19:56:32.586605+00:00",
+    "generated": "2026-12-21T20:26:27.171876+00:00",
     "stale": false,
     "attempts": 1265,
     "kept": 19,
     "kept_per_attempt": 0.015,
-    "kept_per_gpu_hour": 0.588,
-    "revert_rate": 0.332,
-    "dup_share": 0.6826,
+    "kept_per_gpu_hour": 0.589,
+    "revert_rate": 0.3273,
+    "dup_share": 0.6835,
     "filler_rate": 0.0,
-    "regressions_caught": 25,
+    "regressions_caught": 24,
     "arms": {},
     "top_arm_share": null,
     "bandit_algo": {
@@ -503,9 +503,9 @@
     },
     "real_queue": {
       "blocked": {
-        "exhausted": 62,
-        "route_retired": 2,
-        "target_exhausted": 6
+        "exhausted": 6,
+        "route_retired": 12,
+        "route_throttled": 44
       },
       "done": 6,
       "dropped": {
@@ -514,24 +514,24 @@
         "spec_drift": 136
       },
       "exhausted_detail": {
-        "cooling": 5,
+        "cooling": 0,
         "due": 0,
-        "final": 57
+        "final": 6
       },
-      "next_retry": "2026-12-23T18:05:45+00:00",
+      "next_retry": null,
       "open": 70,
       "released_routes": [],
-      "runnable_under_budget": 0,
-      "selectable": 0
+      "runnable_under_budget": 52,
+      "selectable": 8
     },
     "exemplars": {
-      "kept_per_attempt_other": 0.0104,
+      "kept_per_attempt_other": 0.0105,
       "kept_per_attempt_shown": 0.022,
       "kept_when_shown": 11,
       "library": 65,
       "mode": "record",
       "reuse_rate": 0.5538,
-      "shown": 499
+      "shown": 501
     }
   },
   "health": {
@@ -541,7 +541,7 @@
     "worst": null,
     "pull_failures": 0,
     "pull_fix": null,
-    "supervisor_ts": "2026-12-21T19:43:59.294405+00:00",
+    "supervisor_ts": "2026-12-21T20:20:01.392726+00:00",
     "supervisor_stale": false
   },
   "capabilities": {

@@ -83,7 +83,7 @@ def code_trees(rows: List[Dict[str, Any]]) -> List[str]:
     cur = ""
     for r in rows:
         t = _epoch(r.get("ts") or "")
-        while j < len(log) and log[j][0] <= t:
+        while j < len(log) and int(log[j][0]) <= t:
             cur = log[j][1]
             j += 1
         if not cur:

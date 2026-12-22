@@ -568,7 +568,7 @@ def _default_rose_call(self, messages: list[dict], **kwargs) -> dict:
         msg = ChatMessage(role=role, content=m.get("content"), name=m.get("name"))
         processed_messages.append(msg)
 
-    return RoseQuartzRequest(messages=processed_messages).to_dict()
+    return RoseQuartzRequest(messages=processed_messages).dict()
 
 
 def make_llm_decide_fn(

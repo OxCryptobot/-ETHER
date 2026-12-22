@@ -1,22 +1,22 @@
 {
-  "ts": "2026-12-22T17:06:11.858196+00:00",
+  "ts": "2026-12-22T17:43:22.229956+00:00",
   "root": "C:\\Users\\Otcde\\ETHER",
   "os": "nt",
   "pass_budget_s": 1440.0,
   "stages": {
     "start": 0.0,
     "selfcheck": 1.2,
-    "publish_start": 3.4,
-    "runner": 6.0,
-    "ollama_attach": 7.9,
-    "live_drain": 7.9,
-    "autopilot": 7.9,
-    "refill": 8.2,
-    "queue": 8.4,
-    "sota": 582.9,
-    "learn_done": 583.8,
-    "day_learn_proactive": 583.9,
-    "service_unison": 584.0
+    "publish_start": 3.6,
+    "runner": 5.9,
+    "ollama_attach": 7.5,
+    "live_drain": 7.6,
+    "autopilot": 7.6,
+    "refill": 7.9,
+    "queue": 8.0,
+    "sota": 319.4,
+    "learn_done": 320.2,
+    "day_learn_proactive": 320.3,
+    "service_unison": 320.4
   },
   "config": {
     "defaults": 80,
@@ -48,24 +48,24 @@
   },
   "alive": {
     "alive": true,
-    "ts": "2026-12-22T17:06:19.719800+00:00",
+    "ts": "2026-12-22T17:43:29.769070+00:00",
     "root": "C:\\Users\\Otcde\\ETHER",
     "ollama": true,
     "bin": "C:\\Users\\Otcde\\AppData\\Local\\Programs\\Ollama\\ollama.EXE"
   },
   "publish": {
-    "ts": "2026-12-22T17:06:13.873009+00:00",
+    "ts": "2026-12-22T17:43:24.170829+00:00",
     "os": "nt",
     "ok": true,
     "refused_code": [],
     "refused_unchanged": 2,
     "urgent": false,
     "note": "throttled",
-    "last_push_ts": "2026-12-22T16:45:38.660006+00:00",
+    "last_push_ts": "2026-12-22T17:15:55.915684+00:00",
     "fail_streak": 0
   },
   "heal": {
-    "ts": "2026-12-22T17:06:15.303683+00:00",
+    "ts": "2026-12-22T17:43:25.874786+00:00",
     "os": "nt",
     "ok": true,
     "armed": true,
@@ -106,7 +106,7 @@
     "note": "supervisor_owns_loop"
   },
   "keepalive": {
-    "ts": "2026-12-22T17:06:17.901251+00:00",
+    "ts": "2026-12-22T17:43:28.111527+00:00",
     "os": "nt",
     "ok": true,
     "armed": true,
@@ -139,7 +139,7 @@
   },
   "ollama_start": true,
   "attach": {
-    "updated": "2026-12-22T17:06:19.589568+00:00",
+    "updated": "2026-12-22T17:43:29.647513+00:00",
     "ok": true,
     "fast_lane": "matrix-worker",
     "live_lane": "ollama_4b",
@@ -183,7 +183,7 @@
     "healthy_h": 9.54,
     "note": "auto",
     "baseline_kpgh": 0.1929,
-    "b_gpu_hours": -51.819,
+    "b_gpu_hours": -51.589,
     "b_kpgh": 1.8239,
     "judged": true,
     "events": [
@@ -203,54 +203,53 @@
     ]
   },
   "self_drive": {
-    "ts": "2026-12-22T17:06:19+00:00",
-    "selectable_before": 5,
+    "ts": "2026-12-22T17:43:29+00:00",
+    "selectable_before": 45,
     "steps": [],
-    "last_attempt_age_s": 30,
+    "last_attempt_age_s": 25,
     "dry_streak": 0,
     "floor": {
       "floor": 4,
-      "selectable_in": 5,
+      "selectable_in": 45,
       "readmit_due": 0,
-      "selectable": 5
+      "selectable": 45
     },
     "ran": false,
     "why": "selectable",
-    "selectable": 5,
+    "selectable": 45,
     "widened": false
   },
-  "next_goal": "lint_F841_gate_replay_estimate",
+  "next_goal": "type_dict_item_ether_role_run_tools",
   "lost_kept": 0,
   "seed_depth": 0,
   "real_queue": {
     "open": 67,
     "done": 13,
     "dropped": 195,
-    "scan_ts": "2026-12-22T16:42:26.663446+00:00",
-    "selectable": 5,
+    "scan_ts": "2026-12-22T17:26:40.718212+00:00",
+    "selectable": 45,
     "blocked": {
       "route_retired": 12,
-      "route_throttled": 43,
-      "exhausted": 7
+      "exhausted": 10
     },
     "abort_reasons": {},
-    "secs_per_file": 10.825,
-    "gate_timeout_s": 346,
+    "secs_per_file": 7.969,
+    "gate_timeout_s": 255,
     "exhausted_detail": {
       "due": 0,
       "cooling": 0,
-      "final": 7
+      "final": 10
     }
   },
   "sota": {
-    "goal": "lint_F841_memory_Citrine__connect",
+    "goal": "type_assignment_close_run_close_run",
     "kind": "lint",
-    "file": "gems/citrine/memory.py",
+    "file": "core/loop/close_run.py",
     "ok": false,
     "honest": false,
-    "note": "structure blocked: Citrine._connect() no longer updates self._client (read by _add, _ensure_collection, _search); adds undefined name Memory",
+    "note": "no edit: syntax: unexpected indent",
     "learn": {
-      "arm": "no_context",
+      "arm": "repo_map_on",
       "bucket": "gen|simple",
       "kind": "fail",
       "reward": -0.9,
@@ -261,28 +260,30 @@
     },
     "batch": [],
     "tried": [
-      "lint_F841_gate_replay_estimate",
-      "lint_F841_memory_Citrine__connect"
+      "type_dict_item_ether_role_run_tools",
+      "type_assignment_close_run_close_run"
     ],
     "kept_n": 0,
-    "batch_size": 5,
+    "batch_size": 3,
     "scan": {
       "ok": true,
       "files": 8,
-      "failing": 2,
+      "failing": 0,
       "added": 0,
       "goals": 67,
-      "secs": 157.5
+      "secs": 240.0
+    },
+    "prune": {
+      "ran": true,
+      "pending": 2,
+      "nodes": 0,
+      "n_dropped": 0,
+      "dropped": []
     },
     "scouts": {
       "ran": false,
-      "selectable": 5,
+      "selectable": 45,
       "why": "enough"
-    },
-    "keep_audit": {
-      "audited": 1,
-      "reverted": [],
-      "why": null
     },
     "sota_score": 27
   },
@@ -302,19 +303,19 @@
   },
   "learning_published": {
     "ok": true,
-    "bytes": 16189,
+    "bytes": 16137,
     "graded": 1264
   },
   "env": {
-    "ts": "2026-12-22T17:15:55.696937+00:00",
+    "ts": "2026-12-22T17:48:42.463498+00:00",
     "os": "nt",
     "root": "C:\\Users\\Otcde\\ETHER",
-    "disk_free_gb": 138.6,
+    "disk_free_gb": 138.8,
     "disk_total_gb": 475.3,
     "ollama": true,
-    "alive_ts": "2026-12-22T17:06:19.719800+00:00",
+    "alive_ts": "2026-12-22T17:43:29.769070+00:00",
     "kept": 163,
-    "last_goal": "lint_F841_memory_Citrine__connect",
+    "last_goal": "type_assignment_close_run_close_run",
     "last_kept": false,
     "batch_size": 0
   },
@@ -346,7 +347,7 @@
   "unison": {
     "ok": true
   },
-  "pass_secs": 584.0,
+  "pass_secs": 320.4,
   "health": "ok",
   "health_worst": null,
   "health_signals": []

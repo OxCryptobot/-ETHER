@@ -166,20 +166,20 @@
     "lint_B007_symbol_index_format_block"
   ],
   "lessons": [
-    "2026-12-22 lint_B007_context_compress_text: no edit: no change",
-    "2026-12-22 lint_F841_compare_runners_main: tests failed",
-    "2026-12-22 lint_B904_state_io_state_lock: tests failed",
-    "2026-12-22 lint_F841_es_replay_bench_one_seed: no edit: no change",
-    "2026-12-22 lint_B007_symbol_index_format_block: tests passed, 0 regressions",
-    "2026-12-22 lint_B023_route_share_replay_simulate: no edit: no change",
-    "2026-12-22 lint_F841_gate_replay_estimate: no edit: no change",
-    "2026-12-22 lint_F841_memory_Citrine__connect: structure blocked: Citrine._connect() no longer updates self._client (read by _add, _ensure_collection, _search); adds undefined name Memory"
+    "2026-12-22 lint_F841_memory_Citrine__connect: structure blocked: Citrine._connect() no longer updates self._client (read by _add, _ensure_collection, _search)",
+    "2026-12-22 lint_F841_compare_runners_main: no edit: syntax: unexpected indent",
+    "2026-12-22 lint_B904_state_io_state_lock: regression",
+    "2026-12-22 type_index_evolution_status_evolution_status: no edit: no change",
+    "2026-12-22 type_arg_type_burst_chat: tests failed",
+    "2026-12-22 type_attr_defined_tool_runtime_kernel_install: no edit: no change",
+    "2026-12-22 type_dict_item_ether_role_run_tools: structure blocked: run_tools() is now pass (was 15 statements)",
+    "2026-12-22 type_assignment_close_run_close_run: no edit: syntax: unexpected indent"
   ],
   "last": {
-    "goal": "lint_F841_memory_Citrine__connect",
+    "goal": "type_assignment_close_run_close_run",
     "kept": false,
     "file": "",
-    "ts": "2026-12-22T17:15:54.387334+00:00"
+    "ts": "2026-12-22T17:48:41.180991+00:00"
   },
   "kept_n": 0,
   "files": [
@@ -205,9 +205,6 @@
     "core/symbol_index.py"
   ],
   "skipped": [
-    "type_attr_defined_rl_sim_run_one",
-    "type_union_attr_health_check_check_sandbox_smoke",
-    "type_call_overload_batch23_replay_temp",
     "type_dict_item_ether_app_spawn_writer",
     "type_assignment_batch_phase_d_main",
     "type_arg_type_bandit_sim_run_one",
@@ -244,7 +241,10 @@
     "lint_F841_compare_runners_main",
     "lint_B904_state_io_state_lock",
     "lint_F841_es_replay_bench_one_seed",
-    "lint_B023_route_share_replay_simulate"
+    "lint_B023_route_share_replay_simulate",
+    "type_index_evolution_status_evolution_status",
+    "type_arg_type_burst_chat",
+    "type_attr_defined_tool_runtime_kernel_install"
   ],
   "filler_retired": 80,
   "goals_real": [

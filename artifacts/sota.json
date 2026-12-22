@@ -163,27 +163,27 @@
     "type_arg_type_batch23_replay_scout_backoff",
     "type_arg_type_tool_runtime__default_rose_call",
     "type_assignment_batch23_replay_scout_backoff",
-    "lint_B007_symbol_index_format_block"
+    "lint_B007_symbol_index_format_block",
+    "type_index_evolution_status_evolution_status"
   ],
   "lessons": [
-    "2026-12-22 lint_F841_memory_Citrine__connect: structure blocked: Citrine._connect() no longer updates self._client (read by _add, _ensure_collection, _search)",
-    "2026-12-22 lint_F841_compare_runners_main: no edit: syntax: unexpected indent",
-    "2026-12-22 lint_B904_state_io_state_lock: regression",
-    "2026-12-22 type_index_evolution_status_evolution_status: no edit: no change",
-    "2026-12-22 type_arg_type_burst_chat: tests failed",
-    "2026-12-22 type_attr_defined_tool_runtime_kernel_install: no edit: no change",
-    "2026-12-22 type_dict_item_ether_role_run_tools: structure blocked: run_tools() is now pass (was 15 statements)",
-    "2026-12-22 type_assignment_close_run_close_run: no edit: syntax: unexpected indent"
+    "2026-12-22 type_call_overload_multi_llm__options: no edit: no change",
+    "2026-12-22 type_union_attr_hard_live_playbook_wrap_live_decide: no edit: syntax: expected an indented block after 'if' statement on line 307",
+    "2026-12-22 type_assignment_router_RoseQuartz___init__: no edit: no change",
+    "2026-12-22 type_union_attr_tool_reconcile__promotion_gate: no edit: no change",
+    "2026-12-22 type_attr_defined_rl_sim_run_one: no function",
+    "2026-12-22 type_union_attr_health_check_check_sandbox_smoke: no edit: no change",
+    "2026-12-22 type_index_evolution_status_evolution_status: tests passed, 0 regressions",
+    "2026-12-22 type_dict_item_ether_app_spawn_writer: no edit: no change"
   ],
   "last": {
-    "goal": "type_assignment_close_run_close_run",
+    "goal": "type_dict_item_ether_app_spawn_writer",
     "kept": false,
     "file": "",
-    "ts": "2026-12-22T17:48:41.180991+00:00"
+    "ts": "2026-12-22T18:32:23.270157+00:00"
   },
-  "kept_n": 0,
+  "kept_n": 1,
   "files": [
-    "core/tool_runtime.py",
     "core/loop/generate_retry_loop.py",
     "core/loop/plan_exec.py",
     "scripts/pull_canary.py",
@@ -202,21 +202,10 @@
     "scripts/first_hour_report.py",
     "gems/citrine/memory.py",
     "scripts/batch23_replay.py",
-    "core/symbol_index.py"
+    "core/symbol_index.py",
+    "core/evolution_status.py"
   ],
   "skipped": [
-    "type_dict_item_ether_app_spawn_writer",
-    "type_assignment_batch_phase_d_main",
-    "type_arg_type_bandit_sim_run_one",
-    "type_assignment_close_run_close_run",
-    "type_attr_defined_flywheel_cycle",
-    "type_arg_type_repo_fail_run",
-    "type_arg_type_tool_runtime__default_rose_call",
-    "type_assignment_build_calibrated_build_document",
-    "type_assignment_repo_fail_act",
-    "type_attr_defined_build_headroom__replacement_mutants",
-    "type_call_arg_shadow_runner_main",
-    "type_list_item_ablation_model_fingerprint",
     "type_no_redef_repo_fail__useful_body",
     "type_operator_build_calibrated_power_note",
     "type_union_attr_verifier__run_probe",
@@ -244,7 +233,19 @@
     "lint_B023_route_share_replay_simulate",
     "type_index_evolution_status_evolution_status",
     "type_arg_type_burst_chat",
-    "type_attr_defined_tool_runtime_kernel_install"
+    "type_attr_defined_tool_runtime_kernel_install",
+    "type_arg_type_memory_bus_record_critique",
+    "type_assignment_pull_canary_run_tests",
+    "type_assignment_learning_replay_simulate",
+    "fix_test_arm_behaviour_changes_the_context",
+    "type_attr_defined_hard_live_boot_patch_runtime",
+    "type_attr_defined_unison_snapshot",
+    "type_call_overload_multi_llm__options",
+    "type_union_attr_hard_live_playbook_wrap_live_decide",
+    "type_assignment_router_RoseQuartz___init__",
+    "type_union_attr_tool_reconcile__promotion_gate",
+    "type_union_attr_health_check_check_sandbox_smoke",
+    "type_dict_item_ether_app_spawn_writer"
   ],
   "filler_retired": 80,
   "goals_real": [
@@ -330,12 +331,13 @@
     "type_arg_type_batch23_replay_scout_backoff",
     "type_arg_type_tool_runtime__default_rose_call",
     "type_assignment_batch23_replay_scout_backoff",
-    "lint_B007_symbol_index_format_block"
+    "lint_B007_symbol_index_format_block",
+    "type_index_evolution_status_evolution_status"
   ],
   "score": {
-    "ids": 163,
+    "ids": 164,
     "filler": 80,
-    "ladder": 56,
+    "ladder": 57,
     "real": 22,
     "reverted": 5,
     "share_cap": 0.2,

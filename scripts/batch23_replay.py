@@ -211,10 +211,7 @@ def baseline() -> Dict[str, Any]:
             if need > limit:
                 clock["secs"] += limit
                 return {"ok": False, "rc": -9, "status": {}, "fail": {}, "secs": float(limit), "timeout": True}
-            clock["secs"] += need
-            return {"ok": True, "rc": 0, "status": {f"{a}::test_x": "pass" for a in args}, "fail": {}, "secs": need}
-
-        gs.run_pytest, gs.load_timing = fake_run, (lambda r: timing)  # type: ignore[assignment]
+            gs.run_pytest, gs.load_timing = fake_run, (lambda r: timing)  # type: ignore[assignment]
         gate_stages._fpath = lambda r: root / "fc.json"  # type: ignore[assignment]
         out: Dict[str, Any] = {"files": n, "suite_secs": round(overhead + sum(true.values()), 1),
                                "cap_s": LIVE["gate_cap_s"]}
@@ -231,6 +228,8 @@ def baseline() -> Dict[str, Any]:
                 for aborts in range(3):
                     clock.update(secs=0.0, runs=0)
                     res = gate_stages.file_baseline(root, root, list(true), aborts=aborts, trace={})
+                    if res is None:
+                        continue
                     tries.append({"aborts_before": aborts, "abort": gs.baseline_abort(res.get("status", {})) or None,
                                   "secs": round(clock["secs"], 1), "pytest_runs": clock["runs"]})
                     if not gs.baseline_abort(res.get("status", {})):

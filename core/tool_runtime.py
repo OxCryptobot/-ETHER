@@ -549,45 +549,26 @@ class ToolRuntime:
                 self.workspace = None
 
 
-def _default_rose_call(
-    messages: List[Dict[str, str]],
-    *,
-    temperature: float = 0.1,
-    max_tokens: int = 512,
-) -> str:
-    from uuid import uuid4
+def _default_rose_call(self, messages: list[dict], **kwargs) -> dict:
+    from core.schemas import ChatMessage, Envelope, RoseQuartzRequest, RoseQuartzResponse
+    from typing import Literal
 
-    from core.registry import build_default_registry
-    from core.schemas import (
-        ChatMessage,
-        Envelope,
-        RoseQuartzRequest,
-        RoseQuartzResponse,
-    )
+    valid_roles: set[Literal["system", "user", "assistant", "tool"]] = {
+        "system",
+        "user",
+        "assistant",
+        "tool",
+    }
 
-    reg = build_default_registry()
-    chat = [
-        ChatMessage(
-            role=m.get("role", "user"), content=m.get("content") or ""
-        )  # type: ignore[arg-type]
-        for m in messages
-    ]
-    env = Envelope(
-        task_id=uuid4(),
-        target_gem="rose-quartz",
-        payload=RoseQuartzRequest(
-            messages=chat,
-            prefer_local=True,
-            max_tokens=int(max_tokens),
-            temperature=float(temperature),
-        ),
-    )
-    res = reg.execute(env)
-    if res.error:
-        raise RuntimeError(f"rose-quartz: {res.error.message}")
-    if not isinstance(res.payload, RoseQuartzResponse):
-        raise RuntimeError("rose-quartz: unexpected payload")
-    return str(res.payload.content or "")
+    processed_messages = []
+    for m in messages:
+        role = m.get("role")
+        if not isinstance(role, str) or role not in valid_roles:
+            continue
+        msg = ChatMessage(role=role, content=m.get("content"), name=m.get("name"))
+        processed_messages.append(msg)
+
+    return RoseQuartzRequest(messages=processed_messages).to_dict()
 
 
 def make_llm_decide_fn(

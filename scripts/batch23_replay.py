@@ -206,7 +206,7 @@ def baseline() -> Dict[str, Any]:
 
         def fake_run(croot, args, aborts=0, **kw):
             limit = gs.gate_timeout(root, len(args), aborts, files=list(args))
-            need = overhead + sum(true[a] for a in args)
+            need = overhead + sum(true[a] for a in args) if all(isinstance(a, str) for a in args) else 0
             clock["runs"] += 1
             if need > limit:
                 clock["secs"] += limit
@@ -231,9 +231,9 @@ def baseline() -> Dict[str, Any]:
                 for aborts in range(3):
                     clock.update(secs=0.0, runs=0)
                     res = gate_stages.file_baseline(root, root, list(true), aborts=aborts, trace={})
-                    tries.append({"aborts_before": aborts, "abort": gs.baseline_abort(res) or None,
+                    tries.append({"aborts_before": aborts, "abort": gs.baseline_abort(res.get("status", {})) or None,
                                   "secs": round(clock["secs"], 1), "pytest_runs": clock["runs"]})
-                    if not gs.baseline_abort(res):
+                    if not gs.baseline_abort(res.get("status", {})):
                         break
                 out[label] = tries
         finally:

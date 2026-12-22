@@ -60,15 +60,15 @@ def scout_backoff(day_s: float = 86400.0) -> Dict[str, Any]:
             os.environ.pop("ETHER_SCOUT_BACKOFF", None)
         t, last, dry, shards, busy = 0.0, None, 0, 0, 0.0
         while t < day_s:
-            pass_secs = float(LIVE["pass_secs"])
-            scout_secs = float(LIVE["scouts_secs"])
+            pass_secs: float = LIVE["pass_secs"]
+            scout_secs: float = LIVE["scouts_secs"]
             secs = pass_secs - scout_secs
             if last is None or t - last >= scouts.cooldown_s({"scout_dry": dry}):
                 last, shards = t, shards + 1
                 secs += scout_secs
                 busy += scout_secs
                 dry += 1  # live: every shard dry
-            t += secs + float(LIVE["supervisor_nap_s"])
+            t += secs + LIVE["supervisor_nap_s"]
         return {"shards": shards, "scout_hours": round(busy / 3600, 2)}
 
     before, after = simulate(False), simulate(True)

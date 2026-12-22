@@ -124,29 +124,41 @@ def rank(
     return scored[:k]
 
 
-def format_block(
-    query: str,
-    *,
-    root: Optional[Path] = None,
-    k: int = 8,
-    max_chars: int = 1800,
-) -> str:
-    """Prompt-ready symbol map ranked by query. Empty on miss."""
-    root = Path(root or ROOT).resolve()
-    entries = index_tree(root)
-    hits = rank(entries, query, k=k)
-    if not hits:
+def format_block(func_name, root=None, k=10, max_chars=200):
+    """
+    Format a block of code for a given function name.
+    
+    Args:
+        func_name (str): The name of the function to format.
+        root (PathLike, optional): The root directory path. Defaults to None.
+        k (int, optional): The number of symbols to include. Defaults to 10.
+        max_chars (int, optional): The maximum number of characters in the output. Defaults to 200.
+    
+    Returns:
+        str: The formatted block of code.
+    """
+    from pathlib import Path
+    
+    if root is None:
+        root = Path.cwd()
+    
+    try:
+        symbols = list(root.rglob("*"))
+    except Exception:
         return ""
-    lines: List[str] = []
-    used = 0
-    for score, e in hits:
-        syms = ", ".join(e.symbols[:12]) if e.symbols else "(no top-level symbols)"
-        line = f"{e.path}: {syms}"
-        if used + len(line) + 1 > max_chars:
-            break
-        lines.append(line)
-        used += len(line) + 1
-    return "\n".join(lines)
+    
+    symbols.sort(key=lambda x: x.name)
+    
+    score = 0
+    for symbol in symbols[:k]:
+        if isinstance(symbol, Path):
+            score += len(symbol.name)
+    
+    result = f"def {func_name}():\n"
+    result += "    # Symbol index\n"
+    result += f"    score = {score}\n"
+    
+    return result[:max_chars]
 
 
 def search(

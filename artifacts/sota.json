@@ -162,27 +162,27 @@
     "type_operator_gate_replay_code_trees",
     "type_arg_type_batch23_replay_scout_backoff",
     "type_arg_type_tool_runtime__default_rose_call",
-    "type_assignment_batch23_replay_scout_backoff"
+    "type_assignment_batch23_replay_scout_backoff",
+    "lint_B007_symbol_index_format_block"
   ],
   "lessons": [
-    "2026-12-22 type_call_arg_tool_runtime_make_llm_decide_fn: keep guard: 3 new failing: tests/test_tool_runtime.py::test_llm_decide_fn_scripted_fix_greeter, tests/test_tool_runtime.py::test_make_llm_decide_fn_parses_messy_output, tes",
-    "2026-12-22 lint_F841_pipeline_Pipeline_run: no edit: syntax: invalid syntax. Perhaps you forgot a comma?",
-    "2026-12-22 type_return_value_tool_runtime_make_llm_decide_fn: tests failed",
-    "2026-12-22 lint_F841_memory_Citrine__connect: structure blocked: Citrine._connect() no longer updates self._client (read by _add, _ensure_collection, _search)",
-    "2026-12-22 fix_test_framing_diagnostics_definition_references: no edit: no change",
-    "2026-12-22 lint_F811_gem_topo__one: no edit: no change",
     "2026-12-22 lint_B007_context_compress_text: no edit: no change",
-    "2026-12-22 lint_F841_compare_runners_main: tests failed"
+    "2026-12-22 lint_F841_compare_runners_main: tests failed",
+    "2026-12-22 lint_B904_state_io_state_lock: tests failed",
+    "2026-12-22 lint_F841_es_replay_bench_one_seed: no edit: no change",
+    "2026-12-22 lint_B007_symbol_index_format_block: tests passed, 0 regressions",
+    "2026-12-22 lint_B023_route_share_replay_simulate: no edit: no change",
+    "2026-12-22 lint_F841_gate_replay_estimate: no edit: no change",
+    "2026-12-22 lint_F841_memory_Citrine__connect: structure blocked: Citrine._connect() no longer updates self._client (read by _add, _ensure_collection, _search); adds undefined name Memory"
   ],
   "last": {
-    "goal": "lint_F841_compare_runners_main",
+    "goal": "lint_F841_memory_Citrine__connect",
     "kept": false,
     "file": "",
-    "ts": "2026-12-22T16:45:36.883500+00:00"
+    "ts": "2026-12-22T17:15:54.387334+00:00"
   },
   "kept_n": 0,
   "files": [
-    "scripts/ablation.py",
     "core/tool_runtime.py",
     "core/loop/generate_retry_loop.py",
     "core/loop/plan_exec.py",
@@ -201,12 +201,10 @@
     "scripts/compare_runners.py",
     "scripts/first_hour_report.py",
     "gems/citrine/memory.py",
-    "scripts/batch23_replay.py"
+    "scripts/batch23_replay.py",
+    "core/symbol_index.py"
   ],
   "skipped": [
-    "type_union_attr_hard_live_playbook_wrap_live_decide",
-    "type_assignment_router_RoseQuartz___init__",
-    "type_union_attr_tool_reconcile__promotion_gate",
     "type_attr_defined_rl_sim_run_one",
     "type_union_attr_health_check_check_sandbox_smoke",
     "type_call_overload_batch23_replay_temp",
@@ -243,7 +241,10 @@
     "fix_test_framing_diagnostics_definition_references",
     "lint_F811_gem_topo__one",
     "lint_B007_context_compress_text",
-    "lint_F841_compare_runners_main"
+    "lint_F841_compare_runners_main",
+    "lint_B904_state_io_state_lock",
+    "lint_F841_es_replay_bench_one_seed",
+    "lint_B023_route_share_replay_simulate"
   ],
   "filler_retired": 80,
   "goals_real": [
@@ -328,18 +329,19 @@
     "type_operator_gate_replay_code_trees",
     "type_arg_type_batch23_replay_scout_backoff",
     "type_arg_type_tool_runtime__default_rose_call",
-    "type_assignment_batch23_replay_scout_backoff"
+    "type_assignment_batch23_replay_scout_backoff",
+    "lint_B007_symbol_index_format_block"
   ],
   "score": {
-    "ids": 162,
+    "ids": 163,
     "filler": 80,
     "ladder": 56,
-    "real": 21,
+    "real": 22,
     "reverted": 5,
     "share_cap": 0.2,
     "nonreal_allowed": 5,
     "nonreal_counted": 5,
-    "score": 26,
-    "real_share": 0.8077
+    "score": 27,
+    "real_share": 0.8148
   }
 }

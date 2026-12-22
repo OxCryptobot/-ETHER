@@ -1,9 +1,9 @@
 {
-  "ts": "2026-12-22T00:32:04.845049+00:00",
+  "ts": "2026-12-22T01:09:28.286631+00:00",
   "state": "running",
   "pid": 7352,
   "started": "2026-12-21T15:23:44.801331+00:00",
-  "cycle": 88,
+  "cycle": 94,
   "failures": 0,
   "pull_failures": 0,
   "health": "ok",
@@ -11,13 +11,12 @@
   "health_signals": [],
   "sync": {
     "note": "not_behind",
-    "patch": "artifacts/recovered/20261222T002836Z.patch",
+    "patch": "artifacts/recovered/20261222T010525Z.patch",
     "host_restored": [
       "artifacts/app_alive.json",
       "artifacts/ast_edit_kpi.json",
       "artifacts/context_budget.json",
       "artifacts/cowork_board.json",
-      "artifacts/edit_memory.json",
       "artifacts/env.json",
       "artifacts/env_history.json",
       "artifacts/evolve.json",
@@ -42,13 +41,14 @@
       "artifacts/microbench.json",
       "artifacts/ollama_probe.json",
       "artifacts/phase1_gate.json",
-      "artifacts/phase1d_status.json"
+      "artifacts/phase1d_status.json",
+      "artifacts/pipeline_strangler.json"
     ],
     "local_only": 0,
     "ok": true,
-    "before": "ce89a5cfdf7b96d4f03bbae7eb332897e3e8843e",
-    "after": "ce89a5cfdf7b96d4f03bbae7eb332897e3e8843e",
-    "ts": "2026-12-22T00:28:39.025578+00:00"
+    "before": "e7405185fc41c0eff162d26c53fccb88c44b2569",
+    "after": "e7405185fc41c0eff162d26c53fccb88c44b2569",
+    "ts": "2026-12-22T01:05:28.104374+00:00"
   },
   "quarantined": [],
   "note": "supervisor heartbeat only; LIVE is judged from app_alive.json; health = worst signal",
@@ -110,19 +110,18 @@
     }
   ],
   "last": {
-    "cycle": 88,
+    "cycle": 94,
     "pull": {
       "mode": "reconcile",
-      "before": "ce89a5cfdf7b96d4f03bbae7eb332897e3e8843e",
+      "before": "e7405185fc41c0eff162d26c53fccb88c44b2569",
       "cleared_index_lock": false,
       "note": "not_behind",
-      "patch": "artifacts/recovered/20261222T002836Z.patch",
+      "patch": "artifacts/recovered/20261222T010525Z.patch",
       "host_restored": [
         "artifacts/app_alive.json",
         "artifacts/ast_edit_kpi.json",
         "artifacts/context_budget.json",
         "artifacts/cowork_board.json",
-        "artifacts/edit_memory.json",
         "artifacts/env.json",
         "artifacts/env_history.json",
         "artifacts/evolve.json",
@@ -147,12 +146,13 @@
         "artifacts/microbench.json",
         "artifacts/ollama_probe.json",
         "artifacts/phase1_gate.json",
-        "artifacts/phase1d_status.json"
+        "artifacts/phase1d_status.json",
+        "artifacts/pipeline_strangler.json"
       ],
       "aborted": [],
       "local_only": 0,
       "ok": true,
-      "after": "ce89a5cfdf7b96d4f03bbae7eb332897e3e8843e",
+      "after": "e7405185fc41c0eff162d26c53fccb88c44b2569",
       "moved": false
     },
     "ollama": {
@@ -161,7 +161,7 @@
     "pass": {
       "rc": 0,
       "ok": true,
-      "secs": 205.7,
+      "secs": 240.0,
       "err_tail": "",
       "tree": true
     },

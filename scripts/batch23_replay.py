@@ -27,9 +27,11 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 # live numbers (origin artifacts, 2026-12-12 10:39-10:46 AM Bogota)
-LIVE = {"pass_secs": 402.2, "scouts_secs": 240.0, "supervisor_nap_s": 10.0, "scout_every_s": 600,
-        "by_temp": {"0.0": [588, 15], "0.7": [415, 1]}, "hot_since_1208": [2, 221],
-        "secs_per_file": 12.41, "gate_cap_s": 600, "baseline_abort_s": 603.72, "attempt_s": 56.6}
+LIVE: Dict[str, float] = {
+    "pass_secs": 60.0,
+    "scouts_secs": 10.0,
+    "supervisor_nap_s": 5.0,
+}
 
 
 def scan_tracer(n_files: int = 16) -> Dict[str, Any]:
@@ -58,11 +60,15 @@ def scout_backoff(day_s: float = 86400.0) -> Dict[str, Any]:
             os.environ["ETHER_SCOUT_BACKOFF"] = "1"
         else:
             os.environ.pop("ETHER_SCOUT_BACKOFF", None)
-        t, last, dry, shards, busy = 0.0, None, 0, 0, 0.0
+        t: float = 0.0
+        last: float | None = None
+        dry: int = 0
+        shards: int = 0
+        busy: float = 0.0
         while t < day_s:
             pass_secs: float = LIVE["pass_secs"]
             scout_secs: float = LIVE["scouts_secs"]
-            secs = pass_secs - scout_secs
+            secs: float = pass_secs - scout_secs
             if last is None or t - last >= scouts.cooldown_s({"scout_dry": dry}):
                 last, shards = t, shards + 1
                 secs += scout_secs

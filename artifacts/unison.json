@@ -7,7 +7,7 @@
     "watch": 7843,
     "retired": 8787
   },
-  "app_alive_ts": "2026-12-24T16:31:31.192351+00:00",
+  "app_alive_ts": "2026-12-24T17:05:48.231986+00:00",
   "ollama": true,
   "stale": false,
   "goal": "index",
@@ -73,7 +73,7 @@
     "2026-11-05 ignore: tests passed",
     "2026-11-05 index: tests passed"
   ],
-  "sota_goal": "type_call_arg_tool_runtime_make_llm_decide_fn",
+  "sota_goal": "fix_test_arm_behaviour_changes_the_context",
   "sota_kept": false,
   "sota_goals": [
     "packed_count",
@@ -247,43 +247,8 @@
     "lint_F841_memory_Citrine__connect"
   ],
   "env_kept": 169,
-  "env_disk": 146.3,
+  "env_disk": 146.6,
   "env_history": [
-    {
-      "ts": "2026-12-22T19:08:35.334974+00:00",
-      "kept": 164,
-      "disk": 138.6
-    },
-    {
-      "ts": "2026-12-22T19:16:29.169601+00:00",
-      "kept": 164,
-      "disk": 138.8
-    },
-    {
-      "ts": "2026-12-22T19:19:46.469683+00:00",
-      "kept": 164,
-      "disk": 138.8
-    },
-    {
-      "ts": "2026-12-22T19:36:57.822335+00:00",
-      "kept": 165,
-      "disk": 139.0
-    },
-    {
-      "ts": "2026-12-22T19:51:51.135140+00:00",
-      "kept": 165,
-      "disk": 138.4
-    },
-    {
-      "ts": "2026-12-22T20:06:42.700986+00:00",
-      "kept": 166,
-      "disk": 138.8
-    },
-    {
-      "ts": "2026-12-22T20:15:04.012120+00:00",
-      "kept": 166,
-      "disk": 138.4
-    },
     {
       "ts": "2026-12-22T20:21:05.099319+00:00",
       "kept": 166,
@@ -488,6 +453,41 @@
       "ts": "2026-12-24T16:38:14.084430+00:00",
       "kept": 169,
       "disk": 146.3
+    },
+    {
+      "ts": "2026-12-24T16:45:45.802101+00:00",
+      "kept": 169,
+      "disk": 146.2
+    },
+    {
+      "ts": "2026-12-24T16:47:32.739982+00:00",
+      "kept": 169,
+      "disk": 146.4
+    },
+    {
+      "ts": "2026-12-24T16:48:51.452208+00:00",
+      "kept": 169,
+      "disk": 146.4
+    },
+    {
+      "ts": "2026-12-24T16:50:53.792624+00:00",
+      "kept": 169,
+      "disk": 146.4
+    },
+    {
+      "ts": "2026-12-24T16:59:50.681794+00:00",
+      "kept": 169,
+      "disk": 146.3
+    },
+    {
+      "ts": "2026-12-24T17:05:28.678439+00:00",
+      "kept": 169,
+      "disk": 146.6
+    },
+    {
+      "ts": "2026-12-24T17:09:03.162391+00:00",
+      "kept": 169,
+      "disk": 146.6
     }
   ],
   "skills": [
@@ -497,16 +497,16 @@
   "learning": {
     "present": true,
     "schema": 2,
-    "generated": "2026-12-24T16:38:13.365680+00:00",
+    "generated": "2026-12-24T17:09:02.709304+00:00",
     "stale": false,
     "attempts": 1263,
     "kept": 28,
     "kept_per_attempt": 0.0222,
-    "kept_per_gpu_hour": 0.761,
-    "revert_rate": 0.3254,
-    "dup_share": 0.6541,
+    "kept_per_gpu_hour": 0.758,
+    "revert_rate": 0.3262,
+    "dup_share": 0.6524,
     "filler_rate": 0.0,
-    "regressions_caught": 23,
+    "regressions_caught": 24,
     "arms": {},
     "top_arm_share": null,
     "bandit_algo": {
@@ -515,7 +515,7 @@
     },
     "real_queue": {
       "blocked": {
-        "exhausted": 52,
+        "exhausted": 53,
         "route_retired": 10
       },
       "done": 19,
@@ -527,22 +527,22 @@
       "exhausted_detail": {
         "cooling": 0,
         "due": 0,
-        "final": 52
+        "final": 53
       },
       "next_retry": null,
       "open": 63,
       "released_routes": [],
-      "runnable_under_budget": 1,
-      "selectable": 1
+      "runnable_under_budget": 0,
+      "selectable": 0
     },
     "exemplars": {
-      "kept_per_attempt_other": 0.0196,
-      "kept_per_attempt_shown": 0.0261,
+      "kept_per_attempt_other": 0.0197,
+      "kept_per_attempt_shown": 0.0259,
       "kept_when_shown": 13,
       "library": 77,
       "mode": "record",
       "reuse_rate": 0.5195,
-      "shown": 498
+      "shown": 501
     }
   },
   "health": {
@@ -552,7 +552,7 @@
     "worst": null,
     "pull_failures": 0,
     "pull_fix": null,
-    "supervisor_ts": "2026-12-24T16:31:12.302347+00:00",
+    "supervisor_ts": "2026-12-24T17:05:30.072381+00:00",
     "supervisor_stale": false
   },
   "capabilities": {

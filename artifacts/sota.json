@@ -172,20 +172,20 @@
     "lint_F841_memory_Citrine__connect"
   ],
   "lessons": [
-    "2026-12-24 type_union_attr_repo_fail_run: tests failed",
-    "2026-12-24 type_assignment_memory_Citrine__connect: duplicate reply",
-    "2026-12-24 type_call_arg_tool_runtime_make_llm_decide_fn: duplicate reply",
-    "2026-12-24 lint_F841_pipeline_Pipeline_run: no edit: syntax: '(' was never closed",
+    "2026-12-24 fix_test_block_fits_the_context_budget_and_passes_the_spoiler_gu: tests failed",
+    "2026-12-24 fix_test_arm_behaviour_changes_the_context: tests failed",
+    "2026-12-24 fix_test_arm_behaviour_changes_the_context: duplicate reply",
+    "2026-12-24 type_arg_type_burst_chat: no edit: no change",
+    "2026-12-24 type_call_arg_tool_runtime_make_llm_decide_fn: tests failed",
+    "2026-12-24 type_arg_type_burst_chat: duplicate reply",
     "2026-12-24 type_return_value_tool_runtime_make_llm_decide_fn: no edit: no change",
-    "2026-12-24 lint_F841_evolution_status_evolution_status: tests passed, 0 regressions",
-    "2026-12-24 type_arg_type_bandit_sim_run_one: no edit: no change",
-    "2026-12-24 lint_F841_memory_Citrine__connect: tests passed, 0 regressions"
+    "2026-12-24 type_call_arg_tool_runtime_make_llm_decide_fn: keep guard: 3 new failing: tests/test_tool_runtime.py::test_llm_decide_fn_scripted_fix_greeter, tests/test_tool_runtime.py::test_make_llm_decide_fn_parses_messy_output, tes"
   ],
   "last": {
-    "goal": "type_arg_type_bandit_sim_run_one",
+    "goal": "type_call_arg_tool_runtime_make_llm_decide_fn",
     "kept": false,
     "file": "",
-    "ts": "2026-12-24T15:21:46.673822+00:00"
+    "ts": "2026-12-24T16:00:01.463284+00:00"
   },
   "kept_n": 0,
   "files": [
@@ -211,7 +211,6 @@
     "core/tool_runtime.py"
   ],
   "skipped": [
-    "fix_test_arm_behaviour_changes_the_context",
     "type_attr_defined_hard_live_boot_patch_runtime",
     "type_attr_defined_unison_snapshot",
     "type_call_overload_multi_llm__options",
@@ -250,7 +249,8 @@
     "type_attr_defined_bandit_sim_run_one",
     "lint_F841_gate_replay_estimate",
     "lint_F841_pipeline_Pipeline_run",
-    "type_arg_type_bandit_sim_run_one"
+    "type_arg_type_bandit_sim_run_one",
+    "type_arg_type_burst_chat"
   ],
   "filler_retired": 80,
   "goals_real": [

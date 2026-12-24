@@ -167,25 +167,26 @@
     "type_index_evolution_status_evolution_status",
     "type_arg_type_batch23_replay_baseline",
     "type_union_attr_batch23_replay_baseline",
-    "type_attr_defined_tool_runtime__default_rose_call"
+    "type_attr_defined_tool_runtime__default_rose_call",
+    "lint_F841_evolution_status_evolution_status"
   ],
   "lessons": [
-    "2026-12-24 fix_test_block_fits_the_context_budget_and_passes_the_spoiler_gu: no edit: assignment EXEMPLAR_HEAD is new and not used by the edit",
-    "2026-12-24 type_attr_defined_flywheel_cycle: tests failed",
-    "2026-12-24 type_assignment_build_calibrated_build_document: tests failed",
-    "2026-12-24 type_assignment_repo_fail_act: tests failed",
-    "2026-12-24 type_attr_defined_build_headroom__replacement_mutants: structure blocked: _replacement_mutants() is now pass (was 36 statements)",
-    "2026-12-24 type_list_item_ablation_model_fingerprint: tests failed",
-    "2026-12-24 type_no_redef_repo_fail__useful_body: duplicate reply",
-    "2026-12-24 type_operator_build_calibrated_power_note: tests failed"
+    "2026-12-24 lint_F841_pipeline_Pipeline_run: no edit: syntax: invalid syntax. Perhaps you forgot a comma?",
+    "2026-12-24 type_union_attr_repo_fail_run: tests failed",
+    "2026-12-24 type_assignment_memory_Citrine__connect: duplicate reply",
+    "2026-12-24 type_call_arg_tool_runtime_make_llm_decide_fn: duplicate reply",
+    "2026-12-24 lint_F841_pipeline_Pipeline_run: no edit: syntax: '(' was never closed",
+    "2026-12-24 type_return_value_tool_runtime_make_llm_decide_fn: no edit: no change",
+    "2026-12-24 lint_F841_evolution_status_evolution_status: tests passed, 0 regressions",
+    "2026-12-24 type_arg_type_bandit_sim_run_one: no edit: no change"
   ],
   "last": {
-    "goal": "type_operator_build_calibrated_power_note",
+    "goal": "type_arg_type_bandit_sim_run_one",
     "kept": false,
     "file": "",
-    "ts": "2026-12-24T14:06:38.532888+00:00"
+    "ts": "2026-12-24T14:48:09.508866+00:00"
   },
-  "kept_n": 0,
+  "kept_n": 1,
   "files": [
     "core/loop/plan_exec.py",
     "scripts/pull_canary.py",
@@ -209,9 +210,6 @@
     "core/tool_runtime.py"
   ],
   "skipped": [
-    "type_arg_type_memory_bus_record_critique",
-    "type_assignment_pull_canary_run_tests",
-    "type_assignment_learning_replay_simulate",
     "fix_test_arm_behaviour_changes_the_context",
     "type_attr_defined_hard_live_boot_patch_runtime",
     "type_attr_defined_unison_snapshot",
@@ -248,7 +246,10 @@
     "type_call_arg_tool_runtime_make_llm_decide_fn",
     "type_union_attr_repo_fail_run",
     "fix_test_block_fits_the_context_budget_and_passes_the_spoiler_gu",
-    "type_attr_defined_bandit_sim_run_one"
+    "type_attr_defined_bandit_sim_run_one",
+    "lint_F841_gate_replay_estimate",
+    "lint_F841_pipeline_Pipeline_run",
+    "type_arg_type_bandit_sim_run_one"
   ],
   "filler_retired": 80,
   "goals_real": [
@@ -338,18 +339,19 @@
     "type_index_evolution_status_evolution_status",
     "type_arg_type_batch23_replay_baseline",
     "type_union_attr_batch23_replay_baseline",
-    "type_attr_defined_tool_runtime__default_rose_call"
+    "type_attr_defined_tool_runtime__default_rose_call",
+    "lint_F841_evolution_status_evolution_status"
   ],
   "score": {
-    "ids": 167,
+    "ids": 168,
     "filler": 80,
     "ladder": 60,
-    "real": 22,
+    "real": 23,
     "reverted": 5,
     "share_cap": 0.2,
     "nonreal_allowed": 5,
     "nonreal_counted": 5,
-    "score": 27,
-    "real_share": 0.8148
+    "score": 28,
+    "real_share": 0.8214
   }
 }

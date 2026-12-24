@@ -58,8 +58,8 @@ def evolution_status(evolution_data):
     after = []
 
     for row in evolution_data:
-        ts = row["ts"]
-        goal = row["goal"]
+        ts = row.get("ts")
+        goal = row.get("goal")
         via = row.get("via")
 
         # Reconstruct the goal state based on the goal string
@@ -73,6 +73,9 @@ def evolution_status(evolution_data):
             reconstructed = {"ts": ts, "goal": str(goal)}
 
         before.append(reconstructed)
+        
+        if via is not None:
+            after.append(reconstructed)
 
     # In the original error context, 'goals' was likely a list of these reconstructed items.
     # The error "Value of type 'int | str' is not indexable" suggests that somewhere 

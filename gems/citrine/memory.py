@@ -80,6 +80,8 @@ class Citrine:
             if self._client is None:
                 return False
             collections = self._client.get_collections()
+            if collections is None:
+                return False
             self._last_error = None
             for name in CANONICAL_COLLECTIONS:
                 self._ensure_collection(name)

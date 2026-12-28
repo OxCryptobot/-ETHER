@@ -107,6 +107,28 @@ def sharpen_on() -> bool:
     return os.getenv("ETHER_MEMORY_SHARPEN", "0").strip().lower() in ("1", "on", "true", "yes")
 
 
+def strict_match_on() -> bool:
+    """Batch 29 (ETHER_MEMORY_STRICT_MATCH, code default off, host on): enforce minimum relevance
+    score (ETHER_MEMORY_MIN_SCORE, default 0.35) and require route/error-code alignment so unrelated
+    cross-route exemplars do not dilute 4B prompts."""
+    return os.getenv("ETHER_MEMORY_STRICT_MATCH", "0").strip().lower() in ("1", "on", "true", "yes")
+
+
+def min_score() -> float:
+    try:
+        v = float(os.getenv("ETHER_MEMORY_MIN_SCORE", "0.35"))
+    except ValueError:
+        v = 0.35
+    return max(0.0, min(2.0, v))
+
+
+def _route_of(item: Dict[str, Any]) -> str:
+    return str(item.get("via") or item.get("kind") or "").strip().lower()
+
+
+LAST_FILTER_STATS: Dict[str, int] = {}
+
+
 def error_code_of(item: Dict[str, Any]) -> str:
     """Canonical mypy/ruff error code from rule or goal id (works retroactively on existing exemplars)."""
     rule = str(item.get("rule") or "").strip().lower()
@@ -147,6 +169,7 @@ def retrieve(root: Path, goal: Optional[Dict[str, Any]], kk: Optional[int] = Non
              rows: Optional[List[Dict[str, Any]]] = None) -> List[Dict[str, Any]]:
     from core.agent import exemplars
 
+    LAST_FILTER_STATS.clear()
     if not goal:
         return []
     kk = k() if kk is None else kk
@@ -158,8 +181,52 @@ def retrieve(root: Path, goal: Optional[Dict[str, Any]], kk: Optional[int] = Non
     for r in rows:
         for t in set(r.get("tokens") or []):
             df[t] = df.get(t, 0) + 1
-    scored = sorted(((score(goal, r, df, len(rows)), r) for r in cands), key=lambda x: (-x[0], str(x[1].get("ts"))))
-    return [{**r, "score": s} for s, r in scored[:kk] if s >= exemplars.MIN_SCORE]
+    if not strict_match_on():
+        scored = sorted(((score(goal, r, df, len(rows)), r) for r in cands),
+                        key=lambda x: (-x[0], str(x[1].get("ts"))))
+        return [{**r, "score": s} for s, r in scored[:kk] if s >= exemplars.MIN_SCORE]
+
+    # Batch 29: adaptive exemplar relevance gate (ETHER_MEMORY_STRICT_MATCH)
+    g_route = _route_of(goal)
+    g_code = error_code_of(goal)
+    floor = max(exemplars.MIN_SCORE, min_score())
+    dropped_route = 0
+    dropped_code = 0
+    dropped_score = 0
+    eligible: List[tuple[int, float, Dict[str, Any]]] = []
+    for r in cands:
+        r_route = _route_of(r)
+        if g_route and r_route and r_route != g_route:
+            dropped_route += 1
+            continue
+        r_code = error_code_of(r)
+        if g_code and r_code and r_code != g_code:
+            dropped_code += 1
+            continue
+        r_toks = set(r.get("tokens") or [])
+        if r_toks:
+            g_toks = set(exemplars.tokens(goal)) if hasattr(exemplars, "tokens") else set(
+                str(goal.get("error") or "").lower().split()
+            )
+            if not (r_toks & g_toks):
+                dropped_score += 1
+                continue
+        s = score(goal, r, df, len(rows))
+        if s < floor:
+            dropped_score += 1
+            continue
+        exact = 1 if (g_code and r_code == g_code) else 0
+        eligible.append((exact, s, r))
+    eligible.sort(key=lambda x: (-x[0], -x[1], str(x[2].get("ts"))))
+    out = [{**r, "score": s} for _, s, r in eligible[:kk]]
+    LAST_FILTER_STATS.update({
+        "candidates": len(cands),
+        "dropped_route": dropped_route,
+        "dropped_code": dropped_code,
+        "dropped_score": dropped_score,
+        "kept": len(out),
+    })
+    return out
 
 
 def avoid(goal: Dict[str, Any], trajectories: List[Dict[str, Any]]) -> List[str]:
@@ -234,7 +301,11 @@ def select(root: Path, goal: Dict[str, Any], prior_tries: int,
             trajectories = _t(root)
         except Exception:
             trajectories = []
-    return {"arm": arm, "rows": retrieve(root, goal), "rules": avoid(goal, trajectories or [])}
+    picked = retrieve(root, goal)
+    res: Dict[str, Any] = {"arm": arm, "rows": picked, "rules": avoid(goal, trajectories or [])}
+    if strict_match_on() and LAST_FILTER_STATS:
+        res["filter_stats"] = dict(LAST_FILTER_STATS)
+    return res
 
 
 def summary(rows: List[Dict[str, Any]]) -> Dict[str, Any]:

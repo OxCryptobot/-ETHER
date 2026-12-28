@@ -24,8 +24,11 @@ test file is not a candidate (a kept grown test removes its function from the po
 from __future__ import annotations
 
 import ast
+import json
 import os
 import re
+import subprocess
+import sys
 import time
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Set, Tuple
@@ -492,6 +495,223 @@ def referenced_context(src: str, tree: ast.Module, fn: ast.FunctionDef, max_char
     return "\n\n".join(chunks)
 
 
+def oracle_probe_on() -> bool:
+    """Batch 29 (ETHER_GROW_ORACLE_PROBE, code default off, host on): run a safe, read-only, isolated
+    1-shot subprocess probe on pure test_growth candidates to inject verified runtime examples."""
+    return os.getenv("ETHER_GROW_ORACLE_PROBE", "0").strip().lower() in ("1", "on", "true", "yes")
+
+
+def oracle_max_chars() -> int:
+    return max(0, _i("ETHER_GROW_ORACLE_CHARS", 320))
+
+
+_UNSAFE_CALLS = frozenset({
+    "open", "exec", "eval", "compile", "__import__", "input", "breakpoint", "exit", "quit",
+})
+_UNSAFE_MODS = frozenset({
+    "subprocess", "shutil", "socket", "urllib", "requests", "http", "ftplib", "smtplib",
+    "sqlite3", "webbrowser", "ctypes", "multiprocessing", "threading", "asyncio",
+})
+_UNSAFE_OS_ATTRS = frozenset({
+    "system", "popen", "remove", "unlink", "rmdir", "makedirs", "mkdir", "rename", "replace",
+    "chmod", "chown", "kill", "fork", "spawn", "execv", "execl", "putenv", "unsetenv",
+})
+_UNSAFE_ATTRS = frozenset({
+    "write_text", "write_bytes", "unlink", "rmdir", "mkdir", "makedirs", "rmtree", "copytree",
+    "touch", "symlink_to", "hardlink_to", "Popen", "check_call", "check_output", "urlopen",
+    "sleep", "kill", "terminate", "system", "popen",
+})
+_UNSAFE_PARAMS = frozenset({"root", "croot", "conn", "sock", "client", "session", "db"})
+
+
+def _is_safe_to_probe(fn: ast.AST) -> bool:
+    """True only when fn is a synchronous pure/read-only function safe for 1-shot oracle probing."""
+    if not isinstance(fn, ast.FunctionDef):
+        return False
+    all_args = list(fn.args.posonlyargs) + list(fn.args.args) + list(fn.args.kwonlyargs)
+    if any(a.arg in _UNSAFE_PARAMS for a in all_args):
+        return False
+    for node in ast.walk(fn):
+        if isinstance(node, (ast.Yield, ast.YieldFrom, ast.Global, ast.Nonlocal, ast.AsyncFunctionDef)):
+            return False
+        if isinstance(node, ast.Call):
+            f = node.func
+            if isinstance(f, ast.Name) and f.id in _UNSAFE_CALLS:
+                return False
+            if isinstance(f, ast.Attribute):
+                if f.attr in _UNSAFE_ATTRS:
+                    return False
+                if isinstance(f.value, ast.Name):
+                    if f.value.id in _UNSAFE_MODS:
+                        return False
+                    if f.value.id == "os" and f.attr in _UNSAFE_OS_ATTRS:
+                        return False
+    return True
+
+
+def _synthesize_inputs(fn: ast.FunctionDef, limit: int = 6) -> List[List[Any]]:
+    """Synthesize up to limit JSON-serializable positional argument lists from fn's AST and annotations."""
+    pos_args = list(fn.args.posonlyargs) + list(fn.args.args)
+    n_pos = len(pos_args)
+    n_req = n_pos - len(fn.args.defaults)
+    if n_pos == 0:
+        return [[]]
+    if n_req > 4:
+        return []
+    use_n = min(n_pos, max(1, n_req))
+
+    dict_keys: List[str] = []
+    str_lits: List[str] = []
+    int_lits: List[int] = []
+    for n in ast.walk(fn):
+        if isinstance(n, ast.Call) and isinstance(n.func, ast.Attribute) and n.func.attr == "get":
+            if n.args and isinstance(n.args[0], ast.Constant) and isinstance(n.args[0].value, str):
+                dict_keys.append(n.args[0].value)
+        elif isinstance(n, ast.Subscript) and isinstance(n.slice, ast.Constant) and isinstance(n.slice.value, str):
+            dict_keys.append(n.slice.value)
+        elif isinstance(n, ast.Compare):
+            for c in [n.left] + list(n.comparators):
+                if isinstance(c, ast.Constant):
+                    if isinstance(c.value, str) and len(c.value) <= 24:
+                        str_lits.append(c.value)
+                    elif isinstance(c.value, int) and not isinstance(c.value, bool) and -1000 <= c.value <= 1000:
+                        int_lits.append(c.value)
+
+    sample_dict: Dict[str, Any] = {k: 1 for k in dict.fromkeys(dict_keys) if k}
+    sample_dict_str: Dict[str, Any] = {k: "a" for k in dict.fromkeys(dict_keys) if k}
+
+    def _cands_for(arg: ast.arg) -> List[Any]:
+        ann = ast.unparse(arg.annotation).lower() if arg.annotation is not None else ""
+        vals: List[Any] = []
+        if "bool" in ann:
+            vals.extend([True, False])
+        elif "int" in ann:
+            vals.extend([0, 1, -1] + int_lits[:2])
+        elif "float" in ann:
+            vals.extend([0.0, 1.0, -0.5])
+        elif "dict" in ann or "mapping" in ann:
+            if sample_dict:
+                vals.append(sample_dict)
+                vals.append(sample_dict_str)
+            vals.append({})
+        elif "list" in ann or "sequence" in ann or "iterable" in ann:
+            vals.extend([[], ["a"], [1, 2]])
+        elif "str" in ann:
+            vals.extend([""] + list(dict.fromkeys(str_lits))[:3] + ["a"])
+        else:
+            if sample_dict:
+                vals.append(sample_dict)
+            vals.extend(list(dict.fromkeys(str_lits))[:2])
+            vals.extend([None, "", "a", 0, 1, {}, []])
+        if "optional" in ann or "none" in ann:
+            vals.insert(0, None)
+        out: List[Any] = []
+        for v in vals:
+            if v not in out:
+                out.append(v)
+        return out or [None, "", 0]
+
+    per_arg = [_cands_for(pos_args[i]) for i in range(use_n)]
+    combos: List[List[Any]] = []
+    if use_n == 1:
+        for v in per_arg[0][:limit]:
+            combos.append([v])
+    else:
+        max_len = max(len(c) for c in per_arg)
+        for idx in range(min(limit, max_len)):
+            row = [c[idx % len(c)] for c in per_arg]
+            if row not in combos:
+                combos.append(row)
+    return combos[:limit]
+
+
+_ORACLE_SCRIPT = """
+import importlib, json, sys
+mod_name, sym_name, raw_inputs = sys.argv[1], sys.argv[2], sys.argv[3]
+inputs = json.loads(raw_inputs)
+mod = importlib.import_module(mod_name)
+fn = getattr(mod, sym_name)
+out = []
+for args in inputs:
+    a_repr = ", ".join(repr(a) for a in args)
+    try:
+        res = fn(*args)
+        r_repr = repr(res)
+        if " object at 0x" in r_repr or len(r_repr) > 80:
+            continue
+        out.append({"args": a_repr, "res": r_repr, "exc": False})
+    except Exception as exc:
+        out.append({"args": a_repr, "res": type(exc).__name__, "exc": True})
+print(json.dumps(out))
+"""
+
+
+def probe_oracle(croot: Path, goal: Dict[str, Any], max_chars: Optional[int] = None,
+                 timeout: float = 3.0) -> str:
+    """Safely probe a pure test_growth target in a single windowless subprocess and format <= max_chars."""
+    from core import winhide
+
+    cap = oracle_max_chars() if max_chars is None else max(0, int(max_chars))
+    if cap < 80 or not goal.get("file") or not goal.get("symbol"):
+        return ""
+    croot = Path(croot)
+    target = croot / str(goal["file"])
+    if not target.is_file():
+        return ""
+    try:
+        src = target.read_text(encoding="utf-8", errors="ignore")
+        tree = ast.parse(src)
+    except (OSError, SyntaxError):
+        return ""
+    sym = str(goal["symbol"])
+    fn = next((n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == sym), None)
+    if fn is None or not _is_safe_to_probe(fn):
+        return ""
+    inputs = _synthesize_inputs(fn, limit=6)
+    if not inputs:
+        return ""
+    mod = _module(str(goal["file"]))
+    env = dict(os.environ)
+    env["PYTHONPATH"] = str(croot) + (os.pathsep + env["PYTHONPATH"] if env.get("PYTHONPATH") else "")
+    kw: Dict[str, Any] = {
+        "cwd": str(croot),
+        "capture_output": True,
+        "text": True,
+        "timeout": timeout,
+        "env": env,
+    }
+    if winhide.enabled():
+        kw = winhide.hidden_kwargs(kw)
+    try:
+        proc = subprocess.run([sys.executable, "-c", _ORACLE_SCRIPT, mod, sym, json.dumps(inputs)], **kw)
+    except Exception:
+        return ""
+    if proc.returncode != 0 or not (proc.stdout or "").strip():
+        return ""
+    try:
+        rows = json.loads(proc.stdout.strip().splitlines()[-1])
+    except Exception:
+        return ""
+    if not isinstance(rows, list) or not rows:
+        return ""
+    ok_rows = [r for r in rows if isinstance(r, dict) and not r.get("exc")]
+    exc_rows = [r for r in rows if isinstance(r, dict) and r.get("exc")]
+    chosen = (ok_rows[:4] + exc_rows[:1])[:4]
+    if not chosen:
+        return ""
+    header = "Observed runtime examples (verified on current code):\n"
+    out = header
+    for r in chosen:
+        if r.get("exc"):
+            line = f"  {sym}({r['args']}) -> raises {r['res']}\n"
+        else:
+            line = f"  {sym}({r['args']}) == {r['res']}\n"
+        if len(out) + len(line) > cap:
+            break
+        out += line
+    return out if out != header else ""
+
+
 def prompt(croot: Path, goal: Dict[str, Any], feedback: str = "") -> str:
     src = (Path(croot) / goal["file"]).read_text(encoding="utf-8")
     tree = ast.parse(src)
@@ -504,9 +724,14 @@ def prompt(croot: Path, goal: Dict[str, Any], feedback: str = "") -> str:
         ctx = referenced_context(src, tree, fn)
         if ctx:
             ctx_block = f"\nModule definitions used by {goal['symbol']}:\n{ctx}\n"
+    oracle_block = ""
+    if oracle_probe_on():
+        ob = probe_oracle(Path(croot), goal)
+        if ob:
+            oracle_block = f"\n{ob}"
     fb_block = f"\nPrevious attempt failed — fix the test:\n{feedback[:600]}\n" if feedback else ""
     return (f"Goal: write a new pytest file that tests {mod}.{goal['symbol']}. No test covers it yet.\n"
-            f"{goal['file']} (current):\n{seg}\n{ctx_block}{fb_block}\n"
+            f"{goal['file']} (current):\n{seg}\n{ctx_block}{oracle_block}{fb_block}\n"
             f"Rules: start with: {imp}\nCall it with concrete inputs and assert the exact results the code above "
             "returns (include edge cases, e.g. both sides of each comparison). "
             "No mocks, no skips, no try/except, no files except tmp_path.\n"

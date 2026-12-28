@@ -138,3 +138,10 @@ above assumes the current 11.8 GB.
 - `test_growth` mutant & context fix (`ETHER_GROW_MUTANT_FIX`, `core/agent/test_growth.py`): fair per-symbol `referenced_context` slicing, `>=2` compiled mutant verification (28 viable candidates), and early `target_mutants` telemetry.
 - Prompt-level failed-diff avoidance (`ETHER_DUP_AVOID_DIFF`, `core/agent/sampling.py`, `sota.py`, `outcome.py`, `experience.py`): strictly budgeted (<=350 chars) `PREVIOUS FAILED ATTEMPTS (DO NOT REPEAT)` diff+reason injection + generic `experience.avoid` boilerplate deduplication.
 - See `docs/BATCH28.md` and `docs/results/batch28/replay.json`.
+
+## Batch 29 (shipped)
+- Adaptive exemplar relevance gate (`ETHER_MEMORY_STRICT_MATCH`, `ETHER_MEMORY_MIN_SCORE=0.35`, `core/agent/experience.py`): drops cross-route, mismatched-rule, and zero-overlap exemplars (**83.3% noise drop rate** on replay) so 4B prompts see only high-relevance matches.
+- AST-guided `type_check` context framing (`ETHER_TYPE_AST_CONTEXT`, `ETHER_TYPE_AST_CHARS=450`, `core/agent/agentic_ctx.py` & `goal_source.py`): injects compact scope annotations, callee return signatures, and class/TypedDict fields (**9/9 live mypy targets hit**, avg **154.1 chars**).
+- Grounded `test_growth` runtime oracle probing (`ETHER_GROW_ORACLE_PROBE`, `ETHER_GROW_ORACLE_CHARS=320`, `core/agent/test_growth.py`): safe, read-only, 1-shot windowless subprocess probe injects verified runtime examples (**12/12 live candidates hit**, avg **142.3 chars**; unsafe I/O skipped) under the unchanged 50% mutation-kill gate.
+- Surgical error-line localization (`ETHER_LOCALIZE_ERROR_SPAN`, `core/agent/goal_source.py`): prompt-only `# <-- TARGET ERROR: <code>` marker + 1-line surgical instruction (**3/3 hits**, avg **83.7 chars** overhead, defensively stripped on extract).
+- See `docs/BATCH29.md` and `docs/results/batch29/replay.json`.

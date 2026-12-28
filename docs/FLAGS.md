@@ -400,3 +400,15 @@ set user-wide it emptied the queue; remove it from the Windows user environment.
 | `ETHER_GROW_MUTANT_FIX` | 0 (host 1) | require >=2 compiled mutants per test_growth candidate, allocate fair per-symbol referenced_context budgets so multi-constant functions do not truncate later symbols, prioritize self-contained targets, and record target_mutants early |
 | `ETHER_DUP_AVOID_DIFF` | 0 (host 1) | record compact failed-edit diffs on local trajectories/session retries and inject a strictly budgeted PREVIOUS FAILED ATTEMPTS (DO NOT REPEAT) block into retry prompts (core/agent/sampling.py & sota.py) |
 | `ETHER_DUP_AVOID_CHARS` | 350 | maximum characters for the PREVIOUS FAILED ATTEMPTS (DO NOT REPEAT) retry block |
+
+## Batch 29 (docs/BATCH29.md)
+
+| flag | default | effect |
+|---|---|---|
+| `ETHER_MEMORY_STRICT_MATCH` | 0 (host 1) | enforce minimum relevance threshold (`ETHER_MEMORY_MIN_SCORE`) and require route/error-code alignment in `experience.retrieve()` so unrelated cross-route or mismatched-rule exemplars do not dilute 4B prompts |
+| `ETHER_MEMORY_MIN_SCORE` | 0.35 | minimum similarity+bonus score required for an exemplar to be shown when `ETHER_MEMORY_STRICT_MATCH=1` |
+| `ETHER_TYPE_AST_CONTEXT` | 0 (host 1) | extract compact AST type context (local annotations, callee signatures/returns, and class/TypedDict fields) for `type_check` goals in `core/agent/agentic_ctx.py` |
+| `ETHER_TYPE_AST_CHARS` | 450 | maximum characters for the AST-guided `Type context:` block injected into `type_check` prompts |
+| `ETHER_GROW_ORACLE_PROBE` | 0 (host 1) | run a safe, read-only, isolated 1-shot windowless subprocess probe on pure `test_growth` candidates and inject verified runtime examples into `test_growth.prompt()` |
+| `ETHER_GROW_ORACLE_CHARS` | 320 | maximum characters for the `Observed runtime examples` block injected into `test_growth` prompts |
+| `ETHER_LOCALIZE_ERROR_SPAN` | 0 (host 1) | mark the exact offending line in `lint` and `type_check` prompt snippets with a prompt-only `# <-- TARGET ERROR: <code>` marker and add a 1-line surgical edit instruction |

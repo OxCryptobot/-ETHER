@@ -1,0 +1,129 @@
+{
+  "batch": 29,
+  "pillar1_strict_match": {
+    "goals_tested": 2,
+    "loose_returned": 6,
+    "strict_returned": 2,
+    "candidates_evaluated": 12,
+    "dropped_route": 7,
+    "dropped_code": 2,
+    "dropped_score": 1,
+    "noise_drop_rate": 0.8333,
+    "exact_matches": [
+      {
+        "goal": "lint_SIM103_t1",
+        "kept": [
+          "lint_SIM103_a"
+        ]
+      },
+      {
+        "goal": "type_union_attr_t2",
+        "kept": [
+          "type_union_attr_c"
+        ]
+      }
+    ]
+  },
+  "pillar2_type_ast_context": {
+    "mypy_live_goals_found": 9,
+    "goals_tested": 9,
+    "hits": 9,
+    "hit_rate": 1.0,
+    "avg_chars": 154.1,
+    "max_chars": 329,
+    "samples": [
+      {
+        "goal": "type_call_arg_tool_runtime_make_llm_decide_fn",
+        "chars": 167,
+        "sample": "Type context:\nscope: (call_fn: Optional[CallFn], temperature: float, max_tokens: int) -> DecideFn\ndef _default_rose_call(self, messages: list[dict], **kwargs) -> dict"
+      },
+      {
+        "goal": "type_return_value_tool_runtime_make_llm_decide_fn",
+        "chars": 167,
+        "sample": "Type context:\nscope: (call_fn: Optional[CallFn], temperature: float, max_tokens: int) -> DecideFn\ndef _default_rose_call(self, messages: list[dict], **kwargs) -> dict"
+      },
+      {
+        "goal": "type_index_goal_source_gate",
+        "chars": 329,
+        "sample": "Type context:\nscope: (root: Path, goal: Dict[str, Any], baseline: Dict[str, str], suite: List[str], base_tamper: Optional[List[str]]) -> Dict[str, Any]\ndef run_pytest(root: Path, a"
+      }
+    ]
+  },
+  "pillar3_oracle_probe": {
+    "candidates_tested": 12,
+    "verified_oracle_hits": 12,
+    "hit_rate": 1.0,
+    "avg_chars": 142.3,
+    "max_chars": 227,
+    "unsafe_io_skipped": true,
+    "samples": [
+      {
+        "goal": "grow_batch_queue_sort_key",
+        "file": "core/batch_queue.py",
+        "symbol": "sort_key",
+        "chars": 185,
+        "examples": [
+          "sort_key({'priority': 1, 'id': 1}) == (1, 1)",
+          "sort_key(None) == (100, 0)",
+          "sort_key('') == (100, 0)",
+          "sort_key('a') == (100, 0)"
+        ]
+      },
+      {
+        "goal": "grow_learning_hinted_arms",
+        "file": "core/learning.py",
+        "symbol": "hinted_arms",
+        "chars": 103,
+        "examples": [
+          "hinted_arms('') == ()",
+          "hinted_arms('a') == ()"
+        ]
+      },
+      {
+        "goal": "grow_resume_normalize_stage",
+        "file": "core/loop/resume.py",
+        "symbol": "normalize_stage",
+        "chars": 112,
+        "examples": [
+          "normalize_stage('') == ''",
+          "normalize_stage('a') == 'a'"
+        ]
+      },
+      {
+        "goal": "grow_failure_graph_template_for",
+        "file": "core/failure_graph.py",
+        "symbol": "template_for",
+        "chars": 227,
+        "examples": [
+          "template_for('') == 'Runtime error: read stderr and make the smallest correct fix.'",
+          "template_for('a') == 'Runtime error: read stderr and make the smallest correct fix.'"
+        ]
+      }
+    ]
+  },
+  "pillar4_localize_span": {
+    "goals_tested": 3,
+    "hits": 3,
+    "avg_overhead_chars": 83.7,
+    "details": [
+      {
+        "goal": "lint_SIM103_learning_phase_for",
+        "target_line": 149,
+        "marker_present": true,
+        "overhead_chars": 83
+      },
+      {
+        "goal": "type_union_attr_experience_retrieve",
+        "target_line": 169,
+        "marker_present": true,
+        "overhead_chars": 87
+      },
+      {
+        "goal": "lint_F841_batch_queue_sort_key",
+        "target_line": 78,
+        "marker_present": true,
+        "overhead_chars": 81
+      }
+    ]
+  }
+}

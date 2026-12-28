@@ -1911,6 +1911,65 @@ def _test_source(root: Path, nodeid: str) -> str:
 EXEMPLAR_HEAD = "A different fix that passed this repo's tests before"
 
 
+
+def localize_error_span_on() -> bool:
+    """Batch 29 (ETHER_LOCALIZE_ERROR_SPAN, code default off, host on): mark the exact offending
+    line in lint / type_check code snippets with a prompt-only inline marker."""
+    return os.getenv("ETHER_LOCALIZE_ERROR_SPAN", "0").strip().lower() in ("1", "on", "true", "yes")
+
+
+def _goal_error_line(goal: Dict[str, Any]) -> int:
+    try:
+        ln = int(goal.get("line") or 0)
+        if ln > 0:
+            return ln
+    except (TypeError, ValueError):
+        pass
+    err = str(goal.get("error") or "")
+    m = re.search(r"(?:line\s+|:)(\d+)(?::|\b)", err)
+    return int(m.group(1)) if m else 0
+
+
+def _goal_short_code(goal: Dict[str, Any]) -> str:
+    rule = str(goal.get("rule") or "").strip()
+    if rule:
+        return rule.split(":", 1)[-1][:32]
+    return str(goal.get("error_kind") or "error").strip()[:32]
+
+
+def localize_snippet(path: Path, symbol: str, snippet: str, goal: Dict[str, Any]) -> tuple[str, bool]:
+    """Annotate the exact offending line in snippet for lint/type_check goals (prompt-only)."""
+    if not snippet or goal.get("span"):
+        return snippet, False
+    is_static = (
+        str(goal.get("kind") or "") == "lint"
+        or str(goal.get("via") or "") in ("lint", "type_check")
+        or str(goal.get("checker") or "") == "mypy"
+    )
+    if not is_static:
+        return snippet, False
+    err_line = _goal_error_line(goal)
+    if err_line <= 0:
+        return snippet, False
+    try:
+        tree = ast.parse(Path(path).read_text(encoding="utf-8", errors="ignore"))
+    except (OSError, SyntaxError):
+        return snippet, False
+    span = _span(tree, symbol) or (_assign_span(tree, symbol) if "." not in symbol else None)
+    if not span:
+        return snippet, False
+    start, end = span
+    if not (start <= err_line <= end):
+        return snippet, False
+    lines = snippet.splitlines()
+    idx = err_line - start
+    if 0 <= idx < len(lines) and "# <-- TARGET ERROR:" not in lines[idx]:
+        code = _goal_short_code(goal)
+        lines[idx] = f"{lines[idx]}  # <-- TARGET ERROR: {code}"
+        return "\n".join(lines), True
+    return snippet, False
+
+
 LAST_MEMORY: Dict[str, Any] = {}  # batch 20: what the last build_prompt showed
 
 
@@ -2008,6 +2067,23 @@ def build_prompt(root: Path, goal: Dict[str, Any], behaviour: Any = None, feedba
                     parts.append(xctx)
     except Exception:
         pass
+    try:  # batch 29: AST-guided type_check context framing (ETHER_TYPE_AST_CONTEXT)
+        from core.agent import agentic_ctx as _ac
+
+        if _ac.type_ast_context_on():
+            keep_t = min(len(current or ""), budget // 2) if (use_ctx or goal.get("span")) else 0
+            room_t = min(_ac.max_type_ast_chars(), max(0, budget - sum(len(p) for p in parts) - len(tail) - len(addon) - keep_t - 60))
+            if room_t >= 80:
+                tctx = _ac.type_ast_context(croot, goal, max_chars=room_t)
+                if tctx:
+                    parts.append(tctx)
+    except Exception:
+        pass
+    localized = False
+    if current and not goal.get("span") and localize_error_span_on():
+        current, localized = localize_snippet(croot / goal["file"], goal["symbol"], current, goal)
+        if localized:
+            tail += "Keep your edit minimal and focused on the marked line.\n"
     fixed = sum(len(p) for p in parts) + len(tail) + len(addon) + 40
     room = max(200, budget - fixed)
     if use_ctx or goal.get("span"):
@@ -2034,6 +2110,8 @@ def extract_function(reply: str, symbol: str, repair: bool = False) -> str:
     LAST_REPAIR.clear()
     text = (reply or "").replace("\r\n", "\n")
     text = re.sub(r"```(?:python)?", "", text)
+    if "# <-- TARGET ERROR:" in text:
+        text = re.sub(r"[ \t]*# <-- TARGET ERROR:[^\n]*", "", text)
     m = re.search(rf"^([ \t]*)(?:async\s+)?def {re.escape(name)}\s*\(", text, re.M)
     if not m:
         return ""

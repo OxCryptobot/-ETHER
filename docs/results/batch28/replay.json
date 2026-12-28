@@ -1,0 +1,76 @@
+{
+  "batch": 28,
+  "pillars": {
+    "struct_gate_v2": {
+      "f6a3e64f6a_v1_ok": true,
+      "f6a3e64f6a_v2_ok": false,
+      "f6a3e64f6a_v2_reasons": [
+        "_budget_ok() adds 'self' to module-level function",
+        "replaces stateful/logic body of _budget_ok() with trivial 1-statement stub"
+      ],
+      "03704c46bd_v1_ok": true,
+      "03704c46bd_v2_ok": false,
+      "03704c46bd_v2_reasons": [
+        "call to _budget_ok() passes dummy parameter-name string literals ('self', 'budget', 'cost')"
+      ]
+    },
+    "supply_autogrow": {
+      "lint_ext_v2_only": 3,
+      "lint_ext_autogrow": 74,
+      "net_new_selectable": 71,
+      "top_rules": {
+        "SIM103": 19,
+        "PIE810": 10,
+        "SIM102": 7,
+        "C420": 7,
+        "SIM108": 6,
+        "RET504": 6,
+        "UP031": 5,
+        "SIM114": 3,
+        "RET503": 2,
+        "UP034": 2,
+        "C416": 1,
+        "B007": 1
+      }
+    },
+    "test_growth_mutant_fix": {
+      "viable_candidates_ge2_mutants": 28,
+      "hinted_arms_all_3_constants_present": true,
+      "phase_for_check": {
+        "ok": true,
+        "runs": 3,
+        "mutants": 6,
+        "killed": 3,
+        "need": 3,
+        "regressions": 0,
+        "stage": "kept"
+      }
+    },
+    "dup_avoid_diff": {
+      "block_chars": 214,
+      "budget_chars": 350,
+      "within_budget": true,
+      "preview": "PREVIOUS FAILED ATTEMPTS (DO NOT REPEAT):\n1) [structure blocked: stub] -calls = int(st.get('calls', 0)) | +return cost <= budget\n2) [tests failed] -return _budget_ok() | +return _budget_ok('self', 'budget', 'cost')"
+    },
+    "memory_ab_snapshot": {
+      "ctl": {
+        "avoid_shown": 0,
+        "gate_reached": 258,
+        "keep_rate": 0.0222,
+        "kept": 15,
+        "n": 675,
+        "shown": 0,
+        "target_pass": 34
+      },
+      "mem": {
+        "avoid_shown": 519,
+        "gate_reached": 225,
+        "keep_rate": 0.024,
+        "kept": 13,
+        "n": 541,
+        "shown": 501,
+        "target_pass": 34
+      }
+    }
+  }
+}

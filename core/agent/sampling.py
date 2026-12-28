@@ -209,3 +209,85 @@ def reverted_before(root: Path, goal_id: str, h: str, fh: str,
         rows = trajectories(root)
     return any(r.get("goal") == goal_id and r.get("reply_hash") == h and r.get("file_hash") == fh
                and r.get("kind") == "fail" for r in rows)
+
+
+def dup_avoid_diff_on() -> bool:
+    """Batch 28 (ETHER_DUP_AVOID_DIFF, code default off, host on): inject a compact, strictly budgeted
+    (<= ETHER_DUP_AVOID_CHARS, default 350) summary of the last 1-2 failed edits + failure reasons into
+    retry prompts so 4B does not repeat identical failed diffs."""
+    return os.getenv("ETHER_DUP_AVOID_DIFF", "0").strip().lower() in ("1", "on", "true", "yes")
+
+
+def dup_avoid_chars() -> int:
+    try:
+        return max(120, min(800, int(os.getenv("ETHER_DUP_AVOID_CHARS", "350"))))
+    except ValueError:
+        return 350
+
+
+def compact_diff(before: str, after: str, max_chars: int = 140) -> str:
+    """Tight -/+ hunk summary of changed lines between before and after, capped at max_chars."""
+    import difflib
+
+    if before == after:
+        return "(no change)"
+    lines = []
+    for ln in difflib.unified_diff(before.splitlines(), after.splitlines(), lineterm="", n=0):
+        if ln.startswith(("---", "+++", "@@")):
+            continue
+        s = ln[0] + ln[1:].strip()
+        if s not in ("-", "+"):
+            lines.append(s)
+    out = " | ".join(lines)
+    if len(out) > max_chars:
+        out = out[: max(0, max_chars - 3)].rstrip() + "..."
+    return out
+
+
+def failed_diff_block(rows: List[Dict[str, Any]], goal_id: str,
+                      extra: Optional[List[Dict[str, str]]] = None,
+                      max_chars: Optional[int] = None, limit: int = 2) -> str:
+    """Strictly budgeted (<= max_chars) 'PREVIOUS FAILED ATTEMPTS (DO NOT REPEAT):' block from the
+    last 1-2 failed edits for goal_id (combining trajectory rows and in-session retries)."""
+    cap = dup_avoid_chars() if max_chars is None else max(80, int(max_chars))
+    items: List[Dict[str, str]] = []
+    seen = set()
+    for e in reversed(extra or []):
+        why = str(e.get("why") or "failed").strip()[:70]
+        diff = str(e.get("diff") or "").strip()[:120]
+        key = (why, diff)
+        if (why or diff) and key not in seen:
+            seen.add(key)
+            items.append({"why": why, "diff": diff})
+        if len(items) >= limit:
+            break
+    if len(items) < limit and goal_id:
+        for r in reversed(rows or []):
+            if r.get("goal") != goal_id or r.get("kind") != "fail":
+                continue
+            why = str(r.get("note") or "failed").strip()[:70]
+            diff = str(r.get("failed_diff") or "").strip()[:120]
+            if not diff and not why:
+                continue
+            key = (why, diff)
+            if key not in seen:
+                seen.add(key)
+                items.append({"why": why, "diff": diff})
+            if len(items) >= limit:
+                break
+    if not items:
+        return ""
+    head = "PREVIOUS FAILED ATTEMPTS (DO NOT REPEAT):"
+    lines = [head]
+    used = len(head)
+    for idx, it in enumerate(items, 1):
+        entry = f"{idx}) [{it['why']}] {it['diff']}" if it["diff"] else f"{idx}) [{it['why']}]"
+        rem = cap - used - 1
+        if rem < 24:
+            break
+        if len(entry) > rem:
+            entry = entry[: max(0, rem - 3)].rstrip() + "..."
+        lines.append(entry)
+        used += 1 + len(entry)
+    out = "\n".join(lines)
+    return out[:cap]

@@ -386,3 +386,17 @@ set user-wide it emptied the queue; remove it from the Windows user environment.
 | `ETHER_ROUTE_LEDGER_SEED` | 0 (host 1) | monotonically seed zero-keep lifetime route counts from bandit_<kind>.json into route_ledger so aged-out dead routes (e.g. sbfl 0/659) stay retired |
 | `ETHER_DUP_TEMP_ESCAPE` | 0 (host 1) | bump only a retry that already hit a duplicate-reply miss at T=0.0 to ETHER_DUP_ESCAPE_TEMP (capped by ETHER_TEMP_HOT_MAX) |
 | `ETHER_DUP_ESCAPE_TEMP` | 0.25 | sampling temperature used for a single duplicate-reply escape retry |
+
+## Batch 28 (docs/BATCH28.md)
+
+| flag | default | effect |
+|---|---|---|
+| `ETHER_STRUCT_GATE_V2` | 0 (host 1) | AST structural keep guards in core/agent/keep_guard.py rejecting signature drift (adding self/cls to module-level functions or changing required arg counts), dummy parameter-name string-literal call stand-ins (e.g. `_budget_ok("self", "budget", "cost")`), and 1-statement stubbing of stateful/logic functions even under 25 lines |
+| `ETHER_SUPPLY_AUTOGROW` | 0 (host 1) | bypass scout dry exponential backoff when selectable == 0 (rate-limited by ETHER_SCOUT_STARVE_COOLDOWN_S) and expand goal_supply lint discovery with LINT_EXT_RULES_V3 crisp single-function zero-import Ruff rules |
+| `ETHER_SCOUT_STARVE_COOLDOWN_S` | 300 | minimum seconds between scout runs during complete starvation (selectable == 0) when ETHER_SUPPLY_AUTOGROW=1 |
+| `ETHER_QUEUE_EPOCH_REFRESH` | 0 (host 1) | when selectable < floor, selectively reopen up to ETHER_EPOCH_REFRESH_MAX exhausted lint/type_check goals that were exhausted under an older capability epoch (once per epoch, skipping retired routes) |
+| `ETHER_CAPABILITY_EPOCH` | 28 (host 28) | monotonic capability epoch stamped when goals exhaust; bumping it lets ETHER_QUEUE_EPOCH_REFRESH reopen older exhausted goals once |
+| `ETHER_EPOCH_REFRESH_MAX` | 12 | maximum exhausted lint/type_check goals reopened per capability-epoch refresh pass |
+| `ETHER_GROW_MUTANT_FIX` | 0 (host 1) | require >=2 compiled mutants per test_growth candidate, allocate fair per-symbol referenced_context budgets so multi-constant functions do not truncate later symbols, prioritize self-contained targets, and record target_mutants early |
+| `ETHER_DUP_AVOID_DIFF` | 0 (host 1) | record compact failed-edit diffs on local trajectories/session retries and inject a strictly budgeted PREVIOUS FAILED ATTEMPTS (DO NOT REPEAT) block into retry prompts (core/agent/sampling.py & sota.py) |
+| `ETHER_DUP_AVOID_CHARS` | 350 | maximum characters for the PREVIOUS FAILED ATTEMPTS (DO NOT REPEAT) retry block |

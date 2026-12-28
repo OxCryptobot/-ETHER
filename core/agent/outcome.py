@@ -356,6 +356,8 @@ def record(root: Path, pick: Pick, result: Dict[str, Any]) -> Dict[str, Any]:
         row["pregate_repair"] = True  # batch 26: telemetry for Batch 25 pre-gate self-repair
     if pick.trace.get("grow_retried"):
         row["grow_retried"] = True  # batch 26: telemetry for Batch 24 test_growth repair retry
+    if pick.trace.get("failed_diff"):
+        row["failed_diff"] = str(pick.trace["failed_diff"])[:160]  # batch 28: compact diff for ETHER_DUP_AVOID_DIFF
     if "exemplar_eligible" in (pick.trace.get("bandit") or {}):
         row["exemplar_eligible"] = bool(pick.trace["bandit"]["exemplar_eligible"])
     r01 = reward01(kind, result) if pick.kind in ("fix_test", "lint", "grow_test") else None

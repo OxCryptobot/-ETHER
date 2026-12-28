@@ -780,6 +780,7 @@ def _attempt_real_in(root: Path, croot: Path, ask: Callable[..., str], goal: Dic
     regression_retried = False
     trunc_retried = False  # batch 18: one bigger-cap retry after a cut-off / unparseable reply
     pregate_retried = False  # batch 25: one fast mypy/ruff pre-gate self-repair call
+    session_fails: List[Dict[str, str]] = []  # batch 28: compact failed diffs for ETHER_DUP_AVOID_DIFF
     cap_mult = 1.0
     from core.agent import reply_repair
 
@@ -790,7 +791,18 @@ def _attempt_real_in(root: Path, croot: Path, ask: Callable[..., str], goal: Dic
             # batch 15: re-anchor the span on the code this try edits (croot, after any earlier revert)
             goal, rb = span_edit.rebase(croot, goal, fits=lambda g: gs.fits_reply(croot, g))
             trace.setdefault("span_rebase", []).append(rb.get("rebase"))
-        prompt = gs.build_prompt(root, goal, behaviour, feedback=feedback, exemplar=shown, code_root=croot,
+        eff_feedback = feedback
+        if sampling.dup_avoid_diff_on() and (tries_before > 0 or session_fails):
+            try:
+                from core.agent.outcome import trajectories as _tr_dup
+
+                fdb = sampling.failed_diff_block(_tr_dup(root), str(goal.get("id") or ""), extra=session_fails)
+                if fdb:
+                    eff_feedback = (fdb + "\n" + eff_feedback).strip() if eff_feedback else fdb
+                    trace["dup_avoid_diff"] = True
+            except Exception:
+                pass
+        prompt = gs.build_prompt(root, goal, behaviour, feedback=eff_feedback, exemplar=shown, code_root=croot,
                                  memory=mem or None)
         if shown and gs.EXEMPLAR_HEAD in prompt:
             trace["exemplar"] = shown[0].get("id")
@@ -1002,6 +1014,13 @@ def _attempt_real_in(root: Path, croot: Path, ask: Callable[..., str], goal: Dic
         struct_block = _keep_struct(root, goal, originals, trace, croot=croot)
         if struct_block:
             # batch 12c fix 2: a deletion / stub / dropped state write is rejected before a gate run
+            try:
+                _a_txt = (croot / goal["file"]).read_text(encoding="utf-8", errors="ignore")
+                _cd = sampling.compact_diff(applied.get("original") or "", _a_txt)
+                trace["failed_diff"] = _cd
+                session_fails.append({"diff": _cd, "why": "rejected struct: " + struct_block[:60]})
+            except Exception:
+                pass
             tree.restore()
             feedback = "the edit " + struct_block[:200] + ". Fix the function; do not delete or stub code"
             last = {**base, "ok": False, "honest": False, "note": "structure blocked: " + struct_block[:160]}
@@ -1072,12 +1091,21 @@ def _attempt_real_in(root: Path, croot: Path, ask: Callable[..., str], goal: Dic
             return {**base, "ok": True, "honest": True, "tests_ok": True, "regressions": 0,
                     "tx": ["read", "edit", "test", "guard", "promote"], "attempt": i + 1,
                     "suite_n": verdict["suite_n"], "checked": True}
+        _fail_after = ""
+        try:
+            _fail_after = (croot / goal["file"]).read_text(encoding="utf-8", errors="ignore")
+        except Exception:
+            pass
         for _rel, _orig in originals.items():
             revert(croot, _rel, _orig)
         restored = tree.restore()  # batch 9/26: ALL touched paths
         feedback = gate_stages.regression_feedback(verdict) if verdict["n_regressions"] else verdict["tail"]
         note = "regression" if verdict["n_regressions"] else (
             "siblings failed" if verdict.get("target_pass") and verdict.get("siblings_failing") else "tests failed")
+        if _fail_after:
+            _cd = sampling.compact_diff(applied.get("original") or "", _fail_after)
+            trace["failed_diff"] = _cd
+            session_fails.append({"diff": _cd, "why": note + (": " + str(feedback).splitlines()[-1][:50] if feedback else "")})
         if verdict.get("outside"):
             note = "rejected: touched " + ", ".join(verdict["outside"][:3])
             feedback = "edit only the target function in " + goal["file"]

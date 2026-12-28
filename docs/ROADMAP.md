@@ -131,3 +131,10 @@ above assumes the current 11.8 GB.
 - Memory-safe `host_selfcheck` (`ETHER_SELFCHECK_LIGHT`, `scripts/host_selfcheck.py`): short-lived hidden subprocess releases 100% of module RAM + automatic AST fallback on `MemoryError`.
 - Bandit-seeded `route_ledger` + duplicate-reply temperature escape (`ETHER_ROUTE_LEDGER_SEED`, `ETHER_ROUTE_RETIRE_N=150`, `ETHER_DUP_TEMP_ESCAPE`): retires `sbfl` (0/659), `test_import` (0/243), and `variant` (0/209) immediately; breaks T=0.0 duplicate-reply loops.
 - See `docs/BATCH27.md` and `docs/results/batch27/replay.json`.
+
+## Batch 28 (shipped)
+- `gems/rose_quartz/burst.py` restore + AST Structural Gate V2 (`ETHER_STRUCT_GATE_V2`, `core/agent/keep_guard.py`): rejects signature drift, dummy parameter-name string-literal call stand-ins, and 1-statement stateful/logic stubbing even on short functions (blocks both historical `f6a3e64f6a` and `03704c46bd` edits).
+- Autonomous supply growth + capability-epoch refresh (`ETHER_SUPPLY_AUTOGROW`, `ETHER_QUEUE_EPOCH_REFRESH`, `ETHER_CAPABILITY_EPOCH=28`): expands crisp single-function Ruff rules (`lint_ext` 3 -> 74, +71 net new selectable goals), bypasses scout dry-cooldown on starvation (300 s min), and selectively reopens up to 12 old-epoch exhausted `lint`/`type_check` goals once per epoch.
+- `test_growth` mutant & context fix (`ETHER_GROW_MUTANT_FIX`, `core/agent/test_growth.py`): fair per-symbol `referenced_context` slicing, `>=2` compiled mutant verification (28 viable candidates), and early `target_mutants` telemetry.
+- Prompt-level failed-diff avoidance (`ETHER_DUP_AVOID_DIFF`, `core/agent/sampling.py`, `sota.py`, `outcome.py`, `experience.py`): strictly budgeted (<=350 chars) `PREVIOUS FAILED ATTEMPTS (DO NOT REPEAT)` diff+reason injection + generic `experience.avoid` boilerplate deduplication.
+- See `docs/BATCH28.md` and `docs/results/batch28/replay.json`.

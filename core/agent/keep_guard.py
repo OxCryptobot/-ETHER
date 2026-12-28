@@ -71,6 +71,12 @@ def struct_on() -> bool:
     return _on("ETHER_KEEP_STRUCT")
 
 
+def struct_v2_on() -> bool:
+    """Batch 28 (ETHER_STRUCT_GATE_V2, code default off, host on): AST guards against signature drift,
+    dummy parameter-name string-literal stand-in args, and stateful/logic body stubbing on short functions."""
+    return _on("ETHER_STRUCT_GATE_V2")
+
+
 def guard_on() -> bool:
     return _on("ETHER_KEEP_GUARD")
 
@@ -271,6 +277,112 @@ def undefined_names(text: str, rel: str = "x.py") -> Optional[List[str]]:
     return names
 
 
+
+def _fn_param_info(fn: ast.AST) -> Tuple[List[str], int]:
+    """(all positional/kwonly param names, count of required positional+kwonly params)."""
+    args = getattr(fn, "args", None)
+    if args is None:
+        return [], 0
+    pos = list(getattr(args, "posonlyargs", [])) + list(getattr(args, "args", []))
+    kwo = list(getattr(args, "kwonlyargs", []))
+    names = [a.arg for a in pos] + [a.arg for a in kwo]
+    req_pos = max(0, len(pos) - len(getattr(args, "defaults", [])))
+    req_kwo = sum(1 for d in getattr(args, "kw_defaults", []) if d is None)
+    return names, req_pos + req_kwo
+
+
+def _sig_drift(o_defs: Dict[str, ast.AST], a_defs: Dict[str, ast.AST]) -> List[str]:
+    """Batch 28: reject incompatible signature drift (e.g. adding self/cls to module-level fn or changing required args)."""
+    out: List[str] = []
+    for q, a_fn in a_defs.items():
+        o_fn = o_defs.get(q)
+        if o_fn is None or isinstance(a_fn, ast.ClassDef) or isinstance(o_fn, ast.ClassDef):
+            continue
+        o_names, o_req = _fn_param_info(o_fn)
+        a_names, a_req = _fn_param_info(a_fn)
+        if "." not in q and a_names and a_names[0] in ("self", "cls") and (not o_names or o_names[0] != a_names[0]):
+            out.append(f"{q}() adds '{a_names[0]}' to module-level function")
+            continue
+        if a_req != o_req:
+            out.append(f"{q}() changes required parameters ({o_req} -> {a_req})")
+            continue
+        if len(a_names) < len(o_names) and o_names[:len(a_names)] != a_names:
+            out.append(f"{q}() changes parameter signature ({o_names} -> {a_names})")
+    return out
+
+
+def _call_dummy_hits(tree: ast.AST) -> List[Tuple[str, Tuple[str, ...]]]:
+    """Find calls passing string-literal positional args that mirror callee parameter names."""
+    callee_params: Dict[str, List[str]] = {}
+    for node in ast.walk(tree):
+        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
+            names, _ = _fn_param_info(node)
+            callee_params[node.name] = names
+    placeholders = {"self", "cls", "args", "kwargs"}
+    hits: List[Tuple[str, Tuple[str, ...]]] = []
+    for node in ast.walk(tree):
+        if not isinstance(node, ast.Call) or not node.args:
+            continue
+        if isinstance(node.func, ast.Name):
+            cname = node.func.id
+        elif isinstance(node.func, ast.Attribute):
+            cname = node.func.attr
+        else:
+            continue
+        str_args = [a.value for a in node.args if isinstance(a, ast.Constant) and isinstance(a.value, str)]
+        if not str_args:
+            continue
+        params = callee_params.get(cname, [])
+        pset = set(params) | placeholders
+        matched = [s for s in str_args if s in pset]
+        if len(matched) >= 2 and (len(matched) == len(str_args) or (params and matched == params[:len(matched)])):
+            hits.append((cname, tuple(matched)))
+        elif len(str_args) == 1 and str_args[0] in ("self", "cls") and params and params[0] == str_args[0]:
+            hits.append((cname, (str_args[0],)))
+    return hits
+
+
+def _dummy_str_args(o_tree: ast.AST, a_tree: ast.AST) -> List[str]:
+    """Batch 28: reject new calls passing parameter-name string literals as stand-ins (e.g. _budget_ok('self','budget','cost'))."""
+    before = set(_call_dummy_hits(o_tree))
+    out: List[str] = []
+    for cname, vals in _call_dummy_hits(a_tree):
+        if (cname, vals) in before:
+            continue
+        joined = ", ".join(repr(v) for v in vals[:4])
+        msg = f"call to {cname}() passes dummy parameter-name string literals ({joined})"
+        if msg not in out:
+            out.append(msg)
+    return out
+
+
+def _has_state_or_calls(fn: ast.AST) -> bool:
+    calls = 0
+    for node in ast.walk(fn):
+        if isinstance(node, ast.Call):
+            calls += 1
+        elif isinstance(node, (ast.Assign, ast.AugAssign, ast.AnnAssign)):
+            targets = node.targets if isinstance(node, ast.Assign) else [node.target]
+            if any(isinstance(t, (ast.Attribute, ast.Subscript)) for t in targets):
+                return True
+    return calls >= 2
+
+
+def _stateful_stub(o_fn: ast.AST, a_fn: ast.AST, q: str) -> str:
+    """Batch 28: reject replacing a stateful/logic function body (even <25 lines) with a trivial 1-statement stub."""
+    a_body = _body(a_fn)
+    if len(a_body) != 1 or _n_stmts(o_fn) < 3 or not _has_state_or_calls(o_fn):
+        return ""
+    s = a_body[0]
+    if not isinstance(s, (ast.Return, ast.Pass, ast.Expr)):
+        return ""
+    has_call = any(isinstance(n, ast.Call) for n in ast.walk(s))
+    has_mut = any(isinstance(n, (ast.Assign, ast.AugAssign, ast.AnnAssign)) for n in ast.walk(s))
+    if not has_call and not has_mut:
+        return f"replaces stateful/logic body of {q}() with trivial 1-statement stub"
+    return ""
+
+
 def structural(original: str, after: str, goal: Optional[Dict[str, Any]] = None, rel: str = "") -> Dict[str, Any]:
     """Reasons an edit is a deletion / stub / state break rather than a fix. ok=True when none."""
     rel = rel or str((goal or {}).get("file") or "x.py")
@@ -306,6 +418,16 @@ def structural(original: str, after: str, goal: Optional[Dict[str, Any]] = None,
             if o_s >= fn_min and a_s < o_s * (1.0 - fn_cap):
                 reasons.append(f"{q}() shrinks {o_s} -> {a_s} lines")
         reasons += _dropped_state(o_tree, a_tree)
+        if struct_v2_on():
+            reasons += _sig_drift(o_defs, a_defs)
+            reasons += _dummy_str_args(o_tree, a_tree)
+            for q, a_fn in a_defs.items():
+                o_fn = o_defs.get(q)
+                if o_fn is None or isinstance(a_fn, ast.ClassDef) or isinstance(o_fn, ast.ClassDef):
+                    continue
+                why_stub = _stateful_stub(o_fn, a_fn, q)
+                if why_stub:
+                    reasons.append(why_stub)
     if os.getenv("ETHER_KEEP_F821", "1") != "0":
         before_u, after_u = undefined_names(original, rel), undefined_names(after, rel)
         if before_u is not None and after_u is not None:

@@ -85,7 +85,11 @@ def refill(root: Path, now: float | None = None) -> Dict[str, Any]:
         last_s = datetime.fromisoformat(str(last)).timestamp() if last else None
     except ValueError:
         last_s = None
-    if last_s is not None and now - last_s < cooldown_s(data):
+    from core.agent import goal_supply as _gsup
+
+    starve_bypass = before == 0 and _gsup.autogrow_on()
+    eff_cd = float(_int("ETHER_SCOUT_STARVE_COOLDOWN_S", 300)) if starve_bypass else cooldown_s(data)
+    if last_s is not None and now - last_s < eff_cd:
         return {"ran": False, "selectable": before, "why": "cooldown", "dry": int(data.get("scout_dry") or 0)}
     data["scout_ts"] = datetime.fromtimestamp(now, timezone.utc).isoformat()
     gs.save_index(root, data)

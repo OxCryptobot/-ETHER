@@ -32,6 +32,16 @@ LINT_EXT_RULES = ("F823", "F632", "F601", "F602", "F631", "F702", "F704", "F706"
 # (B007 unused loop var, B018 useless expr, B023 loop var closure bug, B904 raise without from,
 # B905 zip without strict, F541 f-string without placeholders). Adds 15+ real lint goals on the repo.
 LINT_EXT_RULES_V2 = ("B007", "B018", "B023", "B904", "B905", "F541")
+# Batch 28 (ETHER_SUPPLY_AUTOGROW, code default off, host on): crisp single-function Ruff rules
+# requiring zero new imports, measured to add 100+ real selectable lint goals across core/gems/scripts.
+LINT_EXT_RULES_V3 = (
+    "C401", "C408", "C416", "C420",
+    "SIM102", "SIM103", "SIM108", "SIM114",
+    "RET503", "RET504",
+    "PIE808", "PIE810",
+    "UP031", "UP034",
+    "B010",
+)
 
 
 def enabled() -> bool:
@@ -57,6 +67,12 @@ def lint_v2_on() -> bool:
     return os.getenv("ETHER_SUPPLY_LINT_V2", "0").strip().lower() in ("1", "on", "true", "yes")
 
 
+def autogrow_on() -> bool:
+    """Batch 28 (ETHER_SUPPLY_AUTOGROW, code default off, host on): bypass scout dry-cooldown on
+    complete starvation (selectable == 0) and expand safe single-function lint discovery."""
+    return os.getenv("ETHER_SUPPLY_AUTOGROW", "0").strip().lower() in ("1", "on", "true", "yes")
+
+
 def lint_rules() -> List[str]:
     raw = os.getenv("ETHER_SUPPLY_LINT_RULES")
     if raw is not None:
@@ -64,6 +80,8 @@ def lint_rules() -> List[str]:
     base = list(LINT_EXT_RULES)
     if lint_v2_on():
         base += [r for r in LINT_EXT_RULES_V2 if r not in base]
+    if autogrow_on():
+        base += [r for r in LINT_EXT_RULES_V3 if r not in base]
     return base
 
 

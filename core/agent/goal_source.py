@@ -1741,6 +1741,79 @@ def why_blocked(root: Path, skip: Iterable[str] = ()) -> Dict[str, Any]:
     return out
 
 
+def epoch_refresh_on() -> bool:
+    """Batch 28 (ETHER_QUEUE_EPOCH_REFRESH, code default off, host on): when selectable == 0 (or below floor),
+    selectively reopen a bounded batch of lint/type_check goals exhausted under an older capability epoch."""
+    return os.getenv("ETHER_QUEUE_EPOCH_REFRESH", "0").strip().lower() in ("1", "on", "true", "yes")
+
+
+def capability_epoch() -> int:
+    try:
+        return max(0, int(os.getenv("ETHER_CAPABILITY_EPOCH", "28")))
+    except ValueError:
+        return 28
+
+
+def epoch_refresh_max() -> int:
+    try:
+        return max(1, int(os.getenv("ETHER_EPOCH_REFRESH_MAX", "12")))
+    except ValueError:
+        return 12
+
+
+def epoch_refresh(root: Path, now: Optional[float] = None, limit: Optional[int] = None) -> List[str]:
+    """Reopen up to limit exhausted lint/type_check goals that were exhausted under an older capability epoch.
+    Each goal is refreshed at most once per capability_epoch() so it cannot thrash."""
+    if not epoch_refresh_on():
+        return []
+    cur_epoch = capability_epoch()
+    if cur_epoch <= 0:
+        return []
+    data = load_index(root)
+    tries = data.setdefault("tries", {})
+    rounds = data.setdefault("rounds", {})
+    hist = data.setdefault("tries_hist", {})
+    ex_ep = data.setdefault("exhausted_epoch", {})
+    refreshed = data.setdefault("epoch_refreshed", {})
+    retired = retired_routes(root) if queue_floor_on() and retire_on() else set()
+    max_rounds = max(1, int(_env_float("ETHER_GOAL_MAX_ROUNDS", 2)))
+    cap = epoch_refresh_max() if limit is None else max(0, int(limit))
+    if cap <= 0:
+        return []
+
+    cands: List[tuple[int, int, str]] = []
+    for gid, row in (data.get("goals") or {}).items():
+        if gid in data.get("done", []):
+            continue
+        if int(tries.get(gid, 0)) < MAX_TRIES:
+            continue
+        route = route_of(row)
+        if retired and route in retired:
+            continue
+        if route not in ("lint", "type_check"):
+            continue
+        if int(refreshed.get(gid, 0)) >= cur_epoch:
+            continue
+        if int(ex_ep.get(gid, 0)) >= cur_epoch:
+            continue
+        # Prefer lint over type_check slightly, then lowest historical tries
+        prio = 0 if route == "lint" else 1
+        cands.append((prio, int(hist.get(gid, 0)) + int(tries.get(gid, 0)), gid))
+
+    cands.sort()
+    back: List[str] = []
+    for _, _, gid in cands[:cap]:
+        hist[gid] = int(hist.get(gid, 0)) + int(tries.get(gid, 0))
+        tries[gid] = 0
+        rounds[gid] = min(int(rounds.get(gid, 0)), max(0, max_rounds - 1))
+        refreshed[gid] = cur_epoch
+        back.append(gid)
+    if back:
+        data["epoch_refresh_last"] = {"ts": _now(), "epoch": cur_epoch, "n": len(back)}
+        save_index(root, data)
+    return back
+
+
 def mark(root: Path, goal_id: str, kept: bool) -> None:
     data = load_index(root)
     if kept:
@@ -1752,6 +1825,8 @@ def mark(root: Path, goal_id: str, kept: bool) -> None:
         tries = data.setdefault("tries", {})
         tries[goal_id] = int(tries.get(goal_id, 0)) + 1
         data.setdefault("tries_ts", {})[goal_id] = _now()
+        if tries[goal_id] >= MAX_TRIES:
+            data.setdefault("exhausted_epoch", {})[goal_id] = capability_epoch()
     save_index(root, data)
 
 

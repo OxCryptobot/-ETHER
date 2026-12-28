@@ -99,6 +99,13 @@ def retry_on() -> bool:
     return os.getenv("ETHER_GROW_RETRY", "0").strip().lower() in ("1", "on", "true", "yes")
 
 
+def mutant_fix_on() -> bool:
+    """Batch 28 (ETHER_GROW_MUTANT_FIX, code default off, host on): require >=2 compiled mutants per
+    candidate, allocate fair per-symbol referenced_context budgets so multi-constant functions are not
+    truncated before later symbols, prioritize self-contained targets, and record target_mutants early."""
+    return os.getenv("ETHER_GROW_MUTANT_FIX", "0").strip().lower() in ("1", "on", "true", "yes")
+
+
 SIDE_EFFECT_CALLS = ("chat_post(", "subprocess.", "urllib.", "requests.", "socket.", "sqlite3.", "shutil.")
 
 
@@ -166,11 +173,28 @@ def candidates(root: Path, limit: int = 0, dirs: Tuple[str, ...] = ("core",)) ->
                 n_mut = len(_sites(fn))
                 if n_mut == 0:
                     continue
-                out.append({"id": f"grow_{Path(rel).stem}_{fn.name}"[:80], "kind": "grow_test", "via": "test_growth",
-                            "file": rel, "symbol": fn.name, "test_file": test_path(rel, fn.name),
-                            "mutant_sites": n_mut, "lines": (fn.end_lineno or fn.lineno) - fn.lineno + 1,
-                            "error_kind": "TestGrowth", "error": f"no test references {_module(rel)}.{fn.name}"})
-    out.sort(key=lambda g: (g["lines"], g["id"]))
+                compiled_n = n_mut
+                ctx_truncated = False
+                if mutant_fix_on():
+                    compiled_n = len(mutants(src, fn.name))
+                    if compiled_n < 2:
+                        continue
+                    ctx_s = referenced_context(src, tree, fn)
+                    ctx_truncated = "# ... truncated" in ctx_s
+                row = {"id": f"grow_{Path(rel).stem}_{fn.name}"[:80], "kind": "grow_test", "via": "test_growth",
+                       "file": rel, "symbol": fn.name, "test_file": test_path(rel, fn.name),
+                       "mutant_sites": n_mut, "lines": (fn.end_lineno or fn.lineno) - fn.lineno + 1,
+                       "error_kind": "TestGrowth", "error": f"no test references {_module(rel)}.{fn.name}"}
+                if mutant_fix_on():
+                    row["compiled_mutants"] = compiled_n
+                    row["_ctx_trunc"] = ctx_truncated
+                out.append(row)
+    if mutant_fix_on():
+        out.sort(key=lambda g: (1 if g.get("_ctx_trunc") else 0, g["lines"], -int(g.get("compiled_mutants") or 0), g["id"]))
+        for g in out:
+            g.pop("_ctx_trunc", None)
+    else:
+        out.sort(key=lambda g: (g["lines"], g["id"]))
     return out[:limit] if limit else out
 
 
@@ -245,7 +269,8 @@ def mutants(src: str, symbol: str, k: Optional[int] = None) -> List[Dict[str, st
         step = len(sites) / k
         sites = [sites[int(j * step)] for j in range(k)]
     lines = src.splitlines(keepends=True)
-    head, tail = "".join(lines[: fn.lineno - 1 - len(fn.decorator_list)]), "".join(lines[fn.end_lineno:])
+    start = min((d.lineno for d in fn.decorator_list), default=fn.lineno) - 1
+    head, tail = "".join(lines[:start]), "".join(lines[fn.end_lineno:])
     out: List[Dict[str, str]] = []
     original = ast.unparse(fn)
     walk = list(ast.walk(fn))
@@ -337,6 +362,12 @@ def check(croot: Path, goal: Dict[str, Any], test_src: str, live_root: Optional[
     path = croot / rel
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(test_src, encoding="utf-8")
+    if mutant_fix_on():
+        try:
+            _orig_t = (croot / goal["file"]).read_text(encoding="utf-8")
+            v["target_mutants"] = len(mutants(_orig_t, goal["symbol"]))
+        except Exception:
+            v["target_mutants"] = 0
     v["stage"] = "stable"
     n_nodes = 0
     for _ in range(runs()):
@@ -412,8 +443,7 @@ def referenced_context(src: str, tree: ast.Module, fn: ast.FunctionDef, max_char
             and n.id not in params and n.id != fn.name}
     if not used:
         return ""
-    chunks: List[str] = []
-    total = 0
+    segs: List[str] = []
     for node in tree.body:
         if node is fn:
             continue
@@ -429,8 +459,29 @@ def referenced_context(src: str, tree: ast.Module, fn: ast.FunctionDef, max_char
         if not (names & used):
             continue
         seg = ast.get_source_segment(src, node) or ""
-        if not seg:
-            continue
+        if seg:
+            segs.append(seg)
+    if not segs:
+        return ""
+    if mutant_fix_on() and len(segs) > 1 and sum(len(s) + 2 for s in segs) > cap:
+        per = max(120, (cap - 2 * len(segs)) // len(segs))
+        chunks: List[str] = []
+        total = 0
+        for seg in segs:
+            rem = cap - total
+            if rem <= 60:
+                break
+            lim = min(per, rem)
+            if len(seg) > lim:
+                chunks.append(seg[: max(40, lim - 16)].rstrip() + "\n# ... truncated")
+                total += len(chunks[-1]) + 2
+            else:
+                chunks.append(seg)
+                total += len(seg) + 2
+        return "\n\n".join(chunks)
+    chunks = []
+    total = 0
+    for seg in segs:
         if total + len(seg) > cap:
             rem = cap - total
             if rem > 80:

@@ -171,8 +171,13 @@ def avoid(goal: Dict[str, Any], trajectories: List[Dict[str, Any]]) -> List[str]
         if t.get("goal") != goal.get("id") or t.get("kind") == "pass":
             continue
         note = str(t.get("note") or "").replace("_", " ").lower()
+        from core.agent import sampling as _samp
+
+        has_concrete_diff = _samp.dup_avoid_diff_on() and bool(t.get("failed_diff"))
         for pre, rule in AVOID:
             if note.startswith(pre) and rule not in out:
+                if has_concrete_diff and pre in ("duplicate reply", "tests failed"):
+                    break  # batch 28: concrete failed_diff_block replaces generic boilerplate
                 if sharpen_on() and "repeated" in rule and any("repeated" in x for x in out):
                     break
                 out.append(rule)

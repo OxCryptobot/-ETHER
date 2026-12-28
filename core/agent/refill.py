@@ -136,6 +136,14 @@ def keep_floor(root: Path, now: float, sel: int) -> Dict[str, Any]:
         except Exception as exc:
             out["supply_error"] = type(exc).__name__
         sel = _selectable(root)
+    if sel < gs.queue_floor_n() and gs.epoch_refresh_on():
+        try:
+            er = gs.epoch_refresh(root, now=now)
+            if er:
+                out["epoch_refresh"] = len(er)
+        except Exception as exc:
+            out["epoch_refresh_error"] = type(exc).__name__
+        sel = _selectable(root)
     out["selectable"] = sel
     return out
 

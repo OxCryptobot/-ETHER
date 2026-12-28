@@ -6,7 +6,7 @@ import json
 import os
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List
 
 import httpx
 
@@ -29,8 +29,26 @@ def burst_enabled() -> bool:
     )
 
 
-def _budget_ok(self, budget: int, cost: int) -> bool:
-    return cost <= budget
+def _budget_ok() -> bool:
+    max_calls: int = int(os.getenv("ETHER_BURST_MAX_CALLS", "40"))
+    STATE.parent.mkdir(parents=True, exist_ok=True)
+    day = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    st: Dict[str, Any] = {"day": day, "calls": 0}
+    if STATE.exists():
+        try:
+            data = json.loads(STATE.read_text(encoding="utf-8"))
+            if isinstance(data, dict):
+                st = data
+        except Exception:
+            pass
+    if st.get("day") != day:
+        st = {"day": day, "calls": 0}
+    calls = int(st.get("calls", 0))
+    if calls >= max_calls:
+        return False
+    st["calls"] = calls + 1
+    STATE.write_text(json.dumps(st, indent=2), encoding="utf-8")
+    return True
 
 
 def should_burst(objective: str, attempt: int, last_fail: bool) -> bool:
@@ -47,7 +65,7 @@ def should_burst(objective: str, attempt: int, last_fail: bool) -> bool:
 
 def chat(messages: List[Dict[str, str]], max_tokens: int = 2048) -> Dict[str, Any]:
     """Call OpenAI-compatible Chat Completions API."""
-    if not _budget_ok("self", "budget", "cost"):
+    if not _budget_ok():
         return {"ok": False, "error": "burst daily budget exhausted"}
 
     base = (

@@ -7,7 +7,7 @@
     "watch": 7843,
     "retired": 8787
   },
-  "app_alive_ts": "2026-12-24T17:05:48.231986+00:00",
+  "app_alive_ts": "2026-12-24T17:24:55.408435+00:00",
   "ollama": true,
   "stale": false,
   "goal": "index",
@@ -247,23 +247,8 @@
     "lint_F841_memory_Citrine__connect"
   ],
   "env_kept": 169,
-  "env_disk": 146.6,
+  "env_disk": 146.9,
   "env_history": [
-    {
-      "ts": "2026-12-22T20:21:05.099319+00:00",
-      "kept": 166,
-      "disk": 138.2
-    },
-    {
-      "ts": "2026-12-22T20:23:24.504699+00:00",
-      "kept": 166,
-      "disk": 138.2
-    },
-    {
-      "ts": "2026-12-22T20:28:34.183073+00:00",
-      "kept": 166,
-      "disk": 138.3
-    },
     {
       "ts": "2026-12-22T20:34:25.793509+00:00",
       "kept": 166,
@@ -488,6 +473,21 @@
       "ts": "2026-12-24T17:09:03.162391+00:00",
       "kept": 169,
       "disk": 146.6
+    },
+    {
+      "ts": "2026-12-24T17:15:10.454818+00:00",
+      "kept": 169,
+      "disk": 146.7
+    },
+    {
+      "ts": "2026-12-24T17:20:45.401266+00:00",
+      "kept": 169,
+      "disk": 146.7
+    },
+    {
+      "ts": "2026-12-24T17:30:21.979768+00:00",
+      "kept": 169,
+      "disk": 146.9
     }
   ],
   "skills": [
@@ -497,7 +497,7 @@
   "learning": {
     "present": true,
     "schema": 2,
-    "generated": "2026-12-24T17:09:02.709304+00:00",
+    "generated": "2026-12-24T17:30:21.495366+00:00",
     "stale": false,
     "attempts": 1263,
     "kept": 28,
@@ -520,9 +520,9 @@
       },
       "done": 19,
       "dropped": {
-        "no_repo_target": 27,
+        "no_repo_target": 30,
         "protected_target": 27,
-        "spec_drift": 141
+        "spec_drift": 147
       },
       "exhausted_detail": {
         "cooling": 0,
@@ -546,13 +546,13 @@
     }
   },
   "health": {
-    "health": "ok",
-    "supervisor": "ok",
-    "host": "ok",
-    "worst": null,
+    "health": "degraded",
+    "supervisor": "degraded",
+    "host": "degraded",
+    "worst": "queue: 63 open real goals, 0 selectable; skipped: exhausted 53, route_retired 10",
     "pull_failures": 0,
     "pull_fix": null,
-    "supervisor_ts": "2026-12-24T17:05:30.072381+00:00",
+    "supervisor_ts": "2026-12-24T17:20:46.767171+00:00",
     "supervisor_stale": false
   },
   "capabilities": {

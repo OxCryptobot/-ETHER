@@ -76,6 +76,8 @@ def evolution_status(evolution_data):
         
         if via is not None:
             after.append(reconstructed)
+    
+    return {"before": before, "after": after}
 
     # In the original error context, 'goals' was likely a list of these reconstructed items.
     # The error "Value of type 'int | str' is not indexable" suggests that somewhere 

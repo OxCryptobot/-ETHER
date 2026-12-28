@@ -495,6 +495,11 @@ def referenced_context(src: str, tree: ast.Module, fn: ast.FunctionDef, max_char
     return "\n\n".join(chunks)
 
 
+def oracle_v2_on() -> bool:
+    """Batch 30: branch-covering AST + module-constant oracle synthesis & distinct-output selection."""
+    return os.getenv("ETHER_GROW_ORACLE_V2", "0").strip().lower() in ("1", "on", "true", "yes")
+
+
 def oracle_probe_on() -> bool:
     """Batch 29 (ETHER_GROW_ORACLE_PROBE, code default off, host on): run a safe, read-only, isolated
     1-shot subprocess probe on pure test_growth candidates to inject verified runtime examples."""
@@ -549,7 +554,56 @@ def _is_safe_to_probe(fn: ast.AST) -> bool:
     return True
 
 
-def _synthesize_inputs(fn: ast.FunctionDef, limit: int = 6) -> List[List[Any]]:
+def _mine_module_constants(fn: ast.FunctionDef, tree: Optional[ast.Module]) -> Tuple[List[str], List[int], List[List[str]]]:
+    """Safely mine literal string/int keys from module-level constants referenced by fn."""
+    if tree is None:
+        return [], [], []
+    referenced: set[str] = {
+        n.id for n in ast.walk(fn) if isinstance(n, ast.Name) and isinstance(n.ctx, ast.Load)
+    }
+    if not referenced:
+        return [], [], []
+    str_vals: List[str] = []
+    int_vals: List[int] = []
+    key_groups: List[List[str]] = []
+    for st in tree.body:
+        name = ""
+        val_node: Optional[ast.AST] = None
+        if isinstance(st, ast.Assign) and len(st.targets) == 1 and isinstance(st.targets[0], ast.Name):
+            name, val_node = st.targets[0].id, st.value
+        elif isinstance(st, ast.AnnAssign) and isinstance(st.target, ast.Name) and st.value is not None:
+            name, val_node = st.target.id, st.value
+        if not name or name not in referenced or val_node is None:
+            continue
+        try:
+            lit = ast.literal_eval(val_node)
+        except Exception:
+            continue
+        if isinstance(lit, dict):
+            group: List[str] = []
+            for k in list(lit.keys())[:8]:
+                if isinstance(k, str) and 0 < len(k) <= 32:
+                    str_vals.append(k)
+                    group.append(k)
+                elif isinstance(k, int) and not isinstance(k, bool) and -10000 <= k <= 10000:
+                    int_vals.append(k)
+            if group:
+                key_groups.append(group)
+        elif isinstance(lit, (list, tuple, set, frozenset)):
+            group = []
+            for item in list(lit)[:8]:
+                if isinstance(item, str) and 0 < len(item) <= 32:
+                    str_vals.append(item)
+                    group.append(item)
+                elif isinstance(item, int) and not isinstance(item, bool) and -10000 <= item <= 10000:
+                    int_vals.append(item)
+            if group:
+                key_groups.append(group)
+    return list(dict.fromkeys(str_vals)), list(dict.fromkeys(int_vals)), key_groups
+
+
+def _synthesize_inputs(fn: ast.FunctionDef, limit: int = 6, tree: Optional[ast.Module] = None,
+                       v2: bool = False) -> List[List[Any]]:
     """Synthesize up to limit JSON-serializable positional argument lists from fn's AST and annotations."""
     pos_args = list(fn.args.posonlyargs) + list(fn.args.args)
     n_pos = len(pos_args)
@@ -563,10 +617,26 @@ def _synthesize_inputs(fn: ast.FunctionDef, limit: int = 6) -> List[List[Any]]:
     dict_keys: List[str] = []
     str_lits: List[str] = []
     int_lits: List[int] = []
+    float_lits: List[float] = []
+    delims: List[str] = []
     for n in ast.walk(fn):
-        if isinstance(n, ast.Call) and isinstance(n.func, ast.Attribute) and n.func.attr == "get":
-            if n.args and isinstance(n.args[0], ast.Constant) and isinstance(n.args[0].value, str):
+        if isinstance(n, ast.Call) and isinstance(n.func, ast.Attribute):
+            attr = n.func.attr
+            if attr == "get" and n.args and isinstance(n.args[0], ast.Constant) and isinstance(n.args[0].value, str):
                 dict_keys.append(n.args[0].value)
+            elif v2 and attr in ("startswith", "endswith") and n.args:
+                a0 = n.args[0]
+                if isinstance(a0, ast.Constant) and isinstance(a0.value, str) and len(a0.value) <= 24:
+                    str_lits.append(a0.value)
+                    str_lits.append(a0.value + "x")
+                elif isinstance(a0, (ast.Tuple, ast.List)):
+                    for el in a0.elts[:4]:
+                        if isinstance(el, ast.Constant) and isinstance(el.value, str) and len(el.value) <= 24:
+                            str_lits.append(el.value)
+            elif v2 and attr in ("partition", "split", "rsplit") and n.args:
+                a0 = n.args[0]
+                if isinstance(a0, ast.Constant) and isinstance(a0.value, str) and 1 <= len(a0.value) <= 3:
+                    delims.append(a0.value)
         elif isinstance(n, ast.Subscript) and isinstance(n.slice, ast.Constant) and isinstance(n.slice.value, str):
             dict_keys.append(n.slice.value)
         elif isinstance(n, ast.Compare):
@@ -574,11 +644,70 @@ def _synthesize_inputs(fn: ast.FunctionDef, limit: int = 6) -> List[List[Any]]:
                 if isinstance(c, ast.Constant):
                     if isinstance(c.value, str) and len(c.value) <= 24:
                         str_lits.append(c.value)
-                    elif isinstance(c.value, int) and not isinstance(c.value, bool) and -1000 <= c.value <= 1000:
+                    elif isinstance(c.value, int) and not isinstance(c.value, bool) and -10000 <= c.value <= 10000:
                         int_lits.append(c.value)
+                    elif v2 and isinstance(c.value, float) and -10000.0 <= c.value <= 10000.0:
+                        float_lits.append(c.value)
+                elif v2 and isinstance(c, (ast.Tuple, ast.List, ast.Set)):
+                    for el in c.elts[:6]:
+                        if isinstance(el, ast.Constant):
+                            if isinstance(el.value, str) and len(el.value) <= 24:
+                                str_lits.append(el.value)
+                            elif isinstance(el.value, int) and not isinstance(el.value, bool) and -10000 <= el.value <= 10000:
+                                int_lits.append(el.value)
 
-    sample_dict: Dict[str, Any] = {k: 1 for k in dict.fromkeys(dict_keys) if k}
-    sample_dict_str: Dict[str, Any] = {k: "a" for k in dict.fromkeys(dict_keys) if k}
+    mod_strs: List[str] = []
+    mod_ints: List[int] = []
+    key_groups: List[List[str]] = []
+    composite_strs: List[str] = []
+    if v2:
+        mod_strs, mod_ints, key_groups = _mine_module_constants(fn, tree)
+        if "|" in delims:
+            if len(key_groups) >= 2:
+                for k1 in key_groups[0][:2]:
+                    for k2 in key_groups[1][:2]:
+                        composite_strs.append(f"{k1}|{k2}")
+                        composite_strs.append(f"{k2}|{k1}")
+            elif key_groups:
+                for k1 in key_groups[0][:3]:
+                    composite_strs.append(f"{k1}|simple")
+            elif str_lits:
+                for k1 in list(dict.fromkeys(str_lits))[:3]:
+                    composite_strs.append(f"{k1}|simple")
+        elif delims and (mod_strs or str_lits):
+            d0 = delims[0]
+            pool = list(dict.fromkeys(mod_strs + str_lits))
+            if len(pool) >= 2:
+                composite_strs.append(f"{pool[0]}{d0}{pool[1]}")
+
+    uniq_dict_keys = [k for k in dict.fromkeys(dict_keys) if k]
+    sample_dict: Dict[str, Any] = {k: 1 for k in uniq_dict_keys}
+    sample_dict_str: Dict[str, Any] = {k: "a" for k in uniq_dict_keys}
+    sample_dict_zero: Dict[str, Any] = {k: 0 for k in uniq_dict_keys}
+
+    int_bounds: List[int] = []
+    if v2:
+        for k in list(dict.fromkeys(int_lits + mod_ints))[:4]:
+            for b in (k - 1, k, k + 1):
+                if b not in int_bounds:
+                    int_bounds.append(b)
+    float_bounds: List[float] = []
+    if v2:
+        for k in list(dict.fromkeys(float_lits))[:3]:
+            for b in (round(k - 0.5, 4), k, round(k + 0.5, 4)):
+                if b not in float_bounds:
+                    float_bounds.append(b)
+    if v2:
+        _inter: List[str] = []
+        _pools = [list(dict.fromkeys(composite_strs)), list(dict.fromkeys(str_lits)), list(dict.fromkeys(mod_strs))]
+        _ml = max((len(p) for p in _pools), default=0)
+        for _idx in range(_ml):
+            for _p in _pools:
+                if _idx < len(_p):
+                    _inter.append(_p[_idx])
+        mined_strs = list(dict.fromkeys(_inter))
+    else:
+        mined_strs = list(dict.fromkeys(str_lits))
 
     def _cands_for(arg: ast.arg) -> List[Any]:
         ann = ast.unparse(arg.annotation).lower() if arg.annotation is not None else ""
@@ -586,25 +715,50 @@ def _synthesize_inputs(fn: ast.FunctionDef, limit: int = 6) -> List[List[Any]]:
         if "bool" in ann:
             vals.extend([True, False])
         elif "int" in ann:
-            vals.extend([0, 1, -1] + int_lits[:2])
+            if v2 and int_bounds:
+                vals.extend(int_bounds[:6] + [0, 1, -1])
+            else:
+                vals.extend([0, 1, -1] + int_lits[:2])
         elif "float" in ann:
-            vals.extend([0.0, 1.0, -0.5])
+            if v2 and float_bounds:
+                vals.extend(float_bounds[:6] + [0.0, 1.0, -0.5])
+            else:
+                vals.extend([0.0, 1.0, -0.5])
         elif "dict" in ann or "mapping" in ann:
             if sample_dict:
                 vals.append(sample_dict)
                 vals.append(sample_dict_str)
+                if v2:
+                    vals.append(sample_dict_zero)
+                    if len(uniq_dict_keys) >= 2:
+                        vals.append({uniq_dict_keys[0]: 1})
             vals.append({})
         elif "list" in ann or "sequence" in ann or "iterable" in ann:
-            vals.extend([[], ["a"], [1, 2]])
+            if v2 and mined_strs:
+                vals.extend([[], [mined_strs[0]], mined_strs[:2], [1, 2]])
+            else:
+                vals.extend([[], ["a"], [1, 2]])
         elif "str" in ann:
-            vals.extend([""] + list(dict.fromkeys(str_lits))[:3] + ["a"])
+            if v2:
+                vals.extend(mined_strs[:7] + ["", "a"])
+            else:
+                vals.extend([""] + mined_strs[:3] + ["a"])
         else:
             if sample_dict:
                 vals.append(sample_dict)
-            vals.extend(list(dict.fromkeys(str_lits))[:2])
+                if v2:
+                    vals.append(sample_dict_zero)
+            if v2:
+                vals.extend(mined_strs[:5])
+                vals.extend(int_bounds[:4])
+            else:
+                vals.extend(mined_strs[:2])
             vals.extend([None, "", "a", 0, 1, {}, []])
         if "optional" in ann or "none" in ann:
-            vals.insert(0, None)
+            if v2:
+                vals.append(None)
+            else:
+                vals.insert(0, None)
         out: List[Any] = []
         for v in vals:
             if v not in out:
@@ -616,12 +770,27 @@ def _synthesize_inputs(fn: ast.FunctionDef, limit: int = 6) -> List[List[Any]]:
     if use_n == 1:
         for v in per_arg[0][:limit]:
             combos.append([v])
+        if v2 and n_pos >= 2 and len(combos) < limit:
+            arg2_cands = _cands_for(pos_args[1])[:2]
+            for v1 in per_arg[0][:2]:
+                for v2_val in arg2_cands:
+                    pair = [v1, v2_val]
+                    if pair not in combos and len(combos) < limit:
+                        combos.append(pair)
     else:
         max_len = max(len(c) for c in per_arg)
         for idx in range(min(limit, max_len)):
             row = [c[idx % len(c)] for c in per_arg]
             if row not in combos:
                 combos.append(row)
+        if v2 and len(combos) < limit:
+            base = [c[0] for c in per_arg]
+            for pos in range(use_n):
+                for alt in per_arg[pos][1:4]:
+                    row = list(base)
+                    row[pos] = alt
+                    if row not in combos and len(combos) < limit:
+                        combos.append(row)
     return combos[:limit]
 
 
@@ -667,7 +836,8 @@ def probe_oracle(croot: Path, goal: Dict[str, Any], max_chars: Optional[int] = N
     fn = next((n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == sym), None)
     if fn is None or not _is_safe_to_probe(fn):
         return ""
-    inputs = _synthesize_inputs(fn, limit=6)
+    v2 = oracle_v2_on()
+    inputs = _synthesize_inputs(fn, limit=10 if v2 else 6, tree=tree, v2=v2)
     if not inputs:
         return ""
     mod = _module(str(goal["file"]))
@@ -696,7 +866,21 @@ def probe_oracle(croot: Path, goal: Dict[str, Any], max_chars: Optional[int] = N
         return ""
     ok_rows = [r for r in rows if isinstance(r, dict) and not r.get("exc")]
     exc_rows = [r for r in rows if isinstance(r, dict) and r.get("exc")]
-    chosen = (ok_rows[:4] + exc_rows[:1])[:4]
+    if v2:
+        chosen = []
+        seen_res: set[str] = set()
+        for r in ok_rows:
+            rv = str(r.get("res") or "")
+            if rv not in seen_res and len(chosen) < 4:
+                seen_res.add(rv)
+                chosen.append(r)
+        for r in ok_rows:
+            if r not in chosen and len(chosen) < 4:
+                chosen.append(r)
+        if len(chosen) < 4 and exc_rows:
+            chosen.append(exc_rows[0])
+    else:
+        chosen = (ok_rows[:4] + exc_rows[:1])[:4]
     if not chosen:
         return ""
     header = "Observed runtime examples (verified on current code):\n"

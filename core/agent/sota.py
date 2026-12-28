@@ -980,6 +980,15 @@ def _attempt_real_in(root: Path, croot: Path, ask: Callable[..., str], goal: Dic
                 trace["reply_retry"] = "cut" if cut else "syntax"
                 feedback = feedback + ": your reply was cut off; reply again with the complete code"
             continue
+        try:  # batch 30: inject missing standard typing imports before pregate/struct/gate
+            from core.agent import typing_imports as _ti
+
+            if _ti.enabled():
+                _ti_added = _ti.apply_to_files(croot, allowed_files)
+                if _ti_added:
+                    trace["typing_imports_added"] = _ti_added
+        except Exception:
+            pass
         if pillars.pregate_on():
             try:
                 after_text = (croot / goal["file"]).read_text(encoding="utf-8")
@@ -1229,6 +1238,15 @@ def _attempt_multi(root: Path, ask: Callable[..., str], goal: Dict[str, Any], pi
         tx = applied["tx"]
         originals = {rel: (tx.saved.get(rel) or b"").decode("utf-8", errors="ignore")
                      for rel in applied["files"] if tx.saved.get(rel) is not None}
+        try:  # batch 30: inject missing standard typing imports on multi-file edits too
+            from core.agent import typing_imports as _ti
+
+            if _ti.enabled():
+                _ti_added = _ti.apply_to_files(croot, list(applied.get("files") or []))
+                if _ti_added:
+                    trace["typing_imports_added"] = _ti_added
+        except Exception:
+            pass
         struct_block = _keep_struct(root, goal, originals, trace, croot=croot)
         if struct_block:
             tx.revert()

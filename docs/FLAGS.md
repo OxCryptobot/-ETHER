@@ -395,7 +395,7 @@ set user-wide it emptied the queue; remove it from the Windows user environment.
 | `ETHER_SUPPLY_AUTOGROW` | 0 (host 1) | bypass scout dry exponential backoff when selectable == 0 (rate-limited by ETHER_SCOUT_STARVE_COOLDOWN_S) and expand goal_supply lint discovery with LINT_EXT_RULES_V3 crisp single-function zero-import Ruff rules |
 | `ETHER_SCOUT_STARVE_COOLDOWN_S` | 300 | minimum seconds between scout runs during complete starvation (selectable == 0) when ETHER_SUPPLY_AUTOGROW=1 |
 | `ETHER_QUEUE_EPOCH_REFRESH` | 0 (host 1) | when selectable < floor, selectively reopen up to ETHER_EPOCH_REFRESH_MAX exhausted lint/type_check goals that were exhausted under an older capability epoch (once per epoch, skipping retired routes) |
-| `ETHER_CAPABILITY_EPOCH` | 28 (host 28) | monotonic capability epoch stamped when goals exhaust; bumping it lets ETHER_QUEUE_EPOCH_REFRESH reopen older exhausted goals once |
+| `ETHER_CAPABILITY_EPOCH` | 28 (host 30) | monotonic capability epoch stamped when goals exhaust; bumping it lets ETHER_QUEUE_EPOCH_REFRESH reopen older exhausted goals once |
 | `ETHER_EPOCH_REFRESH_MAX` | 12 | maximum exhausted lint/type_check goals reopened per capability-epoch refresh pass |
 | `ETHER_GROW_MUTANT_FIX` | 0 (host 1) | require >=2 compiled mutants per test_growth candidate, allocate fair per-symbol referenced_context budgets so multi-constant functions do not truncate later symbols, prioritize self-contained targets, and record target_mutants early |
 | `ETHER_DUP_AVOID_DIFF` | 0 (host 1) | record compact failed-edit diffs on local trajectories/session retries and inject a strictly budgeted PREVIOUS FAILED ATTEMPTS (DO NOT REPEAT) block into retry prompts (core/agent/sampling.py & sota.py) |
@@ -412,3 +412,13 @@ set user-wide it emptied the queue; remove it from the Windows user environment.
 | `ETHER_GROW_ORACLE_PROBE` | 0 (host 1) | run a safe, read-only, isolated 1-shot windowless subprocess probe on pure `test_growth` candidates and inject verified runtime examples into `test_growth.prompt()` |
 | `ETHER_GROW_ORACLE_CHARS` | 320 | maximum characters for the `Observed runtime examples` block injected into `test_growth` prompts |
 | `ETHER_LOCALIZE_ERROR_SPAN` | 0 (host 1) | mark the exact offending line in `lint` and `type_check` prompt snippets with a prompt-only `# <-- TARGET ERROR: <code>` marker and add a 1-line surgical edit instruction |
+
+## Batch 30 (docs/BATCH30.md)
+
+| flag | default | effect |
+|---|---|---|
+| `ETHER_TYPING_IMPORT_AUTO` | 0 (host 1) | AST-safe automatic `from typing import ...` injection/extension for allowlisted standard typing symbols (`Optional`, `Mapping`, `Union`, etc.) before `keep_guard.structural` and the gate run (`core/agent/typing_imports.py`, `core/agent/sota.py`) |
+| `ETHER_GROW_ORACLE_V2` | 0 (host 1) | branch-covering AST + referenced module-constant mining, numeric comparison boundaries, composite delimiter keys, multi-arg pairing, and distinct-output prioritization in `test_growth.probe_oracle()` |
+| `ETHER_FLAG_ATTRIBUTION` | 0 (host 1) | stamp compact `caps` (capability epoch, active SOTA flags, rule family) on each trajectory and publish `attribution` (`by_epoch`, `by_rule_family`, `by_flag`) in `artifacts/learning_summary.json` (`core/agent/attribution.py`, `core/agent/outcome.py`) |
+| `ETHER_JOBS_PRUNE_MEDIC` | 0 (host 1) | auto-archive `medic_hb_*.json` pending jobs when host is alive, fresh `app_alive.json` exists, or age >= `ETHER_JOBS_PRUNE_MEDIC_AGE_S` (300s), while keeping at most 1 newest `gem_energy_publish_*.json` (`core/agent/jobs_prune.py`) |
+| `ETHER_JOBS_PRUNE_MEDIC_AGE_S` | 300 | maximum age in seconds before a pending `medic_hb_*.json` job is auto-archived to `artifacts/jobs/done/` when `ETHER_JOBS_PRUNE_MEDIC=1` |

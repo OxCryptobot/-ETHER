@@ -1,0 +1,204 @@
+{
+  "batch": 30,
+  "pillar1_typing_imports": {
+    "n_cases": 4,
+    "all_resolved": true,
+    "struct_passed": 4,
+    "cases": [
+      {
+        "file": "core/learning.py",
+        "before_missing": [
+          "Mapping"
+        ],
+        "added": [
+          "Mapping"
+        ],
+        "after_missing": [],
+        "struct_ok": true
+      },
+      {
+        "file": "core/winhide.py",
+        "before_missing": [
+          "Optional",
+          "Sequence"
+        ],
+        "added": [
+          "Optional",
+          "Sequence"
+        ],
+        "after_missing": [],
+        "struct_ok": true
+      },
+      {
+        "file": "core/agent/spec_drift.py",
+        "before_missing": [
+          "Mapping",
+          "Union"
+        ],
+        "added": [
+          "Mapping",
+          "Union"
+        ],
+        "after_missing": [],
+        "struct_ok": true
+      },
+      {
+        "file": "core/agent/infra_backoff.py",
+        "before_missing": [
+          "Callable"
+        ],
+        "added": [
+          "Callable"
+        ],
+        "after_missing": [],
+        "struct_ok": true
+      }
+    ]
+  },
+  "pillar2_oracle_v2": {
+    "n_targets": 6,
+    "v1_distinct_total": 10,
+    "v2_distinct_total": 16,
+    "lift_distinct": 6,
+    "targets": [
+      {
+        "target": "core/learning.py::hinted_arms",
+        "v1_distinct": 1,
+        "v2_distinct": 1,
+        "v2_chars": 172,
+        "v2_preview": [
+          "hinted_arms('complex|simple') == ()",
+          "hinted_arms('complex') == ()",
+          "hinted_arms('') == ()",
+          "hinted_arms('a') == ()"
+        ]
+      },
+      {
+        "target": "core/failure_graph.py::template_for",
+        "v1_distinct": 1,
+        "v2_distinct": 3,
+        "v2_chars": 352,
+        "v2_preview": [
+          "template_for('SyntaxError') == 'Fix SyntaxError/IndentationError. Output valid Python only, no markdown.'",
+          "template_for('NameError') == 'NameError: define missing names or fix typos before use.'",
+          "template_for('ImportError') == 'ImportError: remove third-party imports; stdlib only in sandbox.'"
+        ]
+      },
+      {
+        "target": "core/learning.py::phase_for",
+        "v1_distinct": 2,
+        "v2_distinct": 3,
+        "v2_chars": 206,
+        "v2_preview": [
+          "phase_for('syntax') == 'repair_syntax'",
+          "phase_for('') == 'gen'",
+          "phase_for('a') == 'repair_logic'",
+          "phase_for('IndentationError') == 'repair_syntax'"
+        ]
+      },
+      {
+        "target": "core/loop/resume.py::normalize_stage",
+        "v1_distinct": 2,
+        "v2_distinct": 3,
+        "v2_chars": 208,
+        "v2_preview": [
+          "normalize_stage('pipeline::pipeline:x') == ''",
+          "normalize_stage('pipeline:x') == 'x'",
+          "normalize_stage('a') == 'a'",
+          "normalize_stage('pipeline:') == ''"
+        ]
+      },
+      {
+        "target": "core/batch_queue.py::sort_key",
+        "v1_distinct": 2,
+        "v2_distinct": 3,
+        "v2_chars": 204,
+        "v2_preview": [
+          "sort_key({'priority': 1, 'id': 1}) == (1, 1)",
+          "sort_key({'priority': 0, 'id': 0}) == (0, 0)",
+          "sort_key(None) == (100, 0)",
+          "sort_key('') == (100, 0)"
+        ]
+      },
+      {
+        "target": "core/agent/attribution.py::rule_family",
+        "v1_distinct": 2,
+        "v2_distinct": 3,
+        "v2_chars": 209,
+        "v2_preview": [
+          "rule_family('lint_') == 'lint:other'",
+          "rule_family('arg_type') == 'other'",
+          "rule_family('type_') == 'mypy:other'",
+          "rule_family('lint_x') == 'lint:other'"
+        ]
+      }
+    ]
+  },
+  "pillar3_attribution": {
+    "live_rows_used": 0,
+    "n_epochs": 1,
+    "n_rule_families": 3,
+    "n_flags": 3,
+    "json_bytes": 636,
+    "by_epoch": {
+      "30": {
+        "attempts": 3,
+        "kept": 2,
+        "keep_rate": 0.6667,
+        "gate_reached": 3
+      }
+    },
+    "top_rule_families": {
+      "lint:SIM": {
+        "attempts": 1,
+        "kept": 1,
+        "keep_rate": 1.0,
+        "gate_reached": 1
+      },
+      "mypy:arg-type": {
+        "attempts": 1,
+        "kept": 0,
+        "keep_rate": 0.0,
+        "gate_reached": 1
+      },
+      "test_growth": {
+        "attempts": 1,
+        "kept": 1,
+        "keep_rate": 1.0,
+        "gate_reached": 1
+      }
+    },
+    "by_flag": {
+      "ETHER_FLAG_ATTRIBUTION": {
+        "attempts": 3,
+        "kept": 2,
+        "keep_rate": 0.6667,
+        "gate_reached": 3
+      },
+      "ETHER_TYPING_IMPORT_AUTO": {
+        "attempts": 2,
+        "kept": 1,
+        "keep_rate": 0.5,
+        "gate_reached": 2
+      },
+      "ETHER_GROW_ORACLE_V2": {
+        "attempts": 1,
+        "kept": 1,
+        "keep_rate": 1.0,
+        "gate_reached": 1
+      }
+    }
+  },
+  "pillar4_jobs_prune_medic": {
+    "ran": true,
+    "moved": {
+      "gem_energy_publish": 1,
+      "medic_hb": 2
+    },
+    "n": 3,
+    "pending_left": 1,
+    "live_kept": 0,
+    "alive": false,
+    "medic_pruned": 2
+  }
+}

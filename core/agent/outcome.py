@@ -358,6 +358,17 @@ def record(root: Path, pick: Pick, result: Dict[str, Any]) -> Dict[str, Any]:
         row["grow_retried"] = True  # batch 26: telemetry for Batch 24 test_growth repair retry
     if pick.trace.get("failed_diff"):
         row["failed_diff"] = str(pick.trace["failed_diff"])[:160]  # batch 28: compact diff for ETHER_DUP_AVOID_DIFF
+    try:  # batch 30: per-epoch & per-flag capability attribution snapshot
+        from core.agent import attribution
+
+        if attribution.enabled():
+            row["caps"] = attribution.snapshot(
+                goal_id=str(result.get("goal") or ""),
+                via=str(row.get("via") or ""),
+                goal_kind=str(row.get("goal_kind") or ""),
+            )
+    except Exception:
+        pass
     if "exemplar_eligible" in (pick.trace.get("bandit") or {}):
         row["exemplar_eligible"] = bool(pick.trace["bandit"]["exemplar_eligible"])
     r01 = reward01(kind, result) if pick.kind in ("fix_test", "lint", "grow_test") else None
@@ -852,6 +863,13 @@ def summary_doc(root: Path) -> Dict[str, Any]:
 
         if learn_stats.enabled():
             doc["learn_stats"] = learn_stats.report(root, rows)
+    except Exception:
+        pass
+    try:  # batch 30: per-epoch, per-rule-family, and per-flag live attribution rollup
+        from core.agent import attribution
+
+        if attribution.enabled():
+            doc["attribution"] = attribution.rollup(rows)
     except Exception:
         pass
     try:  # batch 21: test growth, goal supply (variants), prune runs, impact selection

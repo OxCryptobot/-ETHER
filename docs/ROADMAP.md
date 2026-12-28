@@ -145,3 +145,10 @@ above assumes the current 11.8 GB.
 - Grounded `test_growth` runtime oracle probing (`ETHER_GROW_ORACLE_PROBE`, `ETHER_GROW_ORACLE_CHARS=320`, `core/agent/test_growth.py`): safe, read-only, 1-shot windowless subprocess probe injects verified runtime examples (**12/12 live candidates hit**, avg **142.3 chars**; unsafe I/O skipped) under the unchanged 50% mutation-kill gate.
 - Surgical error-line localization (`ETHER_LOCALIZE_ERROR_SPAN`, `core/agent/goal_source.py`): prompt-only `# <-- TARGET ERROR: <code>` marker + 1-line surgical instruction (**3/3 hits**, avg **83.7 chars** overhead, defensively stripped on extract).
 - See `docs/BATCH29.md` and `docs/results/batch29/replay.json`.
+
+## Batch 30 (shipped)
+- Safe automatic `typing` import injection (`ETHER_TYPING_IMPORT_AUTO`, `core/agent/typing_imports.py` & `sota.py`): AST scope-aware injection/extension of allowlisted `typing` imports before `keep_guard.structural` and gate (**4/4** real repo files resolved & struct-clean).
+- Branch-covering `test_growth` oracle synthesis V2 (`ETHER_GROW_ORACLE_V2`, `core/agent/test_growth.py`): mines AST branch constants, referenced module-level dicts/sets, numeric boundaries, bidirectional composite delimiter keys, and prioritizes distinct return values (**10 -> 16** distinct outputs across 6 live targets).
+- Per-epoch, per-rule-family, and per-flag live attribution rollup (`ETHER_FLAG_ATTRIBUTION`, `core/agent/attribution.py` & `outcome.py`): stamps compact `caps` on trajectories and publishes `attribution` in `artifacts/learning_summary.json`, plus bumped `ETHER_CAPABILITY_EPOCH` 28 -> 30.
+- Self-healing `medic_hb_*` & `gem_energy_publish_*` auto-prune (`ETHER_JOBS_PRUNE_MEDIC`, `core/agent/jobs_prune.py`): archives `medic_hb_*` on alive, fresh `app_alive.json`, or age >= 300 s and keeps at most 1 newest `gem_energy_publish_*`.
+- See `docs/BATCH30.md` and `docs/results/batch30/replay.json`.

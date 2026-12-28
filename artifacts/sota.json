@@ -1,5 +1,5 @@
 {
-  "day": "2026-12-24",
+  "day": "2026-12-28",
   "goals": [
     "packed_count",
     "fits_empty",
@@ -172,20 +172,20 @@
     "lint_F841_memory_Citrine__connect"
   ],
   "lessons": [
-    "2026-12-24 type_call_arg_tool_runtime_make_llm_decide_fn: duplicate reply",
-    "2026-12-24 type_return_value_tool_runtime_make_llm_decide_fn: keep guard: 3 new failing: tests/test_tool_runtime.py::test_llm_decide_fn_scripted_fix_greeter, tests/test_tool_runtime.py::test_make_llm_decide_fn_parses_messy_output, tes",
-    "2026-12-24 type_call_arg_tool_runtime_make_llm_decide_fn: structure blocked: adds undefined name kwargs",
-    "2026-12-24 type_return_value_tool_runtime_make_llm_decide_fn: tests failed",
-    "2026-12-24 fix_test_arm_behaviour_changes_the_context: tests failed",
-    "2026-12-24 type_call_arg_tool_runtime_make_llm_decide_fn: no edit: no change",
     "2026-12-24 fix_test_arm_behaviour_changes_the_context: duplicate reply",
-    "2026-12-24 type_return_value_tool_runtime_make_llm_decide_fn: duplicate reply"
+    "2026-12-24 type_return_value_tool_runtime_make_llm_decide_fn: duplicate reply",
+    "2026-12-28 lint_F811_gem_topo__one: no edit: no change",
+    "2026-12-28 lint_B007_context_compress_text: no edit: no change",
+    "2026-12-28 lint_F841_compare_runners_main: tests failed",
+    "2026-12-28 lint_B904_state_io_state_lock: regression",
+    "2026-12-28 lint_SIM103_burst_policy_should_force_burst: structure blocked: deletes 58% of core/burst_policy.py (48 -> 20 lines); should_force_burst() shrinks 30 -> 2 lines; should_force_burst() changes required parameters (1 -> 2); rep",
+    "2026-12-28 lint_F841_es_replay_bench_one_seed: no edit: no change"
   ],
   "last": {
-    "goal": "fix_test_arm_behaviour_changes_the_context",
+    "goal": "lint_F841_es_replay_bench_one_seed",
     "kept": false,
     "file": "",
-    "ts": "2026-12-24T17:03:16.864004+00:00"
+    "ts": "2026-12-28T23:02:09.670815+00:00"
   },
   "kept_n": 0,
   "files": [
@@ -211,10 +211,6 @@
     "core/tool_runtime.py"
   ],
   "skipped": [
-    "type_attr_defined_unison_snapshot",
-    "type_call_overload_multi_llm__options",
-    "type_union_attr_hard_live_playbook_wrap_live_decide",
-    "type_assignment_router_RoseQuartz___init__",
     "type_union_attr_tool_reconcile__promotion_gate",
     "type_union_attr_health_check_check_sandbox_smoke",
     "type_dict_item_ether_app_spawn_writer",
@@ -250,7 +246,11 @@
     "lint_F841_pipeline_Pipeline_run",
     "type_arg_type_bandit_sim_run_one",
     "type_arg_type_burst_chat",
-    "fix_test_arm_behaviour_changes_the_context"
+    "fix_test_arm_behaviour_changes_the_context",
+    "lint_F811_gem_topo__one",
+    "lint_B007_context_compress_text",
+    "lint_F841_compare_runners_main",
+    "lint_F841_es_replay_bench_one_seed"
   ],
   "filler_retired": 80,
   "goals_real": [

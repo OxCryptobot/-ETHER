@@ -11,12 +11,12 @@
  },
  "exemplars": {
   "kept_per_attempt_other": 0.0197,
-  "kept_per_attempt_shown": 0.026,
+  "kept_per_attempt_shown": 0.0259,
   "kept_when_shown": 13,
   "library": 77,
   "mode": "record",
   "reuse_rate": 0.5195,
-  "shown": 500
+  "shown": 501
  },
  "explore": {
   "legacy": false,
@@ -26,72 +26,12 @@
   "baseline_cache": {
    "file_miss": 7,
    "file_partial": 47,
-   "file_stored": 19,
+   "file_stored": 20,
    "hit": 5,
-   "lazy_skip": 1873
+   "lazy_skip": 1872
   },
   "kept": 28,
   "last": [
-   [
-    "12-24T16:48",
-    "duplicate_reply",
-    41.1,
-    null,
-    36.6,
-    null,
-    null,
-    "lazy_skip"
-   ],
-   [
-    "12-24T16:49",
-    "duplicate_reply",
-    12.2,
-    null,
-    8.11,
-    null,
-    null,
-    "lazy_skip"
-   ],
-   [
-    "12-24T16:50",
-    "tests_failed",
-    79.5,
-    null,
-    72.28,
-    1.44,
-    "target",
-    "lazy_skip"
-   ],
-   [
-    "12-24T16:57",
-    "keep_guard:_3_new_failin",
-    381.8,
-    67.55,
-    20.88,
-    154.31,
-    "full",
-    "file_partial"
-   ],
-   [
-    "12-24T17:03",
-    "duplicate_reply",
-    27.0,
-    null,
-    23.58,
-    null,
-    null,
-    "lazy_skip"
-   ],
-   [
-    "12-28T22:15",
-    "gem_blocked:___import__",
-    0.0,
-    null,
-    35.39,
-    null,
-    null,
-    "lazy_skip"
-   ],
    [
     "12-28T22:16",
     "gem_blocked:___import__",
@@ -111,18 +51,78 @@
     null,
     null,
     "lazy_skip"
+   ],
+   [
+    "12-28T22:37",
+    "no_edit:_no_change",
+    148.6,
+    null,
+    125.2,
+    null,
+    null,
+    "lazy_skip"
+   ],
+   [
+    "12-28T22:40",
+    "no_edit:_no_change",
+    180.8,
+    null,
+    177.64,
+    null,
+    null,
+    "lazy_skip"
+   ],
+   [
+    "12-28T22:44",
+    "tests_failed",
+    180.6,
+    null,
+    171.05,
+    0.3,
+    "target",
+    "lazy_skip"
+   ],
+   [
+    "12-28T22:51",
+    "regression",
+    439.2,
+    95.0,
+    194.57,
+    232.84,
+    "full",
+    "file_stored"
+   ],
+   [
+    "12-28T23:00",
+    "structure_blocked:_delet",
+    34.4,
+    null,
+    23.97,
+    null,
+    null,
+    "lazy_skip"
+   ],
+   [
+    "12-28T23:02",
+    "no_edit:_no_change",
+    95.4,
+    null,
+    89.76,
+    null,
+    null,
+    "lazy_skip"
    ]
   ],
   "n": 1951,
   "reject_stage": {
    "core": 7,
-   "full": 18,
-   "target": 393
+   "full": 19,
+   "target": 394
   },
   "replies": {
    "n": 1224,
    "repair_kinds": {
-    "align_first": 5,
+    "align_first": 6,
     "close": 22,
     "drop1": 11,
     "drop1_close": 1,
@@ -130,48 +130,42 @@
     "first_only": 46,
     "stray": 1
    },
-   "repaired": 93,
+   "repaired": 94,
    "repaired_kept": 2,
-   "repaired_reached_gate": 53,
-   "retried": 76,
+   "repaired_reached_gate": 54,
+   "retried": 75,
    "retried_kept": 1,
-   "retried_still_unparsed": 35,
+   "retried_still_unparsed": 34,
    "stop_known": 1224,
    "truncated": 68
   },
   "retry": {
    "kept": 1,
-   "n": 31,
+   "n": 32,
    "other": 11,
-   "still_regression": 19
+   "still_regression": 20
   },
-  "secs_median": 34.6,
+  "secs_median": 34.7,
   "timed": {
-   "baseline_median": 127.5,
-   "baseline_runs": 78,
+   "baseline_median": 123.9,
+   "baseline_runs": 79,
    "gate_median": 3.4,
-   "model_median": 23.7,
+   "model_median": 24.0,
    "n": 1937,
-   "secs_median": 35.3
+   "secs_median": 35.4
   }
  },
- "generated": "2026-12-28T22:32:53.929742+00:00",
+ "generated": "2026-12-28T23:02:10.303522+00:00",
  "impact": {
-  "complete": 62,
+  "complete": 63,
   "reused_files": 0,
   "used": {
-   "capped": 132,
-   "complete": 62
+   "capped": 131,
+   "complete": 63
   }
  },
  "keep_audit": {
   "events": [
-   {
-    "goal": "lint_F841_memory_Citrine__connect",
-    "n_new": 0,
-    "result": "clean",
-    "ts": "2026-12-24T15:14:55.416990+00:00"
-   },
    {
     "goal": "type_call_arg_tool_runtime_make_llm_decide_fn",
     "result": "rejected dependents",
@@ -201,6 +195,12 @@
     "result": "rejected dependents",
     "ts": "2026-12-24T16:57:36.369759+00:00",
     "why": "3 new failing: tests/test_tool_runtime.py::test_llm_decide_fn_scripted_fix_greeter, tests/test_tool_runtime.py::test_make_llm_decide_fn_parses_messy_output, tes"
+   },
+   {
+    "goal": "lint_SIM103_burst_policy_should_force_burst",
+    "result": "rejected struct",
+    "ts": "2026-12-28T23:00:33.577565+00:00",
+    "why": "deletes 58% of core/burst_policy.py (48 -> 20 lines); should_force_burst() shrinks 30 -> 2 lines; should_force_burst() changes required parameters (1 -> 2); rep"
    }
   ],
   "on": {
@@ -213,13 +213,13 @@
    "audited": 65,
    "kept": 65,
    "rejected_dependents": 15,
-   "rejected_struct": 193
+   "rejected_struct": 194
   }
  },
  "learn_stats": {
   "by_temp_7d": {
    "0.0": {
-    "attempts": 99,
+    "attempts": 94,
     "kept": 2
    },
    "0.25": {
@@ -227,17 +227,17 @@
     "kept": 4
    },
    "0.3": {
-    "attempts": 64,
+    "attempts": 61,
     "kept": 4
    }
   },
   "dup_share_7d": {
-   "dups": 145,
-   "n": 253,
-   "rate": 0.5731
+   "dups": 135,
+   "n": 245,
+   "rate": 0.551
   },
   "filler_7d": {
-   "attempts": 261,
+   "attempts": 253,
    "days": 7.0,
    "filler_attempt_rate": 0.0,
    "filler_attempts": 0,
@@ -246,62 +246,62 @@
    "kept": 10
   },
   "memory_ab_mem_share": 0.5,
-  "memory_ab_p_mem_better": 0.6008,
+  "memory_ab_p_mem_better": 0.5927,
   "pregate_repair_7d": {
    "kept": 1,
-   "triggered": 96
+   "triggered": 93
   },
   "retire_on": true,
   "route_ledger": true,
   "routes": {
    "lint": {
     "kept": 15,
-    "n": 144,
+    "n": 150,
     "probe_due": false,
     "retired": false,
-    "since_last": 37
+    "since_last": 0
    },
    "sbfl": {
     "kept": 0,
     "n": 666,
     "probe_due": false,
     "retired": true,
-    "since_last": 101
+    "since_last": 107
    },
    "test_growth": {
     "kept": 0,
     "n": 47,
     "probe_due": false,
     "retired": false,
-    "since_last": 163
+    "since_last": 169
    },
    "test_import": {
     "kept": 0,
     "n": 143,
     "probe_due": false,
     "retired": false,
-    "since_last": 3
+    "since_last": 9
    },
    "test_import_assign": {
     "kept": 0,
     "n": 45,
     "probe_due": false,
     "retired": false,
-    "since_last": 893
+    "since_last": 899
    },
    "type_check": {
     "kept": 13,
-    "n": 689,
+    "n": 686,
     "probe_due": false,
     "retired": false,
-    "since_last": 4
+    "since_last": 10
    },
    "variant": {
     "kept": 0,
     "n": 309,
     "probe_due": false,
     "retired": true,
-    "since_last": 99
+    "since_last": 105
    }
   },
   "spec_drift_blocked": 147,
@@ -314,7 +314,7 @@
  "memory_ab": {
   "ctl": {
    "avoid_shown": 0,
-   "gate_reached": 258,
+   "gate_reached": 259,
    "keep_rate": 0.0222,
    "kept": 15,
    "n": 677,
@@ -323,21 +323,21 @@
   },
   "mem": {
    "avoid_shown": 517,
-   "gate_reached": 225,
+   "gate_reached": 226,
    "keep_rate": 0.0241,
    "kept": 13,
-   "n": 539,
-   "shown": 500,
-   "target_pass": 34
+   "n": 540,
+   "shown": 501,
+   "target_pass": 35
   }
  },
  "metrics": {
   "arm_entropy_bits": {
-   "fix_test": 1.8166,
+   "fix_test": 1.8187,
    "grow_test": -0.0,
-   "lint": 1.781
+   "lint": 1.7828
   },
-  "attempts": 1263,
+  "attempts": 1264,
   "by_temp": {
    "0.0": {
     "attempts": 922,
@@ -348,7 +348,7 @@
     "kept": 6
    },
    "0.3": {
-    "attempts": 80,
+    "attempts": 81,
     "kept": 4
    }
   },
@@ -358,7 +358,7 @@
     "kept": 0
    },
    "lint": {
-    "attempts": 144,
+    "attempts": 150,
     "kept": 15
    },
    "planted": {
@@ -382,40 +382,40 @@
     "kept": 0
    },
    "type_check": {
-    "attempts": 689,
+    "attempts": 686,
     "kept": 13
    },
    "variant": {
-    "attempts": 60,
+    "attempts": 58,
     "kept": 0
    }
   },
   "demotions": 15,
-  "dup_share": 0.6524,
+  "dup_share": 0.6513,
   "filler_rate": 0.0,
   "filler_rate_real": 0.0,
-  "gpu_hours": 36.916,
+  "gpu_hours": 37.12,
   "kept": 28,
   "kept_per_attempt": 0.0222,
-  "kept_per_gpu_hour": 0.758,
+  "kept_per_gpu_hour": 0.754,
   "kept_per_session": 2.8,
   "last_24h": {
-   "attempts": 3,
+   "attempts": 9,
    "kept": 0,
    "kept_per_attempt": 0.0,
-   "revert_rate": 0.0
+   "revert_rate": 0.2222
   },
   "planted_attempts": 6,
   "planted_kept": 0,
   "promotions": 15,
-  "real_attempts": 1257,
+  "real_attempts": 1258,
   "real_kept": 28,
-  "regressions_caught": 24,
-  "revert_rate": 0.3262,
+  "regressions_caught": 25,
+  "revert_rate": 0.3275,
   "swarm": {
-   "attempts": 1213,
-   "model_calls": 1545,
-   "valid": 922
+   "attempts": 1214,
+   "model_calls": 1551,
+   "valid": 925
   },
   "tool_edits": 0
  },
@@ -423,19 +423,20 @@
  "prune": {
   "last": {
    "infra": null,
-   "n_dropped": 0,
-   "nodes": 0,
+   "n_dropped": 1,
+   "nodes": 11,
    "pending": 2,
-   "secs": null,
-   "ts": "2026-12-28T22:11:47.080788+00:00"
+   "secs": 156.3,
+   "ts": "2026-12-28T22:56:19.736442+00:00"
   },
-  "last_ts": "2026-12-28T22:11:47.080788+00:00",
-  "total": 1
+  "last_ts": "2026-12-28T22:56:19.736442+00:00",
+  "total": 2
  },
  "real_queue": {
   "blocked": {
-   "exhausted": 53,
-   "route_retired": 10
+   "exhausted": 44,
+   "route_retired": 10,
+   "route_throttled": 3
   },
   "done": 19,
   "dropped": {
@@ -444,34 +445,36 @@
    "spec_drift": 147
   },
   "exhausted_detail": {
-   "cooling": 0,
+   "cooling": 3,
    "due": 0,
-   "final": 53
+   "final": 41
   },
-  "next_retry": null,
-  "open": 63,
+  "next_retry": "2027-01-01T22:37:55+00:00",
+  "open": 68,
   "released_routes": [],
-  "runnable_under_budget": 0,
-  "selectable": 0
+  "runnable_under_budget": 14,
+  "selectable": 11
  },
  "recent": [],
  "schema": 2,
  "supply": {
   "last": {
-   "added": 0,
-   "by_source": {},
-   "candidates": 46,
-   "secs": 12.8
+   "added": 6,
+   "by_source": {
+    "lint_ext": 6
+   },
+   "candidates": 116,
+   "secs": 11.17
   },
-  "last_ts": "2026-12-28T22:26:37.577412+00:00",
+  "last_ts": "2026-12-28T22:59:48.546726+00:00",
   "open_by_source": {
    "grow": 2,
-   "lint_ext": 3,
-   "type": 40,
+   "lint_ext": 9,
+   "type": 39,
    "variant": 2
   },
-  "total": 64,
-  "variant_attempts": 60,
+  "total": 70,
+  "variant_attempts": 58,
   "variant_kept": 0
  },
  "test_growth": {
@@ -485,11 +488,11 @@
   }
  },
  "totals": {
-  "graded": 1263,
+  "graded": 1264,
   "passes": 28,
-  "real_graded": 1263,
+  "real_graded": 1264,
   "real_passes": 28,
-  "regressions_reverted": 24,
+  "regressions_reverted": 25,
   "spoiler_share": 0.0,
   "trajectories": 2000
  }

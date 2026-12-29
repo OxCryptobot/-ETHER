@@ -345,6 +345,7 @@ def uses_test_runner(code: str) -> bool:
             if any(a.name.split(".")[0] in ("pytest", "unittest") for a in node.names):
                 return True
         elif isinstance(node, ast.ImportFrom):
-            if (node.module or "").split(".")[0] in ("pytest", "unittest"):
+            module = node.module or ""
+            if module.split(".")[0] in ("pytest", "unittest"):
                 return True
     return False

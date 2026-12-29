@@ -182,27 +182,27 @@
     "lint_PIE810_patch_doctrine_prompt_main",
     "lint_C420_route_share_replay_replay",
     "lint_UP031_route_share_replay_replay",
-    "type_return_value_tool_runtime_make_llm_decide_fn"
+    "type_return_value_tool_runtime_make_llm_decide_fn",
+    "lint_SIM102_assert_audit_uses_test_runner"
   ],
   "lessons": [
-    "2026-12-29 type_union_attr_holdout_grade_against_holdout: regression",
-    "2026-12-29 type_assignment_router_RoseQuartz___init__: no edit: no change",
-    "2026-12-29 type_dict_item_ether_app_spawn_writer: structure blocked: spawn_writer() shrinks 30 -> 10 lines; spawn_writer() changes required parameters (0 -> 5); adds undefined name self",
-    "2026-12-29 type_assignment_batch_phase_d_main: no edit: no change",
-    "2026-12-29 type_arg_type_memory_bus_record_critique: no edit: no change",
     "2026-12-29 type_union_attr_holdout_grade_against_holdout: no edit: syntax: unexpected indent",
     "2026-12-29 lint_SIM102_shadow_tag_compute: structure blocked: deletes 53% of core/shadow_tag.py (70 -> 33 lines); compute() shrinks 42 -> 5 lines; compute() changes required parameters (0 -> 1)",
-    "2026-12-29 lint_F841_compare_runners_main: no edit: syntax: unexpected indent"
+    "2026-12-29 lint_F841_compare_runners_main: no edit: syntax: unexpected indent",
+    "2026-12-29 lint_UP031_autopilot_step: duplicate reply",
+    "2026-12-29 lint_SIM103_verifier__wants_idempotence: tests failed",
+    "2026-12-29 lint_F841_pipeline_Pipeline_run: no edit: syntax: '(' was never closed",
+    "2026-12-29 lint_UP031_tool_runtime_path_run_tool_runtime_path: tests failed",
+    "2026-12-29 lint_SIM102_assert_audit_uses_test_runner: tests passed, 0 regressions"
   ],
   "last": {
-    "goal": "lint_F841_compare_runners_main",
-    "kept": false,
-    "file": "",
-    "ts": "2026-12-29T13:02:28.623061+00:00"
+    "goal": "lint_SIM102_assert_audit_uses_test_runner",
+    "kept": true,
+    "file": "core/assert_audit.py",
+    "ts": "2026-12-29T13:43:23.918029+00:00"
   },
-  "kept_n": 0,
+  "kept_n": 1,
   "files": [
-    "core/kernel/product_loop.py",
     "gems/selenite/graph.py",
     "scripts/burst_ablation.py",
     "scripts/rl_sim.py",
@@ -221,7 +221,8 @@
     "core/verifier.py",
     "scripts/lazy_baseline_replay.py",
     "scripts/patch_doctrine_prompt.py",
-    "scripts/route_share_replay.py"
+    "scripts/route_share_replay.py",
+    "core/assert_audit.py"
   ],
   "skipped": [
     "lint_B007_context_compress_text",
@@ -368,18 +369,19 @@
     "lint_PIE810_patch_doctrine_prompt_main",
     "lint_C420_route_share_replay_replay",
     "lint_UP031_route_share_replay_replay",
-    "type_return_value_tool_runtime_make_llm_decide_fn"
+    "type_return_value_tool_runtime_make_llm_decide_fn",
+    "lint_SIM102_assert_audit_uses_test_runner"
   ],
   "score": {
-    "ids": 182,
+    "ids": 183,
     "filler": 80,
     "ladder": 61,
-    "real": 36,
+    "real": 37,
     "reverted": 5,
     "share_cap": 0.2,
     "nonreal_allowed": 9,
     "nonreal_counted": 9,
-    "score": 45,
-    "real_share": 0.8
+    "score": 46,
+    "real_share": 0.8043
   }
 }

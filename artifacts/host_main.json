@@ -1,22 +1,22 @@
 {
-  "ts": "2026-12-29T08:44:59.834562+00:00",
+  "ts": "2026-12-29T09:19:40.997202+00:00",
   "root": "C:\\Users\\Otcde\\ETHER",
   "os": "nt",
   "pass_budget_s": 1440.0,
   "stages": {
     "start": 0.0,
-    "selfcheck": 1.1,
-    "publish_start": 2.9,
-    "runner": 4.8,
-    "ollama_attach": 6.4,
-    "live_drain": 6.4,
-    "autopilot": 6.4,
-    "refill": 6.8,
-    "queue": 6.9,
-    "sota": 325.1,
-    "learn_done": 326.2,
-    "day_learn_proactive": 326.2,
-    "service_unison": 326.4
+    "selfcheck": 1.2,
+    "publish_start": 3.2,
+    "runner": 6.1,
+    "ollama_attach": 8.1,
+    "live_drain": 8.2,
+    "autopilot": 8.2,
+    "refill": 8.5,
+    "queue": 8.6,
+    "sota": 508.0,
+    "learn_done": 508.8,
+    "day_learn_proactive": 508.8,
+    "service_unison": 509.1
   },
   "config": {
     "defaults": 97,
@@ -48,24 +48,24 @@
   },
   "alive": {
     "alive": true,
-    "ts": "2026-12-29T08:45:06.226145+00:00",
+    "ts": "2026-12-29T09:19:49.128798+00:00",
     "root": "C:\\Users\\Otcde\\ETHER",
     "ollama": true,
     "bin": "C:\\Users\\Otcde\\AppData\\Local\\Programs\\Ollama\\ollama.EXE"
   },
   "publish": {
-    "ts": "2026-12-29T08:45:01.412298+00:00",
+    "ts": "2026-12-29T09:19:42.729240+00:00",
     "os": "nt",
     "ok": true,
     "refused_code": [],
     "refused_unchanged": 2,
     "urgent": false,
     "note": "throttled",
-    "last_push_ts": "2026-12-29T08:17:34.354896+00:00",
+    "last_push_ts": "2026-12-29T08:50:26.241833+00:00",
     "fail_streak": 0
   },
   "heal": {
-    "ts": "2026-12-29T08:45:02.739461+00:00",
+    "ts": "2026-12-29T09:19:44.177049+00:00",
     "os": "nt",
     "ok": true,
     "armed": true,
@@ -106,7 +106,7 @@
     "note": "supervisor_owns_loop"
   },
   "keepalive": {
-    "ts": "2026-12-29T08:45:04.592130+00:00",
+    "ts": "2026-12-29T09:19:47.064781+00:00",
     "os": "nt",
     "ok": true,
     "armed": true,
@@ -139,7 +139,7 @@
   },
   "ollama_start": true,
   "attach": {
-    "updated": "2026-12-29T08:45:06.094380+00:00",
+    "updated": "2026-12-29T09:19:49.003908+00:00",
     "ok": true,
     "fast_lane": "matrix-worker",
     "live_lane": "ollama_4b",
@@ -183,7 +183,7 @@
     "healthy_h": 9.54,
     "note": "auto",
     "baseline_kpgh": 0.1929,
-    "b_gpu_hours": -48.053,
+    "b_gpu_hours": -48.034,
     "b_kpgh": 1.8239,
     "judged": true,
     "events": [
@@ -203,52 +203,59 @@
     ]
   },
   "self_drive": {
-    "ts": "2026-12-29T08:45:06+00:00",
-    "selectable_before": 10,
+    "ts": "2026-12-29T09:19:49+00:00",
+    "selectable_before": 5,
     "steps": [],
-    "last_attempt_age_s": 27,
+    "last_attempt_age_s": 25,
     "dry_streak": 0,
     "floor": {
       "floor": 4,
-      "selectable_in": 10,
+      "selectable_in": 5,
       "readmit_due": 0,
-      "selectable": 10
+      "selectable": 5
     },
     "ran": false,
     "why": "selectable",
-    "selectable": 10,
+    "selectable": 5,
     "widened": false
   },
-  "next_goal": "type_union_attr_holdout_grade_against_holdout",
+  "next_goal": "type_union_attr_hard_live_playbook_wrap_live_decide",
   "lost_kept": 0,
   "seed_depth": 0,
   "real_queue": {
-    "open": 122,
-    "done": 32,
+    "open": 121,
+    "done": 33,
     "dropped": 204,
-    "scan_ts": "2026-12-29T08:37:47.015637+00:00",
-    "selectable": 10,
+    "scan_ts": "2026-12-29T09:03:38.072620+00:00",
+    "selectable": 5,
     "blocked": {
-      "exhausted": 102,
+      "exhausted": 106,
       "route_retired": 10
     },
     "abort_reasons": {},
-    "secs_per_file": 15.34,
-    "gate_timeout_s": 491,
+    "secs_per_file": 10.187,
+    "gate_timeout_s": 326,
     "next_retry": "2026-12-31T00:24:06+00:00",
     "exhausted_detail": {
       "due": 0,
-      "cooling": 97,
+      "cooling": 101,
       "final": 5
     }
   },
   "sota": {
-    "goal": "type_union_attr_hard_live_playbook_wrap_live_decide",
+    "goal": "type_union_attr_repo_fail_run",
     "kind": "lint",
-    "file": "core/hard_live_playbook.py",
+    "file": "core/kernel/repo_fail.py",
     "ok": false,
     "honest": false,
-    "note": "no edit: syntax: expected an indented block after 'if' statement on line 307",
+    "note": "tests failed",
+    "regressions": 0,
+    "siblings_failing": 0,
+    "regressions_unknown": true,
+    "gate_stage": "target",
+    "restored": [
+      "core/kernel/repo_fail.py"
+    ],
     "learn": {
       "arm": "repair_heavy",
       "bucket": "gen|simple",
@@ -261,22 +268,30 @@
     },
     "batch": [],
     "tried": [
-      "type_union_attr_holdout_grade_against_holdout",
-      "type_union_attr_hard_live_playbook_wrap_live_decide"
+      "type_union_attr_hard_live_playbook_wrap_live_decide",
+      "type_union_attr_repo_fail_run"
     ],
     "kept_n": 0,
     "batch_size": 3,
+    "scan": {
+      "ok": true,
+      "files": 8,
+      "failing": 3,
+      "added": 0,
+      "goals": 121,
+      "secs": 132.4
+    },
     "scouts": {
       "ran": false,
-      "selectable": 10,
+      "selectable": 5,
       "why": "enough"
     },
     "sota_score": 45
   },
   "learning": {
     "trajectories": 2000,
-    "graded": 1209,
-    "passes": 40,
+    "graded": 1208,
+    "passes": 41,
     "spoiler_share": 0.0,
     "promoted": {},
     "explore_legacy": false,
@@ -284,24 +299,24 @@
     "by_kind": {
       "fix_test": 0,
       "grow_test": 0,
-      "lint": 40
+      "lint": 41
     }
   },
   "learning_published": {
     "ok": true,
-    "bytes": 12930,
-    "graded": 1209
+    "bytes": 12914,
+    "graded": 1208
   },
   "env": {
-    "ts": "2026-12-29T08:50:26.005821+00:00",
+    "ts": "2026-12-29T09:28:09.794630+00:00",
     "os": "nt",
     "root": "C:\\Users\\Otcde\\ETHER",
-    "disk_free_gb": 171.0,
+    "disk_free_gb": 170.9,
     "disk_total_gb": 475.3,
     "ollama": true,
-    "alive_ts": "2026-12-29T08:45:06.226145+00:00",
-    "kept": 181,
-    "last_goal": "type_union_attr_hard_live_playbook_wrap_live_decide",
+    "alive_ts": "2026-12-29T09:19:49.128798+00:00",
+    "kept": 182,
+    "last_goal": "type_union_attr_repo_fail_run",
     "last_kept": false,
     "batch_size": 0
   },
@@ -333,7 +348,7 @@
   "unison": {
     "ok": true
   },
-  "pass_secs": 326.4,
+  "pass_secs": 509.1,
   "health": "ok",
   "health_worst": null,
   "health_signals": []

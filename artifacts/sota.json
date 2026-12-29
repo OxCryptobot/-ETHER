@@ -181,23 +181,24 @@
     "lint_UP031_lazy_baseline_replay_replay",
     "lint_PIE810_patch_doctrine_prompt_main",
     "lint_C420_route_share_replay_replay",
-    "lint_UP031_route_share_replay_replay"
+    "lint_UP031_route_share_replay_replay",
+    "type_return_value_tool_runtime_make_llm_decide_fn"
   ],
   "lessons": [
-    "2026-12-29 type_attr_defined_bandit_sim_run_one: structure blocked: run_one() is now ... (was 41 statements); run_one() adds 'self' to module-level function; replaces stateful/logic body of run_one() with trivial 1-statement stu",
-    "2026-12-29 type_union_attr_holdout_grade_against_holdout: no edit: no change",
-    "2026-12-29 type_union_attr_holdout_grade_against_holdout: no edit: syntax: unexpected indent",
-    "2026-12-29 type_union_attr_verifier__run_probe: no edit: no change",
-    "2026-12-29 type_union_attr_tool_runtime_ToolRuntime_run: no edit: syntax: invalid syntax",
-    "2026-12-29 type_union_attr_tool_reconcile__promotion_gate: structure blocked: _promotion_gate() shrinks 52 -> 5 lines; _promotion_gate() changes required parameters (1 -> 2); adds undefined name AmethystResponse, BlackTourmalineResponse, ",
     "2026-12-29 type_union_attr_holdout_grade_against_holdout: duplicate reply",
-    "2026-12-29 type_union_attr_hard_live_playbook_wrap_live_decide: no edit: syntax: expected an indented block after 'if' statement on line 307"
+    "2026-12-29 type_union_attr_hard_live_playbook_wrap_live_decide: no edit: syntax: expected an indented block after 'if' statement on line 307",
+    "2026-12-29 type_union_attr_tool_runtime_ToolRuntime_run: tests failed",
+    "2026-12-29 type_return_value_tool_runtime_make_llm_decide_fn: tests passed, 0 regressions",
+    "2026-12-29 type_union_attr_repo_fail_run: tests failed",
+    "2026-12-29 type_union_attr_health_check_check_sandbox_smoke: structure blocked: check_sandbox_smoke() is now ... (was 13 statements); check_sandbox_smoke() adds 'self' to module-level function; replaces stateful/logic body of check_sandbox_",
+    "2026-12-29 type_union_attr_hard_live_playbook_wrap_live_decide: structure blocked: adds undefined name decide",
+    "2026-12-29 type_union_attr_hard_live_playbook_wrap_live_decide: tests failed"
   ],
   "last": {
-    "goal": "type_union_attr_hard_live_playbook_wrap_live_decide",
+    "goal": "type_union_attr_repo_fail_run",
     "kept": false,
     "file": "",
-    "ts": "2026-12-29T08:50:24.437370+00:00"
+    "ts": "2026-12-29T09:28:08.300274+00:00"
   },
   "kept_n": 0,
   "files": [
@@ -223,7 +224,6 @@
     "scripts/route_share_replay.py"
   ],
   "skipped": [
-    "type_arg_type_burst_chat",
     "fix_test_arm_behaviour_changes_the_context",
     "lint_F811_gem_topo__one",
     "lint_B007_context_compress_text",
@@ -262,7 +262,8 @@
     "type_union_attr_holdout_grade_against_holdout",
     "type_union_attr_verifier__run_probe",
     "type_union_attr_tool_runtime_ToolRuntime_run",
-    "type_union_attr_hard_live_playbook_wrap_live_decide"
+    "type_union_attr_hard_live_playbook_wrap_live_decide",
+    "type_union_attr_repo_fail_run"
   ],
   "filler_retired": 80,
   "goals_real": [
@@ -366,12 +367,13 @@
     "lint_UP031_lazy_baseline_replay_replay",
     "lint_PIE810_patch_doctrine_prompt_main",
     "lint_C420_route_share_replay_replay",
-    "lint_UP031_route_share_replay_replay"
+    "lint_UP031_route_share_replay_replay",
+    "type_return_value_tool_runtime_make_llm_decide_fn"
   ],
   "score": {
-    "ids": 181,
+    "ids": 182,
     "filler": 80,
-    "ladder": 60,
+    "ladder": 61,
     "real": 36,
     "reverted": 5,
     "share_cap": 0.2,

@@ -7,7 +7,7 @@
     "watch": 7843,
     "retired": 8787
   },
-  "app_alive_ts": "2026-12-29T03:01:46.893602+00:00",
+  "app_alive_ts": "2026-12-29T03:45:45.560547+00:00",
   "ollama": true,
   "stale": false,
   "goal": "index",
@@ -73,8 +73,8 @@
     "2026-11-05 ignore: tests passed",
     "2026-11-05 index: tests passed"
   ],
-  "sota_goal": "lint_PIE808_build_calibrated_mcnemar_p",
-  "sota_kept": true,
+  "sota_goal": "lint_PIE810_ether_role__parse_patch",
+  "sota_kept": false,
   "sota_goals": [
     "packed_count",
     "fits_empty",
@@ -254,18 +254,8 @@
     "lint_PIE808_build_calibrated_mcnemar_p"
   ],
   "env_kept": 176,
-  "env_disk": 171.3,
+  "env_disk": 170.0,
   "env_history": [
-    {
-      "ts": "2026-12-29T00:35:41.810575+00:00",
-      "kept": 170,
-      "disk": 171.2
-    },
-    {
-      "ts": "2026-12-29T00:37:28.109937+00:00",
-      "kept": 170,
-      "disk": 170.9
-    },
     {
       "ts": "2026-12-29T00:38:00.965703+00:00",
       "kept": 170,
@@ -495,6 +485,16 @@
       "ts": "2026-12-29T03:13:46.692776+00:00",
       "kept": 176,
       "disk": 171.3
+    },
+    {
+      "ts": "2026-12-29T03:25:33.153844+00:00",
+      "kept": 176,
+      "disk": 170.5
+    },
+    {
+      "ts": "2026-12-29T03:46:58.544188+00:00",
+      "kept": 176,
+      "disk": 170.0
     }
   ],
   "skills": [
@@ -504,14 +504,14 @@
   "learning": {
     "present": true,
     "schema": 2,
-    "generated": "2026-12-29T03:13:45.907776+00:00",
+    "generated": "2026-12-29T03:46:57.875543+00:00",
     "stale": false,
     "attempts": 1195,
     "kept": 35,
     "kept_per_attempt": 0.0293,
-    "kept_per_gpu_hour": 0.941,
+    "kept_per_gpu_hour": 0.932,
     "revert_rate": 0.2996,
-    "dup_share": 0.6194,
+    "dup_share": 0.6185,
     "filler_rate": 0.0,
     "regressions_caught": 24,
     "arms": {},
@@ -537,12 +537,12 @@
         "final": 41
       },
       "next_retry": "2026-12-31T00:24:06+00:00",
-      "open": 109,
+      "open": 115,
       "released_routes": [
         "lint"
       ],
-      "runnable_under_budget": 14,
-      "selectable": 14
+      "runnable_under_budget": 20,
+      "selectable": 20
     },
     "exemplars": {
       "kept_per_attempt_other": 0.0299,
@@ -561,7 +561,7 @@
     "worst": null,
     "pull_failures": 0,
     "pull_fix": null,
-    "supervisor_ts": "2026-12-29T03:01:24.836701+00:00",
+    "supervisor_ts": "2026-12-29T03:25:35.145319+00:00",
     "supervisor_stale": false
   },
   "capabilities": {

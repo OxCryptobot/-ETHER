@@ -185,23 +185,24 @@
     "type_return_value_tool_runtime_make_llm_decide_fn",
     "lint_SIM102_assert_audit_uses_test_runner",
     "type_assignment_repo_fail_act",
-    "type_arg_type_batch23_replay_temp"
+    "type_arg_type_batch23_replay_temp",
+    "lint_PIE810_pep8_reviewer__severity_for_code"
   ],
   "lessons": [
-    "2026-12-29 lint_F841_gate_replay_estimate: no edit: no change",
-    "2026-12-29 lint_UP031_tool_runtime_path_run_tool_runtime_path: no edit: syntax: invalid syntax",
-    "2026-12-29 lint_RET503_batch23_replay_baseline: no edit: syntax: invalid syntax",
-    "2026-12-29 lint_UP034_live_edit_tx_main: no edit: no change",
-    "2026-12-29 lint_RET504_hard_live_playbook_wrap_live_decide: tests failed",
-    "2026-12-29 lint_C420_route_share_replay_simulate: no edit: syntax: '(' was never closed",
-    "2026-12-29 lint_SIM102_autonomy_enqueue_failure: no edit: no change",
-    "2026-12-29 lint_F841_compare_runners_main: structure blocked: adds undefined name pipe, rows, tasks"
+    "2026-12-29 lint_UP031_bandit_sim_Env_arms: no function",
+    "2026-12-29 lint_SIM103_verifier__wants_idempotence: no edit: no change",
+    "2026-12-29 lint_F841_pipeline_Pipeline_run: no edit: syntax: invalid syntax. Perhaps you forgot a comma?",
+    "2026-12-29 lint_UP031_tool_runtime_path_run_tool_runtime_path: tests failed",
+    "2026-12-29 lint_RET503_batch23_replay_baseline: no edit: no change",
+    "2026-12-29 lint_PIE810_pep8_reviewer__severity_for_code: tests passed, 0 regressions",
+    "2026-12-29 lint_RET504_hard_live_playbook_wrap_live_decide: no edit: no change",
+    "2026-12-29 lint_B023_route_share_replay_simulate: no edit: syntax: unindent does not match any outer indentation level"
   ],
   "last": {
-    "goal": "lint_F841_compare_runners_main",
+    "goal": "lint_B023_route_share_replay_simulate",
     "kept": false,
     "file": "",
-    "ts": "2026-12-29T18:23:46.078774+00:00"
+    "ts": "2026-12-29T18:57:23.544794+00:00"
   },
   "kept_n": 0,
   "files": [
@@ -374,18 +375,19 @@
     "type_return_value_tool_runtime_make_llm_decide_fn",
     "lint_SIM102_assert_audit_uses_test_runner",
     "type_assignment_repo_fail_act",
-    "type_arg_type_batch23_replay_temp"
+    "type_arg_type_batch23_replay_temp",
+    "lint_PIE810_pep8_reviewer__severity_for_code"
   ],
   "score": {
-    "ids": 185,
+    "ids": 186,
     "filler": 80,
     "ladder": 63,
-    "real": 37,
+    "real": 38,
     "reverted": 5,
     "share_cap": 0.2,
     "nonreal_allowed": 9,
     "nonreal_counted": 9,
-    "score": 46,
-    "real_share": 0.8043
+    "score": 47,
+    "real_share": 0.8085
   }
 }

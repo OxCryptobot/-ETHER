@@ -173,20 +173,20 @@
     "lint_RET503_evolution_status_evolution_status"
   ],
   "lessons": [
-    "2026-12-28 lint_F841_gate_replay_estimate: duplicate reply",
-    "2026-12-28 lint_F841_pipeline_Pipeline_run: no edit: syntax: invalid syntax",
-    "2026-12-28 lint_RET503_evolution_status_evolution_status: tests passed, 0 regressions",
-    "2026-12-29 lint_C420_gem_energy_bump: structure blocked: bump() adds 'self' to module-level function",
-    "2026-12-29 lint_UP034_langchain_adapter_run_chain: structure blocked: run_chain() changes required parameters (1 -> 2)",
-    "2026-12-29 lint_C420_gem_energy__scan: structure blocked: _scan() shrinks 38 -> 6 lines; _scan() adds 'self' to module-level function",
-    "2026-12-29 lint_SIM108_ast_transaction_EditTransaction__resolve: regression",
-    "2026-12-29 lint_SIM102_autonomy_enqueue_failure: no edit: no change"
+    "2026-12-29 lint_RET504_hard_live_playbook_wrap_live_decide: no edit: no change",
+    "2026-12-29 lint_F841_pipeline_Pipeline_run: no edit: syntax: invalid syntax. Perhaps you forgot a comma?",
+    "2026-12-29 lint_C416_chat_bus_summary: structure blocked: summary() is now pass (was 6 statements); replaces stateful/logic body of summary() with trivial 1-statement stub",
+    "2026-12-29 type_arg_type_extension_Grandidierite_execute: no edit: syntax: unexpected indent",
+    "2026-12-29 type_arg_type_batch23_replay_temp: structure blocked: temp() shrinks 31 -> 7 lines; temp() changes required parameters (0 -> 1); adds undefined name day_s, dry, t",
+    "2026-12-29 type_arg_type_batch30_replay_bench_typing_imports: structure blocked: bench_typing_imports() shrinks 34 -> 7 lines; bench_typing_imports() changes required parameters (0 -> 1); adds undefined name _norm",
+    "2026-12-29 lint_SIM108_lora_pack_distill: structure blocked: distill() shrinks 50 -> 3 lines; distill() changes required parameters (0 -> 1)",
+    "2026-12-29 lint_SIM103_agentic_is_agentic_pass: regression"
   ],
   "last": {
-    "goal": "lint_SIM102_autonomy_enqueue_failure",
+    "goal": "lint_SIM103_agentic_is_agentic_pass",
     "kept": false,
     "file": "",
-    "ts": "2026-12-29T00:20:54.854053+00:00"
+    "ts": "2026-12-29T00:50:35.956456+00:00"
   },
   "kept_n": 0,
   "files": [
@@ -212,7 +212,6 @@
     "core/tool_runtime.py"
   ],
   "skipped": [
-    "type_assignment_batch_phase_d_main",
     "type_dict_item_ether_role_run_tools",
     "type_assignment_close_run_close_run",
     "type_attr_defined_flywheel_cycle",
@@ -251,7 +250,8 @@
     "lint_F841_es_replay_bench_one_seed",
     "lint_B023_route_share_replay_simulate",
     "lint_SIM103_burst_policy_should_force_burst",
-    "lint_SIM102_autonomy_enqueue_failure"
+    "lint_SIM102_autonomy_enqueue_failure",
+    "lint_RET504_hard_live_playbook_wrap_live_decide"
   ],
   "filler_retired": 80,
   "goals_real": [

@@ -46,10 +46,7 @@ def main() -> int:
     p.add_argument("fixture", choices=["lru", "topo", "intervals", "merge", "ledger"])
     p.add_argument("--live", action="store_true")
     args = p.parse_args()
-    if args.live:
-        out = run_live(args.fixture)
-    else:
-        out = seed_is_hard(args.fixture)
+    out = run_live(args.fixture) if args.live else seed_is_hard(args.fixture)
     print(json.dumps(out, indent=2, default=str), flush=True)
     return 0 if out.get("ok") else 1
 

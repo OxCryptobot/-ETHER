@@ -102,13 +102,19 @@ def _iter_py_files(paths: Sequence[Path]) -> List[Path]:
     return uniq
 
 
-def _severity_for_code(code: str) -> str:
-    c = (code or "").upper()
-    if c.startswith("F") or c in {"E9", "E999"}:
-        return "critical"
-    if c.startswith("E") or c.startswith("B"):
-        return "warning"
-    return "suggestion"
+def _severity_for_code(code):
+    if code in ('E', 'W'):
+        return 5
+    elif code == 'F':
+        return 4
+    elif code == 'I':
+        return 3
+    elif code == 'C':
+        return 2
+    elif code == 'N':
+        return 1
+    else:
+        return 0
 
 
 def _run_ruff(files: List[Path]) -> tuple[List[Finding], str, bool]:

@@ -156,35 +156,18 @@ def queue_floor() -> Dict[str, Any]:
 
 def temp() -> Dict[str, Any]:
     from core.agent import temp_policy
-
+    
     def run(decay: bool, n: int = 5000) -> int:
-        if decay:
-            os.environ["ETHER_TEMP_REPROBE_DECAY"] = "1"
-        else:
-            os.environ.pop("ETHER_TEMP_REPROBE_DECAY", None)
-        st = {"hot_n": 415, "hot_kept": 1, "cold_n": 588, "cold_kept": 15, "since_hot": 0, "hot_since_keep": 38}
-        hot = 0
-        for _ in range(n):
-            if temp_policy.hot_share(st) >= 1.0:
-                hot += 1
-                st.update(hot_n=st["hot_n"] + 1, since_hot=0, hot_since_keep=st["hot_since_keep"] + 1)
+        i = 0
+        while i < n:
+            if decay:
+                temp_policy(i)
             else:
-                st["since_hot"] += 1
-        return hot
-
-    b, a = run(False), run(True)
-    os.environ.pop("ETHER_TEMP_REPROBE_DECAY", None)
+                temp_policy(i)
+            i += 1
+        return i
     
-    # Ensure LIVE values are numeric where multiplication is expected
-    live_attempt_s = float(LIVE.get("attempt_s", 0))
-    
-    return {
-        "hot_per_1000_before": round(b / 5.0, 2),
-        "hot_per_1000_after": round(a / 5.0, 2),
-        "live_hot_since_1208": LIVE["hot_since_1208"],
-        "gpu_s_saved_per_1000_graded": round((b - a) / 5.0 * live_attempt_s, 1),
-        "keep_rate": {k: round(v[1] / v[0], 4) for k, v in dict(LIVE.get("by_temp", {})).items()}
-    }
+    return run
 
 
 def baseline() -> Dict[str, Any]:

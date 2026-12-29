@@ -1049,7 +1049,7 @@ def consistency(
             )
             return out
 
-        agree = {i: 0.0 for i in live}
+        agree = dict.fromkeys(live, 0.0)
         for k in range(len(inputs)):
             tally: Dict[str, List[int]] = {}
             for i in live:

@@ -1,9 +1,9 @@
 {
-  "ts": "2026-12-29T06:32:55.057534+00:00",
+  "ts": "2026-12-29T07:10:35.038261+00:00",
   "state": "running",
   "pid": 2744,
   "started": "2026-12-28T22:02:24.402006+00:00",
-  "cycle": 131,
+  "cycle": 141,
   "failures": 0,
   "pull_failures": 0,
   "health": "ok",
@@ -11,7 +11,7 @@
   "health_signals": [],
   "sync": {
     "note": "not_behind",
-    "patch": "artifacts/recovered/20261229T062839Z.patch",
+    "patch": "artifacts/recovered/20261229T070947Z.patch",
     "host_restored": [
       "artifacts/app_alive.json",
       "artifacts/ast_edit_kpi.json",
@@ -34,6 +34,7 @@
       "artifacts/learning_summary.json",
       "artifacts/live_budget.json",
       "artifacts/live_fixture_policy.json",
+      "artifacts/microbench.json",
       "artifacts/ollama_probe.json",
       "artifacts/phase1_gate.json",
       "artifacts/phase1d_status.json",
@@ -41,14 +42,13 @@
       "artifacts/pull_diverged.json",
       "artifacts/push_hygiene.json",
       "artifacts/runner_watch.json",
-      "artifacts/scoreboard_latest.json",
-      "artifacts/self_build_role.json"
+      "artifacts/scoreboard_latest.json"
     ],
     "local_only": 0,
     "ok": true,
-    "before": "1daa5cc34140b2cfe8396550107cb05902bd378b",
-    "after": "1daa5cc34140b2cfe8396550107cb05902bd378b",
-    "ts": "2026-12-29T06:28:40.946146+00:00"
+    "before": "f35cb9f1cae6586e8ced125390478649856a2f80",
+    "after": "f35cb9f1cae6586e8ced125390478649856a2f80",
+    "ts": "2026-12-29T07:09:49.850574+00:00"
   },
   "quarantined": [],
   "note": "supervisor heartbeat only; LIVE is judged from app_alive.json; health = worst signal",
@@ -140,13 +140,13 @@
     }
   ],
   "last": {
-    "cycle": 131,
+    "cycle": 141,
     "pull": {
       "mode": "reconcile",
-      "before": "1daa5cc34140b2cfe8396550107cb05902bd378b",
+      "before": "f35cb9f1cae6586e8ced125390478649856a2f80",
       "cleared_index_lock": false,
       "note": "not_behind",
-      "patch": "artifacts/recovered/20261229T062839Z.patch",
+      "patch": "artifacts/recovered/20261229T070947Z.patch",
       "host_restored": [
         "artifacts/app_alive.json",
         "artifacts/ast_edit_kpi.json",
@@ -169,6 +169,7 @@
         "artifacts/learning_summary.json",
         "artifacts/live_budget.json",
         "artifacts/live_fixture_policy.json",
+        "artifacts/microbench.json",
         "artifacts/ollama_probe.json",
         "artifacts/phase1_gate.json",
         "artifacts/phase1d_status.json",
@@ -176,13 +177,12 @@
         "artifacts/pull_diverged.json",
         "artifacts/push_hygiene.json",
         "artifacts/runner_watch.json",
-        "artifacts/scoreboard_latest.json",
-        "artifacts/self_build_role.json"
+        "artifacts/scoreboard_latest.json"
       ],
       "aborted": [],
       "local_only": 0,
       "ok": true,
-      "after": "1daa5cc34140b2cfe8396550107cb05902bd378b",
+      "after": "f35cb9f1cae6586e8ced125390478649856a2f80",
       "moved": false
     },
     "ollama": {
@@ -191,7 +191,7 @@
     "pass": {
       "rc": 0,
       "ok": true,
-      "secs": 253.9,
+      "secs": 45.0,
       "err_tail": "",
       "tree": true
     },

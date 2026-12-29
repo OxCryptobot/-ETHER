@@ -136,8 +136,8 @@ def replay(rows: List[Dict[str, Any]], goals: Dict[str, int], live_thr: Optional
     alloc_raw = {v: {**c, "p": (raw[v]["kept"] / raw[v]["n"]) if raw[v]["n"] else 0.0} for v, c in alloc.items()}
     # how often each rule throttled each route over the last 300 recorded graded attempts
     tail_n = min(300, len(graded))
-    blocked_old: Dict[str, int] = {v: 0 for v in avail}
-    blocked_new: Dict[str, int] = {v: 0 for v in avail}
+    blocked_old: Dict[str, int] = dict.fromkeys(avail, 0)
+    blocked_new: Dict[str, int] = dict.fromkeys(avail, 0)
     for i in range(len(graded) - tail_n, len(graded)):
         hist = graded[:i]
         to, tn = old_throttled(hist), RS.throttled(hist, avail)

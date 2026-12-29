@@ -176,27 +176,28 @@
     "lint_C420_verifier_consistency",
     "lint_PIE810_verifier__empty_variant",
     "lint_SIM103_verifier__returns_value_expected",
-    "lint_PIE808_build_calibrated_mcnemar_p"
+    "lint_PIE808_build_calibrated_mcnemar_p",
+    "lint_SIM114_lazy_baseline_replay_replay",
+    "lint_UP031_lazy_baseline_replay_replay"
   ],
   "lessons": [
-    "2026-12-29 lint_SIM103_burst_should_burst: structure blocked: should_burst() changes required parameters (3 -> 2); replaces stateful/logic body of should_burst() with trivial 1-statement stub",
-    "2026-12-29 lint_UP031_autopilot_step: structure blocked: adds undefined name a0, c, events, hours, ok",
-    "2026-12-29 lint_RET503_batch23_replay_baseline: no edit: syntax: invalid syntax",
-    "2026-12-29 lint_UP031_autopilot_step: no edit: syntax: unexpected indent",
-    "2026-12-29 lint_UP031_bandit_sim_Env_arms: structure blocked: Env.arms() changes required parameters (2 -> 1)",
-    "2026-12-29 lint_PIE808_build_calibrated_mcnemar_p: tests passed, 0 regressions",
-    "2026-12-29 lint_RET503_batch23_replay_baseline: no edit: no change",
-    "2026-12-29 lint_PIE810_ether_role__parse_patch: gate aborted: after-run timeout"
+    "2026-12-29 lint_PIE810_ether_role__parse_patch: gate aborted: after-run timeout",
+    "2026-12-29 lint_PIE810_drain_fast_fifo__rewrite_argv: structure blocked: replaces stateful/logic body of _rewrite_argv() with trivial 1-statement stub",
+    "2026-12-29 lint_SIM103_drain_fast_fifo_is_fast: structure blocked: adds undefined name re",
+    "2026-12-29 lint_SIM102_build_headroom__fix_empty_bodies: structure blocked: _fix_empty_bodies() adds 'self' to module-level function",
+    "2026-12-29 lint_UP031_autopilot_step: no edit: syntax: expected an indented block after 'if' statement on line 114",
+    "2026-12-29 lint_SIM108_live_unaided_main: structure blocked: main() changes required parameters (0 -> 1)",
+    "2026-12-29 lint_SIM114_lazy_baseline_replay_replay: tests passed, 0 regressions",
+    "2026-12-29 lint_UP031_lazy_baseline_replay_replay: tests passed, 0 regressions"
   ],
   "last": {
-    "goal": "lint_PIE810_ether_role__parse_patch",
-    "kept": false,
-    "file": "",
-    "ts": "2026-12-29T03:46:57.132028+00:00"
+    "goal": "lint_UP031_lazy_baseline_replay_replay",
+    "kept": true,
+    "file": "scripts/lazy_baseline_replay.py",
+    "ts": "2026-12-29T04:28:16.471789+00:00"
   },
-  "kept_n": 0,
+  "kept_n": 1,
   "files": [
-    "gems/grandidierite/fabricate.py",
     "gems/rose_quartz/burst.py",
     "core/loop/gem_topo.py",
     "core/kernel/product_loop.py",
@@ -215,7 +216,8 @@
     "core/tool_runtime.py",
     "core/operator_surface.py",
     "core/pep8_reviewer.py",
-    "core/verifier.py"
+    "core/verifier.py",
+    "scripts/lazy_baseline_replay.py"
   ],
   "skipped": [
     "type_arg_type_repo_fail_run",
@@ -356,18 +358,20 @@
     "lint_C420_verifier_consistency",
     "lint_PIE810_verifier__empty_variant",
     "lint_SIM103_verifier__returns_value_expected",
-    "lint_PIE808_build_calibrated_mcnemar_p"
+    "lint_PIE808_build_calibrated_mcnemar_p",
+    "lint_SIM114_lazy_baseline_replay_replay",
+    "lint_UP031_lazy_baseline_replay_replay"
   ],
   "score": {
-    "ids": 176,
+    "ids": 178,
     "filler": 80,
     "ladder": 60,
-    "real": 31,
+    "real": 33,
     "reverted": 5,
     "share_cap": 0.2,
-    "nonreal_allowed": 7,
-    "nonreal_counted": 7,
-    "score": 38,
-    "real_share": 0.8158
+    "nonreal_allowed": 8,
+    "nonreal_counted": 8,
+    "score": 41,
+    "real_share": 0.8049
   }
 }

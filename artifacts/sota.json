@@ -184,20 +184,20 @@
     "lint_UP031_route_share_replay_replay"
   ],
   "lessons": [
-    "2026-12-29 lint_SIM103_verifier__wants_idempotence: tests failed",
-    "2026-12-29 lint_RET503_batch23_replay_baseline: no edit: no change",
-    "2026-12-29 lint_UP034_live_edit_tx_main: no edit: syntax: invalid syntax",
-    "2026-12-29 lint_SIM103_foreman__is_playbook_recovery: structure blocked: _is_playbook_recovery() adds 'self' to module-level function",
-    "2026-12-29 lint_C420_route_share_replay_simulate: tests failed",
-    "2026-12-29 lint_SIM102_autonomy_enqueue_failure: no edit: no change",
-    "2026-12-29 lint_C420_route_share_replay_simulate: no edit: syntax: '(' was never closed",
-    "2026-12-29 lint_RET504_hard_live_playbook_wrap_live_decide: no edit: no change"
+    "2026-12-29 type_assignment_repo_fail_act: no edit: syntax: expected ':'",
+    "2026-12-29 type_attr_defined_build_headroom__replacement_mutants: structure blocked: _replacement_mutants() shrinks 47 -> 6 lines",
+    "2026-12-29 type_assignment_learning_replay_simulate: duplicate reply",
+    "2026-12-29 type_attr_defined_hard_live_boot_patch_runtime: duplicate reply",
+    "2026-12-29 lint_RET503_batch23_replay_baseline: duplicate reply",
+    "2026-12-29 type_assignment_close_run_close_run: no edit: syntax: unexpected indent",
+    "2026-12-29 type_attr_defined_flywheel_cycle: tests failed",
+    "2026-12-29 type_assignment_repo_fail_act: tests failed"
   ],
   "last": {
-    "goal": "lint_RET504_hard_live_playbook_wrap_live_decide",
+    "goal": "type_assignment_repo_fail_act",
     "kept": false,
     "file": "",
-    "ts": "2026-12-29T07:10:26.985741+00:00"
+    "ts": "2026-12-29T07:44:54.183134+00:00"
   },
   "kept_n": 0,
   "files": [
@@ -223,12 +223,6 @@
     "scripts/route_share_replay.py"
   ],
   "skipped": [
-    "type_operator_batch20_replay_memory",
-    "type_assignment_bandit_sim_run_one",
-    "type_union_attr_tool_runtime_ToolRuntime_run",
-    "type_return_value_tool_runtime_make_llm_decide_fn",
-    "type_assignment_memory_Citrine__connect",
-    "type_union_attr_holdout_grade_against_holdout",
     "type_no_redef_repo_fail__useful_body",
     "type_attr_defined_infra_status__docker_probe",
     "type_call_arg_tool_runtime_make_llm_decide_fn",
@@ -262,7 +256,13 @@
     "fix_test_candidate_rewriting_its_test_in_the_sandbox_is_rejected",
     "lint_C420_route_share_replay_simulate",
     "fix_test_framing_diagnostics_definition_references__alt_winhide_hidden_kwargs",
-    "lint_SIM103_verifier__wants_idempotence"
+    "lint_SIM103_verifier__wants_idempotence",
+    "type_assignment_close_run_close_run",
+    "type_assignment_learning_replay_simulate",
+    "type_attr_defined_hard_live_boot_patch_runtime",
+    "type_assignment_router_RoseQuartz___init__",
+    "type_attr_defined_flywheel_cycle",
+    "type_assignment_repo_fail_act"
   ],
   "filler_retired": 80,
   "goals_real": [

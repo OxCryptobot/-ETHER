@@ -32,9 +32,9 @@ def compute() -> Dict[str, Any]:
         c = classify_row(r)
         k = _key(r)
         mode = str(r.get("mode") or "").lower()
-        if mode == "scripted" or (not c.get("live") and "scripted" in str(r.get("strategy") or "").lower()):
-            if c.get("ok"):
-                scripted_ok[k] = True
+        if (mode == "scripted" and c.get("ok")) or \
+           (not c.get("live") and "scripted" in str(r.get("strategy") or "").lower()):
+            scripted_ok[k] = True
         if c.get("live"):
             live_rows.append({"row": r, "c": c, "key": k})
 

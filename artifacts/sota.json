@@ -179,27 +179,27 @@
     "lint_PIE808_build_calibrated_mcnemar_p",
     "lint_SIM114_lazy_baseline_replay_replay",
     "lint_UP031_lazy_baseline_replay_replay",
-    "lint_PIE810_patch_doctrine_prompt_main"
+    "lint_PIE810_patch_doctrine_prompt_main",
+    "lint_C420_route_share_replay_replay"
   ],
   "lessons": [
-    "2026-12-29 lint_SIM114_lazy_baseline_replay_replay: tests passed, 0 regressions",
     "2026-12-29 lint_UP031_lazy_baseline_replay_replay: tests passed, 0 regressions",
     "2026-12-29 lint_PIE810_patch_doctrine_prompt_main: no edit: no change",
     "2026-12-29 lint_C420_route_share_replay_replay: no edit: no change",
     "2026-12-29 lint_UP034_live_edit_tx_main: no edit: no change",
     "2026-12-29 lint_PIE810_patch_doctrine_prompt_main: tests passed, 0 regressions",
     "2026-12-29 lint_PIE810_foreman__is_playbook_recovery: structure blocked: _is_playbook_recovery() changes required parameters (2 -> 1)",
-    "2026-12-29 lint_C420_route_share_replay_old_split: structure blocked: old_split() adds 'self' to module-level function"
+    "2026-12-29 lint_C420_route_share_replay_old_split: structure blocked: old_split() adds 'self' to module-level function",
+    "2026-12-29 lint_C420_route_share_replay_replay: tests passed, 0 regressions"
   ],
   "last": {
-    "goal": "lint_C420_route_share_replay_old_split",
-    "kept": false,
-    "file": "",
-    "ts": "2026-12-29T05:02:18.078767+00:00"
+    "goal": "lint_C420_route_share_replay_replay",
+    "kept": true,
+    "file": "scripts/route_share_replay.py",
+    "ts": "2026-12-29T05:18:29.149553+00:00"
   },
   "kept_n": 0,
   "files": [
-    "core/loop/gem_topo.py",
     "core/kernel/product_loop.py",
     "gems/selenite/graph.py",
     "scripts/burst_ablation.py",
@@ -218,7 +218,8 @@
     "core/pep8_reviewer.py",
     "core/verifier.py",
     "scripts/lazy_baseline_replay.py",
-    "scripts/patch_doctrine_prompt.py"
+    "scripts/patch_doctrine_prompt.py",
+    "scripts/route_share_replay.py"
   ],
   "skipped": [
     "type_attr_defined_build_headroom__replacement_mutants",
@@ -362,18 +363,19 @@
     "lint_PIE808_build_calibrated_mcnemar_p",
     "lint_SIM114_lazy_baseline_replay_replay",
     "lint_UP031_lazy_baseline_replay_replay",
-    "lint_PIE810_patch_doctrine_prompt_main"
+    "lint_PIE810_patch_doctrine_prompt_main",
+    "lint_C420_route_share_replay_replay"
   ],
   "score": {
-    "ids": 179,
+    "ids": 180,
     "filler": 80,
     "ladder": 60,
-    "real": 34,
+    "real": 35,
     "reverted": 5,
     "share_cap": 0.2,
     "nonreal_allowed": 8,
     "nonreal_counted": 8,
-    "score": 42,
-    "real_share": 0.8095
+    "score": 43,
+    "real_share": 0.814
   }
 }

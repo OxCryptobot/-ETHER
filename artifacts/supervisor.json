@@ -1,9 +1,9 @@
 {
-  "ts": "2026-12-29T02:03:18.269443+00:00",
+  "ts": "2026-12-29T02:28:06.619959+00:00",
   "state": "running",
   "pid": 2744,
   "started": "2026-12-28T22:02:24.402006+00:00",
-  "cycle": 61,
+  "cycle": 77,
   "failures": 0,
   "pull_failures": 0,
   "health": "ok",
@@ -11,7 +11,7 @@
   "health_signals": [],
   "sync": {
     "note": "not_behind",
-    "patch": "artifacts/recovered/20261229T020257Z.patch",
+    "patch": "artifacts/recovered/20261229T022747Z.patch",
     "host_restored": [
       "artifacts/app_alive.json",
       "artifacts/cowork_board.json",
@@ -25,6 +25,7 @@
       "artifacts/host_main.json",
       "artifacts/jobs/pending/medic_hb_20261229_001500.json",
       "artifacts/learning_summary.json",
+      "artifacts/live_fixture_policy.json",
       "artifacts/ollama_probe.json",
       "artifacts/phase1_gate.json",
       "artifacts/pipeline_strangler.json",
@@ -39,9 +40,9 @@
     ],
     "local_only": 0,
     "ok": true,
-    "before": "a31ffd9a8ecec22adec519c5ca4a623a0a9cc8e6",
-    "after": "a31ffd9a8ecec22adec519c5ca4a623a0a9cc8e6",
-    "ts": "2026-12-29T02:02:59.566332+00:00"
+    "before": "2824e8b9f4ebeed8240269f8a56bd2e19e8c3845",
+    "after": "2824e8b9f4ebeed8240269f8a56bd2e19e8c3845",
+    "ts": "2026-12-29T02:27:49.304765+00:00"
   },
   "quarantined": [],
   "note": "supervisor heartbeat only; LIVE is judged from app_alive.json; health = worst signal",
@@ -133,13 +134,13 @@
     }
   ],
   "last": {
-    "cycle": 61,
+    "cycle": 77,
     "pull": {
       "mode": "reconcile",
-      "before": "a31ffd9a8ecec22adec519c5ca4a623a0a9cc8e6",
+      "before": "2824e8b9f4ebeed8240269f8a56bd2e19e8c3845",
       "cleared_index_lock": false,
       "note": "not_behind",
-      "patch": "artifacts/recovered/20261229T020257Z.patch",
+      "patch": "artifacts/recovered/20261229T022747Z.patch",
       "host_restored": [
         "artifacts/app_alive.json",
         "artifacts/cowork_board.json",
@@ -153,6 +154,7 @@
         "artifacts/host_main.json",
         "artifacts/jobs/pending/medic_hb_20261229_001500.json",
         "artifacts/learning_summary.json",
+        "artifacts/live_fixture_policy.json",
         "artifacts/ollama_probe.json",
         "artifacts/phase1_gate.json",
         "artifacts/pipeline_strangler.json",
@@ -168,7 +170,7 @@
       "aborted": [],
       "local_only": 0,
       "ok": true,
-      "after": "a31ffd9a8ecec22adec519c5ca4a623a0a9cc8e6",
+      "after": "2824e8b9f4ebeed8240269f8a56bd2e19e8c3845",
       "moved": false
     },
     "ollama": {
@@ -177,7 +179,7 @@
     "pass": {
       "rc": 0,
       "ok": true,
-      "secs": 18.5,
+      "secs": 17.2,
       "err_tail": "",
       "tree": true
     },

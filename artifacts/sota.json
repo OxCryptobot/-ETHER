@@ -187,27 +187,27 @@
     "type_assignment_repo_fail_act",
     "type_arg_type_batch23_replay_temp",
     "lint_PIE810_pep8_reviewer__severity_for_code",
-    "lint_SIM108_live_unaided_main"
+    "lint_SIM108_live_unaided_main",
+    "lint_SIM102_shadow_tag_compute"
   ],
   "lessons": [
-    "2026-12-29 type_union_attr_repo_fail_run: tests failed",
     "2026-12-29 type_union_attr_tool_runtime_ToolRuntime_run: no edit: syntax: unexpected indent",
     "2026-12-29 type_return_value_batch23_replay_temp: structure blocked: temp() changes required parameters (0 -> 1); adds undefined name _default_rose_call",
     "2026-12-29 type_arg_type_repo_fail_run: duplicate reply",
     "2026-12-29 lint_C420_route_share_replay_simulate: no edit: syntax: '(' was never closed",
     "2026-12-29 lint_SIM103_agentic_is_agentic_pass: tests failed",
     "2026-12-29 lint_PIE810_job_argv_argv_ok: regression",
-    "2026-12-29 lint_SIM103_burst_policy_should_force_burst: structure blocked: deletes 56% of core/burst_policy.py (48 -> 21 lines); should_force_burst() shrinks 30 -> 3 lines; should_force_burst() changes required parameters (1 -> 2); rep"
+    "2026-12-29 lint_SIM103_burst_policy_should_force_burst: structure blocked: deletes 56% of core/burst_policy.py (48 -> 21 lines); should_force_burst() shrinks 30 -> 3 lines; should_force_burst() changes required parameters (1 -> 2); rep",
+    "2026-12-29 lint_SIM102_shadow_tag_compute: tests passed, 0 regressions"
   ],
   "last": {
-    "goal": "lint_SIM103_burst_policy_should_force_burst",
-    "kept": false,
-    "file": "",
-    "ts": "2026-12-29T23:08:06.492566+00:00"
+    "goal": "lint_SIM102_shadow_tag_compute",
+    "kept": true,
+    "file": "core/shadow_tag.py",
+    "ts": "2026-12-29T23:26:45.832804+00:00"
   },
   "kept_n": 0,
   "files": [
-    "scripts/rl_sim.py",
     "scripts/build_calibrated.py",
     "scripts/build_headroom.py",
     "scripts/gate_replay.py",
@@ -226,7 +226,8 @@
     "scripts/route_share_replay.py",
     "core/assert_audit.py",
     "core/kernel/repo_fail.py",
-    "scripts/live_unaided.py"
+    "scripts/live_unaided.py",
+    "core/shadow_tag.py"
   ],
   "skipped": [
     "lint_RET504_hard_live_playbook_wrap_live_decide",
@@ -378,18 +379,19 @@
     "type_assignment_repo_fail_act",
     "type_arg_type_batch23_replay_temp",
     "lint_PIE810_pep8_reviewer__severity_for_code",
-    "lint_SIM108_live_unaided_main"
+    "lint_SIM108_live_unaided_main",
+    "lint_SIM102_shadow_tag_compute"
   ],
   "score": {
-    "ids": 187,
+    "ids": 188,
     "filler": 80,
     "ladder": 63,
-    "real": 39,
+    "real": 40,
     "reverted": 5,
     "share_cap": 0.2,
-    "nonreal_allowed": 9,
-    "nonreal_counted": 9,
-    "score": 48,
-    "real_share": 0.8125
+    "nonreal_allowed": 10,
+    "nonreal_counted": 10,
+    "score": 50,
+    "real_share": 0.8
   }
 }

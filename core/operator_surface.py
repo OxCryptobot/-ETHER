@@ -310,10 +310,7 @@ def upload_file(
     if not src.is_file():
         return {"ok": False, "error": f"not a file: {src_path}"}
     name = filename or src.name
-    if dest == "quarantine":
-        target_dir = QUARANTINE
-    else:
-        target_dir = UPLOADS
+    target_dir = QUARANTINE if dest == "quarantine" else UPLOADS
     target_dir.mkdir(parents=True, exist_ok=True)
     dst = target_dir / name
     shutil.copy2(src, dst)

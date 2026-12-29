@@ -503,7 +503,7 @@ def act(workspace: Path, tool: str, args: Dict[str, Any]) -> Dict[str, Any]:
             return act(workspace, "grep", {"pattern": "merge_sorted"})
         return {"ok": True, "hits": hits}
     if tool == "read_file":
-        path = _inside(workspace, str(args.get("path") or ""))
+        path: Path | None = _inside(workspace, str(args.get("path") or ""))
         if path is None or not path.is_file():
             return {"ok": False, "reason": "no such file"}
         return {"ok": True, "path": path.relative_to(workspace).as_posix(), "body": _slice(path.read_text(encoding="utf-8"), str(args.get("focus") or ""))}
@@ -511,7 +511,7 @@ def act(workspace: Path, tool: str, args: Dict[str, Any]) -> Dict[str, Any]:
         result = _pytest(workspace)
         return {"ok": result["ok"], "tests_ok": result["ok"], "tail": result["tail"], "assertion": result.get("assertion") or ""}
     if tool == "apply_patch":
-        path = _inside(workspace, str(args.get("path") or ""))
+        path: Path | None = _inside(workspace, str(args.get("path") or ""))
         old = str(args.get("old") or "")
         new = _complete_fits(_complete_merge(str(args.get("new") or "")), str(args.get("path") or ""))
         if path is None or not path.is_file() or not old or old == new:

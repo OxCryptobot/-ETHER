@@ -185,20 +185,20 @@
     "type_return_value_tool_runtime_make_llm_decide_fn"
   ],
   "lessons": [
-    "2026-12-29 lint_F811_gem_topo__one: structure blocked: _one() is now pass (was 11 statements); _one() changes required parameters (3 -> 0); replaces stateful/logic body of _one() with trivial 1-statement stub",
-    "2026-12-29 lint_F841_compare_runners_main: tests failed",
-    "2026-12-29 lint_C420_gem_energy_bump: structure blocked: bump() adds 'self' to module-level function",
-    "2026-12-29 lint_SIM103_state_io__lock_held_error: structure blocked: adds undefined name re",
-    "2026-12-29 lint_SIM103_latency_slo__is_timeout_row: structure blocked: _is_timeout_row() changes required parameters (2 -> 1)",
-    "2026-12-29 lint_UP034_langchain_adapter_run_chain: structure blocked: run_chain() shrinks 25 -> 8 lines; run_chain() adds 'self' to module-level function; adds undefined name ChatModel",
-    "2026-12-29 lint_UP031_autopilot_step: tests failed",
-    "2026-12-29 lint_B023_route_share_replay_simulate: no edit: no change"
+    "2026-12-29 lint_F841_gate_replay_estimate: no edit: no change",
+    "2026-12-29 lint_UP031_tool_runtime_path_run_tool_runtime_path: tests failed",
+    "2026-12-29 lint_RET503_batch23_replay_baseline: no edit: no change",
+    "2026-12-29 lint_UP034_live_edit_tx_main: no edit: no change",
+    "2026-12-29 lint_RET504_hard_live_playbook_wrap_live_decide: tests failed",
+    "2026-12-29 lint_SIM102_autonomy_enqueue_failure: structure blocked: enqueue_failure() shrinks 31 -> 9 lines; enqueue_failure() adds 'self' to module-level function",
+    "2026-12-29 lint_F841_compare_runners_main: no edit: no change",
+    "2026-12-29 lint_UP031_autopilot_step: tests failed"
   ],
   "last": {
-    "goal": "lint_B023_route_share_replay_simulate",
+    "goal": "lint_UP031_autopilot_step",
     "kept": false,
     "file": "",
-    "ts": "2026-12-29T10:34:08.666673+00:00"
+    "ts": "2026-12-29T11:07:24.268412+00:00"
   },
   "kept_n": 0,
   "files": [
@@ -224,7 +224,6 @@
     "scripts/route_share_replay.py"
   ],
   "skipped": [
-    "fix_test_arm_behaviour_changes_the_context",
     "lint_F811_gem_topo__one",
     "lint_B007_context_compress_text",
     "lint_F841_compare_runners_main",
@@ -263,7 +262,8 @@
     "type_union_attr_verifier__run_probe",
     "type_union_attr_tool_runtime_ToolRuntime_run",
     "type_union_attr_hard_live_playbook_wrap_live_decide",
-    "type_union_attr_repo_fail_run"
+    "type_union_attr_repo_fail_run",
+    "lint_F841_gate_replay_estimate"
   ],
   "filler_retired": 80,
   "goals_real": [

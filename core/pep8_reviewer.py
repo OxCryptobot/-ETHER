@@ -68,8 +68,13 @@ class Pep8Report:
     assessment: str = "unknown"
     raw_tool_output: str = ""
 
-    def to_dict(self) -> Dict[str, Any]:
-        d = asdict(self)
+    def to_dict(self):
+        d = {}
+        for key, value in self.items():
+            if isinstance(value, (list, tuple)):
+                d[key] = list(value)
+            else:
+                d[key] = value
         return d
 
 

@@ -580,9 +580,14 @@ def make_llm_decide_fn(
     def _call(messages: List[Dict[str, str]]) -> str:
         if call_fn is not None:
             return call_fn(messages)
-        return _default_rose_call(
+        result = _default_rose_call(
             messages, temperature=temperature, max_tokens=max_tokens
         )
+        # Ensure the result is a string; handle dict case by converting to JSON string
+        if isinstance(result, dict):
+            import json
+            return json.dumps(result)
+        return str(result)
 
     def decide(messages: List[Dict[str, str]]) -> Dict[str, Any]:
         raw = _call(messages)

@@ -1,61 +1,21 @@
 {
-  "ts": "2026-12-29T11:34:41.490529+00:00",
+  "ts": "2026-12-29T12:06:39.094969+00:00",
   "state": "running",
-  "pid": 2744,
-  "started": "2026-12-28T22:02:24.402006+00:00",
-  "cycle": 244,
+  "pid": 6896,
+  "started": "2026-12-29T12:06:38.956926+00:00",
+  "cycle": 0,
   "failures": 0,
   "pull_failures": 0,
   "health": "ok",
   "health_worst": null,
   "health_signals": [],
-  "sync": {
-    "note": "not_behind",
-    "patch": "artifacts/recovered/20261229T113213Z.patch",
-    "host_restored": [
-      "artifacts/app_alive.json",
-      "artifacts/ast_edit_kpi.json",
-      "artifacts/context_budget.json",
-      "artifacts/cowork_board.json",
-      "artifacts/env.json",
-      "artifacts/env_history.json",
-      "artifacts/evolve.json",
-      "artifacts/gem_energy.json",
-      "artifacts/git_push.json",
-      "artifacts/honest_kpi.json",
-      "artifacts/honest_live_rates.json",
-      "artifacts/honest_path_progress.json",
-      "artifacts/honest_sparkline.json",
-      "artifacts/host_attach.json",
-      "artifacts/host_health.json",
-      "artifacts/host_main.json",
-      "artifacts/jobs/pending/medic_hb_20261229_001500.json",
-      "artifacts/latency_slo.json",
-      "artifacts/learning_summary.json",
-      "artifacts/live_budget.json",
-      "artifacts/live_fixture_policy.json",
-      "artifacts/microbench.json",
-      "artifacts/ollama_probe.json",
-      "artifacts/phase1_gate.json",
-      "artifacts/phase1d_status.json",
-      "artifacts/pipeline_strangler.json",
-      "artifacts/pull_diverged.json",
-      "artifacts/push_hygiene.json",
-      "artifacts/runner_watch.json",
-      "artifacts/scoreboard_latest.json"
-    ],
-    "local_only": 0,
-    "ok": true,
-    "before": "e0e96178a534a32d77df4657c1b86b692a5bb6d9",
-    "after": "e0e96178a534a32d77df4657c1b86b692a5bb6d9",
-    "ts": "2026-12-29T11:32:15.925805+00:00"
-  },
+  "sync": {},
   "quarantined": [],
   "note": "supervisor heartbeat only; LIVE is judged from app_alive.json; health = worst signal",
   "watchdog": {
     "on": true,
     "stall_s": 3600.0,
-    "stage": "after_pass"
+    "stage": "start"
   },
   "gaps": [
     {
@@ -137,66 +97,16 @@
       "prev_cycle": 37,
       "boot_s": 167.2,
       "rebooted": true
+    },
+    {
+      "down_from": "2026-12-29T12:02:37.243584+00:00",
+      "up_at": "2026-12-29T12:06:39+00:00",
+      "gap_s": 241.9,
+      "prev_pid": 2744,
+      "prev_state": "running",
+      "prev_cycle": 251,
+      "boot_s": 124.8,
+      "rebooted": true
     }
-  ],
-  "last": {
-    "cycle": 244,
-    "pull": {
-      "mode": "reconcile",
-      "before": "e0e96178a534a32d77df4657c1b86b692a5bb6d9",
-      "cleared_index_lock": false,
-      "note": "not_behind",
-      "patch": "artifacts/recovered/20261229T113213Z.patch",
-      "host_restored": [
-        "artifacts/app_alive.json",
-        "artifacts/ast_edit_kpi.json",
-        "artifacts/context_budget.json",
-        "artifacts/cowork_board.json",
-        "artifacts/env.json",
-        "artifacts/env_history.json",
-        "artifacts/evolve.json",
-        "artifacts/gem_energy.json",
-        "artifacts/git_push.json",
-        "artifacts/honest_kpi.json",
-        "artifacts/honest_live_rates.json",
-        "artifacts/honest_path_progress.json",
-        "artifacts/honest_sparkline.json",
-        "artifacts/host_attach.json",
-        "artifacts/host_health.json",
-        "artifacts/host_main.json",
-        "artifacts/jobs/pending/medic_hb_20261229_001500.json",
-        "artifacts/latency_slo.json",
-        "artifacts/learning_summary.json",
-        "artifacts/live_budget.json",
-        "artifacts/live_fixture_policy.json",
-        "artifacts/microbench.json",
-        "artifacts/ollama_probe.json",
-        "artifacts/phase1_gate.json",
-        "artifacts/phase1d_status.json",
-        "artifacts/pipeline_strangler.json",
-        "artifacts/pull_diverged.json",
-        "artifacts/push_hygiene.json",
-        "artifacts/runner_watch.json",
-        "artifacts/scoreboard_latest.json"
-      ],
-      "aborted": [],
-      "local_only": 0,
-      "ok": true,
-      "after": "e0e96178a534a32d77df4657c1b86b692a5bb6d9",
-      "moved": false
-    },
-    "ollama": {
-      "ok": true
-    },
-    "pass": {
-      "rc": 0,
-      "ok": true,
-      "secs": 145.4,
-      "err_tail": "",
-      "tree": true
-    },
-    "health": "ok"
-  },
-  "next_in_s": 10.0,
-  "dry_streak": 0
+  ]
 }

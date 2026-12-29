@@ -171,27 +171,27 @@
     "lint_F841_evolution_status_evolution_status",
     "lint_F841_memory_Citrine__connect",
     "lint_RET503_evolution_status_evolution_status",
-    "lint_SIM108_operator_surface_upload_file"
+    "lint_SIM108_operator_surface_upload_file",
+    "lint_RET504_pep8_reviewer_Pep8Report_to_dict"
   ],
   "lessons": [
-    "2026-12-29 type_arg_type_batch23_replay_temp: structure blocked: temp() shrinks 31 -> 7 lines; temp() changes required parameters (0 -> 1); adds undefined name day_s, dry, t",
-    "2026-12-29 type_arg_type_batch30_replay_bench_typing_imports: structure blocked: bench_typing_imports() shrinks 34 -> 7 lines; bench_typing_imports() changes required parameters (0 -> 1); adds undefined name _norm",
-    "2026-12-29 lint_SIM108_lora_pack_distill: structure blocked: distill() shrinks 50 -> 3 lines; distill() changes required parameters (0 -> 1)",
-    "2026-12-29 lint_SIM103_agentic_is_agentic_pass: regression",
-    "2026-12-29 type_arg_type_extension_Grandidierite_execute: no edit: reply longer than twice the window",
-    "2026-12-29 lint_SIM103_tool_runtime_gate_is_honest_tool_path_pass: structure blocked: is_honest_tool_path_pass() adds 'self' to module-level function",
-    "2026-12-29 lint_UP031_tool_runtime_path_run_tool_runtime_path: no edit: no change",
-    "2026-12-29 lint_SIM108_operator_surface_upload_file: tests passed, 0 regressions"
+    "2026-12-29 lint_SIM103_model_router_outsource_wanted: structure blocked: outsource_wanted() adds 'self' to module-level function",
+    "2026-12-29 lint_UP031_tool_runtime_path_run_tool_runtime_path: tests failed",
+    "2026-12-29 lint_SIM102_multi_llm__options: structure blocked: _options() adds 'self' to module-level function",
+    "2026-12-29 lint_UP031_tool_runtime_path_run_tool_runtime_path: duplicate reply",
+    "2026-12-29 lint_RET504_pep8_reviewer_Pep8Report_to_dict: tests passed, 0 regressions",
+    "2026-12-29 type_attr_defined_pep8_reviewer_Pep8Report_to_dict: structure blocked: replaces stateful/logic body of Pep8Report.to_dict() with trivial 1-statement stub",
+    "2026-12-29 lint_SIM103_playbook_limiter_allow_playbook: structure blocked: allow_playbook() changes required parameters (2 -> 1)",
+    "2026-12-29 lint_SIM103_playbook_limiter_may_fire: structure blocked: may_fire() changes required parameters (1 -> 3); replaces stateful/logic body of may_fire() with trivial 1-statement stub; adds undefined name datetime"
   ],
   "last": {
-    "goal": "lint_SIM108_operator_surface_upload_file",
-    "kept": true,
-    "file": "core/operator_surface.py",
-    "ts": "2026-12-29T01:33:39.001988+00:00"
+    "goal": "lint_SIM103_playbook_limiter_may_fire",
+    "kept": false,
+    "file": "",
+    "ts": "2026-12-29T02:02:39.885906+00:00"
   },
-  "kept_n": 1,
+  "kept_n": 0,
   "files": [
-    "scripts/pull_canary.py",
     "scripts/batch_phase_d.py",
     "gems/grandidierite/fabricate.py",
     "gems/rose_quartz/burst.py",
@@ -210,7 +210,8 @@
     "core/symbol_index.py",
     "core/evolution_status.py",
     "core/tool_runtime.py",
-    "core/operator_surface.py"
+    "core/operator_surface.py",
+    "core/pep8_reviewer.py"
   ],
   "skipped": [
     "type_assignment_close_run_close_run",
@@ -346,18 +347,19 @@
     "lint_F841_evolution_status_evolution_status",
     "lint_F841_memory_Citrine__connect",
     "lint_RET503_evolution_status_evolution_status",
-    "lint_SIM108_operator_surface_upload_file"
+    "lint_SIM108_operator_surface_upload_file",
+    "lint_RET504_pep8_reviewer_Pep8Report_to_dict"
   ],
   "score": {
-    "ids": 171,
+    "ids": 172,
     "filler": 80,
     "ladder": 60,
-    "real": 26,
+    "real": 27,
     "reverted": 5,
     "share_cap": 0.2,
     "nonreal_allowed": 6,
     "nonreal_counted": 6,
-    "score": 32,
-    "real_share": 0.8125
+    "score": 33,
+    "real_share": 0.8182
   }
 }

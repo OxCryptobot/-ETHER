@@ -1,9 +1,9 @@
 {
-  "ts": "2026-12-29T09:19:27.793194+00:00",
+  "ts": "2026-12-29T09:53:56.715819+00:00",
   "state": "running",
   "pid": 2744,
   "started": "2026-12-28T22:02:24.402006+00:00",
-  "cycle": 180,
+  "cycle": 184,
   "failures": 0,
   "pull_failures": 0,
   "health": "ok",
@@ -11,7 +11,7 @@
   "health_signals": [],
   "sync": {
     "note": "not_behind",
-    "patch": "artifacts/recovered/20261229T091130Z.patch",
+    "patch": "artifacts/recovered/20261229T093848Z.patch",
     "host_restored": [
       "artifacts/app_alive.json",
       "artifacts/ast_edit_kpi.json",
@@ -20,6 +20,7 @@
       "artifacts/env.json",
       "artifacts/env_history.json",
       "artifacts/evolve.json",
+      "artifacts/exe_writer.json",
       "artifacts/gem_energy.json",
       "artifacts/git_push.json",
       "artifacts/honest_kpi.json",
@@ -41,14 +42,13 @@
       "artifacts/pipeline_strangler.json",
       "artifacts/pull_diverged.json",
       "artifacts/push_hygiene.json",
-      "artifacts/runner_watch.json",
-      "artifacts/scoreboard_latest.json"
+      "artifacts/runner_watch.json"
     ],
     "local_only": 0,
     "ok": true,
-    "before": "dbd3e3c4d90a891a35a76f9735e1371cde3be2b3",
-    "after": "dbd3e3c4d90a891a35a76f9735e1371cde3be2b3",
-    "ts": "2026-12-29T09:11:31.940244+00:00"
+    "before": "b0d7e243c9c7bf521d9eb8d9af475116b24fda26",
+    "after": "b0d7e243c9c7bf521d9eb8d9af475116b24fda26",
+    "ts": "2026-12-29T09:38:50.515203+00:00"
   },
   "quarantined": [],
   "note": "supervisor heartbeat only; LIVE is judged from app_alive.json; health = worst signal",
@@ -140,13 +140,13 @@
     }
   ],
   "last": {
-    "cycle": 180,
+    "cycle": 184,
     "pull": {
       "mode": "reconcile",
-      "before": "dbd3e3c4d90a891a35a76f9735e1371cde3be2b3",
+      "before": "b0d7e243c9c7bf521d9eb8d9af475116b24fda26",
       "cleared_index_lock": false,
       "note": "not_behind",
-      "patch": "artifacts/recovered/20261229T091130Z.patch",
+      "patch": "artifacts/recovered/20261229T093848Z.patch",
       "host_restored": [
         "artifacts/app_alive.json",
         "artifacts/ast_edit_kpi.json",
@@ -155,6 +155,7 @@
         "artifacts/env.json",
         "artifacts/env_history.json",
         "artifacts/evolve.json",
+        "artifacts/exe_writer.json",
         "artifacts/gem_energy.json",
         "artifacts/git_push.json",
         "artifacts/honest_kpi.json",
@@ -176,13 +177,12 @@
         "artifacts/pipeline_strangler.json",
         "artifacts/pull_diverged.json",
         "artifacts/push_hygiene.json",
-        "artifacts/runner_watch.json",
-        "artifacts/scoreboard_latest.json"
+        "artifacts/runner_watch.json"
       ],
       "aborted": [],
       "local_only": 0,
       "ok": true,
-      "after": "dbd3e3c4d90a891a35a76f9735e1371cde3be2b3",
+      "after": "b0d7e243c9c7bf521d9eb8d9af475116b24fda26",
       "moved": false
     },
     "ollama": {
@@ -191,7 +191,7 @@
     "pass": {
       "rc": 0,
       "ok": true,
-      "secs": 475.7,
+      "secs": 906.0,
       "err_tail": "",
       "tree": true
     },

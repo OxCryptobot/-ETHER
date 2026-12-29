@@ -183,27 +183,27 @@
     "lint_C420_route_share_replay_replay",
     "lint_UP031_route_share_replay_replay",
     "type_return_value_tool_runtime_make_llm_decide_fn",
-    "lint_SIM102_assert_audit_uses_test_runner"
+    "lint_SIM102_assert_audit_uses_test_runner",
+    "type_assignment_repo_fail_act"
   ],
   "lessons": [
-    "2026-12-29 type_assignment_learning_replay_simulate: tests failed",
-    "2026-12-29 lint_F841_pipeline_Pipeline_run: no edit: syntax: invalid syntax. Perhaps you forgot a comma?",
-    "2026-12-29 type_arg_type_extension_Grandidierite_execute: no edit: syntax: unexpected indent",
     "2026-12-29 type_attr_defined_hard_live_boot_patch_runtime: no edit: no change",
     "2026-12-29 type_attr_defined_unison_snapshot: no edit: no change",
     "2026-12-29 type_attr_defined_flywheel_cycle: no edit: syntax: invalid syntax",
     "2026-12-29 type_arg_type_repo_fail_run: tests failed",
-    "2026-12-29 type_assignment_build_calibrated_build_document: no edit: no change"
+    "2026-12-29 type_assignment_build_calibrated_build_document: no edit: no change",
+    "2026-12-29 type_assignment_repo_fail_act: tests passed, 0 regressions",
+    "2026-12-29 type_call_arg_tool_runtime_make_llm_decide_fn: no edit: no change",
+    "2026-12-29 type_list_item_ablation_model_fingerprint: tests failed"
   ],
   "last": {
-    "goal": "type_assignment_build_calibrated_build_document",
+    "goal": "type_list_item_ablation_model_fingerprint",
     "kept": false,
     "file": "",
-    "ts": "2026-12-29T14:49:00.674023+00:00"
+    "ts": "2026-12-29T15:20:49.906484+00:00"
   },
   "kept_n": 0,
   "files": [
-    "gems/selenite/graph.py",
     "scripts/burst_ablation.py",
     "scripts/rl_sim.py",
     "scripts/build_calibrated.py",
@@ -222,7 +222,8 @@
     "scripts/lazy_baseline_replay.py",
     "scripts/patch_doctrine_prompt.py",
     "scripts/route_share_replay.py",
-    "core/assert_audit.py"
+    "core/assert_audit.py",
+    "core/kernel/repo_fail.py"
   ],
   "skipped": [
     "lint_F841_compare_runners_main",
@@ -370,12 +371,13 @@
     "lint_C420_route_share_replay_replay",
     "lint_UP031_route_share_replay_replay",
     "type_return_value_tool_runtime_make_llm_decide_fn",
-    "lint_SIM102_assert_audit_uses_test_runner"
+    "lint_SIM102_assert_audit_uses_test_runner",
+    "type_assignment_repo_fail_act"
   ],
   "score": {
-    "ids": 183,
+    "ids": 184,
     "filler": 80,
-    "ladder": 61,
+    "ladder": 62,
     "real": 37,
     "reverted": 5,
     "share_cap": 0.2,

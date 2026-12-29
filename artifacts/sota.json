@@ -170,27 +170,27 @@
     "type_attr_defined_tool_runtime__default_rose_call",
     "lint_F841_evolution_status_evolution_status",
     "lint_F841_memory_Citrine__connect",
-    "lint_RET503_evolution_status_evolution_status"
+    "lint_RET503_evolution_status_evolution_status",
+    "lint_SIM108_operator_surface_upload_file"
   ],
   "lessons": [
-    "2026-12-29 lint_RET504_hard_live_playbook_wrap_live_decide: no edit: no change",
-    "2026-12-29 lint_F841_pipeline_Pipeline_run: no edit: syntax: invalid syntax. Perhaps you forgot a comma?",
-    "2026-12-29 lint_C416_chat_bus_summary: structure blocked: summary() is now pass (was 6 statements); replaces stateful/logic body of summary() with trivial 1-statement stub",
-    "2026-12-29 type_arg_type_extension_Grandidierite_execute: no edit: syntax: unexpected indent",
     "2026-12-29 type_arg_type_batch23_replay_temp: structure blocked: temp() shrinks 31 -> 7 lines; temp() changes required parameters (0 -> 1); adds undefined name day_s, dry, t",
     "2026-12-29 type_arg_type_batch30_replay_bench_typing_imports: structure blocked: bench_typing_imports() shrinks 34 -> 7 lines; bench_typing_imports() changes required parameters (0 -> 1); adds undefined name _norm",
     "2026-12-29 lint_SIM108_lora_pack_distill: structure blocked: distill() shrinks 50 -> 3 lines; distill() changes required parameters (0 -> 1)",
-    "2026-12-29 lint_SIM103_agentic_is_agentic_pass: regression"
+    "2026-12-29 lint_SIM103_agentic_is_agentic_pass: regression",
+    "2026-12-29 type_arg_type_extension_Grandidierite_execute: no edit: reply longer than twice the window",
+    "2026-12-29 lint_SIM103_tool_runtime_gate_is_honest_tool_path_pass: structure blocked: is_honest_tool_path_pass() adds 'self' to module-level function",
+    "2026-12-29 lint_UP031_tool_runtime_path_run_tool_runtime_path: no edit: no change",
+    "2026-12-29 lint_SIM108_operator_surface_upload_file: tests passed, 0 regressions"
   ],
   "last": {
-    "goal": "lint_SIM103_agentic_is_agentic_pass",
-    "kept": false,
-    "file": "",
-    "ts": "2026-12-29T00:50:35.956456+00:00"
+    "goal": "lint_SIM108_operator_surface_upload_file",
+    "kept": true,
+    "file": "core/operator_surface.py",
+    "ts": "2026-12-29T01:33:39.001988+00:00"
   },
-  "kept_n": 0,
+  "kept_n": 1,
   "files": [
-    "core/loop/plan_exec.py",
     "scripts/pull_canary.py",
     "scripts/batch_phase_d.py",
     "gems/grandidierite/fabricate.py",
@@ -209,10 +209,10 @@
     "scripts/batch23_replay.py",
     "core/symbol_index.py",
     "core/evolution_status.py",
-    "core/tool_runtime.py"
+    "core/tool_runtime.py",
+    "core/operator_surface.py"
   ],
   "skipped": [
-    "type_dict_item_ether_role_run_tools",
     "type_assignment_close_run_close_run",
     "type_attr_defined_flywheel_cycle",
     "type_arg_type_repo_fail_run",
@@ -251,7 +251,8 @@
     "lint_B023_route_share_replay_simulate",
     "lint_SIM103_burst_policy_should_force_burst",
     "lint_SIM102_autonomy_enqueue_failure",
-    "lint_RET504_hard_live_playbook_wrap_live_decide"
+    "lint_RET504_hard_live_playbook_wrap_live_decide",
+    "lint_UP031_tool_runtime_path_run_tool_runtime_path"
   ],
   "filler_retired": 80,
   "goals_real": [
@@ -344,18 +345,19 @@
     "type_attr_defined_tool_runtime__default_rose_call",
     "lint_F841_evolution_status_evolution_status",
     "lint_F841_memory_Citrine__connect",
-    "lint_RET503_evolution_status_evolution_status"
+    "lint_RET503_evolution_status_evolution_status",
+    "lint_SIM108_operator_surface_upload_file"
   ],
   "score": {
-    "ids": 170,
+    "ids": 171,
     "filler": 80,
     "ladder": 60,
-    "real": 25,
+    "real": 26,
     "reverted": 5,
     "share_cap": 0.2,
     "nonreal_allowed": 6,
     "nonreal_counted": 6,
-    "score": 31,
-    "real_share": 0.8065
+    "score": 32,
+    "real_share": 0.8125
   }
 }

@@ -178,27 +178,27 @@
     "lint_SIM103_verifier__returns_value_expected",
     "lint_PIE808_build_calibrated_mcnemar_p",
     "lint_SIM114_lazy_baseline_replay_replay",
-    "lint_UP031_lazy_baseline_replay_replay"
+    "lint_UP031_lazy_baseline_replay_replay",
+    "lint_PIE810_patch_doctrine_prompt_main"
   ],
   "lessons": [
-    "2026-12-29 lint_PIE810_ether_role__parse_patch: gate aborted: after-run timeout",
-    "2026-12-29 lint_PIE810_drain_fast_fifo__rewrite_argv: structure blocked: replaces stateful/logic body of _rewrite_argv() with trivial 1-statement stub",
-    "2026-12-29 lint_SIM103_drain_fast_fifo_is_fast: structure blocked: adds undefined name re",
-    "2026-12-29 lint_SIM102_build_headroom__fix_empty_bodies: structure blocked: _fix_empty_bodies() adds 'self' to module-level function",
-    "2026-12-29 lint_UP031_autopilot_step: no edit: syntax: expected an indented block after 'if' statement on line 114",
-    "2026-12-29 lint_SIM108_live_unaided_main: structure blocked: main() changes required parameters (0 -> 1)",
     "2026-12-29 lint_SIM114_lazy_baseline_replay_replay: tests passed, 0 regressions",
-    "2026-12-29 lint_UP031_lazy_baseline_replay_replay: tests passed, 0 regressions"
+    "2026-12-29 lint_UP031_lazy_baseline_replay_replay: tests passed, 0 regressions",
+    "2026-12-29 lint_PIE810_patch_doctrine_prompt_main: no edit: no change",
+    "2026-12-29 lint_C420_route_share_replay_replay: no edit: no change",
+    "2026-12-29 lint_UP034_live_edit_tx_main: no edit: no change",
+    "2026-12-29 lint_PIE810_patch_doctrine_prompt_main: tests passed, 0 regressions",
+    "2026-12-29 lint_PIE810_foreman__is_playbook_recovery: structure blocked: _is_playbook_recovery() changes required parameters (2 -> 1)",
+    "2026-12-29 lint_C420_route_share_replay_old_split: structure blocked: old_split() adds 'self' to module-level function"
   ],
   "last": {
-    "goal": "lint_UP031_lazy_baseline_replay_replay",
-    "kept": true,
-    "file": "scripts/lazy_baseline_replay.py",
-    "ts": "2026-12-29T04:28:16.471789+00:00"
+    "goal": "lint_C420_route_share_replay_old_split",
+    "kept": false,
+    "file": "",
+    "ts": "2026-12-29T05:02:18.078767+00:00"
   },
-  "kept_n": 1,
+  "kept_n": 0,
   "files": [
-    "gems/rose_quartz/burst.py",
     "core/loop/gem_topo.py",
     "core/kernel/product_loop.py",
     "gems/selenite/graph.py",
@@ -217,12 +217,10 @@
     "core/operator_surface.py",
     "core/pep8_reviewer.py",
     "core/verifier.py",
-    "scripts/lazy_baseline_replay.py"
+    "scripts/lazy_baseline_replay.py",
+    "scripts/patch_doctrine_prompt.py"
   ],
   "skipped": [
-    "type_arg_type_repo_fail_run",
-    "type_assignment_build_calibrated_build_document",
-    "type_assignment_repo_fail_act",
     "type_attr_defined_build_headroom__replacement_mutants",
     "type_call_arg_shadow_runner_main",
     "type_list_item_ablation_model_fingerprint",
@@ -259,7 +257,10 @@
     "lint_RET504_hard_live_playbook_wrap_live_decide",
     "lint_UP031_tool_runtime_path_run_tool_runtime_path",
     "lint_RET503_batch23_replay_baseline",
-    "lint_UP031_autopilot_step"
+    "lint_UP031_autopilot_step",
+    "lint_PIE810_patch_doctrine_prompt_main",
+    "lint_C420_route_share_replay_replay",
+    "lint_UP034_live_edit_tx_main"
   ],
   "filler_retired": 80,
   "goals_real": [
@@ -360,18 +361,19 @@
     "lint_SIM103_verifier__returns_value_expected",
     "lint_PIE808_build_calibrated_mcnemar_p",
     "lint_SIM114_lazy_baseline_replay_replay",
-    "lint_UP031_lazy_baseline_replay_replay"
+    "lint_UP031_lazy_baseline_replay_replay",
+    "lint_PIE810_patch_doctrine_prompt_main"
   ],
   "score": {
-    "ids": 178,
+    "ids": 179,
     "filler": 80,
     "ladder": 60,
-    "real": 33,
+    "real": 34,
     "reverted": 5,
     "share_cap": 0.2,
     "nonreal_allowed": 8,
     "nonreal_counted": 8,
-    "score": 41,
-    "real_share": 0.8049
+    "score": 42,
+    "real_share": 0.8095
   }
 }

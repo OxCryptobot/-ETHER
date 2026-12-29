@@ -1,5 +1,5 @@
 {
-  "day": "2026-12-28",
+  "day": "2026-12-29",
   "goals": [
     "packed_count",
     "fits_empty",
@@ -173,22 +173,22 @@
     "lint_RET503_evolution_status_evolution_status"
   ],
   "lessons": [
-    "2026-12-28 lint_B023_route_share_replay_simulate: no edit: no change",
-    "2026-12-28 lint_F841_gate_replay_estimate: no edit: no change",
-    "2026-12-28 lint_SIM102_autonomy_enqueue_failure: structure blocked: enqueue_failure() shrinks 31 -> 9 lines; enqueue_failure() adds 'self' to module-level function",
-    "2026-12-28 lint_SIM103_burst_policy_should_force_burst: no edit: no change",
-    "2026-12-28 lint_F841_compare_runners_main: no edit: no change",
     "2026-12-28 lint_F841_gate_replay_estimate: duplicate reply",
     "2026-12-28 lint_F841_pipeline_Pipeline_run: no edit: syntax: invalid syntax",
-    "2026-12-28 lint_RET503_evolution_status_evolution_status: tests passed, 0 regressions"
+    "2026-12-28 lint_RET503_evolution_status_evolution_status: tests passed, 0 regressions",
+    "2026-12-29 lint_C420_gem_energy_bump: structure blocked: bump() adds 'self' to module-level function",
+    "2026-12-29 lint_UP034_langchain_adapter_run_chain: structure blocked: run_chain() changes required parameters (1 -> 2)",
+    "2026-12-29 lint_C420_gem_energy__scan: structure blocked: _scan() shrinks 38 -> 6 lines; _scan() adds 'self' to module-level function",
+    "2026-12-29 lint_SIM108_ast_transaction_EditTransaction__resolve: regression",
+    "2026-12-29 lint_SIM102_autonomy_enqueue_failure: no edit: no change"
   ],
   "last": {
-    "goal": "lint_RET503_evolution_status_evolution_status",
-    "kept": true,
-    "file": "core/evolution_status.py",
-    "ts": "2026-12-28T23:47:42.542103+00:00"
+    "goal": "lint_SIM102_autonomy_enqueue_failure",
+    "kept": false,
+    "file": "",
+    "ts": "2026-12-29T00:20:54.854053+00:00"
   },
-  "kept_n": 1,
+  "kept_n": 0,
   "files": [
     "core/loop/plan_exec.py",
     "scripts/pull_canary.py",
@@ -212,7 +212,6 @@
     "core/tool_runtime.py"
   ],
   "skipped": [
-    "type_dict_item_ether_app_spawn_writer",
     "type_assignment_batch_phase_d_main",
     "type_dict_item_ether_role_run_tools",
     "type_assignment_close_run_close_run",
@@ -251,7 +250,8 @@
     "lint_F841_compare_runners_main",
     "lint_F841_es_replay_bench_one_seed",
     "lint_B023_route_share_replay_simulate",
-    "lint_SIM103_burst_policy_should_force_burst"
+    "lint_SIM103_burst_policy_should_force_burst",
+    "lint_SIM102_autonomy_enqueue_failure"
   ],
   "filler_retired": 80,
   "goals_real": [

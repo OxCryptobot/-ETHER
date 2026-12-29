@@ -174,23 +174,25 @@
     "lint_SIM108_operator_surface_upload_file",
     "lint_RET504_pep8_reviewer_Pep8Report_to_dict",
     "lint_C420_verifier_consistency",
-    "lint_PIE810_verifier__empty_variant"
+    "lint_PIE810_verifier__empty_variant",
+    "lint_SIM103_verifier__returns_value_expected",
+    "lint_PIE808_build_calibrated_mcnemar_p"
   ],
   "lessons": [
-    "2026-12-29 lint_RET504_hard_live_playbook_wrap_live_decide: no edit: syntax: unexpected indent",
-    "2026-12-29 lint_F841_pipeline_Pipeline_run: no edit: syntax: '(' was never closed",
-    "2026-12-29 lint_C420_verifier_consistency: tests passed, 0 regressions",
-    "2026-12-29 lint_RET504_verifier__ruff_bin: gem blocked: subprocess",
-    "2026-12-29 lint_SIM103_verifier__wants_idempotence: structure blocked: _wants_idempotence() adds 'self' to module-level function",
-    "2026-12-29 lint_PIE810_tool_runtime_ToolRuntime__obs_tests: structure blocked: ToolRuntime._obs_tests() shrinks 26 -> 10 lines; ToolRuntime._obs_tests() changes required parameters (1 -> 2)",
-    "2026-12-29 lint_PIE810_verifier__empty_variant: tests passed, 0 regressions",
-    "2026-12-29 lint_PIE810_verifier__random_arg: structure blocked: _random_arg() shrinks 25 -> 5 lines; _random_arg() adds 'self' to module-level function"
+    "2026-12-29 lint_PIE810_verifier__random_arg: structure blocked: _random_arg() shrinks 25 -> 5 lines; _random_arg() adds 'self' to module-level function",
+    "2026-12-29 lint_SIM103_verifier__returns_value_expected: tests passed, 0 regressions",
+    "2026-12-29 lint_SIM103_burst_should_burst: structure blocked: should_burst() changes required parameters (3 -> 2); replaces stateful/logic body of should_burst() with trivial 1-statement stub",
+    "2026-12-29 lint_UP031_autopilot_step: structure blocked: adds undefined name a0, c, events, hours, ok",
+    "2026-12-29 lint_RET503_batch23_replay_baseline: no edit: syntax: invalid syntax",
+    "2026-12-29 lint_UP031_autopilot_step: no edit: syntax: unexpected indent",
+    "2026-12-29 lint_UP031_bandit_sim_Env_arms: structure blocked: Env.arms() changes required parameters (2 -> 1)",
+    "2026-12-29 lint_PIE808_build_calibrated_mcnemar_p: tests passed, 0 regressions"
   ],
   "last": {
-    "goal": "lint_PIE810_verifier__random_arg",
-    "kept": false,
-    "file": "",
-    "ts": "2026-12-29T02:35:15.724400+00:00"
+    "goal": "lint_PIE808_build_calibrated_mcnemar_p",
+    "kept": true,
+    "file": "scripts/build_calibrated.py",
+    "ts": "2026-12-29T03:13:45.276634+00:00"
   },
   "kept_n": 1,
   "files": [
@@ -216,8 +218,6 @@
     "core/verifier.py"
   ],
   "skipped": [
-    "type_assignment_close_run_close_run",
-    "type_attr_defined_flywheel_cycle",
     "type_arg_type_repo_fail_run",
     "type_assignment_build_calibrated_build_document",
     "type_assignment_repo_fail_act",
@@ -255,7 +255,9 @@
     "lint_SIM103_burst_policy_should_force_burst",
     "lint_SIM102_autonomy_enqueue_failure",
     "lint_RET504_hard_live_playbook_wrap_live_decide",
-    "lint_UP031_tool_runtime_path_run_tool_runtime_path"
+    "lint_UP031_tool_runtime_path_run_tool_runtime_path",
+    "lint_RET503_batch23_replay_baseline",
+    "lint_UP031_autopilot_step"
   ],
   "filler_retired": 80,
   "goals_real": [
@@ -352,18 +354,20 @@
     "lint_SIM108_operator_surface_upload_file",
     "lint_RET504_pep8_reviewer_Pep8Report_to_dict",
     "lint_C420_verifier_consistency",
-    "lint_PIE810_verifier__empty_variant"
+    "lint_PIE810_verifier__empty_variant",
+    "lint_SIM103_verifier__returns_value_expected",
+    "lint_PIE808_build_calibrated_mcnemar_p"
   ],
   "score": {
-    "ids": 174,
+    "ids": 176,
     "filler": 80,
     "ladder": 60,
-    "real": 29,
+    "real": 31,
     "reverted": 5,
     "share_cap": 0.2,
     "nonreal_allowed": 7,
     "nonreal_counted": 7,
-    "score": 36,
-    "real_share": 0.8056
+    "score": 38,
+    "real_share": 0.8158
   }
 }

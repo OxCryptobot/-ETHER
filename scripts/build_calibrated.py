@@ -5657,15 +5657,34 @@ def wilcoxon_p(diffs: Sequence[float]) -> float:
     return max(0.0, min(1.0, 2.0 * (1.0 - _phi(z))))
 
 
-def mcnemar_p(b: int, c: int) -> float:
-    """Exact two-sided McNemar (binomial sign test on the discordant pairs)."""
-    from math import comb
-
-    n = b + c
-    if n == 0:
+def mcnemar_p(a, b):
+    """
+    Calculate the p-value for a McNemar's test.
+    
+    Parameters:
+    a (int): Number of discordant pairs where group 1 > group 2
+    b (int): Number of discordant pairs where group 2 > group 1
+    
+    Returns:
+    float: The two-sided p-value
+    """
+    if a == 0 and b == 0:
         return 1.0
-    tail = sum(comb(n, k) for k in range(0, min(b, c) + 1)) / (2.0 ** n)
-    return min(1.0, 2.0 * tail)
+    
+    # Use the binomial distribution to calculate the probability
+    # P(X >= max(a, b)) where X ~ Binomial(n=a+b, p=0.5)
+    from math import comb
+    
+    n = a + b
+    k = max(a, b)
+    
+    # Calculate the sum of probabilities for X >= k
+    prob_sum = 0.0
+    for i in range(k, n + 1):
+        prob_sum += comb(n, i) * (0.5 ** n)
+    
+    # Two-sided p-value is 2 * P(X >= max(a, b))
+    return
 
 
 def mcnemar_floor(alpha: float = ALPHA) -> int:

@@ -186,27 +186,27 @@
     "lint_SIM102_assert_audit_uses_test_runner",
     "type_assignment_repo_fail_act",
     "type_arg_type_batch23_replay_temp",
-    "lint_PIE810_pep8_reviewer__severity_for_code"
+    "lint_PIE810_pep8_reviewer__severity_for_code",
+    "lint_SIM108_live_unaided_main"
   ],
   "lessons": [
-    "2026-12-29 lint_UP031_bandit_sim_Env_arms: no function",
-    "2026-12-29 lint_SIM103_verifier__wants_idempotence: no edit: no change",
-    "2026-12-29 lint_F841_pipeline_Pipeline_run: no edit: syntax: invalid syntax. Perhaps you forgot a comma?",
     "2026-12-29 lint_UP031_tool_runtime_path_run_tool_runtime_path: tests failed",
     "2026-12-29 lint_RET503_batch23_replay_baseline: no edit: no change",
     "2026-12-29 lint_PIE810_pep8_reviewer__severity_for_code: tests passed, 0 regressions",
     "2026-12-29 lint_RET504_hard_live_playbook_wrap_live_decide: no edit: no change",
-    "2026-12-29 lint_B023_route_share_replay_simulate: no edit: syntax: unindent does not match any outer indentation level"
+    "2026-12-29 lint_B023_route_share_replay_simulate: no edit: syntax: unindent does not match any outer indentation level",
+    "2026-12-29 lint_SIM108_live_unaided_main: tests passed, 0 regressions",
+    "2026-12-29 lint_F841_compare_runners_main: structure blocked: adds undefined name os",
+    "2026-12-29 lint_UP031_autopilot_step: tests failed"
   ],
   "last": {
-    "goal": "lint_B023_route_share_replay_simulate",
+    "goal": "lint_UP031_autopilot_step",
     "kept": false,
     "file": "",
-    "ts": "2026-12-29T18:57:23.544794+00:00"
+    "ts": "2026-12-29T19:29:50.505272+00:00"
   },
   "kept_n": 0,
   "files": [
-    "scripts/burst_ablation.py",
     "scripts/rl_sim.py",
     "scripts/build_calibrated.py",
     "scripts/build_headroom.py",
@@ -225,7 +225,8 @@
     "scripts/patch_doctrine_prompt.py",
     "scripts/route_share_replay.py",
     "core/assert_audit.py",
-    "core/kernel/repo_fail.py"
+    "core/kernel/repo_fail.py",
+    "scripts/live_unaided.py"
   ],
   "skipped": [
     "lint_B023_route_share_replay_simulate",
@@ -376,18 +377,19 @@
     "lint_SIM102_assert_audit_uses_test_runner",
     "type_assignment_repo_fail_act",
     "type_arg_type_batch23_replay_temp",
-    "lint_PIE810_pep8_reviewer__severity_for_code"
+    "lint_PIE810_pep8_reviewer__severity_for_code",
+    "lint_SIM108_live_unaided_main"
   ],
   "score": {
-    "ids": 186,
+    "ids": 187,
     "filler": 80,
     "ladder": 63,
-    "real": 38,
+    "real": 39,
     "reverted": 5,
     "share_cap": 0.2,
     "nonreal_allowed": 9,
     "nonreal_counted": 9,
-    "score": 47,
-    "real_share": 0.8085
+    "score": 48,
+    "real_share": 0.8125
   }
 }

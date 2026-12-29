@@ -434,7 +434,7 @@ def _returns_value_expected(objective: str, func: ast.FunctionDef) -> bool:
     text = (objective or "").lower() + " " + (ast.get_docstring(func) or "").lower()
     if re.search(r"in[- ]place|in place|prints?\b|printing|writes? to|logs?\b|mutate", text):
         return False
-    return True
+    return not re.search(r"returns?\b|yields?\b", text)
 
 
 def _wants_idempotence(objective: str, func: Optional[ast.FunctionDef]) -> bool:

@@ -92,9 +92,7 @@ def replay(rows: List[Dict[str, Any]], baseline_s: Optional[float] = None,
         before += secs
         if c == "skip":
             after += max(0.0, secs - b)
-        elif c == "present":
-            after += secs + m
-        elif c == "abort":
+        elif c == "present" or c == "abort":
             after += secs + m
         else:
             after += secs

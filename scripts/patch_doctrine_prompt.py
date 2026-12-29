@@ -52,7 +52,7 @@ def main() -> int:
     lines = rest.splitlines(keepends=True)
     end_rel = len(lines[0])
     for line in lines[1:]:
-        if line.startswith("    def ") or line.startswith("def "):
+        if line.startswith(("    def ", "def ")):
             break
         end_rel += len(line)
     else:

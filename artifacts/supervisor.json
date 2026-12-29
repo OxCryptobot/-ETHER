@@ -1,9 +1,9 @@
 {
-  "ts": "2026-12-29T15:49:57.745291+00:00",
+  "ts": "2026-12-29T16:20:33.639434+00:00",
   "state": "running",
   "pid": 6896,
   "started": "2026-12-29T12:06:38.956926+00:00",
-  "cycle": 56,
+  "cycle": 67,
   "failures": 0,
   "pull_failures": 0,
   "health": "ok",
@@ -11,7 +11,7 @@
   "health_signals": [],
   "sync": {
     "note": "not_behind",
-    "patch": "artifacts/recovered/20261229T153512Z.patch",
+    "patch": "artifacts/recovered/20261229T161610Z.patch",
     "host_restored": [
       "artifacts/app_alive.json",
       "artifacts/ast_edit_kpi.json",
@@ -46,9 +46,9 @@
     ],
     "local_only": 0,
     "ok": true,
-    "before": "035091ea029f34d208adeabfddd5a1c91bb17036",
-    "after": "035091ea029f34d208adeabfddd5a1c91bb17036",
-    "ts": "2026-12-29T15:35:14.941709+00:00"
+    "before": "e69af13023763f2dc57ec1400c1c99daef4a8745",
+    "after": "e69af13023763f2dc57ec1400c1c99daef4a8745",
+    "ts": "2026-12-29T16:16:12.268015+00:00"
   },
   "quarantined": [],
   "note": "supervisor heartbeat only; LIVE is judged from app_alive.json; health = worst signal",
@@ -150,13 +150,13 @@
     }
   ],
   "last": {
-    "cycle": 56,
+    "cycle": 67,
     "pull": {
       "mode": "reconcile",
-      "before": "035091ea029f34d208adeabfddd5a1c91bb17036",
+      "before": "e69af13023763f2dc57ec1400c1c99daef4a8745",
       "cleared_index_lock": false,
       "note": "not_behind",
-      "patch": "artifacts/recovered/20261229T153512Z.patch",
+      "patch": "artifacts/recovered/20261229T161610Z.patch",
       "host_restored": [
         "artifacts/app_alive.json",
         "artifacts/ast_edit_kpi.json",
@@ -192,7 +192,7 @@
       "aborted": [],
       "local_only": 0,
       "ok": true,
-      "after": "035091ea029f34d208adeabfddd5a1c91bb17036",
+      "after": "e69af13023763f2dc57ec1400c1c99daef4a8745",
       "moved": false
     },
     "ollama": {
@@ -201,7 +201,7 @@
     "pass": {
       "rc": 0,
       "ok": true,
-      "secs": 882.6,
+      "secs": 261.2,
       "err_tail": "",
       "tree": true
     },

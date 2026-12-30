@@ -1,9 +1,9 @@
 {
-  "ts": "2026-12-30T09:29:57.601172+00:00",
+  "ts": "2026-12-30T10:12:34.591510+00:00",
   "state": "idle",
   "pid": 6896,
   "started": "2026-12-29T12:06:38.956926+00:00",
-  "cycle": 503,
+  "cycle": 505,
   "failures": 0,
   "pull_failures": 0,
   "health": "degraded",
@@ -17,7 +17,7 @@
   ],
   "sync": {
     "note": "not_behind",
-    "patch": "artifacts/recovered/20261230T092417Z.patch",
+    "patch": "artifacts/recovered/20261230T100329Z.patch",
     "host_restored": [
       "artifacts/app_alive.json",
       "artifacts/ast_edit_kpi.json",
@@ -52,9 +52,9 @@
     ],
     "local_only": 0,
     "ok": true,
-    "before": "3c3edb9944472c3d71b5d9e3f5f4db4f0abc9d18",
-    "after": "3c3edb9944472c3d71b5d9e3f5f4db4f0abc9d18",
-    "ts": "2026-12-30T09:24:19.595119+00:00"
+    "before": "7a51250a4a37277711048a8f32b4ae501cde4613",
+    "after": "7a51250a4a37277711048a8f32b4ae501cde4613",
+    "ts": "2026-12-30T10:03:31.686321+00:00"
   },
   "quarantined": [],
   "note": "supervisor heartbeat only; LIVE is judged from app_alive.json; health = worst signal",
@@ -156,13 +156,13 @@
     }
   ],
   "last": {
-    "cycle": 503,
+    "cycle": 505,
     "pull": {
       "mode": "reconcile",
-      "before": "3c3edb9944472c3d71b5d9e3f5f4db4f0abc9d18",
+      "before": "7a51250a4a37277711048a8f32b4ae501cde4613",
       "cleared_index_lock": false,
       "note": "not_behind",
-      "patch": "artifacts/recovered/20261230T092417Z.patch",
+      "patch": "artifacts/recovered/20261230T100329Z.patch",
       "host_restored": [
         "artifacts/app_alive.json",
         "artifacts/ast_edit_kpi.json",
@@ -198,7 +198,7 @@
       "aborted": [],
       "local_only": 0,
       "ok": true,
-      "after": "3c3edb9944472c3d71b5d9e3f5f4db4f0abc9d18",
+      "after": "7a51250a4a37277711048a8f32b4ae501cde4613",
       "moved": false
     },
     "ollama": {
@@ -207,12 +207,12 @@
     "pass": {
       "rc": 0,
       "ok": true,
-      "secs": 337.9,
+      "secs": 542.8,
       "err_tail": "",
       "tree": true
     },
     "health": "degraded"
   },
   "next_in_s": 900.0,
-  "dry_streak": 7
+  "dry_streak": 9
 }

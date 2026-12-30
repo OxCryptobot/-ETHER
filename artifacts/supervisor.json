@@ -1,9 +1,9 @@
 {
-  "ts": "2026-12-30T08:16:11.701127+00:00",
+  "ts": "2026-12-30T08:48:01.786422+00:00",
   "state": "idle",
   "pid": 6896,
   "started": "2026-12-29T12:06:38.956926+00:00",
-  "cycle": 499,
+  "cycle": 501,
   "failures": 0,
   "pull_failures": 0,
   "health": "degraded",
@@ -17,16 +17,13 @@
   ],
   "sync": {
     "note": "not_behind",
-    "patch": "artifacts/recovered/20261230T080737Z.patch",
+    "patch": "artifacts/recovered/20261230T083926Z.patch",
     "host_restored": [
-      "artifacts/app_alive.json",
       "artifacts/ast_edit_kpi.json",
       "artifacts/context_budget.json",
       "artifacts/cowork_board.json",
-      "artifacts/env.json",
       "artifacts/env_history.json",
       "artifacts/evolve.json",
-      "artifacts/exe_writer.json",
       "artifacts/gem_energy.json",
       "artifacts/git_push.json",
       "artifacts/honest_kpi.json",
@@ -40,7 +37,6 @@
       "artifacts/jobs/pending/medic_hb_20261229_001500.json",
       "artifacts/jobs/pending/medic_hb_20261229_181000.json",
       "artifacts/latency_slo.json",
-      "artifacts/learning_summary.json",
       "artifacts/live_budget.json",
       "artifacts/live_fixture_policy.json",
       "artifacts/lora/adapter.json",
@@ -48,13 +44,17 @@
       "artifacts/ollama_probe.json",
       "artifacts/phase1_gate.json",
       "artifacts/phase1d_status.json",
-      "artifacts/pipeline_strangler.json"
+      "artifacts/pipeline_strangler.json",
+      "artifacts/playbook_limiter.json",
+      "artifacts/pull_diverged.json",
+      "artifacts/push_hygiene.json",
+      "artifacts/runner_watch.json"
     ],
     "local_only": 0,
     "ok": true,
-    "before": "4b1c416d12b963d93e0493deb749f85170cf3c74",
-    "after": "4b1c416d12b963d93e0493deb749f85170cf3c74",
-    "ts": "2026-12-30T08:07:39.695103+00:00"
+    "before": "8c078788331e17cab31c31e490dcf21e531522fc",
+    "after": "8c078788331e17cab31c31e490dcf21e531522fc",
+    "ts": "2026-12-30T08:39:28.105163+00:00"
   },
   "quarantined": [],
   "note": "supervisor heartbeat only; LIVE is judged from app_alive.json; health = worst signal",
@@ -156,22 +156,19 @@
     }
   ],
   "last": {
-    "cycle": 499,
+    "cycle": 501,
     "pull": {
       "mode": "reconcile",
-      "before": "4b1c416d12b963d93e0493deb749f85170cf3c74",
+      "before": "8c078788331e17cab31c31e490dcf21e531522fc",
       "cleared_index_lock": false,
       "note": "not_behind",
-      "patch": "artifacts/recovered/20261230T080737Z.patch",
+      "patch": "artifacts/recovered/20261230T083926Z.patch",
       "host_restored": [
-        "artifacts/app_alive.json",
         "artifacts/ast_edit_kpi.json",
         "artifacts/context_budget.json",
         "artifacts/cowork_board.json",
-        "artifacts/env.json",
         "artifacts/env_history.json",
         "artifacts/evolve.json",
-        "artifacts/exe_writer.json",
         "artifacts/gem_energy.json",
         "artifacts/git_push.json",
         "artifacts/honest_kpi.json",
@@ -185,7 +182,6 @@
         "artifacts/jobs/pending/medic_hb_20261229_001500.json",
         "artifacts/jobs/pending/medic_hb_20261229_181000.json",
         "artifacts/latency_slo.json",
-        "artifacts/learning_summary.json",
         "artifacts/live_budget.json",
         "artifacts/live_fixture_policy.json",
         "artifacts/lora/adapter.json",
@@ -193,12 +189,16 @@
         "artifacts/ollama_probe.json",
         "artifacts/phase1_gate.json",
         "artifacts/phase1d_status.json",
-        "artifacts/pipeline_strangler.json"
+        "artifacts/pipeline_strangler.json",
+        "artifacts/playbook_limiter.json",
+        "artifacts/pull_diverged.json",
+        "artifacts/push_hygiene.json",
+        "artifacts/runner_watch.json"
       ],
       "aborted": [],
       "local_only": 0,
       "ok": true,
-      "after": "4b1c416d12b963d93e0493deb749f85170cf3c74",
+      "after": "8c078788331e17cab31c31e490dcf21e531522fc",
       "moved": false
     },
     "ollama": {
@@ -207,12 +207,12 @@
     "pass": {
       "rc": 0,
       "ok": true,
-      "secs": 511.8,
+      "secs": 513.6,
       "err_tail": "",
       "tree": true
     },
     "health": "degraded"
   },
-  "next_in_s": 240.0,
-  "dry_streak": 3
+  "next_in_s": 900.0,
+  "dry_streak": 5
 }

@@ -189,25 +189,26 @@
     "lint_PIE810_pep8_reviewer__severity_for_code",
     "lint_SIM108_live_unaided_main",
     "lint_SIM102_shadow_tag_compute",
-    "lint_SIM103_tool_runtime_gate_is_honest_tool_path_pass"
+    "lint_SIM103_tool_runtime_gate_is_honest_tool_path_pass",
+    "lint_SIM102_tool_runtime_gate_is_honest_tool_path_pass"
   ],
   "lessons": [
-    "2026-12-30 lint_SIM102_autonomy_enqueue_failure: duplicate reply",
-    "2026-12-30 lint_PIE810_job_argv_argv_ok: no edit: no change",
     "2026-12-30 lint_RET504_verifier__ruff_bin: gem blocked: subprocess",
     "2026-12-30 lint_SIM103_verifier__wants_idempotence: structure blocked: _wants_idempotence() adds 'self' to module-level function",
     "2026-12-30 lint_SIM102_security_BlackTourmaline__scan: no function",
     "2026-12-30 lint_UP031_tool_runtime_path_run_tool_runtime_path: tests failed",
     "2026-12-30 lint_C420_route_share_replay_simulate: no edit: syntax: '(' was never closed",
-    "2026-12-30 lint_SIM103_tool_runtime_gate_is_honest_tool_path_pass: tests passed, 0 regressions"
+    "2026-12-30 lint_SIM103_tool_runtime_gate_is_honest_tool_path_pass: tests passed, 0 regressions",
+    "2026-12-30 lint_SIM102_tool_runtime_gate_is_honest_tool_path_pass: tests passed, 0 regressions",
+    "2026-12-30 lint_RET504_hard_live_playbook_wrap_live_decide: tests failed"
   ],
   "last": {
-    "goal": "lint_SIM103_tool_runtime_gate_is_honest_tool_path_pass",
-    "kept": true,
-    "file": "core/loop/handlers/tool_runtime_gate.py",
-    "ts": "2026-12-30T04:14:20.153847+00:00"
+    "goal": "lint_RET504_hard_live_playbook_wrap_live_decide",
+    "kept": false,
+    "file": "",
+    "ts": "2026-12-30T04:46:01.649747+00:00"
   },
-  "kept_n": 1,
+  "kept_n": 0,
   "files": [
     "scripts/build_headroom.py",
     "scripts/gate_replay.py",
@@ -231,7 +232,6 @@
     "core/loop/handlers/tool_runtime_gate.py"
   ],
   "skipped": [
-    "lint_UP034_live_edit_tx_main",
     "type_arg_type_memory_bus_record_critique",
     "type_assignment_batch_phase_d_main",
     "type_assignment_build_calibrated_build_document",
@@ -270,7 +270,8 @@
     "lint_UP031_tool_runtime_path_run_tool_runtime_path",
     "lint_RET503_batch23_replay_baseline",
     "type_assignment_memory_Citrine__connect",
-    "lint_PIE810_job_argv_argv_ok"
+    "lint_PIE810_job_argv_argv_ok",
+    "lint_RET504_hard_live_playbook_wrap_live_decide"
   ],
   "filler_retired": 80,
   "goals_real": [
@@ -382,18 +383,19 @@
     "lint_PIE810_pep8_reviewer__severity_for_code",
     "lint_SIM108_live_unaided_main",
     "lint_SIM102_shadow_tag_compute",
-    "lint_SIM103_tool_runtime_gate_is_honest_tool_path_pass"
+    "lint_SIM103_tool_runtime_gate_is_honest_tool_path_pass",
+    "lint_SIM102_tool_runtime_gate_is_honest_tool_path_pass"
   ],
   "score": {
-    "ids": 189,
+    "ids": 190,
     "filler": 80,
     "ladder": 63,
-    "real": 41,
+    "real": 42,
     "reverted": 5,
     "share_cap": 0.2,
     "nonreal_allowed": 10,
     "nonreal_counted": 10,
-    "score": 51,
-    "real_share": 0.8039
+    "score": 52,
+    "real_share": 0.8077
   }
 }

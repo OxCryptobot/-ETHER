@@ -1,9 +1,9 @@
 {
-  "ts": "2026-12-30T15:00:22.061999+00:00",
+  "ts": "2026-12-30T15:39:33.119117+00:00",
   "state": "idle",
   "pid": 6896,
   "started": "2026-12-29T12:06:38.956926+00:00",
-  "cycle": 519,
+  "cycle": 521,
   "failures": 0,
   "pull_failures": 0,
   "health": "degraded",
@@ -17,12 +17,12 @@
     {
       "name": "sota_stale",
       "level": "degraded",
-      "detail": "no learning attempt recorded for 25963 s (sota.json last.ts)"
+      "detail": "no learning attempt recorded for 28314 s (sota.json last.ts)"
     }
   ],
   "sync": {
-    "note": "fast_forward",
-    "patch": "artifacts/recovered/20261230T145646Z.patch",
+    "note": "not_behind",
+    "patch": "artifacts/recovered/20261230T153522Z.patch",
     "host_restored": [
       "artifacts/app_alive.json",
       "artifacts/ast_edit_kpi.json",
@@ -41,8 +41,10 @@
       "artifacts/host_health.json",
       "artifacts/host_main.json",
       "artifacts/jobs/pending/gem_energy_publish_20261228.json",
+      "artifacts/jobs/pending/gem_energy_publish_20261229.json",
       "artifacts/jobs/pending/medic_hb_20261229_001500.json",
       "artifacts/jobs/pending/medic_hb_20261229_181000.json",
+      "artifacts/jobs/pending/medic_hb_20261230_151500.json",
       "artifacts/latency_slo.json",
       "artifacts/learning_summary.json",
       "artifacts/live_budget.json",
@@ -51,15 +53,13 @@
       "artifacts/microbench.json",
       "artifacts/ollama_probe.json",
       "artifacts/phase1_gate.json",
-      "artifacts/phase1d_status.json",
-      "artifacts/pipeline_strangler.json",
-      "artifacts/playbook_limiter.json"
+      "artifacts/phase1d_status.json"
     ],
     "local_only": 0,
     "ok": true,
-    "before": "e33040c24551eef38a02cb74753d4348a29e14e6",
-    "after": "5ab197d4b33cd113b1af06393a3a251999ffaeab",
-    "ts": "2026-12-30T14:56:48.668834+00:00"
+    "before": "01ac388f94cf4eae07c367ed6c0a16bf193eb642",
+    "after": "01ac388f94cf4eae07c367ed6c0a16bf193eb642",
+    "ts": "2026-12-30T15:35:23.940967+00:00"
   },
   "quarantined": [],
   "note": "supervisor heartbeat only; LIVE is judged from app_alive.json; health = worst signal",
@@ -161,13 +161,13 @@
     }
   ],
   "last": {
-    "cycle": 519,
+    "cycle": 521,
     "pull": {
       "mode": "reconcile",
-      "before": "e33040c24551eef38a02cb74753d4348a29e14e6",
+      "before": "01ac388f94cf4eae07c367ed6c0a16bf193eb642",
       "cleared_index_lock": false,
-      "note": "fast_forward",
-      "patch": "artifacts/recovered/20261230T145646Z.patch",
+      "note": "not_behind",
+      "patch": "artifacts/recovered/20261230T153522Z.patch",
       "host_restored": [
         "artifacts/app_alive.json",
         "artifacts/ast_edit_kpi.json",
@@ -186,8 +186,10 @@
         "artifacts/host_health.json",
         "artifacts/host_main.json",
         "artifacts/jobs/pending/gem_energy_publish_20261228.json",
+        "artifacts/jobs/pending/gem_energy_publish_20261229.json",
         "artifacts/jobs/pending/medic_hb_20261229_001500.json",
         "artifacts/jobs/pending/medic_hb_20261229_181000.json",
+        "artifacts/jobs/pending/medic_hb_20261230_151500.json",
         "artifacts/latency_slo.json",
         "artifacts/learning_summary.json",
         "artifacts/live_budget.json",
@@ -196,15 +198,13 @@
         "artifacts/microbench.json",
         "artifacts/ollama_probe.json",
         "artifacts/phase1_gate.json",
-        "artifacts/phase1d_status.json",
-        "artifacts/pipeline_strangler.json",
-        "artifacts/playbook_limiter.json"
+        "artifacts/phase1d_status.json"
       ],
       "aborted": [],
       "local_only": 0,
       "ok": true,
-      "after": "5ab197d4b33cd113b1af06393a3a251999ffaeab",
-      "moved": true
+      "after": "01ac388f94cf4eae07c367ed6c0a16bf193eb642",
+      "moved": false
     },
     "ollama": {
       "ok": true
@@ -212,12 +212,12 @@
     "pass": {
       "rc": 0,
       "ok": true,
-      "secs": 213.2,
+      "secs": 249.0,
       "err_tail": "",
       "tree": true
     },
     "health": "degraded"
   },
   "next_in_s": 900.0,
-  "dry_streak": 23
+  "dry_streak": 25
 }

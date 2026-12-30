@@ -1,9 +1,9 @@
 {
-  "ts": "2026-12-30T19:58:57.231023+00:00",
+  "ts": "2026-12-30T20:42:44.853885+00:00",
   "state": "idle",
   "pid": 4612,
   "started": "2026-12-30T17:06:54.501744+00:00",
-  "cycle": 9,
+  "cycle": 11,
   "failures": 0,
   "pull_failures": 0,
   "health": "degraded",
@@ -17,20 +17,20 @@
     {
       "name": "sota_stale",
       "level": "degraded",
-      "detail": "no learning attempt recorded for 43878 s (sota.json last.ts)"
+      "detail": "no learning attempt recorded for 46505 s (sota.json last.ts)"
     }
   ],
   "sync": {
-    "note": "merged_artifacts_theirs",
-    "patch": "artifacts/recovered/20261230T194634Z.patch",
+    "note": "not_behind",
+    "patch": "artifacts/recovered/20261230T203301Z.patch",
     "host_restored": [
+      "artifacts/app_alive.json",
       "artifacts/ast_edit_kpi.json",
       "artifacts/context_budget.json",
       "artifacts/cowork_board.json",
       "artifacts/env.json",
       "artifacts/env_history.json",
       "artifacts/evolve.json",
-      "artifacts/exe_writer.json",
       "artifacts/gem_energy.json",
       "artifacts/git_push.json",
       "artifacts/honest_kpi.json",
@@ -55,19 +55,11 @@
       "artifacts/phase1_gate.json",
       "artifacts/phase1d_status.json"
     ],
-    "pushed": true,
-    "local_only": 2,
-    "conflicts": [
-      "artifacts/env.json",
-      "artifacts/git_push.json",
-      "artifacts/host_main.json",
-      "artifacts/learning_summary.json",
-      "artifacts/unison.json"
-    ],
+    "local_only": 0,
     "ok": true,
-    "before": "c9838cfe47e8376592f8799c3f139a7143fe7097",
-    "after": "e8c60c638b2e502929cfa3afb3f85cf1e237c53a",
-    "ts": "2026-12-30T19:46:40.080242+00:00"
+    "before": "b65e675a0b7e5437bca7592a0c904204513c3f78",
+    "after": "b65e675a0b7e5437bca7592a0c904204513c3f78",
+    "ts": "2026-12-30T20:33:03.744948+00:00"
   },
   "quarantined": [],
   "note": "supervisor heartbeat only; LIVE is judged from app_alive.json; health = worst signal",
@@ -179,21 +171,21 @@
     }
   ],
   "last": {
-    "cycle": 9,
+    "cycle": 11,
     "pull": {
       "mode": "reconcile",
-      "before": "c9838cfe47e8376592f8799c3f139a7143fe7097",
+      "before": "b65e675a0b7e5437bca7592a0c904204513c3f78",
       "cleared_index_lock": false,
-      "note": "merged_artifacts_theirs",
-      "patch": "artifacts/recovered/20261230T194634Z.patch",
+      "note": "not_behind",
+      "patch": "artifacts/recovered/20261230T203301Z.patch",
       "host_restored": [
+        "artifacts/app_alive.json",
         "artifacts/ast_edit_kpi.json",
         "artifacts/context_budget.json",
         "artifacts/cowork_board.json",
         "artifacts/env.json",
         "artifacts/env_history.json",
         "artifacts/evolve.json",
-        "artifacts/exe_writer.json",
         "artifacts/gem_energy.json",
         "artifacts/git_push.json",
         "artifacts/honest_kpi.json",
@@ -219,18 +211,10 @@
         "artifacts/phase1d_status.json"
       ],
       "aborted": [],
-      "pushed": true,
-      "local_only": 2,
-      "conflicts": [
-        "artifacts/env.json",
-        "artifacts/git_push.json",
-        "artifacts/host_main.json",
-        "artifacts/learning_summary.json",
-        "artifacts/unison.json"
-      ],
+      "local_only": 0,
       "ok": true,
-      "after": "e8c60c638b2e502929cfa3afb3f85cf1e237c53a",
-      "moved": true
+      "after": "b65e675a0b7e5437bca7592a0c904204513c3f78",
+      "moved": false
     },
     "ollama": {
       "ok": true
@@ -238,12 +222,12 @@
     "pass": {
       "rc": 0,
       "ok": true,
-      "secs": 736.9,
+      "secs": 581.0,
       "err_tail": "",
       "tree": true
     },
     "health": "degraded"
   },
   "next_in_s": 900.0,
-  "dry_streak": 9
+  "dry_streak": 11
 }

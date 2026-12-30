@@ -188,27 +188,27 @@
     "type_arg_type_batch23_replay_temp",
     "lint_PIE810_pep8_reviewer__severity_for_code",
     "lint_SIM108_live_unaided_main",
-    "lint_SIM102_shadow_tag_compute"
+    "lint_SIM102_shadow_tag_compute",
+    "lint_SIM103_tool_runtime_gate_is_honest_tool_path_pass"
   ],
   "lessons": [
-    "2026-12-30 lint_UP034_langchain_adapter_run_chain: structure blocked: run_chain() shrinks 25 -> 8 lines; run_chain() adds 'self' to module-level function",
-    "2026-12-30 lint_PIE810_drain_fast_fifo__rewrite_argv: duplicate reply",
-    "2026-12-30 lint_UP031_autopilot_step: duplicate reply",
-    "2026-12-30 lint_UP031_tool_runtime_path_run_tool_runtime_path: duplicate reply",
-    "2026-12-30 lint_RET503_batch23_replay_baseline: duplicate reply",
-    "2026-12-30 lint_UP034_live_edit_tx_main: duplicate reply",
     "2026-12-30 lint_SIM102_autonomy_enqueue_failure: duplicate reply",
-    "2026-12-30 lint_PIE810_job_argv_argv_ok: no edit: no change"
+    "2026-12-30 lint_PIE810_job_argv_argv_ok: no edit: no change",
+    "2026-12-30 lint_RET504_verifier__ruff_bin: gem blocked: subprocess",
+    "2026-12-30 lint_SIM103_verifier__wants_idempotence: structure blocked: _wants_idempotence() adds 'self' to module-level function",
+    "2026-12-30 lint_SIM102_security_BlackTourmaline__scan: no function",
+    "2026-12-30 lint_UP031_tool_runtime_path_run_tool_runtime_path: tests failed",
+    "2026-12-30 lint_C420_route_share_replay_simulate: no edit: syntax: '(' was never closed",
+    "2026-12-30 lint_SIM103_tool_runtime_gate_is_honest_tool_path_pass: tests passed, 0 regressions"
   ],
   "last": {
-    "goal": "lint_PIE810_job_argv_argv_ok",
-    "kept": false,
-    "file": "",
-    "ts": "2026-12-30T03:35:30.427508+00:00"
+    "goal": "lint_SIM103_tool_runtime_gate_is_honest_tool_path_pass",
+    "kept": true,
+    "file": "core/loop/handlers/tool_runtime_gate.py",
+    "ts": "2026-12-30T04:14:20.153847+00:00"
   },
-  "kept_n": 0,
+  "kept_n": 1,
   "files": [
-    "scripts/build_calibrated.py",
     "scripts/build_headroom.py",
     "scripts/gate_replay.py",
     "scripts/compare_runners.py",
@@ -227,7 +227,8 @@
     "core/assert_audit.py",
     "core/kernel/repo_fail.py",
     "scripts/live_unaided.py",
-    "core/shadow_tag.py"
+    "core/shadow_tag.py",
+    "core/loop/handlers/tool_runtime_gate.py"
   ],
   "skipped": [
     "lint_UP034_live_edit_tx_main",
@@ -380,18 +381,19 @@
     "type_arg_type_batch23_replay_temp",
     "lint_PIE810_pep8_reviewer__severity_for_code",
     "lint_SIM108_live_unaided_main",
-    "lint_SIM102_shadow_tag_compute"
+    "lint_SIM102_shadow_tag_compute",
+    "lint_SIM103_tool_runtime_gate_is_honest_tool_path_pass"
   ],
   "score": {
-    "ids": 188,
+    "ids": 189,
     "filler": 80,
     "ladder": 63,
-    "real": 40,
+    "real": 41,
     "reverted": 5,
     "share_cap": 0.2,
     "nonreal_allowed": 10,
     "nonreal_counted": 10,
-    "score": 50,
-    "real_share": 0.8
+    "score": 51,
+    "real_share": 0.8039
   }
 }

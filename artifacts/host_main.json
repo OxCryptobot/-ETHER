@@ -1,22 +1,22 @@
 {
-  "ts": "2026-12-30T06:42:23.526451+00:00",
+  "ts": "2026-12-30T07:16:42.096637+00:00",
   "root": "C:\\Users\\Otcde\\ETHER",
   "os": "nt",
   "pass_budget_s": 1440.0,
   "stages": {
     "start": 0.0,
     "selfcheck": 1.1,
-    "publish_start": 3.1,
+    "publish_start": 3.0,
     "runner": 5.3,
-    "ollama_attach": 7.3,
-    "live_drain": 7.4,
-    "autopilot": 7.4,
-    "refill": 7.8,
-    "queue": 7.9,
-    "sota": 286.2,
-    "learn_done": 287.0,
-    "day_learn_proactive": 287.0,
-    "service_unison": 287.2
+    "ollama_attach": 6.9,
+    "live_drain": 6.9,
+    "autopilot": 7.0,
+    "refill": 7.3,
+    "queue": 7.5,
+    "sota": 270.5,
+    "learn_done": 271.6,
+    "day_learn_proactive": 271.6,
+    "service_unison": 271.8
   },
   "config": {
     "defaults": 97,
@@ -48,24 +48,24 @@
   },
   "alive": {
     "alive": true,
-    "ts": "2026-12-30T06:42:30.870920+00:00",
+    "ts": "2026-12-30T07:16:48.973890+00:00",
     "root": "C:\\Users\\Otcde\\ETHER",
     "ollama": true,
     "bin": "C:\\Users\\Otcde\\AppData\\Local\\Programs\\Ollama\\ollama.EXE"
   },
   "publish": {
-    "ts": "2026-12-30T06:42:25.301472+00:00",
+    "ts": "2026-12-30T07:16:43.796244+00:00",
     "os": "nt",
     "ok": true,
     "refused_code": [],
     "refused_unchanged": 2,
     "urgent": false,
     "note": "throttled",
-    "last_push_ts": "2026-12-30T06:14:24.052282+00:00",
+    "last_push_ts": "2026-12-30T06:47:10.732879+00:00",
     "fail_streak": 0
   },
   "heal": {
-    "ts": "2026-12-30T06:42:26.599958+00:00",
+    "ts": "2026-12-30T07:16:45.098756+00:00",
     "os": "nt",
     "ok": true,
     "armed": true,
@@ -106,7 +106,7 @@
     "note": "supervisor_owns_loop"
   },
   "keepalive": {
-    "ts": "2026-12-30T06:42:28.860914+00:00",
+    "ts": "2026-12-30T07:16:47.427548+00:00",
     "os": "nt",
     "ok": true,
     "armed": true,
@@ -139,7 +139,7 @@
   },
   "ollama_start": true,
   "attach": {
-    "updated": "2026-12-30T06:42:30.725486+00:00",
+    "updated": "2026-12-30T07:16:48.837758+00:00",
     "ok": true,
     "fast_lane": "matrix-worker",
     "live_lane": "ollama_4b",
@@ -184,7 +184,7 @@
     "healthy_h": 9.54,
     "note": "auto",
     "baseline_kpgh": 0.1929,
-    "b_gpu_hours": -49.573,
+    "b_gpu_hours": -50.316,
     "b_kpgh": 1.8239,
     "judged": true,
     "events": [
@@ -204,69 +204,60 @@
     ]
   },
   "self_drive": {
-    "ts": "2026-12-30T06:42:30+00:00",
-    "selectable_before": 1,
+    "ts": "2026-12-30T07:16:49+00:00",
+    "selectable_before": 18,
     "steps": [],
-    "last_attempt_age_s": 24,
+    "last_attempt_age_s": 23,
     "dry_streak": 0,
     "floor": {
       "floor": 4,
-      "selectable_in": 1,
+      "selectable_in": 18,
       "readmit_due": 0,
-      "supply": {
-        "ran": false,
-        "why": "recent"
-      },
-      "selectable": 1
+      "selectable": 18
     },
     "ran": false,
     "why": "selectable",
-    "selectable": 1,
+    "selectable": 18,
     "widened": false
   },
-  "next_goal": "type_no_redef_repo_fail_act",
+  "next_goal": "fix_test_gate_passes_fixed_greeter",
   "lost_kept": 0,
   "seed_depth": 0,
   "real_queue": {
-    "open": 114,
-    "done": 44,
-    "dropped": 208,
-    "scan_ts": "2026-12-30T06:31:47.901362+00:00",
-    "selectable": 1,
+    "open": 134,
+    "done": 48,
+    "dropped": 214,
+    "scan_ts": "2026-12-30T07:06:07.165080+00:00",
+    "selectable": 18,
     "blocked": {
-      "exhausted": 102,
+      "abort_backoff": 1,
       "route_retired": 10,
-      "infra_cooling": 1
+      "exhausted": 104,
+      "route_throttled": 1
     },
     "abort_reasons": {
+      "baseline produced no test results": 1,
       "sandbox error: MemoryError: ": 1
     },
-    "secs_per_file": 8.878,
-    "gate_timeout_s": 284,
-    "next_retry": "2026-12-30T06:43:06+00:00",
+    "secs_per_file": 9.86,
+    "gate_timeout_s": 316,
+    "next_retry": "2026-12-30T07:27:02+00:00",
     "exhausted_detail": {
       "due": 0,
-      "cooling": 0,
+      "cooling": 2,
       "final": 102
     }
   },
   "sota": {
-    "goal": "lint_RET504_hard_live_playbook_wrap_live_decide",
-    "kind": "lint",
-    "file": "core/hard_live_playbook.py",
+    "goal": "fix_test_score_from_marked_code_fixed",
+    "kind": "fix_test",
+    "file": "core/repo_oracle.py",
     "ok": false,
     "honest": false,
-    "note": "tests failed",
-    "regressions": 0,
-    "siblings_failing": 0,
-    "regressions_unknown": true,
-    "gate_stage": "target",
-    "restored": [
-      "core/hard_live_playbook.py"
-    ],
+    "note": "gem blocked: subprocess",
     "learn": {
-      "arm": "repo_map_on",
-      "bucket": "gen|simple",
+      "arm": "no_context",
+      "bucket": "gen|complex",
       "kind": "fail",
       "reward": -0.9,
       "promote": {
@@ -276,22 +267,22 @@
     },
     "batch": [],
     "tried": [
-      "type_no_redef_repo_fail_act",
-      "lint_RET504_hard_live_playbook_wrap_live_decide"
+      "fix_test_gate_passes_fixed_greeter",
+      "fix_test_gate_inactive_when_disabled",
+      "fix_test_score_from_marked_code_fixed"
     ],
     "kept_n": 0,
     "batch_size": 3,
     "scouts": {
       "ran": false,
-      "selectable": 1,
-      "why": "cooldown",
-      "dry": 12
+      "selectable": 18,
+      "why": "enough"
     },
     "sota_score": 52
   },
   "learning": {
     "trajectories": 2000,
-    "graded": 1058,
+    "graded": 1053,
     "passes": 36,
     "spoiler_share": 0.0,
     "promoted": {},
@@ -305,19 +296,19 @@
   },
   "learning_published": {
     "ok": true,
-    "bytes": 12433,
-    "graded": 1058
+    "bytes": 12516,
+    "graded": 1053
   },
   "env": {
-    "ts": "2026-12-30T06:47:10.507304+00:00",
+    "ts": "2026-12-30T07:21:13.687796+00:00",
     "os": "nt",
     "root": "C:\\Users\\Otcde\\ETHER",
-    "disk_free_gb": 173.8,
+    "disk_free_gb": 173.7,
     "disk_total_gb": 475.3,
     "ollama": true,
-    "alive_ts": "2026-12-30T06:42:30.870920+00:00",
+    "alive_ts": "2026-12-30T07:16:48.973890+00:00",
     "kept": 190,
-    "last_goal": "lint_RET504_hard_live_playbook_wrap_live_decide",
+    "last_goal": "fix_test_score_from_marked_code_fixed",
     "last_kept": false,
     "batch_size": 0
   },
@@ -349,7 +340,7 @@
   "unison": {
     "ok": true
   },
-  "pass_secs": 287.2,
+  "pass_secs": 271.8,
   "health": "ok",
   "health_worst": null,
   "health_signals": []

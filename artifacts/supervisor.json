@@ -1,72 +1,21 @@
 {
-  "ts": "2026-12-30T15:39:33.119117+00:00",
-  "state": "idle",
-  "pid": 6896,
-  "started": "2026-12-29T12:06:38.956926+00:00",
-  "cycle": 521,
+  "ts": "2026-12-30T17:06:54.617273+00:00",
+  "state": "running",
+  "pid": 4612,
+  "started": "2026-12-30T17:06:54.501744+00:00",
+  "cycle": 0,
   "failures": 0,
   "pull_failures": 0,
-  "health": "degraded",
-  "health_worst": "queue: 114 open real goals, 0 selectable; skipped: exhausted 104, route_retired 10; top abort: baseline produced no test results x1",
-  "health_signals": [
-    {
-      "name": "queue",
-      "level": "degraded",
-      "detail": "114 open real goals, 0 selectable; skipped: exhausted 104, route_retired 10; top abort: baseline produced no test results x1"
-    },
-    {
-      "name": "sota_stale",
-      "level": "degraded",
-      "detail": "no learning attempt recorded for 28314 s (sota.json last.ts)"
-    }
-  ],
-  "sync": {
-    "note": "not_behind",
-    "patch": "artifacts/recovered/20261230T153522Z.patch",
-    "host_restored": [
-      "artifacts/app_alive.json",
-      "artifacts/ast_edit_kpi.json",
-      "artifacts/context_budget.json",
-      "artifacts/cowork_board.json",
-      "artifacts/env.json",
-      "artifacts/env_history.json",
-      "artifacts/evolve.json",
-      "artifacts/gem_energy.json",
-      "artifacts/git_push.json",
-      "artifacts/honest_kpi.json",
-      "artifacts/honest_live_rates.json",
-      "artifacts/honest_path_progress.json",
-      "artifacts/honest_sparkline.json",
-      "artifacts/host_attach.json",
-      "artifacts/host_health.json",
-      "artifacts/host_main.json",
-      "artifacts/jobs/pending/gem_energy_publish_20261228.json",
-      "artifacts/jobs/pending/gem_energy_publish_20261229.json",
-      "artifacts/jobs/pending/medic_hb_20261229_001500.json",
-      "artifacts/jobs/pending/medic_hb_20261229_181000.json",
-      "artifacts/jobs/pending/medic_hb_20261230_151500.json",
-      "artifacts/latency_slo.json",
-      "artifacts/learning_summary.json",
-      "artifacts/live_budget.json",
-      "artifacts/live_fixture_policy.json",
-      "artifacts/lora/adapter.json",
-      "artifacts/microbench.json",
-      "artifacts/ollama_probe.json",
-      "artifacts/phase1_gate.json",
-      "artifacts/phase1d_status.json"
-    ],
-    "local_only": 0,
-    "ok": true,
-    "before": "01ac388f94cf4eae07c367ed6c0a16bf193eb642",
-    "after": "01ac388f94cf4eae07c367ed6c0a16bf193eb642",
-    "ts": "2026-12-30T15:35:23.940967+00:00"
-  },
+  "health": "ok",
+  "health_worst": null,
+  "health_signals": [],
+  "sync": {},
   "quarantined": [],
   "note": "supervisor heartbeat only; LIVE is judged from app_alive.json; health = worst signal",
   "watchdog": {
     "on": true,
     "stall_s": 3600.0,
-    "stage": "after_pass"
+    "stage": "start"
   },
   "gaps": [
     {
@@ -158,66 +107,16 @@
       "prev_cycle": 251,
       "boot_s": 124.8,
       "rebooted": true
+    },
+    {
+      "down_from": "2026-12-30T16:51:14.432870+00:00",
+      "up_at": "2026-12-30T17:06:54+00:00",
+      "gap_s": 940.2,
+      "prev_pid": 6896,
+      "prev_state": "idle",
+      "prev_cycle": 524,
+      "boot_s": 212.3,
+      "rebooted": true
     }
-  ],
-  "last": {
-    "cycle": 521,
-    "pull": {
-      "mode": "reconcile",
-      "before": "01ac388f94cf4eae07c367ed6c0a16bf193eb642",
-      "cleared_index_lock": false,
-      "note": "not_behind",
-      "patch": "artifacts/recovered/20261230T153522Z.patch",
-      "host_restored": [
-        "artifacts/app_alive.json",
-        "artifacts/ast_edit_kpi.json",
-        "artifacts/context_budget.json",
-        "artifacts/cowork_board.json",
-        "artifacts/env.json",
-        "artifacts/env_history.json",
-        "artifacts/evolve.json",
-        "artifacts/gem_energy.json",
-        "artifacts/git_push.json",
-        "artifacts/honest_kpi.json",
-        "artifacts/honest_live_rates.json",
-        "artifacts/honest_path_progress.json",
-        "artifacts/honest_sparkline.json",
-        "artifacts/host_attach.json",
-        "artifacts/host_health.json",
-        "artifacts/host_main.json",
-        "artifacts/jobs/pending/gem_energy_publish_20261228.json",
-        "artifacts/jobs/pending/gem_energy_publish_20261229.json",
-        "artifacts/jobs/pending/medic_hb_20261229_001500.json",
-        "artifacts/jobs/pending/medic_hb_20261229_181000.json",
-        "artifacts/jobs/pending/medic_hb_20261230_151500.json",
-        "artifacts/latency_slo.json",
-        "artifacts/learning_summary.json",
-        "artifacts/live_budget.json",
-        "artifacts/live_fixture_policy.json",
-        "artifacts/lora/adapter.json",
-        "artifacts/microbench.json",
-        "artifacts/ollama_probe.json",
-        "artifacts/phase1_gate.json",
-        "artifacts/phase1d_status.json"
-      ],
-      "aborted": [],
-      "local_only": 0,
-      "ok": true,
-      "after": "01ac388f94cf4eae07c367ed6c0a16bf193eb642",
-      "moved": false
-    },
-    "ollama": {
-      "ok": true
-    },
-    "pass": {
-      "rc": 0,
-      "ok": true,
-      "secs": 249.0,
-      "err_tail": "",
-      "tree": true
-    },
-    "health": "degraded"
-  },
-  "next_in_s": 900.0,
-  "dry_streak": 25
+  ]
 }

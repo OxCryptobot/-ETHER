@@ -7,7 +7,7 @@
     "watch": 7843,
     "retired": 8787
   },
-  "app_alive_ts": "2026-12-30T15:35:30.979724+00:00",
+  "app_alive_ts": "2026-12-30T16:40:57.501099+00:00",
   "ollama": true,
   "stale": false,
   "goal": "index",
@@ -272,21 +272,6 @@
   "env_disk": 172.1,
   "env_history": [
     {
-      "ts": "2026-12-30T06:35:47.144578+00:00",
-      "kept": 190,
-      "disk": 173.7
-    },
-    {
-      "ts": "2026-12-30T06:42:08.383125+00:00",
-      "kept": 190,
-      "disk": 173.8
-    },
-    {
-      "ts": "2026-12-30T06:47:10.507304+00:00",
-      "kept": 190,
-      "disk": 173.8
-    },
-    {
       "ts": "2026-12-30T06:55:30.213226+00:00",
       "kept": 190,
       "disk": 173.8
@@ -510,6 +495,21 @@
       "ts": "2026-12-30T15:39:31.765656+00:00",
       "kept": 190,
       "disk": 172.1
+    },
+    {
+      "ts": "2026-12-30T16:04:40.590023+00:00",
+      "kept": 190,
+      "disk": 172.1
+    },
+    {
+      "ts": "2026-12-30T16:23:59.314716+00:00",
+      "kept": 190,
+      "disk": 172.2
+    },
+    {
+      "ts": "2026-12-30T16:50:49.408731+00:00",
+      "kept": 190,
+      "disk": 172.1
     }
   ],
   "skills": [
@@ -519,7 +519,7 @@
   "learning": {
     "present": true,
     "schema": 2,
-    "generated": "2026-12-30T15:39:31.241387+00:00",
+    "generated": "2026-12-30T16:50:48.837663+00:00",
     "stale": false,
     "attempts": 1051,
     "kept": 36,
@@ -571,10 +571,10 @@
     "health": "degraded",
     "supervisor": "degraded",
     "host": "degraded",
-    "worst": "queue: 114 open real goals, 0 selectable; skipped: exhausted 104, route_retired 10; top abort: baseline produced no test results x1",
-    "pull_failures": 0,
-    "pull_fix": null,
-    "supervisor_ts": "2026-12-30T15:20:22.026875+00:00",
+    "worst": "pull: git pull failed (rc None), 1 cycle(s) in a row; the host is not receiving updates. Local branch is 1 commit(s) ahead / 0 behind origin/main and the local-only commits touch only artifacts/. Manual fix on the host (not automatic): `git log origin/main..HEAD --name-only` to confirm, then `git reset --",
+    "pull_failures": 1,
+    "pull_fix": "Local branch is 1 commit(s) ahead / 0 behind origin/main and the local-only commits touch only artifacts/. Manual fix on the host (not automatic): `git log origin/main..HEAD --name-only` to confirm, then `git reset --keep origin/main`.",
+    "supervisor_ts": "2026-12-30T16:24:00.823001+00:00",
     "supervisor_stale": false
   },
   "capabilities": {

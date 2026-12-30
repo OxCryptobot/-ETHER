@@ -7,7 +7,7 @@
     "watch": 7843,
     "retired": 8787
   },
-  "app_alive_ts": "2026-12-30T16:40:57.501099+00:00",
+  "app_alive_ts": "2026-12-30T17:32:26.824655+00:00",
   "ollama": true,
   "stale": false,
   "goal": "index",
@@ -269,23 +269,8 @@
     "lint_SIM102_tool_runtime_gate_is_honest_tool_path_pass"
   ],
   "env_kept": 190,
-  "env_disk": 172.1,
+  "env_disk": 171.6,
   "env_history": [
-    {
-      "ts": "2026-12-30T06:55:30.213226+00:00",
-      "kept": 190,
-      "disk": 173.8
-    },
-    {
-      "ts": "2026-12-30T06:57:18.131844+00:00",
-      "kept": 190,
-      "disk": 173.8
-    },
-    {
-      "ts": "2026-12-30T07:00:31.875976+00:00",
-      "kept": 190,
-      "disk": 173.8
-    },
     {
       "ts": "2026-12-30T07:01:55.090070+00:00",
       "kept": 190,
@@ -510,6 +495,21 @@
       "ts": "2026-12-30T16:50:49.408731+00:00",
       "kept": 190,
       "disk": 172.1
+    },
+    {
+      "ts": "2026-12-30T17:19:00.973918+00:00",
+      "kept": 190,
+      "disk": 171.4
+    },
+    {
+      "ts": "2026-12-30T17:30:08.691654+00:00",
+      "kept": 190,
+      "disk": 171.6
+    },
+    {
+      "ts": "2026-12-30T17:38:05.787554+00:00",
+      "kept": 190,
+      "disk": 171.6
     }
   ],
   "skills": [
@@ -519,7 +519,7 @@
   "learning": {
     "present": true,
     "schema": 2,
-    "generated": "2026-12-30T16:50:48.837663+00:00",
+    "generated": "2026-12-30T17:38:05.111200+00:00",
     "stale": false,
     "attempts": 1051,
     "kept": 36,
@@ -542,9 +542,9 @@
       },
       "done": 51,
       "dropped": {
-        "no_repo_target": 34,
+        "no_repo_target": 35,
         "protected_target": 31,
-        "spec_drift": 151
+        "spec_drift": 152
       },
       "exhausted_detail": {
         "cooling": 0,
@@ -571,10 +571,10 @@
     "health": "degraded",
     "supervisor": "degraded",
     "host": "degraded",
-    "worst": "pull: git pull failed (rc None), 1 cycle(s) in a row; the host is not receiving updates. Local branch is 1 commit(s) ahead / 0 behind origin/main and the local-only commits touch only artifacts/. Manual fix on the host (not automatic): `git log origin/main..HEAD --name-only` to confirm, then `git reset --",
-    "pull_failures": 1,
-    "pull_fix": "Local branch is 1 commit(s) ahead / 0 behind origin/main and the local-only commits touch only artifacts/. Manual fix on the host (not automatic): `git log origin/main..HEAD --name-only` to confirm, then `git reset --keep origin/main`.",
-    "supervisor_ts": "2026-12-30T16:24:00.823001+00:00",
+    "worst": "queue: 114 open real goals, 0 selectable; skipped: exhausted 104, route_retired 10; top abort: baseline produced no test results x1",
+    "pull_failures": 0,
+    "pull_fix": null,
+    "supervisor_ts": "2026-12-30T17:30:10.620678+00:00",
     "supervisor_stale": false
   },
   "capabilities": {

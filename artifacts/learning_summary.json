@@ -11,10 +11,10 @@
     "kept": 20
    },
    "pre_b30": {
-    "attempts": 601,
-    "gate_reached": 236,
-    "keep_rate": 0.025,
-    "kept": 15
+    "attempts": 595,
+    "gate_reached": 234,
+    "keep_rate": 0.0235,
+    "kept": 14
    }
   },
   "by_flag": {
@@ -141,34 +141,34 @@
     "kept": 2
    },
    "mypy:arg-type": {
-    "attempts": 129,
-    "gate_reached": 45,
-    "keep_rate": 0.031,
+    "attempts": 127,
+    "gate_reached": 44,
+    "keep_rate": 0.0315,
     "kept": 4
    },
    "mypy:assignment": {
-    "attempts": 131,
+    "attempts": 130,
     "gate_reached": 38,
-    "keep_rate": 0.0153,
+    "keep_rate": 0.0154,
     "kept": 2
    },
    "mypy:attr-defined": {
-    "attempts": 111,
+    "attempts": 110,
     "gate_reached": 38,
-    "keep_rate": 0.009,
+    "keep_rate": 0.0091,
     "kept": 1
    },
    "mypy:call-arg": {
-    "attempts": 35,
+    "attempts": 34,
     "gate_reached": 12,
-    "keep_rate": 0.0286,
+    "keep_rate": 0.0294,
     "kept": 1
    },
    "mypy:dict-item": {
-    "attempts": 14,
-    "gate_reached": 1,
-    "keep_rate": 0.0714,
-    "kept": 1
+    "attempts": 13,
+    "gate_reached": 0,
+    "keep_rate": 0.0,
+    "kept": 0
    },
    "mypy:list-item": {
     "attempts": 26,
@@ -228,13 +228,13 @@
   "truncated": true
  },
  "exemplars": {
-  "kept_per_attempt_other": 0.0397,
-  "kept_per_attempt_shown": 0.0254,
-  "kept_when_shown": 11,
+  "kept_per_attempt_other": 0.0398,
+  "kept_per_attempt_shown": 0.0233,
+  "kept_when_shown": 10,
   "library": 98,
   "mode": "record",
   "reuse_rate": 0.4592,
-  "shown": 433
+  "shown": 430
  },
  "explore": {
   "legacy": false,
@@ -243,73 +243,13 @@
  "gate": {
   "baseline_cache": {
    "file_miss": 4,
-   "file_partial": 39,
-   "file_stored": 20,
+   "file_partial": 38,
+   "file_stored": 21,
    "hit": 5,
    "lazy_skip": 1904
   },
-  "kept": 36,
+  "kept": 35,
   "last": [
-   [
-    "12-30T06:01",
-    "no_edit:_no_change",
-    58.5,
-    null,
-    53.51,
-    null,
-    null,
-    "lazy_skip"
-   ],
-   [
-    "12-30T06:01",
-    "rejected:_spoiler",
-    2.9,
-    null,
-    null,
-    null,
-    null,
-    "lazy_skip"
-   ],
-   [
-    "12-30T06:01",
-    "rejected:_spoiler",
-    4.8,
-    null,
-    null,
-    null,
-    null,
-    "lazy_skip"
-   ],
-   [
-    "12-30T06:01",
-    "rejected:_spoiler",
-    2.8,
-    null,
-    null,
-    null,
-    null,
-    "lazy_skip"
-   ],
-   [
-    "12-30T06:02",
-    "rejected:_spoiler",
-    5.5,
-    null,
-    null,
-    null,
-    null,
-    "lazy_skip"
-   ],
-   [
-    "12-30T06:02",
-    "rejected:_spoiler",
-    2.7,
-    null,
-    null,
-    null,
-    null,
-    "lazy_skip"
-   ],
    [
     "12-30T06:02",
     "rejected:_spoiler",
@@ -329,32 +269,91 @@
     null,
     null,
     "lazy_skip"
+   ],
+   [
+    "12-30T06:03",
+    "rejected:_spoiler",
+    4.7,
+    null,
+    null,
+    null,
+    null,
+    "lazy_skip"
+   ],
+   [
+    "12-30T06:04",
+    "rejected:_spoiler",
+    6.0,
+    null,
+    null,
+    null,
+    null,
+    "lazy_skip"
+   ],
+   [
+    "12-30T06:06",
+    "rejected:_spoiler",
+    2.8,
+    null,
+    null,
+    null,
+    null,
+    "lazy_skip"
+   ],
+   [
+    "12-30T06:07",
+    "rejected:_spoiler",
+    5.9,
+    null,
+    null,
+    null,
+    null,
+    "lazy_skip"
+   ],
+   [
+    "12-30T06:07",
+    "tests_failed",
+    0.0,
+    null,
+    4.69,
+    17.84,
+    "target",
+    "lazy_skip"
+   ],
+   [
+    "12-30T06:14",
+    "keep_guard:_parent_run:_",
+    0.0,
+    143.88,
+    20.17,
+    212.84,
+    "full",
+    "file_stored"
    ]
   ],
   "n": 1972,
   "reject_stage": {
-   "full": 19,
+   "full": 20,
    "target": 290
   },
   "replies": {
-   "n": 1040,
+   "n": 1036,
    "repair_kinds": {
     "align_first": 10,
     "close": 19,
     "drop1": 8,
-    "drop1_close": 1,
-    "drop2": 8,
-    "first_only": 64,
+    "drop2": 9,
+    "first_only": 62,
     "stray": 1,
     "to_end": 2
    },
-   "repaired": 113,
+   "repaired": 111,
    "repaired_kept": 3,
    "repaired_reached_gate": 62,
-   "retried": 87,
+   "retried": 86,
    "retried_kept": 0,
-   "retried_still_unparsed": 40,
-   "stop_known": 1040,
+   "retried_still_unparsed": 39,
+   "stop_known": 1036,
    "truncated": 49
   },
   "retry": {
@@ -363,24 +362,24 @@
    "other": 8,
    "still_regression": 13
   },
-  "secs_median": 17.4,
+  "secs_median": 17.0,
   "timed": {
    "baseline_median": 182.6,
    "baseline_runs": 68,
    "gate_median": 1.2,
-   "model_median": 70.0,
-   "n": 1066,
-   "secs_median": 86.1
+   "model_median": 69.7,
+   "n": 1062,
+   "secs_median": 85.8
   }
  },
- "generated": "2026-12-30T06:03:02.324844+00:00",
+ "generated": "2026-12-30T06:14:23.227956+00:00",
  "impact": {
-  "complete": 66,
-  "reused_files": 0,
+  "complete": 67,
+  "reused_files": 1,
   "used": {
-   "capped": 132,
-   "complete": 66,
-   "guard": 2
+   "capped": 130,
+   "complete": 67,
+   "guard": 3
   }
  },
  "keep_audit": {
@@ -438,7 +437,7 @@
  "learn_stats": {
   "by_temp_7d": {
    "0.0": {
-    "attempts": 290,
+    "attempts": 292,
     "kept": 20
    },
    "0.25": {
@@ -451,12 +450,12 @@
    }
   },
   "dup_share_7d": {
-   "dups": 270,
-   "n": 526,
+   "dups": 271,
+   "n": 528,
    "rate": 0.5133
   },
   "filler_7d": {
-   "attempts": 532,
+   "attempts": 534,
    "days": 7.0,
    "filler_attempt_rate": 0.0,
    "filler_attempts": 0,
@@ -465,7 +464,7 @@
    "kept": 24
   },
   "memory_ab_mem_share": 0.5,
-  "memory_ab_p_mem_better": 0.6029,
+  "memory_ab_p_mem_better": 0.5308,
   "pregate_repair_7d": {
    "kept": 2,
    "triggered": 165
@@ -534,33 +533,33 @@
   "ctl": {
    "avoid_shown": 0,
    "gate_reached": 171,
-   "keep_rate": 0.0333,
+   "keep_rate": 0.0334,
    "kept": 18,
-   "n": 541,
+   "n": 539,
    "shown": 0,
-   "target_pass": 30
+   "target_pass": 31
   },
   "mem": {
-   "avoid_shown": 449,
+   "avoid_shown": 447,
    "gate_reached": 178,
-   "keep_rate": 0.0362,
-   "kept": 18,
-   "n": 497,
-   "shown": 433,
-   "target_pass": 33
+   "keep_rate": 0.0343,
+   "kept": 17,
+   "n": 495,
+   "shown": 430,
+   "target_pass": 32
   }
  },
  "metrics": {
   "arm_entropy_bits": {
-   "fix_test": 1.9007,
+   "fix_test": 1.8858,
    "grow_test": -0.0,
-   "lint": 2.0316
+   "lint": 2.0269
   },
-  "attempts": 1062,
+  "attempts": 1058,
   "by_temp": {
    "0.0": {
-    "attempts": 549,
-    "kept": 23
+    "attempts": 545,
+    "kept": 22
    },
    "0.25": {
     "attempts": 376,
@@ -581,7 +580,7 @@
     "kept": 22
    },
    "planted": {
-    "attempts": 7,
+    "attempts": 9,
     "kept": 1
    },
    "sbfl": {
@@ -597,8 +596,8 @@
     "kept": 0
    },
    "type_check": {
-    "attempts": 657,
-    "kept": 13
+    "attempts": 651,
+    "kept": 12
    },
    "variant": {
     "attempts": 6,
@@ -606,31 +605,31 @@
    }
   },
   "demotions": 15,
-  "dup_share": 0.582,
+  "dup_share": 0.5841,
   "filler_rate": 0.0,
   "filler_rate_real": 0.0,
-  "gpu_hours": 37.671,
-  "kept": 36,
-  "kept_per_attempt": 0.0339,
-  "kept_per_gpu_hour": 0.956,
-  "kept_per_session": 4.5,
+  "gpu_hours": 37.396,
+  "kept": 35,
+  "kept_per_attempt": 0.0331,
+  "kept_per_gpu_hour": 0.936,
+  "kept_per_session": 4.375,
   "last_24h": {
-   "attempts": 388,
+   "attempts": 384,
    "kept": 11,
-   "kept_per_attempt": 0.0284,
-   "revert_rate": 0.2861
+   "kept_per_attempt": 0.0286,
+   "revert_rate": 0.2865
   },
-  "planted_attempts": 7,
+  "planted_attempts": 9,
   "planted_kept": 1,
   "promotions": 15,
-  "real_attempts": 1055,
-  "real_kept": 35,
+  "real_attempts": 1049,
+  "real_kept": 34,
   "regressions_caught": 18,
-  "revert_rate": 0.2853,
+  "revert_rate": 0.2864,
   "swarm": {
-   "attempts": 1036,
-   "model_calls": 1588,
-   "valid": 1070
+   "attempts": 1032,
+   "model_calls": 1584,
+   "valid": 1068
   },
   "tool_edits": 0
  },
@@ -649,6 +648,7 @@
  },
  "real_queue": {
   "blocked": {
+   "abort_backoff": 1,
    "exhausted": 102,
    "infra_cooling": 1,
    "route_retired": 10
@@ -664,11 +664,11 @@
    "due": 0,
    "final": 102
   },
-  "next_retry": "2026-12-30T06:43:06+00:00",
+  "next_retry": "2026-12-30T06:36:03+00:00",
   "open": 114,
   "released_routes": [],
-  "runnable_under_budget": 1,
-  "selectable": 1
+  "runnable_under_budget": 0,
+  "selectable": 0
  },
  "recent": [],
  "schema": 2,
@@ -700,10 +700,10 @@
   }
  },
  "totals": {
-  "graded": 1062,
-  "passes": 36,
-  "real_graded": 1062,
-  "real_passes": 36,
+  "graded": 1058,
+  "passes": 35,
+  "real_graded": 1058,
+  "real_passes": 35,
   "regressions_reverted": 18,
   "spoiler_share": 0.0,
   "trajectories": 2000

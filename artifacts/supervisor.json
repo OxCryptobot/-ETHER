@@ -1,23 +1,17 @@
 {
-  "ts": "2026-12-30T06:06:18.822522+00:00",
+  "ts": "2026-12-30T06:07:51.011300+00:00",
   "state": "running",
   "pid": 6896,
   "started": "2026-12-29T12:06:38.956926+00:00",
-  "cycle": 469,
+  "cycle": 471,
   "failures": 0,
   "pull_failures": 0,
-  "health": "degraded",
-  "health_worst": "learning_error: MemoryError: ",
-  "health_signals": [
-    {
-      "name": "learning_error",
-      "level": "degraded",
-      "detail": "MemoryError: "
-    }
-  ],
+  "health": "ok",
+  "health_worst": null,
+  "health_signals": [],
   "sync": {
     "note": "not_behind",
-    "patch": "artifacts/recovered/20261230T060433Z.patch",
+    "patch": "artifacts/recovered/20261230T060701Z.patch",
     "host_restored": [
       "artifacts/app_alive.json",
       "artifacts/ast_edit_kpi.json",
@@ -39,7 +33,6 @@
       "artifacts/jobs/pending/medic_hb_20261229_001500.json",
       "artifacts/jobs/pending/medic_hb_20261229_181000.json",
       "artifacts/latency_slo.json",
-      "artifacts/learning_summary.json",
       "artifacts/live_budget.json",
       "artifacts/live_fixture_policy.json",
       "artifacts/lora/adapter.json",
@@ -48,13 +41,15 @@
       "artifacts/phase1_gate.json",
       "artifacts/phase1d_status.json",
       "artifacts/pipeline_strangler.json",
-      "artifacts/playbook_limiter.json"
+      "artifacts/playbook_limiter.json",
+      "artifacts/pull_diverged.json"
     ],
-    "local_only": 0,
+    "pushed": true,
+    "local_only": 1,
     "ok": true,
-    "before": "cdc73fc845fa942253731cb14328ca8c8cb055d7",
-    "after": "cdc73fc845fa942253731cb14328ca8c8cb055d7",
-    "ts": "2026-12-30T06:04:35.468765+00:00"
+    "before": "711416923a615460d78f26fbf968ea272dcdad90",
+    "after": "711416923a615460d78f26fbf968ea272dcdad90",
+    "ts": "2026-12-30T06:07:07.156338+00:00"
   },
   "quarantined": [],
   "note": "supervisor heartbeat only; LIVE is judged from app_alive.json; health = worst signal",
@@ -156,13 +151,13 @@
     }
   ],
   "last": {
-    "cycle": 469,
+    "cycle": 471,
     "pull": {
       "mode": "reconcile",
-      "before": "cdc73fc845fa942253731cb14328ca8c8cb055d7",
+      "before": "711416923a615460d78f26fbf968ea272dcdad90",
       "cleared_index_lock": false,
       "note": "not_behind",
-      "patch": "artifacts/recovered/20261230T060433Z.patch",
+      "patch": "artifacts/recovered/20261230T060701Z.patch",
       "host_restored": [
         "artifacts/app_alive.json",
         "artifacts/ast_edit_kpi.json",
@@ -184,7 +179,6 @@
         "artifacts/jobs/pending/medic_hb_20261229_001500.json",
         "artifacts/jobs/pending/medic_hb_20261229_181000.json",
         "artifacts/latency_slo.json",
-        "artifacts/learning_summary.json",
         "artifacts/live_budget.json",
         "artifacts/live_fixture_policy.json",
         "artifacts/lora/adapter.json",
@@ -193,12 +187,14 @@
         "artifacts/phase1_gate.json",
         "artifacts/phase1d_status.json",
         "artifacts/pipeline_strangler.json",
-        "artifacts/playbook_limiter.json"
+        "artifacts/playbook_limiter.json",
+        "artifacts/pull_diverged.json"
       ],
       "aborted": [],
-      "local_only": 0,
+      "pushed": true,
+      "local_only": 1,
       "ok": true,
-      "after": "cdc73fc845fa942253731cb14328ca8c8cb055d7",
+      "after": "711416923a615460d78f26fbf968ea272dcdad90",
       "moved": false
     },
     "ollama": {
@@ -207,11 +203,11 @@
     "pass": {
       "rc": 0,
       "ok": true,
-      "secs": 103.2,
+      "secs": 43.7,
       "err_tail": "",
       "tree": true
     },
-    "health": "degraded"
+    "health": "ok"
   },
   "next_in_s": 10.0,
   "dry_streak": 0

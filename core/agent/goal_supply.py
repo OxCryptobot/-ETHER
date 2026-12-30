@@ -44,6 +44,14 @@ LINT_EXT_RULES_V3 = (
 )
 
 
+# Reserve rules used only after every primary supply source is exhausted.
+LINT_EXT_RESERVE = (
+    ("PERF401", "RUF005", "FURB167", "FURB171", "FURB188", "RUF046", "FURB105",
+     "FURB192", "FURB110", "SIM113", "SIM210", "PERF102", "PERF402", "SIM110", "RUF019"),
+    ("UP006", "UP045", "UP037"),
+)
+
+
 def enabled() -> bool:
     return os.getenv("ETHER_GOAL_SUPPLY", "0").strip().lower() not in ("0", "off", "false", "no", "")
 
@@ -286,10 +294,41 @@ def generate(root: Path, now: Optional[float] = None, force: bool = False, write
         except Exception:
             continue
     new: List[Dict[str, Any]] = []
+    from core.agent import repair_ledger
+
     for g in cands:
         if g["id"] in known or any(g["id"] == n["id"] for n in new):
             continue
+        if repair_ledger.blocks(root, g):
+            continue  # batch 31: no new cleanup goals on functions restored after a harmful keep
         new.append(g)
+    reserve_tier = 0
+    low = False
+    if not new and autogrow_on() and os.getenv("ETHER_SUPPLY_LINT_RULES") is None:
+        try:
+            # Preserve reserve rules while enough existing goals remain selectable.
+            low = not data.get("goals") or int(gs.why_blocked(root).get("selectable") or 0) < gs.queue_floor_n()
+        except Exception:
+            low = False
+    if low:
+        for tier, rules in enumerate(LINT_EXT_RESERVE, 1):
+            extra = [r for r in rules if r not in lint_rules()]
+            if not extra:
+                continue
+            try:
+                found = gs.lint_goals(root, rules=extra)
+            except Exception:
+                continue
+            seen = set(known)
+            for g in found:
+                g["supply"] = "lint_ext"
+                cands.append(g)
+                if g["id"] not in seen:
+                    seen.add(g["id"])
+                    new.append(g)
+            if new:
+                reserve_tier = tier
+                break
     # batch 21: round-robin over sources, so 23 type findings cannot crowd out variants or grown tests
     by_src: Dict[str, List[Dict[str, Any]]] = {}
     for g in new:
@@ -306,6 +345,8 @@ def generate(root: Path, now: Optional[float] = None, force: bool = False, write
         by[g["supply"]] = by.get(g["supply"], 0) + 1
     row = {"ran": True, "candidates": len(cands), "added": len(new), "by_source": by,
            "ids": [g["id"] for g in new][:20], "secs": round(time.monotonic() - t0, 2)}
+    if reserve_tier:
+        row["reserve_tier"] = reserve_tier
     if write:
         data = gs.load_index(root)
         for g in new:

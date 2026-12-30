@@ -192,5 +192,5 @@ def test_batch30_flags_documented_and_pending_clean():
     ):
         assert defaults.get(flag) == "1", flag
         assert f"| `{flag}` |" in flags_md, flag
-    assert defaults.get("ETHER_CAPABILITY_EPOCH") == "30"
+    assert int(defaults.get("ETHER_CAPABILITY_EPOCH") or 0) >= 30  # monotonic: batch 31 bumped it to 31
     assert not list((ROOT / "artifacts" / "jobs" / "pending").glob("medic_hb_*.json"))

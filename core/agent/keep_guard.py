@@ -434,6 +434,19 @@ def structural(original: str, after: str, goal: Optional[Dict[str, Any]] = None,
             new = sorted(set(after_u) - set(before_u))
             if new:
                 reasons.append("adds undefined name " + ", ".join(new[:5]))
+    refactor_reasons: List[str] = []
+    if o_tree is not None and a_tree is not None:
+        from core.agent import refactor_guard
+
+        try:
+            refactor_reasons = refactor_guard.check(o_tree, a_tree, goal, rel=rel)
+        except Exception as exc:
+            refactor_reasons = [f"refactor guard error: {type(exc).__name__}"]
+    if refactor_reasons:
+        # A lint description such as "simplify" must not allow a change in behavior.
+        res["reasons"] = reasons + refactor_reasons
+        res["ok"] = False
+        return res
     res["reasons"] = reasons
     if reasons and asked(goal):
         res["asked"] = True

@@ -549,26 +549,45 @@ class ToolRuntime:
                 self.workspace = None
 
 
-def _default_rose_call(self, messages: list[dict], **kwargs) -> dict:
-    from core.schemas import ChatMessage, Envelope, RoseQuartzRequest, RoseQuartzResponse
-    from typing import Literal
+def _default_rose_call(
+    messages: List[Dict[str, str]],
+    *,
+    temperature: float = 0.1,
+    max_tokens: int = 512,
+) -> str:
+    from uuid import uuid4
 
-    valid_roles: set[Literal["system", "user", "assistant", "tool"]] = {
-        "system",
-        "user",
-        "assistant",
-        "tool",
-    }
+    from core.registry import build_default_registry
+    from core.schemas import (
+        ChatMessage,
+        Envelope,
+        RoseQuartzRequest,
+        RoseQuartzResponse,
+    )
 
-    processed_messages = []
-    for m in messages:
-        role = m.get("role")
-        if not isinstance(role, str) or role not in valid_roles:
-            continue
-        msg = ChatMessage(role=role, content=m.get("content"), name=m.get("name"))
-        processed_messages.append(msg)
-
-    return RoseQuartzRequest(messages=processed_messages).dict()
+    reg = build_default_registry()
+    chat = [
+        ChatMessage(
+            role=m.get("role", "user"), content=m.get("content") or ""
+        )  # type: ignore[arg-type]
+        for m in messages
+    ]
+    env = Envelope(
+        task_id=uuid4(),
+        target_gem="rose-quartz",
+        payload=RoseQuartzRequest(
+            messages=chat,
+            prefer_local=True,
+            max_tokens=int(max_tokens),
+            temperature=float(temperature),
+        ),
+    )
+    res = reg.execute(env)
+    if res.error:
+        raise RuntimeError(f"rose-quartz: {res.error.message}")
+    if not isinstance(res.payload, RoseQuartzResponse):
+        raise RuntimeError("rose-quartz: unexpected payload")
+    return str(res.payload.content or "")
 
 
 def make_llm_decide_fn(
@@ -580,14 +599,9 @@ def make_llm_decide_fn(
     def _call(messages: List[Dict[str, str]]) -> str:
         if call_fn is not None:
             return call_fn(messages)
-        result = _default_rose_call(
+        return _default_rose_call(
             messages, temperature=temperature, max_tokens=max_tokens
         )
-        # Ensure the result is a string; handle dict case by converting to JSON string
-        if isinstance(result, dict):
-            import json
-            return json.dumps(result)
-        return str(result)
 
     def decide(messages: List[Dict[str, str]]) -> Dict[str, Any]:
         raw = _call(messages)

@@ -186,6 +186,24 @@ def _stamp() -> str:
     return _dt.now(_tz.utc).strftime("%Y%m%dT%H%M%SZ")
 
 
+def _restore_deleted_jobs(base: Path, run: Runner, git: str, deleted: Dict[str, str]) -> List[str]:
+    """Preserve archived pending jobs across a sync unless the incoming tree changed that job."""
+    removed: List[str] = []
+    for rel, before in deleted.items():
+        p = base / rel
+        if not p.is_file() or p.is_symlink():
+            continue
+        current = run([git, "hash-object", f"--path={rel}", "--", rel])
+        if current.returncode != 0 or current.stdout.strip() != before:
+            continue
+        try:
+            p.unlink()
+            removed.append(rel)
+        except OSError:
+            continue
+    return removed
+
+
 def reconcile(base: Path, run: Runner, git: str, push: Optional[Runner] = None,
               before_merge: Optional[Callable[[Dict[str, Any]], Any]] = None,
               allow_push: bool = True) -> Dict[str, Any]:
@@ -204,12 +222,20 @@ def reconcile(base: Path, run: Runner, git: str, push: Optional[Runner] = None,
     human = [d for d in dirty if d not in host]
     rec_dir = base / RECOVERED
     saved_art: Dict[str, bytes] = {}
+    deleted_jobs: Dict[str, str] = {}
     if host:
         rec_dir.mkdir(parents=True, exist_ok=True)
         patch = run([git, "diff", "--binary", "HEAD", "--", *host])
         (rec_dir / f"{ts}.patch").write_text(patch.stdout or "", encoding="utf-8")
         row["patch"] = f"{RECOVERED}/{ts}.patch"
         saved_art = _park(base, host)
+        for rel in host:
+            if rel.startswith("artifacts/jobs/pending/") and rel.endswith(".json"):
+                path = base / rel
+                if not path.exists() and not path.is_symlink():
+                    blob = run([git, "rev-parse", "--verify", "--quiet", f"{head0}:{rel}"])
+                    if blob.returncode == 0 and blob.stdout.strip():
+                        deleted_jobs[rel] = blob.stdout.strip()
         run([git, "checkout", "HEAD", "--", *host])
         row["host_restored"] = host[:30]
     if human:
@@ -222,6 +248,7 @@ def reconcile(base: Path, run: Runner, git: str, push: Optional[Runner] = None,
         else:
             row.update({"note": "quarantine_failed", "err": (st.stderr or "")[-200:]})
             _restore(base, saved_art)
+            _restore_deleted_jobs(base, run, git, deleted_jobs)
             return row
     ahead = _count(run([git, "rev-list", "--count", "origin/main..HEAD"]))
     behind = _count(run([git, "rev-list", "--count", "HEAD..origin/main"]))
@@ -266,6 +293,9 @@ def reconcile(base: Path, run: Runner, git: str, push: Optional[Runner] = None,
                     run([git, "merge", "--abort"])
                     note = "code_conflict"
     row["restored"] = _restore(base, saved_art)
+    removed = _restore_deleted_jobs(base, run, git, deleted_jobs)
+    if removed:
+        row["removed"] = removed
     host_code = [h for h in host if not h.startswith(ART)]
     if host_code and row.get("patch"):
         # the host's own uncommitted edits go back on top of the new HEAD when they still apply

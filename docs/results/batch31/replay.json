@@ -1,0 +1,188 @@
+{
+ "generated_note": "offline replay on the Batch 31 tree; not live 1650 results",
+ "harmful_keeps": {
+  "window": "retained 'ether keep:' commits since 2026-12-20",
+  "retained": 34,
+  "rejected": 14,
+  "since_batch30": {
+   "retained": 21,
+   "rejected": 10,
+   "collateral": 1,
+   "genuine": 10
+  },
+  "rejected_goals": [
+   "lint_SIM102_shadow_tag_compute",
+   "lint_PIE810_pep8_reviewer__severity_for_code",
+   "type_arg_type_batch23_replay_temp",
+   "lint_UP031_route_share_replay_replay",
+   "lint_UP031_lazy_baseline_replay_replay",
+   "lint_PIE808_build_calibrated_mcnemar_p",
+   "lint_SIM103_verifier__returns_value_expected",
+   "lint_PIE810_verifier__empty_variant",
+   "lint_C420_verifier_consistency",
+   "lint_RET504_pep8_reviewer_Pep8Report_to_dict",
+   "type_attr_defined_tool_runtime__default_rose_call",
+   "type_index_evolution_status_evolution_status",
+   "type_arg_type_tool_runtime__default_rose_call",
+   "type_arg_type_batch23_replay_scout_backoff"
+  ]
+ },
+ "guard_calibration": {
+  "v3": {
+   "goals": 59,
+   "ruff_fixable": 52,
+   "guard_rejects_correct_fix": 0,
+   "by_rule": {}
+  },
+  "reserve1": {
+   "goals": 85,
+   "ruff_fixable": 43,
+   "guard_rejects_correct_fix": 0,
+   "by_rule": {}
+  },
+  "reserve2": {
+   "goals": 1396,
+   "ruff_fixable": 1396,
+   "guard_rejects_correct_fix": 0,
+   "by_rule": {}
+  },
+  "before_calibration": {
+   "v3": {
+    "ruff_fixable": 51,
+    "guard_rejects_correct_fix": 14,
+    "by_rule": {
+     "SIM103": 12,
+     "C401": 1,
+     "C408": 1
+    }
+   },
+   "reserve1": {
+    "ruff_fixable": 43,
+    "guard_rejects_correct_fix": 8,
+    "by_rule": {
+     "FURB192": 2,
+     "RUF046": 3,
+     "FURB188": 3
+    }
+   }
+  }
+ },
+ "supply_after_repairs": {
+  "v3": {
+   "goals": 59,
+   "repair_protected": 6
+  },
+  "reserve1": {
+   "goals": 85,
+   "repair_protected": 0
+  },
+  "reserve2": {
+   "goals": 1396,
+   "repair_protected": 11
+  },
+  "grow": {
+   "eligible_targets": 28,
+   "live_like_index": "2 open grow goals, both exhausted",
+   "supply_v1_new": 0,
+   "supply_v2_new": 2,
+   "v2_ids": [
+    "grow_failure_graph_template_for",
+    "grow_operator_surface_speech_to_chat"
+   ]
+  }
+ },
+ "provenance": {
+  "hinted_arms_distinct_outputs": {
+   "off": 1,
+   "on": 6
+  }
+ },
+ "test_growth_synth_gate": {
+  "targets": 10,
+  "kept": 6,
+  "mutants": 30,
+  "killed": 16,
+  "rows": [
+   {
+    "id": "grow_batch_queue_sort_key",
+    "stage": "kept",
+    "killed": 3,
+    "mutants": 6,
+    "why": null
+   },
+   {
+    "id": "grow_resume_normalize_stage",
+    "stage": "kept",
+    "killed": 3,
+    "mutants": 5,
+    "why": null
+   },
+   {
+    "id": "grow_operator_surface_speech_to_chat",
+    "stage": "no_synth"
+   },
+   {
+    "id": "grow_failure_graph_template_for",
+    "stage": "kept",
+    "killed": 2,
+    "mutants": 4,
+    "why": null
+   },
+   {
+    "id": "grow_read_gate_file_names",
+    "stage": "kept",
+    "killed": 2,
+    "mutants": 3,
+    "why": null
+   },
+   {
+    "id": "grow_learning_phase_for",
+    "stage": "kept",
+    "killed": 3,
+    "mutants": 6,
+    "why": null
+   },
+   {
+    "id": "grow_tool_runtime_code_from_result",
+    "stage": "no_synth"
+   },
+   {
+    "id": "grow_product_loop_parse_edit",
+    "stage": "no_synth"
+   },
+   {
+    "id": "grow_batch_queue_next_id",
+    "stage": "no_synth"
+   },
+   {
+    "id": "grow_job_class_normalize_class",
+    "stage": "kept",
+    "killed": 3,
+    "mutants": 6,
+    "why": null
+   }
+  ],
+  "live_model_tests_before": {
+   "attempts": 24,
+   "kept": 0,
+   "stopped_at": "stable 24/24"
+  }
+ },
+ "strategy_lab_simulation": {
+  "null_4pct_vs_4pct": {
+   "A_inconclusive": 0.917,
+   "A": 0.067,
+   "B": 0.017
+  },
+  "better_4pct_vs_10pct": {
+   "A_inconclusive": 0.35,
+   "B": 0.65
+  },
+  "worse_10pct_vs_4pct": {
+   "A": 0.7,
+   "A_inconclusive": 0.267,
+   "B": 0.033
+  }
+ },
+ "secs": 258.9
+}

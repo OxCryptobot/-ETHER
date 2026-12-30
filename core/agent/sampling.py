@@ -291,3 +291,56 @@ def failed_diff_block(rows: List[Dict[str, Any]], goal_id: str,
         used += 1 + len(entry)
     out = "\n".join(lines)
     return out[:cap]
+
+
+# ---------------------------------------------------------------- batch 31: duplicate-reply escalation
+
+def dedup_escalate_on() -> bool:
+    """Batch 31 (ETHER_DEDUP_ESCALATE, code default off, host on). Live: 287 of 570 graded attempts in 7 days were
+    duplicate replies. Three gaps: (1) a dedup skip on the last planned try ended the attempt, so the model call
+    was spent and nothing was gated; (2) the batch 27 escape only fired at T=0.0, so a duplicate at T=0.25 was
+    retried at 0.25; (3) a T=0.0 retry with a byte-identical prompt to an earlier failed attempt reproduces the
+    same reply. Fix: one extra try after a dedup skip, the next try runs hotter than every temperature that
+    already duplicated (step ETHER_DUP_ESCALATE_STEP, cap ETHER_DUP_ESCALATE_MAX), and an identical
+    prompt that already failed at T=0.0 starts at the escape temperature."""
+    return os.getenv("ETHER_DEDUP_ESCALATE", "0").strip().lower() in ("1", "on", "true", "yes")
+
+
+def escalate_max() -> float:
+    try:
+        return min(MAX_TEMP, max(0.05, float(os.getenv("ETHER_DUP_ESCALATE_MAX", "0.45"))))
+    except ValueError:
+        return 0.45
+
+
+def escalate_step() -> float:
+    try:
+        return min(0.5, max(0.05, float(os.getenv("ETHER_DUP_ESCALATE_STEP", "0.1"))))
+    except ValueError:
+        return 0.1
+
+
+def escalate_temp(dup_temps: List[float]) -> float:
+    """The temperature for the try after duplicates at dup_temps: above all of them, capped."""
+    if not dup_temps:
+        return 0.0
+    hi = max(float(t or 0.0) for t in dup_temps)
+    nxt = dup_escape_temp() if hi <= 0.0 else hi + escalate_step()
+    return round(min(escalate_max(), nxt), 3)
+
+
+def prompt_hash(prompt: str) -> str:
+    import hashlib
+
+    return hashlib.sha1((prompt or "").encode("utf-8", errors="ignore")).hexdigest()[:12]
+
+
+def prompt_failed_cold(rows: List[Dict[str, Any]], goal_id: str, ph: str) -> bool:
+    """A graded failed attempt on goal_id already sent this exact prompt at T=0.0 (it would reply the same)."""
+    if not goal_id or not ph:
+        return False
+    for r in rows:
+        if r.get("goal") == goal_id and r.get("prompt_hash") == ph and r.get("kind") == "fail" \
+                and float(r.get("temp") or 0.0) <= 0.0:
+            return True
+    return False

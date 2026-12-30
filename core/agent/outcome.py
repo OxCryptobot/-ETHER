@@ -310,7 +310,9 @@ def record(root: Path, pick: Pick, result: Dict[str, Any]) -> Dict[str, Any]:
               "t_baseline_s", "t_model_s", "t_gate_s",  # batch 17: where the attempt's seconds went
               "reply_truncated", "reply_repair", "reply_retry",  # batch 18: cut-off / repaired replies
               "mem_ab", "mem_shown", "mem_avoid", "mem_chars", "target_pass", "reply_format",  # batch 20
-              "gate_reused"):  # batch 21
+              "gate_reused",  # batch 21
+              "grow_source", "prompt_hash", "prompt_repeat", "dup_temp_escalate", "dup_extra_try", "dup_n",
+              "lab"):  # batch 31
         if pick.trace.get(k) is not None:
             row[k] = pick.trace[k]
     grow = pick.trace.get("grow") if isinstance(pick.trace.get("grow"), dict) else None
@@ -870,6 +872,15 @@ def summary_doc(root: Path) -> Dict[str, Any]:
 
         if attribution.enabled():
             doc["attribution"] = attribution.rollup(rows)
+    except Exception:
+        pass
+    try:  # batch 31: closed-loop strategy lab + repair ledger (harmful keeps found / blocked)
+        from core.agent import repair_ledger, strategy_lab
+
+        if strategy_lab.enabled():
+            doc["strategy_lab"] = strategy_lab.summary(root)
+        if repair_ledger.enabled():
+            doc["repair_ledger"] = repair_ledger.summary(root)
     except Exception:
         pass
     try:  # batch 21: test growth, goal supply (variants), prune runs, impact selection

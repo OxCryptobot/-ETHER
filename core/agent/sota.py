@@ -488,7 +488,11 @@ def _one(root: Path, ask: Callable[..., str], skip: Any = ()) -> Dict[str, Any]:
     except Exception:
         pick = None
     t0 = time.monotonic()
-    result = _attempt(root, ask, pick, skip, goal=goal)
+    from core.agent import strategy_lab
+
+    # batch 31: the attempt runs under the lab's knob values (one A/B experiment at a time, promoted winners)
+    with strategy_lab.applied(root, goal, pick.trace if pick is not None else None):
+        result = _attempt(root, ask, pick, skip, goal=goal)
     if pick is not None:
         pick.trace["secs"] = round(time.monotonic() - t0, 2)  # wall time: guard runs + model calls
     try:  # batch 27: cool poison goals after consecutive infra failures; clear on healthy completion
@@ -781,6 +785,8 @@ def _attempt_real_in(root: Path, croot: Path, ask: Callable[..., str], goal: Dic
     trunc_retried = False  # batch 18: one bigger-cap retry after a cut-off / unparseable reply
     pregate_retried = False  # batch 25: one fast mypy/ruff pre-gate self-repair call
     session_fails: List[Dict[str, str]] = []  # batch 28: compact failed diffs for ETHER_DUP_AVOID_DIFF
+    dup_temps: List[float] = []  # batch 31: temperatures whose replies were duplicates in this attempt
+    dup_extra = False  # batch 31: one extra try after a dedup skip
     cap_mult = 1.0
     from core.agent import reply_repair
 
@@ -851,6 +857,22 @@ def _attempt_real_in(root: Path, croot: Path, ask: Callable[..., str], goal: Dic
                     esc = sampling.dup_escape_temp()
                     temp = temp_policy.capped(esc) if temp_policy.hot_max() > 0 else esc
                     trace["dup_temp_escape"] = temp
+            if sampling.dedup_escalate_on():  # batch 31: hotter than every temperature that duplicated
+                ph = sampling.prompt_hash(prompt)
+                trace["prompt_hash"] = ph
+                want = sampling.escalate_temp(dup_temps)
+                if not dup_temps and temp <= 0.0 and tries_before > 0:
+                    try:
+                        from core.agent.outcome import trajectories as _tr_ph
+
+                        if sampling.prompt_failed_cold(_tr_ph(root), str(goal.get("id") or ""), ph):
+                            want = sampling.dup_escape_temp()
+                            trace["prompt_repeat"] = True
+                    except Exception:
+                        pass
+                if want > temp:
+                    temp = want
+                    trace["dup_temp_escalate"] = temp
             ask_i = sampling.with_temp(ask, temp)
             trace["temp"] = temp if ask_i is not ask else 0.0
             from core.agent import swarm
@@ -928,6 +950,13 @@ def _attempt_real_in(root: Path, croot: Path, ask: Callable[..., str], goal: Dic
             trace["dedup_skipped"] = True
             feedback = "your reply repeated an edit that already failed the tests; write a different fix"
             last = {**base, "ok": False, "honest": False, "note": "duplicate reply"}
+            if sampling.dedup_escalate_on():
+                dup_temps.append(float(trace.get("temp") or 0.0))
+                trace["dup_n"] = int(trace.get("dup_n") or 0) + 1
+                if not dup_extra:  # the gate never ran: one more (hotter) try instead of ending the attempt
+                    dup_extra = True
+                    tries = _one_more_try(i, tries)
+                    trace["dup_extra_try"] = True
             continue
         cross_edits: List[Dict[str, Any]] = []
         cross_sec: Optional[Dict[str, str]] = None
@@ -1475,6 +1504,17 @@ def run(root: Path, ask: Callable[..., str]) -> Dict[str, Any]:
             audited = keep_guard.audit(root)  # batch 12c fix 3: last K keeps, inside the pass budget
     except Exception as exc:
         audited = {"ran": False, "error": type(exc).__name__}
+    reaudited = None
+    lab_step = None
+    try:  # batch 31: re-check retained keeps with the refactor guard; then advance the strategy lab
+        from core.agent import repair_ledger, strategy_lab
+
+        if repair_ledger.enabled():
+            reaudited = repair_ledger.reaudit(root)
+        if strategy_lab.enabled():
+            lab_step = strategy_lab.evaluate(root)
+    except Exception as exc:
+        lab_step = {"ran": False, "error": type(exc).__name__}
     scouted = None
     try:
         from core.agent import scouts
@@ -1534,6 +1574,10 @@ def run(root: Path, ask: Callable[..., str]) -> Dict[str, Any]:
         last["supply"] = supplied
     if scouted:
         last["scouts"] = scouted
+    if reaudited and reaudited.get("ran"):
+        last["repair_reaudit"] = reaudited
+    if lab_step and (lab_step.get("ran") or lab_step.get("error")):
+        last["strategy_lab"] = lab_step
     if audited and audited.get("ran"):
         last["keep_audit"] = {k: audited.get(k) for k in ("audited", "reverted", "why")}
     state = load(root)

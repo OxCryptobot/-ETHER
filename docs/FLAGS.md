@@ -395,7 +395,7 @@ set user-wide it emptied the queue; remove it from the Windows user environment.
 | `ETHER_SUPPLY_AUTOGROW` | 0 (host 1) | bypass scout dry exponential backoff when selectable == 0 (rate-limited by ETHER_SCOUT_STARVE_COOLDOWN_S) and expand goal_supply lint discovery with LINT_EXT_RULES_V3 crisp single-function zero-import Ruff rules |
 | `ETHER_SCOUT_STARVE_COOLDOWN_S` | 300 | minimum seconds between scout runs during complete starvation (selectable == 0) when ETHER_SUPPLY_AUTOGROW=1 |
 | `ETHER_QUEUE_EPOCH_REFRESH` | 0 (host 1) | when selectable < floor, selectively reopen up to ETHER_EPOCH_REFRESH_MAX exhausted lint/type_check goals that were exhausted under an older capability epoch (once per epoch, skipping retired routes) |
-| `ETHER_CAPABILITY_EPOCH` | 28 (host 30) | monotonic capability epoch stamped when goals exhaust; bumping it lets ETHER_QUEUE_EPOCH_REFRESH reopen older exhausted goals once |
+| `ETHER_CAPABILITY_EPOCH` | 28 (host 31) | monotonic capability epoch stamped when goals exhaust; bumping it lets ETHER_QUEUE_EPOCH_REFRESH reopen older exhausted goals once |
 | `ETHER_EPOCH_REFRESH_MAX` | 12 | maximum exhausted lint/type_check goals reopened per capability-epoch refresh pass |
 | `ETHER_GROW_MUTANT_FIX` | 0 (host 1) | require >=2 compiled mutants per test_growth candidate, allocate fair per-symbol referenced_context budgets so multi-constant functions do not truncate later symbols, prioritize self-contained targets, and record target_mutants early |
 | `ETHER_DUP_AVOID_DIFF` | 0 (host 1) | record compact failed-edit diffs on local trajectories/session retries and inject a strictly budgeted PREVIOUS FAILED ATTEMPTS (DO NOT REPEAT) block into retry prompts (core/agent/sampling.py & sota.py) |
@@ -422,3 +422,23 @@ set user-wide it emptied the queue; remove it from the Windows user environment.
 | `ETHER_FLAG_ATTRIBUTION` | 0 (host 1) | stamp compact `caps` (capability epoch, active SOTA flags, rule family) on each trajectory and publish `attribution` (`by_epoch`, `by_rule_family`, `by_flag`) in `artifacts/learning_summary.json` (`core/agent/attribution.py`, `core/agent/outcome.py`) |
 | `ETHER_JOBS_PRUNE_MEDIC` | 0 (host 1) | auto-archive `medic_hb_*.json` pending jobs when host is alive, fresh `app_alive.json` exists, or age >= `ETHER_JOBS_PRUNE_MEDIC_AGE_S` (300s), while keeping at most 1 newest `gem_energy_publish_*.json` (`core/agent/jobs_prune.py`) |
 | `ETHER_JOBS_PRUNE_MEDIC_AGE_S` | 300 | maximum age in seconds before a pending `medic_hb_*.json` job is auto-archived to `artifacts/jobs/done/` when `ETHER_JOBS_PRUNE_MEDIC=1` |
+
+
+## Batch 31 (docs/BATCH31.md)
+
+| flag | default | effect |
+|---|---|---|
+| `ETHER_REPAIR_LEDGER` | 0 (host 1) | block lint/type cleanup goals on functions restored after a harmful keep (`config/repair_ledger.json`), drop those edits from the exemplar memory, and re-audit the last `ETHER_REPAIR_REAUDIT_K` retained keeps every pass with the refactor guard (`core/agent/repair_ledger.py`) |
+| `ETHER_REPAIR_REAUDIT_K` | 12 | retained `ether keep:` commits re-checked per pass (each commit once; new harmful keeps go to `memory/learning/repair_ledger_live.json`) |
+| `ETHER_GROW_SUPPLY_V2` | 0 (host 1) | test_growth supply counts only grow goals that can still run and skips already-known ids (exhausted grow goals no longer hold every slot) |
+| `ETHER_GROW_ORACLE_PROVENANCE` | 0 (host 1) | follow parameters through `partition`/`split` into the module dicts they index and probe composite keys in the right order (e.g. `hinted_arms`) |
+| `ETHER_GROW_ORACLE_SYNTH` | 0 (host 1) | when the model's test fails, write a characterization test from verified probe observations and run it through the same test_growth gate; keeps tagged `grow_source=oracle_synth` |
+| `ETHER_LINT_HINTS` | 0 (host 1) | one-line rule-specific transformation hint plus "change nothing else" for lint and mypy goals (`core/agent/lint_hints.py`) |
+| `ETHER_DEDUP_ESCALATE` | 0 (host 1) | after a dedup skip: one extra try, a temperature above every temperature that duplicated, and a T=0.0 prompt that already failed starts at the escape temperature (`core/agent/sampling.py`, `core/agent/sota.py`) |
+| `ETHER_DUP_ESCALATE_STEP` | 0.1 | temperature step above the hottest duplicated try |
+| `ETHER_DUP_ESCALATE_MAX` | 0.45 | cap for escalated temperatures |
+| `ETHER_STRATEGY_LAB` | 0 (host 1) | closed-loop self-evolution: one allowlisted prompt/sampling knob A/B at a time on live attempts, Beta-posterior promotion, watch window and automatic rollback, harmful keeps count as failures (`core/agent/strategy_lab.py`) |
+| `ETHER_LAB_MIN_N` | 40 | graded attempts per arm before a verdict (and in the post-promotion watch window) |
+| `ETHER_LAB_MAX_N` | 240 | attempts after which an undecided experiment keeps arm A |
+| `ETHER_LAB_P` | 0.95 | posterior probability needed to promote (or to roll back) |
+| `ETHER_LAB_RERUN_S` | 1209600 | seconds before a finished experiment is run again |

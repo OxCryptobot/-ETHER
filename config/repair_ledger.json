@@ -1,0 +1,199 @@
+{
+ "_doc": "Batch 31: retained ETHER edits that the refactor guard rejects and that were restored by hand. core/agent/repair_ledger.py blocks lint/type goals on these functions and drops these edits from the exemplar memory. Regenerate with scripts/keep_audit_refactor.py <since> --ledger.",
+ "entries": [
+  {
+   "sha": "a1c932c4cd",
+   "date": "2026-12-29T18:26:45-05:00",
+   "goal": "lint_SIM102_shadow_tag_compute",
+   "rule": "SIM102",
+   "functions": [
+    "core/shadow_tag.py::compute"
+   ],
+   "reasons": [
+    "SIM102 cleanup may change the behavior or conditions of compute()"
+   ]
+  },
+  {
+   "sha": "b6328dcd6e",
+   "date": "2026-12-29T13:49:28-05:00",
+   "goal": "lint_PIE810_pep8_reviewer__severity_for_code",
+   "rule": "PIE810",
+   "functions": [
+    "core/pep8_reviewer.py::_severity_for_code"
+   ],
+   "reasons": [
+    "PIE810 cleanup rewrites _severity_for_code() (16 of 19 names and literals lost)",
+    "PIE810 cleanup removes calls from _severity_for_code(): startswith, upper"
+   ]
+  },
+  {
+   "sha": "e29222b92b",
+   "date": "2026-12-29T11:37:07-05:00",
+   "goal": "type_arg_type_batch23_replay_temp",
+   "rule": "mypy:",
+   "functions": [
+    "scripts/batch23_replay.py::temp",
+    "scripts/batch23_replay.py::temp.run"
+   ],
+   "reasons": [
+    "mypy: cleanup rewrites temp() (51 of 53 names and literals lost)",
+    "mypy: cleanup removes calls from temp(): dict, float, get, items, pop",
+    "mypy: cleanup rewrites temp.run() (42 of 48 names and literals lost)",
+    "mypy: cleanup removes calls from temp.run(): hot_share, pop, range, update"
+   ]
+  },
+  {
+   "sha": "281c645373",
+   "date": "2026-12-29T01:39:54-05:00",
+   "goal": "lint_UP031_route_share_replay_replay",
+   "rule": "UP031",
+   "functions": [
+    "scripts/route_share_replay.py::replay"
+   ],
+   "reasons": [
+    "UP031 cleanup drops formatted values: tail_n",
+    "UP031 cleanup leaves an unformatted placeholder: tail_n"
+   ]
+  },
+  {
+   "sha": "7375d59d02",
+   "date": "2026-12-28T23:28:16-05:00",
+   "goal": "lint_UP031_lazy_baseline_replay_replay",
+   "rule": "UP031",
+   "functions": [
+    "scripts/lazy_baseline_replay.py::replay"
+   ],
+   "reasons": [
+    "UP031 cleanup drops formatted values: len(present)"
+   ]
+  },
+  {
+   "sha": "060a787e1a",
+   "date": "2026-12-28T22:13:44-05:00",
+   "goal": "lint_PIE808_build_calibrated_mcnemar_p",
+   "rule": "PIE808",
+   "functions": [
+    "scripts/build_calibrated.py::mcnemar_p"
+   ],
+   "reasons": [
+    "PIE808 cleanup changes the parameters of mcnemar_p()",
+    "PIE808 cleanup removes calls from mcnemar_p(): min, sum"
+   ]
+  },
+  {
+   "sha": "8d4bd24d34",
+   "date": "2026-12-28T21:48:50-05:00",
+   "goal": "lint_SIM103_verifier__returns_value_expected",
+   "rule": "SIM103",
+   "functions": [
+    "core/verifier.py::_returns_value_expected"
+   ],
+   "reasons": [
+    "core/verifier.py is protected from automated lint and type edits"
+   ]
+  },
+  {
+   "sha": "1c499db64c",
+   "date": "2026-12-28T21:34:46-05:00",
+   "goal": "lint_PIE810_verifier__empty_variant",
+   "rule": "PIE810",
+   "functions": [
+    "core/verifier.py::_empty_variant"
+   ],
+   "reasons": [
+    "core/verifier.py is protected from automated lint and type edits"
+   ]
+  },
+  {
+   "sha": "2824e8b9f4",
+   "date": "2026-12-28T21:20:56-05:00",
+   "goal": "lint_C420_verifier_consistency",
+   "rule": "C420",
+   "functions": [
+    "core/verifier.py::consistency"
+   ],
+   "reasons": [
+    "core/verifier.py is protected from automated lint and type edits"
+   ]
+  },
+  {
+   "sha": "a31ffd9a8e",
+   "date": "2026-12-28T20:55:07-05:00",
+   "goal": "lint_RET504_pep8_reviewer_Pep8Report_to_dict",
+   "rule": "RET504",
+   "functions": [
+    "core/pep8_reviewer.py::Pep8Report.to_dict"
+   ],
+   "reasons": [
+    "RET504 cleanup removes calls from Pep8Report.to_dict(): asdict"
+   ]
+  },
+  {
+   "sha": "2f4d63442a",
+   "date": "2026-12-22T15:51:40-05:00",
+   "goal": "type_attr_defined_tool_runtime__default_rose_call",
+   "rule": "mypy:",
+   "functions": [
+    "core/tool_runtime.py::_default_rose_call"
+   ],
+   "reasons": [
+    "mypy: cleanup removes calls from _default_rose_call(): to_dict"
+   ]
+  },
+  {
+   "sha": "6caa64c532",
+   "date": "2026-12-22T13:29:35-05:00",
+   "goal": "type_index_evolution_status_evolution_status",
+   "rule": "mypy:",
+   "functions": [
+    "core/evolution_status.py::evolution_status"
+   ],
+   "reasons": [
+    "mypy: cleanup changes the parameters of evolution_status()",
+    "mypy: cleanup rewrites evolution_status() (60 of 63 names and literals lost)",
+    "mypy: cleanup removes calls from evolution_status(): _count_py, _tail_jsonl, bool, exists, int"
+   ]
+  },
+  {
+   "sha": "39b6aa85a6",
+   "date": "2026-12-21T20:35:29-05:00",
+   "goal": "type_arg_type_tool_runtime__default_rose_call",
+   "rule": "mypy:",
+   "functions": [
+    "core/tool_runtime.py::_default_rose_call"
+   ],
+   "reasons": [
+    "mypy: cleanup changes the parameters of _default_rose_call()",
+    "mypy: cleanup rewrites _default_rose_call() (36 of 49 names and literals lost)",
+    "mypy: cleanup removes calls from _default_rose_call(): Envelope, RuntimeError, build_default_registry, execute, float"
+   ]
+  },
+  {
+   "sha": "37dd8df270",
+   "date": "2026-12-21T19:01:21-05:00",
+   "goal": "type_arg_type_batch23_replay_scout_backoff",
+   "rule": "mypy:",
+   "functions": [
+    "scripts/batch23_replay.py::scout_backoff",
+    "scripts/batch23_replay.py::scout_backoff.simulate"
+   ],
+   "reasons": [
+    "mypy: cleanup removes calls from scout_backoff.simulate(): float"
+   ]
+  }
+ ],
+ "collateral": [
+  {
+   "sha": "dbd3e3c4d9",
+   "date": "2026-12-29T04:00:00-05:00",
+   "goal": "type_return_value_tool_runtime_make_llm_decide_fn",
+   "rule": "mypy:",
+   "functions": [
+    "core/tool_runtime.py::make_llm_decide_fn"
+   ],
+   "reasons": [
+    "adapted make_llm_decide_fn to the broken _default_rose_call (returns a request dict, never calls the model); restored with it"
+   ]
+  }
+ ]
+}

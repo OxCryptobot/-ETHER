@@ -1288,6 +1288,10 @@ def _blocked(root: Path, g: Dict[str, Any], data: Dict[str, Any], now: float,
     still have runnable goals)."""
     tries = data.get("tries") or {}
     aborts = (data.get("aborts") or {}).get(g["id"]) or {}
+    from core.agent import repair_ledger
+
+    if repair_ledger.blocks(root, g):
+        return "repair_protected"  # batch 31: a restored function is not "cleaned up" again
     if queue_floor_on() and retire_on() and route_of(g) in retired_routes(root):
         return "route_retired"  # batch 23: a retired route's goal is retired, spent tries or not
     if int(tries.get(g["id"], 0)) >= MAX_TRIES:
@@ -1778,6 +1782,7 @@ def epoch_refresh(root: Path, now: Optional[float] = None, limit: Optional[int] 
     retired = retired_routes(root) if queue_floor_on() and retire_on() else set()
     max_rounds = max(1, int(_env_float("ETHER_GOAL_MAX_ROUNDS", 2)))
     cap = epoch_refresh_max() if limit is None else max(0, int(limit))
+    from core.agent import repair_ledger
     if cap <= 0:
         return []
 
@@ -1792,6 +1797,8 @@ def epoch_refresh(root: Path, now: Optional[float] = None, limit: Optional[int] 
             continue
         if route not in ("lint", "type_check"):
             continue
+        if repair_ledger.blocks(root, row):
+            continue  # batch 31: never reopen a cleanup goal on a repaired function
         if int(refreshed.get(gid, 0)) >= cur_epoch:
             continue
         if int(ex_ep.get(gid, 0)) >= cur_epoch:
@@ -1988,6 +1995,12 @@ def build_prompt(root: Path, goal: Dict[str, Any], behaviour: Any = None, feedba
     name = goal["symbol"].split(".")[-1]
     head = (f"Goal: make {goal.get('nodeid') or goal.get('rule')} pass by editing {goal['file']}.\n"
             f"Error ({goal.get('error_kind')}):\n{str(goal.get('error') or '')[-500:]}\n")
+    try:  # batch 31: one-line rule-specific transformation hint (ETHER_LINT_HINTS); '' when off
+        from core.agent import lint_hints as _lh
+
+        head += _lh.hint(goal)
+    except Exception:
+        pass
     test = _test_source(root, goal["nodeid"])[:1400] if goal.get("nodeid") else ""
     use_ctx = getattr(behaviour, "use_workspace_context", True)
     current = _func_source(croot / goal["file"], goal["symbol"]) if use_ctx else ""

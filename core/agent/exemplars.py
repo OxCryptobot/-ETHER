@@ -153,7 +153,10 @@ def load(root: Path) -> List[Dict[str, Any]]:
     from core.spine.state_io import read_json
 
     p = path(root)
-    return _valid(read_json(p, [])) if p.is_file() else []
+    rows = _valid(read_json(p, [])) if p.is_file() else []
+    from core.agent import repair_ledger
+
+    return repair_ledger.filter_exemplars(root, rows)  # batch 31: never reuse a harmful keep as an example
 
 
 def record_kept(root: Path, goal: Dict[str, Any], before_file: str, after_file: str,

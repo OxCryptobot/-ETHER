@@ -24,6 +24,14 @@ TRACKED_FLAGS = (
     "ETHER_GROW_ORACLE_V2",
     "ETHER_FLAG_ATTRIBUTION",
     "ETHER_JOBS_PRUNE_MEDIC",
+    # batch 31
+    "ETHER_REPAIR_LEDGER",
+    "ETHER_GROW_SUPPLY_V2",
+    "ETHER_GROW_ORACLE_PROVENANCE",
+    "ETHER_GROW_ORACLE_SYNTH",
+    "ETHER_LINT_HINTS",
+    "ETHER_DEDUP_ESCALATE",
+    "ETHER_STRATEGY_LAB",
 )
 
 _LINT_CODE = re.compile(r"^lint_([A-Za-z]+)\d+")
@@ -143,6 +151,7 @@ def rollup(rows: List[Dict[str, Any]]) -> Dict[str, Any]:
     by_epoch: Dict[str, Dict[str, int]] = {}
     by_rule: Dict[str, Dict[str, int]] = {}
     by_flag: Dict[str, Dict[str, int]] = {}
+    by_lab: Dict[str, Dict[str, int]] = {}  # batch 31: one-knob A/B arms (core/agent/strategy_lab.py)
     for r in rows:
         if r.get("kind") not in ("pass", "fail") or r.get("planted"):
             continue
@@ -158,8 +167,14 @@ def rollup(rows: List[Dict[str, Any]]) -> Dict[str, Any]:
             for fl in caps["flags"]:
                 if isinstance(fl, str) and fl:
                     _bump(by_flag, fl, kept, gate)
-    return {
+        lab = r.get("lab") if isinstance(r.get("lab"), dict) else None
+        if lab and lab.get("exp"):
+            _bump(by_lab, f"{lab.get('exp')}:{lab.get('arm')}={lab.get('v')}", kept, gate)
+    out = {
         "by_epoch": _finalize(by_epoch),
         "by_rule_family": _finalize(by_rule, max_keys=20),
         "by_flag": _finalize(by_flag),
     }
+    if by_lab:
+        out["by_lab"] = _finalize(by_lab, max_keys=24)
+    return out

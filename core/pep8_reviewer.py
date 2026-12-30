@@ -17,7 +17,7 @@ import subprocess
 import sys
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Sequence
+from typing import Any, Dict, List, Sequence
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -68,13 +68,8 @@ class Pep8Report:
     assessment: str = "unknown"
     raw_tool_output: str = ""
 
-    def to_dict(self):
-        d = {}
-        for key, value in self.items():
-            if isinstance(value, (list, tuple)):
-                d[key] = list(value)
-            else:
-                d[key] = value
+    def to_dict(self) -> Dict[str, Any]:
+        d = asdict(self)
         return d
 
 
@@ -102,19 +97,13 @@ def _iter_py_files(paths: Sequence[Path]) -> List[Path]:
     return uniq
 
 
-def _severity_for_code(code):
-    if code in ('E', 'W'):
-        return 5
-    elif code == 'F':
-        return 4
-    elif code == 'I':
-        return 3
-    elif code == 'C':
-        return 2
-    elif code == 'N':
-        return 1
-    else:
-        return 0
+def _severity_for_code(code: str) -> str:
+    c = (code or "").upper()
+    if c.startswith("F") or c in {"E9", "E999"}:
+        return "critical"
+    if c.startswith("E") or c.startswith("B"):
+        return "warning"
+    return "suggestion"
 
 
 def _run_ruff(files: List[Path]) -> tuple[List[Finding], str, bool]:

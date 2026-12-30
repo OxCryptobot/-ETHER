@@ -815,31 +815,33 @@ print(json.dumps(out))
 """
 
 
-def probe_oracle(croot: Path, goal: Dict[str, Any], max_chars: Optional[int] = None,
-                 timeout: float = 3.0) -> str:
-    """Safely probe a pure test_growth target in a single windowless subprocess and format <= max_chars."""
+def probe_rows(croot: Path, goal: Dict[str, Any], timeout: float = 3.0) -> List[Dict[str, Any]]:
+    """Run a pure test_growth target on synthesized inputs in one windowless subprocess (3 s cap).
+    Returns [{"args", "res", "exc"}] observed on the current code, [] when the target is not safe to probe."""
     from core import winhide
 
-    cap = oracle_max_chars() if max_chars is None else max(0, int(max_chars))
-    if cap < 80 or not goal.get("file") or not goal.get("symbol"):
-        return ""
     croot = Path(croot)
+    if not goal.get("file") or not goal.get("symbol"):
+        return []
     target = croot / str(goal["file"])
     if not target.is_file():
-        return ""
+        return []
     try:
         src = target.read_text(encoding="utf-8", errors="ignore")
         tree = ast.parse(src)
     except (OSError, SyntaxError):
-        return ""
+        return []
     sym = str(goal["symbol"])
     fn = next((n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == sym), None)
     if fn is None or not _is_safe_to_probe(fn):
-        return ""
+        return []
     v2 = oracle_v2_on()
     inputs = _synthesize_inputs(fn, limit=10 if v2 else 6, tree=tree, v2=v2)
+    if provenance_on():
+        extra = [x for x in provenance_inputs(fn, tree) if x not in inputs]
+        inputs = (extra + inputs)[:14]
     if not inputs:
-        return ""
+        return []
     mod = _module(str(goal["file"]))
     env = dict(os.environ)
     env["PYTHONPATH"] = str(croot) + (os.pathsep + env["PYTHONPATH"] if env.get("PYTHONPATH") else "")
@@ -855,15 +857,27 @@ def probe_oracle(croot: Path, goal: Dict[str, Any], max_chars: Optional[int] = N
     try:
         proc = subprocess.run([sys.executable, "-c", _ORACLE_SCRIPT, mod, sym, json.dumps(inputs)], **kw)
     except Exception:
-        return ""
+        return []
     if proc.returncode != 0 or not (proc.stdout or "").strip():
-        return ""
+        return []
     try:
         rows = json.loads(proc.stdout.strip().splitlines()[-1])
     except Exception:
+        return []
+    return [r for r in rows if isinstance(r, dict)] if isinstance(rows, list) else []
+
+
+def probe_oracle(croot: Path, goal: Dict[str, Any], max_chars: Optional[int] = None,
+                 timeout: float = 3.0) -> str:
+    """Safely probe a pure test_growth target in a single windowless subprocess and format <= max_chars."""
+    cap = oracle_max_chars() if max_chars is None else max(0, int(max_chars))
+    if cap < 80:
         return ""
-    if not isinstance(rows, list) or not rows:
+    rows = probe_rows(croot, goal, timeout=timeout)
+    if not rows:
         return ""
+    sym = str(goal["symbol"])
+    v2 = oracle_v2_on()
     ok_rows = [r for r in rows if isinstance(r, dict) and not r.get("exc")]
     exc_rows = [r for r in rows if isinstance(r, dict) and r.get("exc")]
     if v2:
@@ -894,6 +908,149 @@ def probe_oracle(croot: Path, goal: Dict[str, Any], max_chars: Optional[int] = N
             break
         out += line
     return out if out != header else ""
+
+
+# ---------------------------------------------------------------- batch 31: provenance probes + synthesis
+
+def provenance_on() -> bool:
+    """Batch 31 (ETHER_GROW_ORACLE_PROVENANCE, code default off, host on): follow each parameter through
+    `a, _, b = param.partition("|")` / `param.split(d)` into the module dicts it indexes (`D.get(a)`, `D[a]`)
+    and build composite probes in the right order, e.g. hinted_arms("<CONTEXT_HINTS key>|<SCOPE_HINTS key>")."""
+    return os.getenv("ETHER_GROW_ORACLE_PROVENANCE", "0").strip().lower() in ("1", "on", "true", "yes")
+
+
+def _module_dict_keys(tree: Optional[ast.Module]) -> Dict[str, List[Any]]:
+    out: Dict[str, List[Any]] = {}
+    if tree is None:
+        return out
+    consts: Dict[str, Any] = {}  # module-level NAME = "literal", so {PHASE_X: ...} keys resolve
+    for n in tree.body:
+        if isinstance(n, (ast.Assign, ast.AnnAssign)):
+            t = n.targets[0] if isinstance(n, ast.Assign) and len(n.targets) == 1 else getattr(n, "target", None)
+            if isinstance(t, ast.Name) and isinstance(n.value, ast.Constant) and isinstance(n.value.value, (str, int)):
+                consts[t.id] = n.value.value
+    for n in tree.body:
+        tgt = None
+        val = None
+        if isinstance(n, ast.Assign) and len(n.targets) == 1 and isinstance(n.targets[0], ast.Name):
+            tgt, val = n.targets[0].id, n.value
+        elif isinstance(n, ast.AnnAssign) and isinstance(n.target, ast.Name) and n.value is not None:
+            tgt, val = n.target.id, n.value
+        if tgt and isinstance(val, ast.Dict):
+            keys = [k.value if isinstance(k, ast.Constant) else consts[k.id] for k in val.keys
+                    if (isinstance(k, ast.Constant) and isinstance(k.value, (str, int)))
+                    or (isinstance(k, ast.Name) and k.id in consts)]
+            if keys:
+                out[tgt] = keys[:8]
+    return out
+
+
+def provenance_inputs(fn: ast.FunctionDef, tree: Optional[ast.Module], limit: int = 8) -> List[List[Any]]:
+    """Composite string probes whose parts are real keys of the module dicts the parts are looked up in."""
+    params = [a.arg for a in list(fn.args.posonlyargs) + list(fn.args.args)]
+    n_req = len(params) - len(fn.args.defaults)
+    if not params or n_req > 1:
+        return []
+    dict_keys = _module_dict_keys(tree)
+    if not dict_keys:
+        return []
+    # name -> (param, delimiter, position)
+    parts: Dict[str, Tuple[str, str, int]] = {}
+    for n in ast.walk(fn):
+        if not (isinstance(n, ast.Assign) and len(n.targets) == 1 and isinstance(n.targets[0], ast.Tuple)):
+            continue
+        call = n.value
+        if isinstance(call, ast.Subscript):
+            call = call.value
+        if not (isinstance(call, ast.Call) and isinstance(call.func, ast.Attribute)
+                and call.func.attr in ("partition", "rpartition", "split", "rsplit")
+                and isinstance(call.func.value, ast.Name) and call.func.value.id in params
+                and call.args and isinstance(call.args[0], ast.Constant) and isinstance(call.args[0].value, str)):
+            continue
+        delim = call.args[0].value
+        step = 2 if call.func.attr in ("partition", "rpartition") else 1
+        for i, el in enumerate(n.targets[0].elts):
+            if isinstance(el, ast.Name) and el.id != "_":
+                parts[el.id] = (call.func.value.id, delim, i // step if step == 2 else i)
+    if not parts:
+        return []
+    # part name -> dict keys it indexes
+    used: Dict[str, List[Any]] = {}
+    for n in ast.walk(fn):
+        dname, arg = None, None
+        if isinstance(n, ast.Call) and isinstance(n.func, ast.Attribute) and n.func.attr == "get" \
+                and isinstance(n.func.value, ast.Name) and n.args:
+            dname, arg = n.func.value.id, n.args[0]
+        elif isinstance(n, ast.Subscript) and isinstance(n.value, ast.Name):
+            dname, arg = n.value.id, n.slice
+        if dname in dict_keys and isinstance(arg, ast.Name) and arg.id in parts:
+            used.setdefault(arg.id, [])
+            used[arg.id] += [k for k in dict_keys[dname] if isinstance(k, str) and k not in used[arg.id]]
+    if not used:
+        return []
+    by_param: Dict[Tuple[str, str], Dict[int, List[str]]] = {}
+    for name, (param, delim, pos) in parts.items():
+        keys = used.get(name) or []
+        by_param.setdefault((param, delim), {})[pos] = keys
+    out: List[List[Any]] = []
+    for (param, delim), slots in by_param.items():
+        width = max(slots) + 1
+        pools = [(slots.get(i) or ["x"])[:3] for i in range(width)]
+        combos: List[List[str]] = [[]]
+        for pool in pools:
+            combos = [c + [k] for c in combos for k in pool][:limit]
+        for c in combos:
+            out.append([delim.join(c)])
+        # each part alone (other parts missing / unknown): both sides of every .get() default
+        for i, pool in enumerate(pools):
+            for k in pool[:2]:
+                filler = ["zz"] * width
+                filler[i] = k
+                out.append([delim.join(filler)])
+        if params.index(param) != 0:
+            return []
+    seen: List[List[Any]] = []
+    for x in out:
+        if x not in seen:
+            seen.append(x)
+    return seen[:limit]
+
+
+def synth_on() -> bool:
+    """Batch 31 (ETHER_GROW_ORACLE_SYNTH, code default off, host on): when the model's test fails the gate, ETHER
+    writes a characterization test itself from the verified probe observations and puts it through the SAME gate
+    (static, 3x stable, >= 50% mutant kill, 0 regressions). Replay: 6 of 8 live targets pass, model tests 0 of 24.
+    Keeps are tagged grow_source="oracle_synth" so tool-written tests never inflate the model's learning rates."""
+    return os.getenv("ETHER_GROW_ORACLE_SYNTH", "0").strip().lower() in ("1", "on", "true", "yes")
+
+
+def synth_test(croot: Path, goal: Dict[str, Any], max_asserts: int = 8) -> str:
+    """A pytest file asserting the observed results of the target on probe inputs ('' when nothing to pin)."""
+    rows = probe_rows(croot, goal)
+    sym = str(goal.get("symbol") or "")
+    lines: List[str] = []
+    seen_res: Set[str] = set()
+    ordered = sorted((r for r in rows if not r.get("exc")), key=lambda r: str(r.get("res")) in seen_res)
+    for r in ordered:
+        args, res = str(r.get("args") or ""), str(r.get("res") or "")
+        try:
+            ast.literal_eval("(" + args + ",)" if args else "()")
+            ast.literal_eval(res)
+        except (ValueError, SyntaxError, TypeError, MemoryError, RecursionError):
+            continue
+        if res in ("nan", "inf", "-inf"):
+            continue
+        line = f"    assert {sym}({args}) == {res}"
+        if line not in lines:
+            lines.append(line)
+            seen_res.add(res)
+        if len(lines) >= max_asserts:
+            break
+    if len(seen_res) < 2:
+        return ""  # one constant result pins nothing worth a test
+    mod = _module(str(goal["file"]))
+    return (f"from {mod} import {sym}\n\n\n"
+            f"def test_{sym}_observed_behaviour():\n" + "\n".join(lines) + "\n")
 
 
 def prompt(croot: Path, goal: Dict[str, Any], feedback: str = "") -> str:
@@ -965,6 +1122,18 @@ def attempt(root: Path, ask: Any, goal: Dict[str, Any], pick: Any = None) -> Dic
                 t_g2 = time.monotonic()
                 v = check(croot, goal, extract_test(text2), live_root=root)
                 trace["t_gate_s"] = round(float(trace.get("t_gate_s") or 0.0) + time.monotonic() - t_g2, 2)
+        if not v["ok"] and synth_on():
+            synth = synth_test(croot, goal)
+            if synth:
+                t_g3 = time.monotonic()
+                v_s = check(croot, goal, synth, live_root=root)
+                trace["t_gate_s"] = round(float(trace.get("t_gate_s") or 0.0) + time.monotonic() - t_g3, 2)
+                trace["grow_synth"] = {k: v_s.get(k) for k in ("stage", "mutants", "killed", "why")}
+                trace["grow_model"] = {k: v.get(k) for k in ("stage", "why")}
+                if v_s["ok"]:
+                    v = v_s
+                    trace["grow_source"] = "oracle_synth"
+        trace.setdefault("grow_source", "model")
         trace["grow"] = {k: v.get(k) for k in ("stage", "runs", "mutants", "killed", "regressions", "why")}
         trace["target_pass"] = v.get("runs", 0) >= runs()
         if not v["ok"]:
@@ -974,7 +1143,16 @@ def attempt(root: Path, ask: Any, goal: Dict[str, Any], pick: Any = None) -> Dic
         trace["promote"] = attempt_tree.promote(root, croot, [goal["test_file"]], goal["id"])
     gs.mark(root, goal["id"], kept=True)
     return {**base, "ok": True, "honest": True, "tests_ok": True, "regressions": 0, "files": [goal["test_file"]],
+            "grow_source": trace.get("grow_source", "model"),
             "note": f"test grown: kills {v['killed']} of {v['mutants']} mutants"}
+
+
+def supply_v2_on() -> bool:
+    """Batch 31 (ETHER_GROW_SUPPLY_V2, code default off, host on): live root cause of 0 grow attempts in 7 days.
+    supply() counted exhausted grow goals as open (they held every max_open() slot forever) and asked
+    candidates() for the first `room` targets, which were always the already-known (exhausted) ones, so the
+    supply added 0 of 28 eligible targets. V2 counts only grow goals that can still run and skips known ids."""
+    return os.getenv("ETHER_GROW_SUPPLY_V2", "0").strip().lower() in ("1", "on", "true", "yes")
 
 
 def supply(root: Path, data: Dict[str, Any]) -> List[Dict[str, Any]]:
@@ -982,6 +1160,18 @@ def supply(root: Path, data: Dict[str, Any]) -> List[Dict[str, Any]]:
     if not enabled():
         return []
     done = set(data.get("done") or [])
+    if supply_v2_on():
+        from core.agent import goal_source as gs
+
+        tries = data.get("tries") or {}
+        open_n = sum(1 for g in (data.get("goals") or {}).values()
+                     if g.get("kind") == "grow_test" and g["id"] not in done
+                     and int(tries.get(g["id"], 0)) < gs.MAX_TRIES)
+        room = min(max_new(), max(0, max_open() - open_n))
+        if room <= 0:
+            return []
+        known = set(data.get("goals") or {}) | done | set(data.get("dropped") or {})             | set(data.get("supply_seen") or [])
+        return [g for g in candidates(root) if g["id"] not in known][:room]
     open_n = sum(1 for g in (data.get("goals") or {}).values() if g.get("kind") == "grow_test" and g["id"] not in done)
     room = min(max_new(), max(0, max_open() - open_n))
     if room <= 0:
@@ -996,6 +1186,12 @@ def summary(rows: List[Dict[str, Any]]) -> Dict[str, Any]:
     for r in rs:
         s = str(r.get("grow_stage") or "?")
         stages[s] = stages.get(s, 0) + 1
+    by_src: Dict[str, Dict[str, int]] = {}
+    for r in rs:  # batch 31: model-written vs tool-synthesized (oracle_synth) tests, never mixed
+        b = by_src.setdefault(str(r.get("grow_source") or "model"), {"n": 0, "kept": 0})
+        b["n"] += 1
+        b["kept"] += int(r.get("kind") == "pass" and bool(r.get("tests_ok")))
     return {"n": len(rs), "kept": sum(1 for r in rs if r.get("kind") == "pass" and r.get("tests_ok")),
+            "by_source": by_src,
             "stages": stages, "mutants": sum(int(r.get("grow_mutants") or 0) for r in rs),
             "killed": sum(int(r.get("grow_killed") or 0) for r in rs)}

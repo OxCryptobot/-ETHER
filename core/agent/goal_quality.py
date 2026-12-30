@@ -15,7 +15,7 @@ import re
 from typing import Any, Dict, List
 
 PROTECTED_PREFIXES = (
-    "tests/", "core/agent/", "scripts/host_", "scripts/origin_publish.py",
+    "tests/", "core/agent/", "core/verifier.py", "scripts/host_", "scripts/origin_publish.py",
     "scripts/self_heal.py", "dashboard/", "matrix/",
 )
 SPAN_MARKS = ("# >>> EDIT START", "# <<< EDIT END")
@@ -67,19 +67,19 @@ def spoiled(prompt: str, symbol: str, current: str = "") -> bool:
             if line.strip() and not line[:1].isspace():
                 break
             block.append(line)
-        cur = [l.strip() for l in (current or "").splitlines() if l.strip()]
+        cur = [ln.strip() for ln in (current or "").splitlines() if ln.strip()]
         if not cur:
             return True
         # Every shown line must already be in the file (a slice may skip lines or
         # cut the last one); a line the file does not have is new code = answer.
-        for line in (l.strip() for l in block if l.strip()):
+        for line in (ln.strip() for ln in block if ln.strip()):
             if line == "..." or line.startswith(SPAN_MARKS):
                 continue  # batch 6: span-goal elision and window markers are not code
             if not any(line in c for c in cur):
                 return True
     # Batch 3: module-level assignment goals. A `NAME = <value>` line that the file
     # does not have is the answer too.
-    cur_lines = {l.strip() for l in (current or "").splitlines() if l.strip()}
+    cur_lines = {ln.strip() for ln in (current or "").splitlines() if ln.strip()}
     for m in re.finditer(rf"^{re.escape(name)}\s*(?::[^=\n]+)?=(?!=)[^\n]*$", prompt, re.M):
         if m.group(0).strip() not in cur_lines:
             return True

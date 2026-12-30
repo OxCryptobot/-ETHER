@@ -152,3 +152,15 @@ above assumes the current 11.8 GB.
 - Per-epoch, per-rule-family, and per-flag live attribution rollup (`ETHER_FLAG_ATTRIBUTION`, `core/agent/attribution.py` & `outcome.py`): stamps compact `caps` on trajectories and publishes `attribution` in `artifacts/learning_summary.json`, plus bumped `ETHER_CAPABILITY_EPOCH` 28 -> 30.
 - Self-healing `medic_hb_*` & `gem_energy_publish_*` auto-prune (`ETHER_JOBS_PRUNE_MEDIC`, `core/agent/jobs_prune.py`): archives `medic_hb_*` on alive, fresh `app_alive.json`, or age >= 300 s and keeps at most 1 newest `gem_energy_publish_*`.
 - See `docs/BATCH30.md` and `docs/results/batch30/replay.json`.
+
+## Batch 31 (shipped)
+
+Self-repair first: 14 harmful retained keeps found (10 of 21 since Batch 30) and restored; calibrated refactor guard
+(0/1,491 correct ruff fixes rejected, 14/14 harmful rejected) + repair ledger (blocked goals, purged exemplar memory,
+per-pass re-audit). Corrected Batch 30 live keep rate ~2.0%, not 4.04%. Self-replenishing reserve lint tiers
+(85 + 1,396 goals), heartbeat sync fix, grow supply fix + provenance probes (hinted_arms 1 -> 6) + gated
+oracle-synthesized characterization tests (6/10 offline), rule hints, duplicate escalation, and the closed-loop
+strategy lab (one-knob live A/B, promote / watch / roll back). Epoch 31. docs/BATCH31.md.
+
+Next: read strategy_lab + attribution.by_lab once the 1650 has ~80 eligible attempts per experiment; shift type_check
+share toward routes with verified yield; make model-written tests pass (start from the synthesized ones as exemplars).

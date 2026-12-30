@@ -367,16 +367,27 @@ def arg_tuples(func: ast.FunctionDef, limit: int = 5) -> List[List[str]]:
     return tuples[:limit]
 
 
-def _empty_variant(variant):
-    if variant is None:
-        return []
-    if isinstance(variant, str):
-        return [variant]
-    if isinstance(variant, tuple):
-        return list(variant)
-    if isinstance(variant, (list, set)):
-        return list(variant)
-    raise TypeError(f"Unsupported variant type: {type(variant)}")
+def _empty_variant(arg_srcs: Sequence[str]) -> Optional[List[str]]:
+    """Replace the first sequence-shaped argument with its empty version."""
+    out = list(arg_srcs)
+    for i, src in enumerate(out):
+        s = src.strip()
+        if s.startswith("[") and s != "[]":
+            out[i] = "[]"
+            return out
+        if s.startswith("(") and s != "()":
+            out[i] = "()"
+            return out
+        if s.startswith("{") and s not in ("{}", "set()"):
+            out[i] = "{}" if ":" in s else "set()"
+            return out
+        if (s.startswith('"') or s.startswith("'")) and len(s) > 2:
+            out[i] = '""'
+            return out
+        if s.startswith('b"') and len(s) > 3:
+            out[i] = 'b""'
+            return out
+    return None
 
 
 def is_stub(func: Optional[ast.FunctionDef]) -> bool:
@@ -434,7 +445,7 @@ def _returns_value_expected(objective: str, func: ast.FunctionDef) -> bool:
     text = (objective or "").lower() + " " + (ast.get_docstring(func) or "").lower()
     if re.search(r"in[- ]place|in place|prints?\b|printing|writes? to|logs?\b|mutate", text):
         return False
-    return not re.search(r"returns?\b|yields?\b", text)
+    return True
 
 
 def _wants_idempotence(objective: str, func: Optional[ast.FunctionDef]) -> bool:

@@ -44,6 +44,7 @@ def is_honest_tool_path_pass(result: Dict[str, Any]) -> bool:
         if "tool_runtime_fallback" in s or "tool_runtime_failed_terminal" in s:
             return False
     strategy = str(result.get("strategy") or "").lower()
-    if strategy in ("repair_heavy", "generate", "best_of_n") and result.get("mode") == "live":
-        return False
+    if result.get("mode") == "live":
+        if strategy in ("repair_heavy", "generate", "best_of_n"):
+            return False
     return True

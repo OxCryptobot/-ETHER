@@ -190,27 +190,27 @@
     "lint_SIM108_live_unaided_main",
     "lint_SIM102_shadow_tag_compute",
     "lint_SIM103_tool_runtime_gate_is_honest_tool_path_pass",
-    "lint_SIM102_tool_runtime_gate_is_honest_tool_path_pass"
+    "lint_SIM102_tool_runtime_gate_is_honest_tool_path_pass",
+    "lint_RUF005_hard_live_playbook_mutations_from_bug_comments"
   ],
   "lessons": [
-    "2026-12-31 type_arg_type_batch32_replay__bench_lab_sequential: no edit: syntax: unexpected indent",
-    "2026-12-31 lint_SIM103_state_io__lock_held_error: structure blocked: _lock_held_error() adds 'self' to module-level function; SIM103 cleanup changes the parameters of _lock_held_error(); SIM103 cleanup rewrites _lock_held_error()",
-    "2026-12-31 lint_UP034_langchain_adapter_run_chain: structure blocked: run_chain() shrinks 25 -> 7 lines; run_chain() adds 'self' to module-level function; UP034 cleanup changes the parameters of run_chain(); UP034 cleanup rewrites",
-    "2026-12-31 lint_UP031_autopilot_step: tests failed",
-    "2026-12-31 lint_UP031_tool_runtime_path_run_tool_runtime_path: no edit: no change",
-    "2026-12-31 type_arg_type_batch32_replay__bench_lab_sequential: no edit: no change",
     "2026-12-31 lint_UP031_autopilot_step: duplicate reply",
-    "2026-12-31 lint_UP031_tool_runtime_path_run_tool_runtime_path: tests failed"
+    "2026-12-31 lint_UP031_tool_runtime_path_run_tool_runtime_path: tests failed",
+    "2026-12-31 lint_RUF005_chat_sync_push_chat_now: tests failed",
+    "2026-12-31 lint_RUF005_hard_live_playbook_mutations_from_bug_comments: tests passed, 0 regressions",
+    "2026-12-31 lint_PERF401_curriculum_sync_from_vault: no edit: syntax: unterminated triple-quoted string literal (detected at line 459)",
+    "2026-12-31 lint_FURB171_evolution_loop_EvolutionController__labradorite: no edit: syntax: closing parenthesis '}' does not match opening parenthesis '(' on line 316",
+    "2026-12-31 lint_RUF005_hard_live_boot_patch_runtime: structure blocked: RUF005 cleanup removes calls from patch_runtime._init.guarded(): list",
+    "2026-12-31 lint_PERF401_curriculum_sync_from_vault: no edit: syntax: unterminated triple-quoted string literal (detected at line 483)"
   ],
   "last": {
-    "goal": "lint_UP031_tool_runtime_path_run_tool_runtime_path",
+    "goal": "lint_PERF401_curriculum_sync_from_vault",
     "kept": false,
     "file": "",
-    "ts": "2026-12-31T01:47:30.542887+00:00"
+    "ts": "2026-12-31T03:04:34.979068+00:00"
   },
   "kept_n": 0,
   "files": [
-    "scripts/build_headroom.py",
     "scripts/gate_replay.py",
     "scripts/compare_runners.py",
     "scripts/first_hour_report.py",
@@ -229,12 +229,10 @@
     "core/kernel/repo_fail.py",
     "scripts/live_unaided.py",
     "core/shadow_tag.py",
-    "core/loop/handlers/tool_runtime_gate.py"
+    "core/loop/handlers/tool_runtime_gate.py",
+    "core/hard_live_playbook.py"
   ],
   "skipped": [
-    "type_union_attr_holdout_grade_against_holdout",
-    "type_union_attr_verifier__run_probe",
-    "type_union_attr_tool_runtime_ToolRuntime_run",
     "type_union_attr_hard_live_playbook_wrap_live_decide",
     "type_union_attr_repo_fail_run",
     "lint_F841_gate_replay_estimate",
@@ -271,7 +269,10 @@
     "fix_test_wallet_marked_multi_file__alt_repo_oracle_score_repo_edit",
     "lint_C420_route_share_replay_simulate",
     "type_arg_type_batch32_replay__bench_lab_sequential",
-    "lint_UP031_autopilot_step"
+    "lint_UP031_autopilot_step",
+    "lint_RUF005_chat_sync_push_chat_now",
+    "lint_PERF401_curriculum_sync_from_vault",
+    "lint_FURB171_evolution_loop_EvolutionController__labradorite"
   ],
   "filler_retired": 80,
   "goals_real": [
@@ -384,18 +385,19 @@
     "lint_SIM108_live_unaided_main",
     "lint_SIM102_shadow_tag_compute",
     "lint_SIM103_tool_runtime_gate_is_honest_tool_path_pass",
-    "lint_SIM102_tool_runtime_gate_is_honest_tool_path_pass"
+    "lint_SIM102_tool_runtime_gate_is_honest_tool_path_pass",
+    "lint_RUF005_hard_live_playbook_mutations_from_bug_comments"
   ],
   "score": {
-    "ids": 190,
+    "ids": 191,
     "filler": 80,
     "ladder": 63,
-    "real": 42,
+    "real": 43,
     "reverted": 5,
     "share_cap": 0.2,
     "nonreal_allowed": 10,
     "nonreal_counted": 10,
-    "score": 52,
-    "real_share": 0.8077
+    "score": 53,
+    "real_share": 0.8113
   }
 }

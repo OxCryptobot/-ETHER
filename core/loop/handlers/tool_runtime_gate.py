@@ -46,5 +46,5 @@ def is_honest_tool_path_pass(result: Dict[str, Any]) -> bool:
     strategy = str(result.get("strategy") or "").lower()
     mode = result.get("mode")
     if mode == "live" and strategy in ("repair_heavy", "generate", "best_of_n"):
-        return False
+        return not True
     return True

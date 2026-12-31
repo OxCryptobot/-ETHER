@@ -193,27 +193,27 @@
     "lint_SIM102_tool_runtime_gate_is_honest_tool_path_pass",
     "lint_RUF005_hard_live_playbook_mutations_from_bug_comments",
     "lint_RUF005_agent_cycle",
-    "lint_PERF401_operator_surface_swarm_enqueue"
+    "lint_PERF401_operator_surface_swarm_enqueue",
+    "lint_RUF005_sandbox_ClearQuartz_execute"
   ],
   "lessons": [
-    "2026-12-31 lint_PERF401_honest_path_progress_compute: tests failed",
-    "2026-12-31 lint_PERF401_multifile_write_pair: structure blocked: adds undefined name result; PERF401 cleanup removes calls from write_pair(): bool, commit, verify, verify_and_commit, write",
-    "2026-12-31 lint_FURB110_model_select_select_primary_model: no edit: syntax: '(' was never closed",
-    "2026-12-31 lint_PERF401_operator_surface_swarm_enqueue: tests passed, 0 regressions",
-    "2026-12-31 lint_PERF401_multifile_write_pair: no edit: syntax: expected an indented block after 'for' statement on line 86",
-    "2026-12-31 lint_FURB110_model_select_select_primary_model: no edit: no change",
-    "2026-12-31 lint_PERF401_honest_path_progress_compute: duplicate reply",
-    "2026-12-31 lint_PERF401_multifile_write_pair: duplicate reply"
+    "2026-12-31 lint_PERF401_phase3_status_compute: no edit: syntax: expected an indented block after 'try' statement on line 28",
+    "2026-12-31 lint_PERF401_mcp_server_create_server: no edit: syntax: expected an indented block after 'if' statement on line 111",
+    "2026-12-31 lint_FURB167_profiler_Labradorite_execute: no edit: syntax: unmatched ')'",
+    "2026-12-31 lint_PERF401_pep8_reviewer_format_report_md: tests failed",
+    "2026-12-31 lint_PERF401_phase3_status_compute: no edit: syntax: unmatched ')'",
+    "2026-12-31 lint_RUF005_sandbox_ClearQuartz_execute: no edit: syntax: unmatched ')'",
+    "2026-12-31 lint_PERF401_mcp_server_create_server: duplicate reply",
+    "2026-12-31 lint_RUF005_sandbox_ClearQuartz_execute: tests passed, 0 regressions"
   ],
   "last": {
-    "goal": "lint_PERF401_multifile_write_pair",
-    "kept": false,
-    "file": "",
-    "ts": "2026-12-31T04:14:28.909129+00:00"
+    "goal": "lint_RUF005_sandbox_ClearQuartz_execute",
+    "kept": true,
+    "file": "gems/clear_quartz/sandbox.py",
+    "ts": "2026-12-31T04:47:52.979402+00:00"
   },
-  "kept_n": 0,
+  "kept_n": 1,
   "files": [
-    "scripts/compare_runners.py",
     "scripts/first_hour_report.py",
     "gems/citrine/memory.py",
     "scripts/batch23_replay.py",
@@ -232,14 +232,10 @@
     "core/shadow_tag.py",
     "core/loop/handlers/tool_runtime_gate.py",
     "core/hard_live_playbook.py",
-    "core/kernel/agent.py"
+    "core/kernel/agent.py",
+    "gems/clear_quartz/sandbox.py"
   ],
   "skipped": [
-    "type_no_redef_repo_fail_act",
-    "lint_F841_compare_runners_main",
-    "fix_test_no_context_is_a_real_ablation_and_repo_map_on_is_a_real",
-    "lint_B023_route_share_replay_simulate",
-    "lint_SIM103_agentic_is_agentic_pass",
     "lint_SIM102_autonomy_enqueue_failure",
     "lint_SIM103_burst_policy_should_force_burst",
     "lint_UP031_tool_runtime_path_run_tool_runtime_path",
@@ -274,7 +270,12 @@
     "lint_PERF401_job_schema_validate_job",
     "lint_PERF401_honest_path_progress_compute",
     "lint_FURB110_model_select_select_primary_model",
-    "lint_PERF401_multifile_write_pair"
+    "lint_PERF401_multifile_write_pair",
+    "lint_PERF401_phase3_status_compute",
+    "lint_PERF401_mcp_server_create_server",
+    "lint_FURB167_profiler_Labradorite_execute",
+    "lint_PERF401_pep8_reviewer_format_report_md",
+    "lint_RUF005_sandbox_ClearQuartz_execute"
   ],
   "filler_retired": 80,
   "goals_real": [
@@ -390,18 +391,19 @@
     "lint_SIM102_tool_runtime_gate_is_honest_tool_path_pass",
     "lint_RUF005_hard_live_playbook_mutations_from_bug_comments",
     "lint_RUF005_agent_cycle",
-    "lint_PERF401_operator_surface_swarm_enqueue"
+    "lint_PERF401_operator_surface_swarm_enqueue",
+    "lint_RUF005_sandbox_ClearQuartz_execute"
   ],
   "score": {
-    "ids": 193,
+    "ids": 194,
     "filler": 80,
     "ladder": 63,
-    "real": 45,
+    "real": 46,
     "reverted": 5,
     "share_cap": 0.2,
     "nonreal_allowed": 11,
     "nonreal_counted": 11,
-    "score": 56,
-    "real_share": 0.8036
+    "score": 57,
+    "real_share": 0.807
   }
 }

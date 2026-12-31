@@ -63,7 +63,7 @@ def main(argv: List[str] | None = None) -> int:
     rows = rows_from(LIVE_BY_VIA)
     # routes that had open goals live: open_by_source type 20, grow 2, variant 9 + the fix_test routes
     fix_routes = ["frame", "sbfl", "test_import", "test_import_assign", "variant", "test_growth"]
-    before = alloc_report(rows, fix_routes + ["lint"])  # type goals counted under "lint"; type rows ignored
+    before = alloc_report(rows, [*fix_routes, "lint"])  # type goals counted under "lint"; type rows ignored
     retired = sorted(v for v, c in goal_source.retire_report(rows).items() if c["retired"])
     after = alloc_report(rows, [v for v in fix_routes if v not in retired] + ["lint", "type_check"])
     m, c = LIVE_AB["mem"], LIVE_AB["ctl"]

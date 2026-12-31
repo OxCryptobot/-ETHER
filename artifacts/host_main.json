@@ -1,22 +1,22 @@
 {
-  "ts": "2026-12-31T08:44:18.461480+00:00",
+  "ts": "2026-12-31T09:14:37.831686+00:00",
   "root": "C:\\Users\\Otcde\\ETHER",
   "os": "nt",
   "pass_budget_s": 1440.0,
   "stages": {
     "start": 0.0,
-    "selfcheck": 1.0,
+    "selfcheck": 1.1,
     "publish_start": 2.8,
-    "runner": 5.5,
-    "ollama_attach": 7.4,
-    "live_drain": 7.4,
-    "autopilot": 7.4,
-    "refill": 8.3,
-    "queue": 8.9,
-    "sota": 32.8,
-    "learn_done": 34.1,
-    "day_learn_proactive": 34.1,
-    "service_unison": 34.3
+    "runner": 5.1,
+    "ollama_attach": 6.9,
+    "live_drain": 7.0,
+    "autopilot": 7.0,
+    "refill": 8.0,
+    "queue": 8.6,
+    "sota": 49.9,
+    "learn_done": 51.4,
+    "day_learn_proactive": 51.4,
+    "service_unison": 51.6
   },
   "config": {
     "defaults": 109,
@@ -48,24 +48,24 @@
   },
   "alive": {
     "alive": true,
-    "ts": "2026-12-31T08:44:25.852618+00:00",
+    "ts": "2026-12-31T09:14:44.773798+00:00",
     "root": "C:\\Users\\Otcde\\ETHER",
     "ollama": true,
     "bin": "C:\\Users\\Otcde\\AppData\\Local\\Programs\\Ollama\\ollama.EXE"
   },
   "publish": {
-    "ts": "2026-12-31T08:44:19.999396+00:00",
+    "ts": "2026-12-31T09:14:39.420124+00:00",
     "os": "nt",
     "ok": true,
     "refused_code": [],
     "refused_unchanged": 9,
     "urgent": false,
     "note": "throttled",
-    "last_push_ts": "2026-12-31T08:14:31.173576+00:00",
+    "last_push_ts": "2026-12-31T08:44:52.737354+00:00",
     "fail_streak": 0
   },
   "heal": {
-    "ts": "2026-12-31T08:44:21.284564+00:00",
+    "ts": "2026-12-31T09:14:40.687549+00:00",
     "os": "nt",
     "ok": true,
     "armed": true,
@@ -106,7 +106,7 @@
     "note": "supervisor_owns_loop"
   },
   "keepalive": {
-    "ts": "2026-12-31T08:44:23.959779+00:00",
+    "ts": "2026-12-31T09:14:42.944526+00:00",
     "os": "nt",
     "ok": true,
     "armed": true,
@@ -139,7 +139,7 @@
   },
   "ollama_start": true,
   "attach": {
-    "updated": "2026-12-31T08:44:25.731253+00:00",
+    "updated": "2026-12-31T09:14:44.649121+00:00",
     "ok": true,
     "fast_lane": "matrix-worker",
     "live_lane": "ollama_4b",
@@ -183,7 +183,7 @@
     "healthy_h": 9.54,
     "note": "auto",
     "baseline_kpgh": 0.1929,
-    "b_gpu_hours": -64.338,
+    "b_gpu_hours": -65.277,
     "b_kpgh": 1.8239,
     "judged": true,
     "events": [
@@ -203,75 +203,81 @@
     ]
   },
   "self_drive": {
-    "ts": "2026-12-31T08:44:25+00:00",
-    "selectable_before": 8,
+    "ts": "2026-12-31T09:14:44+00:00",
+    "selectable_before": 13,
     "steps": [],
-    "last_attempt_age_s": 4188,
+    "last_attempt_age_s": 6007,
     "dry_streak": 0,
     "floor": {
       "floor": 4,
-      "selectable_in": 8,
+      "selectable_in": 13,
       "readmit_due": 0,
-      "selectable": 8
+      "selectable": 13
     },
     "ran": false,
     "why": "selectable",
-    "selectable": 8,
+    "selectable": 13,
     "widened": false
   },
-  "next_goal": "lint_UP045_agent_loop_LoopResult_selected",
+  "next_goal": "lint_UP006_ast_transaction_EditResult",
   "lost_kept": 0,
   "seed_depth": 0,
   "real_queue": {
-    "open": 215,
+    "open": 239,
     "done": 75,
     "dropped": 221,
-    "scan_ts": "2026-12-31T08:32:57.559799+00:00",
-    "selectable": 8,
+    "scan_ts": "2026-12-31T09:09:34.870820+00:00",
+    "selectable": 13,
     "blocked": {
-      "exhausted": 175,
+      "exhausted": 178,
       "route_retired": 10,
-      "infra_cooling": 21,
+      "infra_cooling": 37,
       "repair_protected": 1
     },
     "abort_reasons": {
       "baseline produced no test results": 2,
       "sandbox error: MemoryError: ": 1
     },
-    "secs_per_file": 17.834,
-    "gate_timeout_s": 571,
-    "next_retry": "2026-12-31T08:45:31+00:00",
+    "secs_per_file": 16.822,
+    "gate_timeout_s": 538,
+    "next_retry": "2026-12-31T09:22:08+00:00",
     "exhausted_detail": {
       "due": 0,
-      "cooling": 124,
+      "cooling": 127,
       "final": 51
     }
   },
   "sota": {
-    "goal": "lint_UP045_agent_state_AgentState___init__",
-    "kind": "lint",
-    "file": "core/agent_state.py",
     "ok": false,
     "honest": true,
-    "note": "rejected: spoiler",
+    "infra": true,
+    "goal": "lint_UP006_ast_transaction_transactional_write_many",
+    "note": "infra: HTTPError 500: llama-server process has terminated: exit status 0xc0000409: The system detected an overrun of a stack-based buffer in this application. This overrun could pote",
+    "http_status": 500,
+    "infra_backoff": {
+      "n": 1,
+      "until": 0.0,
+      "cooled": false,
+      "last_error": "infra: HTTPError 500: llama-server process has terminated: exit status 0xc0000409: The system detected an overrun of a stack-based buffer in this application. T",
+      "ts": "2026-12-31T09:15:27+00:00"
+    },
     "learn": {
       "arm": "repo_map_on",
       "bucket": "gen|simple",
-      "kind": "no_attempt",
+      "kind": "infra",
       "reward": null,
       "promote": null
     },
     "batch": [],
     "tried": [
-      "lint_UP045_agent_loop_LoopResult_selected",
-      "lint_UP006_agent_state_AgentState___init__",
-      "lint_UP045_agent_state_AgentState___init__"
+      "lint_UP006_ast_transaction_EditResult",
+      "lint_UP006_ast_transaction_transactional_write_many"
     ],
     "kept_n": 0,
     "batch_size": 5,
     "scouts": {
       "ran": false,
-      "selectable": 8,
+      "selectable": 13,
       "why": "enough"
     },
     "repair_reaudit": {
@@ -293,8 +299,8 @@
   },
   "learning": {
     "trajectories": 2000,
-    "graded": 662,
-    "passes": 47,
+    "graded": 634,
+    "passes": 46,
     "spoiler_share": 0.0,
     "promoted": {},
     "explore_legacy": false,
@@ -302,22 +308,22 @@
     "by_kind": {
       "fix_test": 2,
       "grow_test": 16,
-      "lint": 29
+      "lint": 28
     }
   },
   "learning_published": {
     "ok": true,
-    "bytes": 15412,
-    "graded": 662
+    "bytes": 15290,
+    "graded": 634
   },
   "env": {
-    "ts": "2026-12-31T08:44:52.572995+00:00",
+    "ts": "2026-12-31T09:15:29.209946+00:00",
     "os": "nt",
     "root": "C:\\Users\\Otcde\\ETHER",
-    "disk_free_gb": 168.6,
+    "disk_free_gb": 169.0,
     "disk_total_gb": 475.3,
     "ollama": true,
-    "alive_ts": "2026-12-31T08:44:25.852618+00:00",
+    "alive_ts": "2026-12-31T09:14:44.773798+00:00",
     "kept": 198,
     "last_goal": "lint_PERF401_measure_pipeline_tool__measure_pipeline",
     "last_kept": true,
@@ -351,7 +357,7 @@
   "unison": {
     "ok": true
   },
-  "pass_secs": 34.3,
+  "pass_secs": 51.6,
   "health": "ok",
   "health_worst": null,
   "health_signals": []

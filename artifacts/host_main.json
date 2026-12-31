@@ -1,22 +1,22 @@
 {
-  "ts": "2026-12-31T16:20:53.044267+00:00",
+  "ts": "2026-12-31T16:54:41.524895+00:00",
   "root": "C:\\Users\\Otcde\\ETHER",
   "os": "nt",
   "pass_budget_s": 1440.0,
   "stages": {
     "start": 0.0,
-    "selfcheck": 1.1,
-    "publish_start": 3.0,
-    "runner": 5.1,
-    "ollama_attach": 6.1,
-    "live_drain": 6.2,
-    "autopilot": 6.2,
-    "refill": 6.6,
-    "queue": 6.8,
-    "sota": 272.3,
-    "learn_done": 273.4,
-    "day_learn_proactive": 273.4,
-    "service_unison": 273.6
+    "selfcheck": 1.0,
+    "publish_start": 2.9,
+    "runner": 5.0,
+    "ollama_attach": 6.6,
+    "live_drain": 6.6,
+    "autopilot": 6.7,
+    "refill": 7.3,
+    "queue": 7.7,
+    "sota": 52.9,
+    "learn_done": 54.1,
+    "day_learn_proactive": 54.1,
+    "service_unison": 54.2
   },
   "config": {
     "defaults": 109,
@@ -48,24 +48,24 @@
   },
   "alive": {
     "alive": true,
-    "ts": "2026-12-31T16:20:59.160938+00:00",
+    "ts": "2026-12-31T16:54:48.136258+00:00",
     "root": "C:\\Users\\Otcde\\ETHER",
     "ollama": true,
     "bin": "C:\\Users\\Otcde\\AppData\\Local\\Programs\\Ollama\\ollama.EXE"
   },
   "publish": {
-    "ts": "2026-12-31T16:20:54.741774+00:00",
+    "ts": "2026-12-31T16:54:43.157994+00:00",
     "os": "nt",
     "ok": true,
     "refused_code": [],
     "refused_unchanged": 8,
     "urgent": false,
     "note": "throttled",
-    "last_push_ts": "2026-12-31T15:54:06.640128+00:00",
+    "last_push_ts": "2026-12-31T16:25:26.604288+00:00",
     "fail_streak": 0
   },
   "heal": {
-    "ts": "2026-12-31T16:20:56.047878+00:00",
+    "ts": "2026-12-31T16:54:44.427809+00:00",
     "os": "nt",
     "ok": true,
     "armed": true,
@@ -106,7 +106,7 @@
     "note": "supervisor_owns_loop"
   },
   "keepalive": {
-    "ts": "2026-12-31T16:20:58.101928+00:00",
+    "ts": "2026-12-31T16:54:46.535741+00:00",
     "os": "nt",
     "ok": true,
     "armed": true,
@@ -132,14 +132,14 @@
       "rc": 0
     },
     "register": {
-      "ok": false,
-      "error": "no_token",
-      "runners": null
+      "ok": true,
+      "note": "already_registered",
+      "runners": 1
     }
   },
   "ollama_start": true,
   "attach": {
-    "updated": "2026-12-31T16:20:59.024028+00:00",
+    "updated": "2026-12-31T16:54:47.995278+00:00",
     "ok": true,
     "fast_lane": "matrix-worker",
     "live_lane": "ollama_4b",
@@ -181,7 +181,7 @@
     "healthy_h": 9.54,
     "note": "auto",
     "baseline_kpgh": 0.1929,
-    "b_gpu_hours": -73.884,
+    "b_gpu_hours": -74.293,
     "b_kpgh": 1.8239,
     "judged": true,
     "events": [
@@ -201,74 +201,78 @@
     ]
   },
   "self_drive": {
-    "ts": "2026-12-31T16:20:59+00:00",
-    "selectable_before": 6,
+    "ts": "2026-12-31T16:54:48+00:00",
+    "selectable_before": 29,
     "steps": [],
-    "last_attempt_age_s": 13585,
+    "last_attempt_age_s": 15614,
     "dry_streak": 0,
     "floor": {
       "floor": 4,
-      "selectable_in": 6,
+      "selectable_in": 29,
       "readmit_due": 0,
-      "selectable": 6
+      "selectable": 29
     },
     "ran": false,
     "why": "selectable",
-    "selectable": 6,
+    "selectable": 29,
     "widened": false
   },
-  "next_goal": "grow_batch_queue_sort_key",
+  "next_goal": "fix_test_pipeline_reselects_the_arm_on_retry_with_the_observed_f",
   "lost_kept": 0,
   "seed_depth": 0,
   "real_queue": {
     "open": 70,
     "done": 0,
-    "dropped": 30,
-    "scan_ts": "2026-12-31T16:07:09.678164+00:00",
-    "selectable": 6,
+    "dropped": 32,
+    "scan_ts": "2026-12-31T16:45:25.386926+00:00",
+    "selectable": 29,
     "blocked": {
-      "infra_cooling": 11,
+      "infra_cooling": 18,
       "spec_drift": 14,
-      "route_retired": 34,
-      "exhausted": 5
+      "route_throttled": 3,
+      "exhausted": 6
     },
     "abort_reasons": {},
-    "secs_per_file": 20.971,
+    "secs_per_file": 20.241,
     "gate_timeout_s": 600,
-    "next_retry": "2026-12-31T16:22:22+00:00",
+    "next_retry": "2026-12-31T16:55:52+00:00",
     "exhausted_detail": {
       "due": 0,
-      "cooling": 5,
+      "cooling": 6,
       "final": 0
     }
   },
   "sota": {
-    "goal": "grow_product_loop_parse_edit",
-    "kind": "grow_test",
-    "file": "core/kernel/product_loop.py",
     "ok": false,
-    "honest": false,
-    "error": "HTTP Error 500: Internal Server Error",
+    "honest": true,
+    "infra": true,
+    "goal": "fix_test_audit_gem_outage_does_not_train_the_bandit_to_punish_go",
+    "note": "infra: HTTPError 500: llama-server startup failed after projector CPU offload retry: llama-server process has terminated: exit status 1: ggml_backend_buft_alloc_buffer_n_default: fai",
+    "http_status": 500,
+    "infra_backoff": {
+      "n": 1,
+      "until": 0.0,
+      "cooled": false,
+      "last_error": "infra: HTTPError 500: llama-server startup failed after projector CPU offload retry: llama-server process has terminated: exit status 1: ggml_backend_buft_alloc",
+      "ts": "2026-12-31T16:55:34+00:00"
+    },
     "learn": {
-      "arm": "default",
-      "bucket": "gen|simple",
-      "kind": "fail",
-      "reward": -0.9,
-      "promote": {
-        "action": "hold",
-        "arm": "default"
-      }
+      "arm": "repair_heavy",
+      "bucket": "repair_logic|complex",
+      "kind": "infra",
+      "reward": null,
+      "promote": null
     },
     "batch": [],
     "tried": [
-      "grow_batch_queue_sort_key",
-      "grow_product_loop_parse_edit"
+      "fix_test_pipeline_reselects_the_arm_on_retry_with_the_observed_f",
+      "fix_test_audit_gem_outage_does_not_train_the_bandit_to_punish_go"
     ],
     "kept_n": 0,
     "batch_size": 5,
     "scouts": {
       "ran": false,
-      "selectable": 6,
+      "selectable": 29,
       "why": "enough"
     },
     "repair_reaudit": {
@@ -276,20 +280,22 @@
       "checked": 0,
       "harmful_new": [],
       "ledger": 15,
-      "secs": 0.03,
+      "secs": 0.12,
       "auto_blocked": false,
       "purged_exemplars": 0
     },
     "strategy_lab": {
-      "ran": false,
-      "error": "MemoryError"
+      "ran": true,
+      "events": [],
+      "active": "lint_hints",
+      "phase": "ab"
     },
     "sota_score": 63
   },
   "learning": {
     "trajectories": 2000,
-    "graded": 459,
-    "passes": 32,
+    "graded": 456,
+    "passes": 31,
     "spoiler_share": 0.0,
     "promoted": {
       "lint:gen|simple": {
@@ -305,22 +311,22 @@
     "by_kind": {
       "fix_test": 1,
       "grow_test": 16,
-      "lint": 15
+      "lint": 14
     }
   },
   "learning_published": {
     "ok": true,
-    "bytes": 14944,
-    "graded": 459
+    "bytes": 14933,
+    "graded": 456
   },
   "env": {
-    "ts": "2026-12-31T16:25:26.414076+00:00",
+    "ts": "2026-12-31T16:55:35.580750+00:00",
     "os": "nt",
     "root": "C:\\Users\\Otcde\\ETHER",
-    "disk_free_gb": 169.2,
+    "disk_free_gb": 169.3,
     "disk_total_gb": 475.3,
     "ollama": true,
-    "alive_ts": "2026-12-31T16:20:59.160938+00:00",
+    "alive_ts": "2026-12-31T16:54:48.136258+00:00",
     "kept": 199,
     "last_goal": "lint_UP006_bench_guardian_mode_of",
     "last_kept": true,
@@ -354,7 +360,7 @@
   "unison": {
     "ok": true
   },
-  "pass_secs": 273.6,
+  "pass_secs": 54.2,
   "health": "ok",
   "health_worst": null,
   "health_signals": []

@@ -166,15 +166,14 @@ def _run_pipeline(
                 "complete",
                 "completed",
             )
-        stages = []
-        for s in list(getattr(result, "stages", None) or [])[:12]:
-            stages.append(
-                {
-                    "stage": getattr(s, "stage", ""),
-                    "success": getattr(s, "success", None),
-                    "detail": str(getattr(s, "detail", ""))[:120],
-                }
-            )
+        stages = [
+            {
+                "stage": getattr(s, "stage", ""),
+                "success": getattr(s, "success", None),
+                "detail": str(getattr(s, "detail", ""))[:120],
+            }
+            for s in list(getattr(result, "stages", None) or [])[:12]
+        ]
         row = {
             "fixture": name,
             "arm": arm,

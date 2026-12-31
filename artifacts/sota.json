@@ -198,27 +198,27 @@
     "lint_RUF005_batch22_replay_main",
     "lint_PERF401_batch_phase_d__run_pipeline",
     "lint_FURB167_git_curriculum_miner_main",
-    "lint_PERF401_measure_pipeline_tool__measure_pipeline"
+    "lint_PERF401_measure_pipeline_tool__measure_pipeline",
+    "lint_UP006_bench_guardian_mode_of"
   ],
   "lessons": [
-    "2026-12-31 lint_PERF401_batch_phase_d_main: no edit: syntax: expected 'except' or 'finally' block",
     "2026-12-31 lint_FURB167_git_curriculum_miner_main: tests passed, 0 regressions",
     "2026-12-31 lint_PERF401_measure_pipeline_tool__measure_pipeline: no edit: syntax: invalid syntax",
     "2026-12-31 lint_RUF005_measure_pipeline_tool_main: tests failed",
     "2026-12-31 lint_FURB167_known_failures_failures_from: structure blocked: failures_from() is now a constant return (was 9 statements); failures_from() changes required parameters (1 -> 0); replaces stateful/logic body of failures_from",
     "2026-12-31 lint_PERF401_measure_pipeline_tool__measure_pipeline: no edit: syntax: unmatched '}'",
     "2026-12-31 lint_FURB171_gate_replay_estimate: tests failed",
-    "2026-12-31 lint_PERF401_measure_pipeline_tool__measure_pipeline: tests passed, 0 regressions"
+    "2026-12-31 lint_PERF401_measure_pipeline_tool__measure_pipeline: tests passed, 0 regressions",
+    "2026-12-31 lint_UP006_bench_guardian_mode_of: tests passed, 0 regressions"
   ],
   "last": {
-    "goal": "lint_PERF401_measure_pipeline_tool__measure_pipeline",
+    "goal": "lint_UP006_bench_guardian_mode_of",
     "kept": true,
-    "file": "scripts/measure_pipeline_tool.py",
-    "ts": "2026-12-31T07:34:38.218041+00:00"
+    "file": "core/bench_guardian.py",
+    "ts": "2026-12-31T12:34:34.266572+00:00"
   },
   "kept_n": 0,
   "files": [
-    "core/evolution_status.py",
     "core/tool_runtime.py",
     "core/operator_surface.py",
     "core/pep8_reviewer.py",
@@ -237,7 +237,8 @@
     "scripts/batch22_replay.py",
     "scripts/batch_phase_d.py",
     "scripts/git_curriculum_miner.py",
-    "scripts/measure_pipeline_tool.py"
+    "scripts/measure_pipeline_tool.py",
+    "core/bench_guardian.py"
   ],
   "skipped": [
     "fix_test_score_from_marked_code_fixed",
@@ -400,18 +401,19 @@
     "lint_RUF005_batch22_replay_main",
     "lint_PERF401_batch_phase_d__run_pipeline",
     "lint_FURB167_git_curriculum_miner_main",
-    "lint_PERF401_measure_pipeline_tool__measure_pipeline"
+    "lint_PERF401_measure_pipeline_tool__measure_pipeline",
+    "lint_UP006_bench_guardian_mode_of"
   ],
   "score": {
-    "ids": 198,
+    "ids": 199,
     "filler": 80,
     "ladder": 63,
-    "real": 50,
+    "real": 51,
     "reverted": 5,
     "share_cap": 0.2,
     "nonreal_allowed": 12,
     "nonreal_counted": 12,
-    "score": 62,
-    "real_share": 0.8065
+    "score": 63,
+    "real_share": 0.8095
   }
 }

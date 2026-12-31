@@ -1,22 +1,22 @@
 {
-  "ts": "2026-12-31T17:21:42.333241+00:00",
+  "ts": "2026-12-31T17:55:31.508148+00:00",
   "root": "C:\\Users\\Otcde\\ETHER",
   "os": "nt",
   "pass_budget_s": 1440.0,
   "stages": {
     "start": 0.0,
-    "selfcheck": 1.2,
-    "publish_start": 3.2,
-    "runner": 6.6,
-    "ollama_attach": 8.6,
-    "live_drain": 8.7,
-    "autopilot": 8.7,
-    "refill": 9.4,
-    "queue": 9.8,
-    "sota": 255.2,
-    "learn_done": 256.5,
-    "day_learn_proactive": 256.6,
-    "service_unison": 256.8
+    "selfcheck": 1.5,
+    "publish_start": 3.9,
+    "runner": 6.5,
+    "ollama_attach": 8.1,
+    "live_drain": 8.1,
+    "autopilot": 8.2,
+    "refill": 9.1,
+    "queue": 9.7,
+    "sota": 59.9,
+    "learn_done": 61.2,
+    "day_learn_proactive": 61.2,
+    "service_unison": 61.4
   },
   "config": {
     "defaults": 109,
@@ -48,24 +48,24 @@
   },
   "alive": {
     "alive": true,
-    "ts": "2026-12-31T17:21:50.977358+00:00",
+    "ts": "2026-12-31T17:55:39.599960+00:00",
     "root": "C:\\Users\\Otcde\\ETHER",
     "ollama": true,
     "bin": "C:\\Users\\Otcde\\AppData\\Local\\Programs\\Ollama\\ollama.EXE"
   },
   "publish": {
-    "ts": "2026-12-31T17:21:44.176670+00:00",
+    "ts": "2026-12-31T17:55:33.740305+00:00",
     "os": "nt",
     "ok": true,
     "refused_code": [],
     "refused_unchanged": 8,
     "urgent": false,
     "note": "throttled",
-    "last_push_ts": "2026-12-31T16:55:35.771571+00:00",
+    "last_push_ts": "2026-12-31T17:25:59.177779+00:00",
     "fail_streak": 0
   },
   "heal": {
-    "ts": "2026-12-31T17:21:45.555477+00:00",
+    "ts": "2026-12-31T17:55:35.444278+00:00",
     "os": "nt",
     "ok": true,
     "armed": true,
@@ -106,7 +106,7 @@
     "note": "supervisor_owns_loop"
   },
   "keepalive": {
-    "ts": "2026-12-31T17:21:48.916369+00:00",
+    "ts": "2026-12-31T17:55:37.988052+00:00",
     "os": "nt",
     "ok": true,
     "armed": true,
@@ -139,7 +139,7 @@
   },
   "ollama_start": true,
   "attach": {
-    "updated": "2026-12-31T17:21:50.844363+00:00",
+    "updated": "2026-12-31T17:55:39.470825+00:00",
     "ok": true,
     "fast_lane": "matrix-worker",
     "live_lane": "ollama_4b",
@@ -181,7 +181,7 @@
     "healthy_h": 9.54,
     "note": "auto",
     "baseline_kpgh": 0.1929,
-    "b_gpu_hours": -74.708,
+    "b_gpu_hours": -74.911,
     "b_kpgh": 1.8239,
     "judged": true,
     "events": [
@@ -201,10 +201,10 @@
     ]
   },
   "self_drive": {
-    "ts": "2026-12-31T17:21:51+00:00",
+    "ts": "2026-12-31T17:55:39+00:00",
     "selectable_before": 17,
     "steps": [],
-    "last_attempt_age_s": 17237,
+    "last_attempt_age_s": 19265,
     "dry_streak": 0,
     "floor": {
       "floor": 4,
@@ -217,17 +217,17 @@
     "selectable": 17,
     "widened": false
   },
-  "next_goal": "fix_test_handler_critique_wrong_payload_type",
+  "next_goal": "fix_test_pipeline_reselects_the_arm_on_retry_with_the_observed_f",
   "lost_kept": 0,
   "seed_depth": 0,
   "real_queue": {
-    "open": 75,
+    "open": 82,
     "done": 0,
-    "dropped": 32,
-    "scan_ts": "2026-12-31T17:05:57.530173+00:00",
+    "dropped": 37,
+    "scan_ts": "2026-12-31T17:47:56.542670+00:00",
     "selectable": 17,
     "blocked": {
-      "infra_cooling": 30,
+      "infra_cooling": 37,
       "spec_drift": 14,
       "route_throttled": 3,
       "exhausted": 11
@@ -235,7 +235,7 @@
     "abort_reasons": {},
     "secs_per_file": 20.241,
     "gate_timeout_s": 600,
-    "next_retry": "2026-12-31T17:23:06+00:00",
+    "next_retry": "2026-12-31T17:56:32+00:00",
     "exhausted_detail": {
       "due": 0,
       "cooling": 11,
@@ -246,15 +246,15 @@
     "ok": false,
     "honest": true,
     "infra": true,
-    "goal": "lint_SIM103_burst_policy_should_force_burst",
-    "note": "infra: HTTPError 500: llama-server process has terminated: exit status 0xc0000409: The system detected an overrun of a stack-based buffer in this application. This overrun could pote",
+    "goal": "lint_F841_gate_replay_estimate",
+    "note": "infra: HTTPError 500: llama-server startup failed after projector CPU offload retry: llama-server reported out-of-memory during startup: ggml_backend_buft_alloc_buffer_n_default: fai",
     "http_status": 500,
     "infra_backoff": {
-      "n": 5,
-      "until": 1798759557.4,
+      "n": 4,
+      "until": 1798754191.3,
       "cooled": true,
-      "last_error": "infra: HTTPError 500: llama-server process has terminated: exit status 0xc0000409: The system detected an overrun of a stack-based buffer in this application. T",
-      "ts": "2026-12-31T17:25:57+00:00"
+      "last_error": "infra: HTTPError 500: llama-server startup failed after projector CPU offload retry: llama-server reported out-of-memory during startup: ggml_backend_buft_alloc",
+      "ts": "2026-12-31T17:56:31+00:00"
     },
     "learn": {
       "arm": "repo_map_on",
@@ -265,22 +265,14 @@
     },
     "batch": [],
     "tried": [
-      "fix_test_arm_behaviour_changes_the_context",
-      "lint_SIM103_burst_policy_should_force_burst"
+      "fix_test_pipeline_reselects_the_arm_on_retry_with_the_observed_f",
+      "lint_F841_gate_replay_estimate"
     ],
     "kept_n": 0,
     "batch_size": 5,
-    "scan": {
-      "ok": true,
-      "files": 8,
-      "failing": 7,
-      "added": 2,
-      "goals": 77,
-      "secs": 163.6
-    },
     "scouts": {
       "ran": false,
-      "selectable": 20,
+      "selectable": 17,
       "why": "enough"
     },
     "repair_reaudit": {
@@ -288,7 +280,7 @@
       "checked": 0,
       "harmful_new": [],
       "ledger": 15,
-      "secs": 0.22,
+      "secs": 0.11,
       "auto_blocked": false,
       "purged_exemplars": 0
     },
@@ -302,7 +294,7 @@
   },
   "learning": {
     "trajectories": 2000,
-    "graded": 444,
+    "graded": 434,
     "passes": 31,
     "spoiler_share": 0.0,
     "promoted": {
@@ -324,17 +316,17 @@
   },
   "learning_published": {
     "ok": true,
-    "bytes": 14979,
-    "graded": 444
+    "bytes": 14972,
+    "graded": 434
   },
   "env": {
-    "ts": "2026-12-31T17:25:58.857046+00:00",
+    "ts": "2026-12-31T17:56:32.739241+00:00",
     "os": "nt",
     "root": "C:\\Users\\Otcde\\ETHER",
-    "disk_free_gb": 169.1,
+    "disk_free_gb": 168.3,
     "disk_total_gb": 475.3,
     "ollama": true,
-    "alive_ts": "2026-12-31T17:21:50.977358+00:00",
+    "alive_ts": "2026-12-31T17:55:39.599960+00:00",
     "kept": 199,
     "last_goal": "lint_UP006_bench_guardian_mode_of",
     "last_kept": true,
@@ -368,7 +360,7 @@
   "unison": {
     "ok": true
   },
-  "pass_secs": 256.8,
+  "pass_secs": 61.4,
   "health": "ok",
   "health_worst": null,
   "health_signals": []

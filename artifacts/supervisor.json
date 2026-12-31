@@ -1,9 +1,9 @@
 {
-  "ts": "2026-12-31T15:53:51.040795+00:00",
+  "ts": "2026-12-31T16:20:39.692100+00:00",
   "state": "running",
-  "pid": 4612,
-  "started": "2026-12-30T17:06:54.501744+00:00",
-  "cycle": 574,
+  "pid": 24572,
+  "started": "2026-12-31T16:18:21.949991+00:00",
+  "cycle": 4,
   "failures": 0,
   "pull_failures": 0,
   "health": "ok",
@@ -11,7 +11,7 @@
   "health_signals": [],
   "sync": {
     "note": "not_behind",
-    "patch": "artifacts/recovered/20261231T155308Z.patch",
+    "patch": "artifacts/recovered/20261231T162009Z.patch",
     "host_restored": [
       "artifacts/app_alive.json",
       "artifacts/ast_edit_kpi.json",
@@ -46,9 +46,9 @@
     ],
     "local_only": 0,
     "ok": true,
-    "before": "a7e5ebed2abc2c648f3ea40d340d44e6683ba602",
-    "after": "a7e5ebed2abc2c648f3ea40d340d44e6683ba602",
-    "ts": "2026-12-31T15:53:10.455202+00:00"
+    "before": "a87b0bb21f5528f7d08391233c12fc202aa98d1d",
+    "after": "a87b0bb21f5528f7d08391233c12fc202aa98d1d",
+    "ts": "2026-12-31T16:20:11.749210+00:00"
   },
   "quarantined": [],
   "note": "supervisor heartbeat only; LIVE is judged from app_alive.json; health = worst signal",
@@ -58,26 +58,6 @@
     "stage": "after_pass"
   },
   "gaps": [
-    {
-      "down_from": "2026-12-12T14:30:55.767447+00:00",
-      "up_at": "2026-12-12T14:30:56+00:00",
-      "gap_s": 0.3,
-      "prev_pid": 1920,
-      "prev_state": "reloading",
-      "prev_cycle": 4,
-      "boot_s": 3757.8,
-      "rebooted": false
-    },
-    {
-      "down_from": "2026-12-14T14:02:58.442945+00:00",
-      "up_at": "2026-12-15T21:33:22+00:00",
-      "gap_s": 113424.4,
-      "prev_pid": 19388,
-      "prev_state": "running",
-      "prev_cycle": 674,
-      "boot_s": 288302.6,
-      "rebooted": false
-    },
     {
       "down_from": "2026-12-16T01:05:16.273117+00:00",
       "up_at": "2026-12-18T18:39:04+00:00",
@@ -157,16 +137,36 @@
       "prev_cycle": 524,
       "boot_s": 212.3,
       "rebooted": true
+    },
+    {
+      "down_from": "2026-12-31T16:13:00.317445+00:00",
+      "up_at": "2026-12-31T16:13:23+00:00",
+      "gap_s": 23.1,
+      "prev_pid": 4612,
+      "prev_state": "running",
+      "prev_cycle": 590,
+      "boot_s": 83401.2,
+      "rebooted": false
+    },
+    {
+      "down_from": "2026-12-31T16:13:23.458818+00:00",
+      "up_at": "2026-12-31T16:18:21+00:00",
+      "gap_s": 298.5,
+      "prev_pid": 13272,
+      "prev_state": "running",
+      "prev_cycle": 0,
+      "boot_s": 83699.7,
+      "rebooted": false
     }
   ],
   "last": {
-    "cycle": 574,
+    "cycle": 4,
     "pull": {
       "mode": "reconcile",
-      "before": "a7e5ebed2abc2c648f3ea40d340d44e6683ba602",
+      "before": "a87b0bb21f5528f7d08391233c12fc202aa98d1d",
       "cleared_index_lock": false,
       "note": "not_behind",
-      "patch": "artifacts/recovered/20261231T155308Z.patch",
+      "patch": "artifacts/recovered/20261231T162009Z.patch",
       "host_restored": [
         "artifacts/app_alive.json",
         "artifacts/ast_edit_kpi.json",
@@ -202,7 +202,7 @@
       "aborted": [],
       "local_only": 0,
       "ok": true,
-      "after": "a7e5ebed2abc2c648f3ea40d340d44e6683ba602",
+      "after": "a87b0bb21f5528f7d08391233c12fc202aa98d1d",
       "moved": false
     },
     "ollama": {
@@ -211,7 +211,7 @@
     "pass": {
       "rc": 0,
       "ok": true,
-      "secs": 40.4,
+      "secs": 27.8,
       "err_tail": "",
       "tree": true
     },

@@ -79,15 +79,14 @@ def _measure_pipeline(name: str, live: bool, max_steps: int, timeout_s: float) -
                 "complete",
                 "completed",
             )
-        stages = []
-        for s in list(getattr(result, "stages", None) or [])[:12]:
-            stages.append(
-                {
-                    "stage": getattr(s, "stage", ""),
-                    "success": getattr(s, "success", None),
-                    "detail": str(getattr(s, "detail", ""))[:160],
-                }
-            )
+        stages = [
+            {
+                "stage": getattr(s, "stage", ""),
+                "success": getattr(s, "success", None),
+                "detail": str(getattr(s, "detail", ""))[:160],
+            }
+            for s in list(getattr(result, "stages", None) or [])[:12]
+        ]
         return {
             "fixture": name,
             "path": "pipeline",
@@ -101,6 +100,7 @@ def _measure_pipeline(name: str, live: bool, max_steps: int, timeout_s: float) -
             "degraded": list(getattr(result, "degraded", []) or [])[:8],
             "stages": stages,
             "env_tool": os.environ.get("ETHER_TOOL_RUNTIME", ""),
+            "env_fixture": os.environ.get("ETHER_TOOL_RUNTIME_FIXTURE", "")[-80:],
             "env_fixture": os.environ.get("ETHER_TOOL_RUNTIME_FIXTURE", "")[-80:],
         }
     except Exception as e:

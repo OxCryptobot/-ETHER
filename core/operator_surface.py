@@ -328,9 +328,7 @@ def swarm_enqueue(
     live: bool = False,
 ) -> List[Path]:
     fixtures = fixtures or ["wallet", "greeter"]
-    paths: List[Path] = []
-    for fx in fixtures:
-        paths.append(run_test(fx, live=live, arm="direct"))
+    paths: List[Path] = [run_test(fx, live=live, arm="direct") for fx in fixtures]
     return paths
 
 

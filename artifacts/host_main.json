@@ -1,22 +1,22 @@
 {
-  "ts": "2026-12-31T09:14:37.831686+00:00",
+  "ts": "2026-12-31T09:43:54.071792+00:00",
   "root": "C:\\Users\\Otcde\\ETHER",
   "os": "nt",
   "pass_budget_s": 1440.0,
   "stages": {
     "start": 0.0,
     "selfcheck": 1.1,
-    "publish_start": 2.8,
-    "runner": 5.1,
-    "ollama_attach": 6.9,
-    "live_drain": 7.0,
-    "autopilot": 7.0,
-    "refill": 8.0,
-    "queue": 8.6,
-    "sota": 49.9,
-    "learn_done": 51.4,
-    "day_learn_proactive": 51.4,
-    "service_unison": 51.6
+    "publish_start": 2.9,
+    "runner": 5.2,
+    "ollama_attach": 7.1,
+    "live_drain": 7.1,
+    "autopilot": 7.1,
+    "refill": 8.3,
+    "queue": 9.0,
+    "sota": 185.2,
+    "learn_done": 186.7,
+    "day_learn_proactive": 186.7,
+    "service_unison": 186.9
   },
   "config": {
     "defaults": 109,
@@ -48,24 +48,24 @@
   },
   "alive": {
     "alive": true,
-    "ts": "2026-12-31T09:14:44.773798+00:00",
+    "ts": "2026-12-31T09:44:01.142619+00:00",
     "root": "C:\\Users\\Otcde\\ETHER",
     "ollama": true,
     "bin": "C:\\Users\\Otcde\\AppData\\Local\\Programs\\Ollama\\ollama.EXE"
   },
   "publish": {
-    "ts": "2026-12-31T09:14:39.420124+00:00",
+    "ts": "2026-12-31T09:43:55.708292+00:00",
     "os": "nt",
     "ok": true,
     "refused_code": [],
     "refused_unchanged": 9,
     "urgent": false,
     "note": "throttled",
-    "last_push_ts": "2026-12-31T08:44:52.737354+00:00",
+    "last_push_ts": "2026-12-31T09:15:29.400480+00:00",
     "fail_streak": 0
   },
   "heal": {
-    "ts": "2026-12-31T09:14:40.687549+00:00",
+    "ts": "2026-12-31T09:43:57.005192+00:00",
     "os": "nt",
     "ok": true,
     "armed": true,
@@ -106,7 +106,7 @@
     "note": "supervisor_owns_loop"
   },
   "keepalive": {
-    "ts": "2026-12-31T09:14:42.944526+00:00",
+    "ts": "2026-12-31T09:43:59.316858+00:00",
     "os": "nt",
     "ok": true,
     "armed": true,
@@ -139,7 +139,7 @@
   },
   "ollama_start": true,
   "attach": {
-    "updated": "2026-12-31T09:14:44.649121+00:00",
+    "updated": "2026-12-31T09:44:01.016286+00:00",
     "ok": true,
     "fast_lane": "matrix-worker",
     "live_lane": "ollama_4b",
@@ -183,7 +183,7 @@
     "healthy_h": 9.54,
     "note": "auto",
     "baseline_kpgh": 0.1929,
-    "b_gpu_hours": -65.277,
+    "b_gpu_hours": -65.799,
     "b_kpgh": 1.8239,
     "judged": true,
     "events": [
@@ -203,44 +203,44 @@
     ]
   },
   "self_drive": {
-    "ts": "2026-12-31T09:14:44+00:00",
-    "selectable_before": 13,
+    "ts": "2026-12-31T09:44:01+00:00",
+    "selectable_before": 10,
     "steps": [],
-    "last_attempt_age_s": 6007,
+    "last_attempt_age_s": 7763,
     "dry_streak": 0,
     "floor": {
       "floor": 4,
-      "selectable_in": 13,
+      "selectable_in": 10,
       "readmit_due": 0,
-      "selectable": 13
+      "selectable": 10
     },
     "ran": false,
     "why": "selectable",
-    "selectable": 13,
+    "selectable": 10,
     "widened": false
   },
-  "next_goal": "lint_UP006_ast_transaction_EditResult",
+  "next_goal": "lint_UP006_agent_loop_LoopResult",
   "lost_kept": 0,
   "seed_depth": 0,
   "real_queue": {
-    "open": 239,
+    "open": 251,
     "done": 75,
     "dropped": 221,
-    "scan_ts": "2026-12-31T09:09:34.870820+00:00",
-    "selectable": 13,
+    "scan_ts": "2026-12-31T09:28:12.558751+00:00",
+    "selectable": 10,
     "blocked": {
       "exhausted": 178,
       "route_retired": 10,
-      "infra_cooling": 37,
+      "infra_cooling": 52,
       "repair_protected": 1
     },
     "abort_reasons": {
       "baseline produced no test results": 2,
       "sandbox error: MemoryError: ": 1
     },
-    "secs_per_file": 16.822,
-    "gate_timeout_s": 538,
-    "next_retry": "2026-12-31T09:22:08+00:00",
+    "secs_per_file": 16.534,
+    "gate_timeout_s": 529,
+    "next_retry": "2026-12-31T09:44:46+00:00",
     "exhausted_detail": {
       "due": 0,
       "cooling": 127,
@@ -251,15 +251,15 @@
     "ok": false,
     "honest": true,
     "infra": true,
-    "goal": "lint_UP006_ast_transaction_transactional_write_many",
-    "note": "infra: HTTPError 500: llama-server process has terminated: exit status 0xc0000409: The system detected an overrun of a stack-based buffer in this application. This overrun could pote",
+    "goal": "lint_UP006_agent_loop_run_loop",
+    "note": "infra: HTTPError 500: llama-server startup failed after projector CPU offload retry: llama-server process has terminated: exit status 1: ggml_backend_cpu_buffer_type_alloc_buffer: fa",
     "http_status": 500,
     "infra_backoff": {
-      "n": 1,
-      "until": 0.0,
-      "cooled": false,
-      "last_error": "infra: HTTPError 500: llama-server process has terminated: exit status 0xc0000409: The system detected an overrun of a stack-based buffer in this application. T",
-      "ts": "2026-12-31T09:15:27+00:00"
+      "n": 3,
+      "until": 1798717619.2,
+      "cooled": true,
+      "last_error": "infra: HTTPError 500: llama-server startup failed after projector CPU offload retry: llama-server process has terminated: exit status 1: ggml_backend_cpu_buffer",
+      "ts": "2026-12-31T09:46:59+00:00"
     },
     "learn": {
       "arm": "repo_map_on",
@@ -270,14 +270,22 @@
     },
     "batch": [],
     "tried": [
-      "lint_UP006_ast_transaction_EditResult",
-      "lint_UP006_ast_transaction_transactional_write_many"
+      "lint_UP006_agent_loop_LoopResult",
+      "lint_UP006_agent_loop_run_loop"
     ],
     "kept_n": 0,
     "batch_size": 5,
+    "scan": {
+      "ok": true,
+      "files": 8,
+      "failing": 3,
+      "added": 0,
+      "goals": 251,
+      "secs": 108.6
+    },
     "scouts": {
       "ran": false,
-      "selectable": 13,
+      "selectable": 11,
       "why": "enough"
     },
     "repair_reaudit": {
@@ -285,7 +293,7 @@
       "checked": 0,
       "harmful_new": [],
       "ledger": 15,
-      "secs": 0.05,
+      "secs": 0.09,
       "auto_blocked": false,
       "purged_exemplars": 0
     },
@@ -299,7 +307,7 @@
   },
   "learning": {
     "trajectories": 2000,
-    "graded": 634,
+    "graded": 617,
     "passes": 46,
     "spoiler_share": 0.0,
     "promoted": {},
@@ -313,17 +321,17 @@
   },
   "learning_published": {
     "ok": true,
-    "bytes": 15290,
-    "graded": 634
+    "bytes": 15316,
+    "graded": 617
   },
   "env": {
-    "ts": "2026-12-31T09:15:29.209946+00:00",
+    "ts": "2026-12-31T09:47:00.777654+00:00",
     "os": "nt",
     "root": "C:\\Users\\Otcde\\ETHER",
-    "disk_free_gb": 169.0,
+    "disk_free_gb": 168.8,
     "disk_total_gb": 475.3,
     "ollama": true,
-    "alive_ts": "2026-12-31T09:14:44.773798+00:00",
+    "alive_ts": "2026-12-31T09:44:01.142619+00:00",
     "kept": 198,
     "last_goal": "lint_PERF401_measure_pipeline_tool__measure_pipeline",
     "last_kept": true,
@@ -357,7 +365,7 @@
   "unison": {
     "ok": true
   },
-  "pass_secs": 51.6,
+  "pass_secs": 186.9,
   "health": "ok",
   "health_worst": null,
   "health_signals": []

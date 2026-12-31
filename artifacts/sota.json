@@ -192,23 +192,24 @@
     "lint_SIM103_tool_runtime_gate_is_honest_tool_path_pass",
     "lint_SIM102_tool_runtime_gate_is_honest_tool_path_pass",
     "lint_RUF005_hard_live_playbook_mutations_from_bug_comments",
-    "lint_RUF005_agent_cycle"
+    "lint_RUF005_agent_cycle",
+    "lint_PERF401_operator_surface_swarm_enqueue"
   ],
   "lessons": [
-    "2026-12-31 lint_FURB171_evolution_loop_EvolutionController__labradorite: no edit: syntax: '(' was never closed",
-    "2026-12-31 lint_RUF005_chat_sync_push_chat_now: duplicate reply",
-    "2026-12-31 lint_RUF005_hard_live_boot_patch_runtime: no edit: syntax: '{' was never closed",
-    "2026-12-31 lint_PERF401_curriculum_sync_from_vault: no edit: syntax: unterminated triple-quoted string literal (detected at line 454)",
-    "2026-12-31 lint_FURB171_evolution_loop_EvolutionController__labradorite: no edit: no change",
-    "2026-12-31 lint_PERF401_job_schema_validate_job: no edit: no change",
-    "2026-12-31 lint_RUF005_agent_cycle: tests passed, 0 regressions",
-    "2026-12-31 lint_PERF401_honest_path_progress_compute: tests failed"
+    "2026-12-31 lint_PERF401_honest_path_progress_compute: tests failed",
+    "2026-12-31 lint_PERF401_multifile_write_pair: structure blocked: adds undefined name result; PERF401 cleanup removes calls from write_pair(): bool, commit, verify, verify_and_commit, write",
+    "2026-12-31 lint_FURB110_model_select_select_primary_model: no edit: syntax: '(' was never closed",
+    "2026-12-31 lint_PERF401_operator_surface_swarm_enqueue: tests passed, 0 regressions",
+    "2026-12-31 lint_PERF401_multifile_write_pair: no edit: syntax: expected an indented block after 'for' statement on line 86",
+    "2026-12-31 lint_FURB110_model_select_select_primary_model: no edit: no change",
+    "2026-12-31 lint_PERF401_honest_path_progress_compute: duplicate reply",
+    "2026-12-31 lint_PERF401_multifile_write_pair: duplicate reply"
   ],
   "last": {
-    "goal": "lint_PERF401_honest_path_progress_compute",
+    "goal": "lint_PERF401_multifile_write_pair",
     "kept": false,
     "file": "",
-    "ts": "2026-12-31T03:34:05.775704+00:00"
+    "ts": "2026-12-31T04:14:28.909129+00:00"
   },
   "kept_n": 0,
   "files": [
@@ -234,8 +235,6 @@
     "core/kernel/agent.py"
   ],
   "skipped": [
-    "lint_F841_pipeline_Pipeline_run",
-    "type_arg_type_extension_Grandidierite_execute",
     "type_no_redef_repo_fail_act",
     "lint_F841_compare_runners_main",
     "fix_test_no_context_is_a_real_ablation_and_repo_map_on_is_a_real",
@@ -273,7 +272,9 @@
     "lint_FURB171_evolution_loop_EvolutionController__labradorite",
     "lint_RUF005_hard_live_boot_patch_runtime",
     "lint_PERF401_job_schema_validate_job",
-    "lint_PERF401_honest_path_progress_compute"
+    "lint_PERF401_honest_path_progress_compute",
+    "lint_FURB110_model_select_select_primary_model",
+    "lint_PERF401_multifile_write_pair"
   ],
   "filler_retired": 80,
   "goals_real": [
@@ -388,18 +389,19 @@
     "lint_SIM103_tool_runtime_gate_is_honest_tool_path_pass",
     "lint_SIM102_tool_runtime_gate_is_honest_tool_path_pass",
     "lint_RUF005_hard_live_playbook_mutations_from_bug_comments",
-    "lint_RUF005_agent_cycle"
+    "lint_RUF005_agent_cycle",
+    "lint_PERF401_operator_surface_swarm_enqueue"
   ],
   "score": {
-    "ids": 192,
+    "ids": 193,
     "filler": 80,
     "ladder": 63,
-    "real": 44,
+    "real": 45,
     "reverted": 5,
     "share_cap": 0.2,
     "nonreal_allowed": 11,
     "nonreal_counted": 11,
-    "score": 55,
-    "real_share": 0.8
+    "score": 56,
+    "real_share": 0.8036
   }
 }

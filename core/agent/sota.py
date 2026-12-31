@@ -1018,6 +1018,19 @@ def _attempt_real_in(root: Path, croot: Path, ask: Callable[..., str], goal: Dic
                     trace["typing_imports_added"] = _ti_added
         except Exception:
             pass
+        try:  # batch 32: reject '# type: ignore' silencers or stubbed bodies on type_check edits before gate
+            from core.agent import lint_hints as _lh
+
+            if _lh.type_micro_enabled():
+                _after_t = (croot / goal["file"]).read_text(encoding="utf-8", errors="ignore")
+                _ts_bad = _lh.check_type_patch_sanity(applied.get("original") or "", _after_t, goal)
+                if _ts_bad:
+                    tree.restore()
+                    feedback = "the edit " + "; ".join(_ts_bad) + "; fix the type cleanly without silencers"
+                    last = {**base, "ok": False, "honest": False, "note": "type sanity blocked: " + "; ".join(_ts_bad)[:140]}
+                    continue
+        except Exception:
+            pass
         if pillars.pregate_on():
             try:
                 after_text = (croot / goal["file"]).read_text(encoding="utf-8")

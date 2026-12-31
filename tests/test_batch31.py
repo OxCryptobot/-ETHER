@@ -279,7 +279,7 @@ def test_attribution_separates_lab_arms():
 
 def test_batch31_host_defaults_docs_and_pending_clean():
     cfg = json.loads((ROOT / "config/host_defaults.json").read_text(encoding="utf-8"))["defaults"]
-    assert cfg["ETHER_CAPABILITY_EPOCH"] == "31"
+    assert int(cfg["ETHER_CAPABILITY_EPOCH"]) >= 31
     flags_doc = (ROOT / "docs/FLAGS.md").read_text(encoding="utf-8")
     for f in B31_FLAGS:
         assert cfg[f] == "1"

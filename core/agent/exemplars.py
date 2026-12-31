@@ -149,6 +149,24 @@ def _valid(rows: Any) -> List[Dict[str, Any]]:
     return [r for r in rows if isinstance(r, dict) and r.get("kept") is True and r.get("diff")]
 
 
+def purge_harmful(root: Path) -> int:
+    """Batch 32 (ETHER_REPAIR_AUTO_BLOCK): physically remove repair-ledger harmful rows from exemplars.json on disk."""
+    from core.agent import repair_ledger
+    from core.spine.state_io import read_json, write_json
+
+    p = path(Path(root))
+    if not p.is_file():
+        return 0
+    rows = read_json(p, [])
+    if not isinstance(rows, list):
+        return 0
+    kept_rows = [r for r in rows if not (isinstance(r, dict) and repair_ledger.exemplar_harmful(root, r))]
+    removed = len(rows) - len(kept_rows)
+    if removed > 0:
+        write_json(p, kept_rows)
+    return removed
+
+
 def load(root: Path) -> List[Dict[str, Any]]:
     from core.spine.state_io import read_json
 

@@ -1053,6 +1053,71 @@ def synth_test(croot: Path, goal: Dict[str, Any], max_asserts: int = 8) -> str:
             f"def test_{sym}_observed_behaviour():\n" + "\n".join(lines) + "\n")
 
 
+def model_exemplars_on() -> bool:
+    """Batch 32 (ETHER_GROW_MODEL_EXEMPLARS, code default off, host on): inject a compact grounded 1-shot
+    verified test exemplar from tests/grown/ into prompt() and run a targeted surgical assertion-repair
+    pass on 'stable' failures using exact pytest failure lines before falling back to oracle_synth."""
+    return os.getenv("ETHER_GROW_MODEL_EXEMPLARS", "0").strip().lower() in ("1", "on", "true", "yes")
+
+
+def select_exemplar(croot: Path, goal: Dict[str, Any], max_chars: int = 650) -> str:
+    """Pick one compact, verified grown test file as a structural 1-shot template (never the target itself)."""
+    if not model_exemplars_on():
+        return ""
+    croot = Path(croot)
+    target_rel = str(goal.get("test_file") or "").replace("\\", "/")
+    target_sym = str(goal.get("symbol") or "")
+    grown_dir = croot / "tests" / "grown"
+    if not grown_dir.is_dir():
+        return ""
+    best_score = -1
+    best_text = ""
+    for p in sorted(grown_dir.glob("test_grown_*.py")):
+        rel = p.relative_to(croot).as_posix()
+        if rel == target_rel or (target_sym and target_sym in p.name):
+            continue
+        try:
+            txt = p.read_text(encoding="utf-8", errors="ignore").strip()
+        except OSError:
+            continue
+        if not txt or len(txt) > max_chars or "def test_" not in txt or "assert " not in txt:
+            continue
+        if "import pytest" in txt and "monkeypatch" in txt:
+            continue
+        try:
+            tree = ast.parse(txt)
+        except SyntaxError:
+            continue
+        n_asserts = sum(1 for n in ast.walk(tree) if isinstance(n, ast.Assert))
+        n_funcs = sum(1 for n in tree.body if isinstance(n, ast.FunctionDef) and n.name.startswith("test_"))
+        if n_asserts < 2 or n_funcs < 1:
+            continue
+        # Prefer concise, multi-assertion characterization tests (~150-550 chars)
+        score = min(n_asserts, 8) * 10 - abs(len(txt) - 320) // 40
+        if score > best_score:
+            best_score = score
+            best_text = txt
+    return best_text
+
+
+def extract_pytest_failure(tail: str, max_chars: int = 420) -> str:
+    """Extract the exact failing assertion / error lines from a pytest tail for surgical repair."""
+    if not tail:
+        return ""
+    lines = [ln.rstrip() for ln in str(tail).splitlines()]
+    picked: List[str] = []
+    for ln in lines:
+        s = ln.strip()
+        if (s.startswith("E ") or s.startswith(">") or "AssertionError" in s
+                or "NameError" in s or "ImportError" in s or "TypeError" in s
+                or "AttributeError" in s or "FAILED " in s):
+            picked.append(ln)
+    if not picked:
+        return str(tail)[-max_chars:].strip()
+    out = "\n".join(picked[-10:])
+    return out[-max_chars:]
+
+
 def prompt(croot: Path, goal: Dict[str, Any], feedback: str = "") -> str:
     src = (Path(croot) / goal["file"]).read_text(encoding="utf-8")
     tree = ast.parse(src)
@@ -1070,9 +1135,14 @@ def prompt(croot: Path, goal: Dict[str, Any], feedback: str = "") -> str:
         ob = probe_oracle(Path(croot), goal)
         if ob:
             oracle_block = f"\n{ob}"
-    fb_block = f"\nPrevious attempt failed — fix the test:\n{feedback[:600]}\n" if feedback else ""
+    ex_block = ""
+    if model_exemplars_on() and not feedback:
+        ex = select_exemplar(Path(croot), goal)
+        if ex:
+            ex_block = f"\nExample verified pytest file (follow this concise style):\n{ex}\n"
+    fb_block = f"\nPrevious attempt failed — fix ONLY the failing assertion/import below:\n{feedback[:600]}\n" if feedback else ""
     return (f"Goal: write a new pytest file that tests {mod}.{goal['symbol']}. No test covers it yet.\n"
-            f"{goal['file']} (current):\n{seg}\n{ctx_block}{oracle_block}{fb_block}\n"
+            f"{goal['file']} (current):\n{seg}\n{ctx_block}{oracle_block}{ex_block}{fb_block}\n"
             f"Rules: start with: {imp}\nCall it with concrete inputs and assert the exact results the code above "
             "returns (include edge cases, e.g. both sides of each comparison). "
             "No mocks, no skips, no try/except, no files except tmp_path.\n"
@@ -1105,10 +1175,16 @@ def attempt(root: Path, ask: Any, goal: Dict[str, Any], pick: Any = None) -> Dic
         t_gate = time.monotonic()
         v = check(croot, goal, extract_test(text or ""), live_root=root)
         trace["t_gate_s"] = round(time.monotonic() - t_gate, 2)
-        if not v["ok"] and retry_on() and v.get("stage") in ("static", "stable"):
+        if model_exemplars_on():
+            trace["grow_exemplar"] = bool(select_exemplar(croot, goal))
+        if not v["ok"] and (retry_on() or model_exemplars_on()) and v.get("stage") in ("static", "stable"):
             fb = str(v.get("why") or "failed")
             if v.get("tail"):
-                fb += "\n" + str(v["tail"])[-350:]
+                if model_exemplars_on() and v.get("stage") == "stable":
+                    fb += "\n" + extract_pytest_failure(str(v["tail"]))
+                    trace["grow_surgical_repair"] = True
+                else:
+                    fb += "\n" + str(v["tail"])[-350:]
             p2 = prompt(croot, goal, feedback=fb)
             trace["grow_retried"] = True
             t_m2 = time.monotonic()

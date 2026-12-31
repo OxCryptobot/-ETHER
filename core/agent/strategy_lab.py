@@ -46,6 +46,10 @@ EXPERIMENTS: List[Dict[str, Any]] = [
      "routes": ["lint", "type_check", "fix_test"], "why": "batch 28 failed-diff block (never measured alone)"},
     {"name": "escalate_cap", "env": "ETHER_DUP_ESCALATE_MAX", "A": "0.45", "B": "0.3",
      "routes": ["lint", "type_check", "fix_test"], "why": "data showed T=0.0 beats hot temperatures"},
+    {"name": "grow_model_exemplars", "env": "ETHER_GROW_MODEL_EXEMPLARS", "A": "0", "B": "1",
+     "routes": ["test_growth"], "why": "batch 32 grounded 1-shot test exemplars + surgical assertion repair"},
+    {"name": "type_micro_hints", "env": "ETHER_TYPE_MICRO_HINTS", "A": "0", "B": "1",
+     "routes": ["type_check"], "why": "batch 32 AST-extracted mypy micro-hints for top failure modes"},
 ]
 ALLOWED_ENV = {e["env"] for e in EXPERIMENTS}
 
@@ -77,6 +81,24 @@ def p_need() -> float:
 
 def rerun_s() -> float:
     return max(0.0, _f("ETHER_LAB_RERUN_S", 14 * 86400))
+
+
+def sequential_enabled() -> bool:
+    """Batch 32 (ETHER_LAB_SEQUENTIAL, code default off, host on): bounded sequential early stopping
+    (strong-winner / futility boundaries after seq_min_n per arm) for faster convergence at <= 2.5% FPR."""
+    return os.getenv("ETHER_LAB_SEQUENTIAL", "0").strip().lower() in ("1", "on", "true", "yes")
+
+
+def seq_min_n() -> int:
+    return max(5, min(min_n(), int(_f("ETHER_LAB_SEQ_MIN_N", 20))))
+
+
+def seq_p_win() -> float:
+    return min(0.999, max(p_need(), _f("ETHER_LAB_SEQ_P_WIN", 0.985)))
+
+
+def seq_p_futile() -> float:
+    return max(0.001, min(1.0 - p_need(), _f("ETHER_LAB_SEQ_P_FUTILE", 0.025)))
 
 
 def _now() -> str:
@@ -269,10 +291,15 @@ def evaluate(root: Path, rows: Optional[List[Dict[str, Any]]] = None, now: Optio
                 verdict = "B"
             elif p <= 1 - p_need():
                 verdict = "A"
+        elif p is not None and sequential_enabled() and min(a["n"], b["n"]) >= seq_min_n():
+            if p >= seq_p_win():
+                verdict = "B_early"
+            elif p <= seq_p_futile():
+                verdict = "A_futile"
         if not verdict and a["n"] + b["n"] >= max_n():
             verdict = "A_inconclusive"
         if verdict:
-            win = "B" if verdict == "B" else "A"
+            win = "B" if verdict in ("B", "B_early") else "A"
             lose = "A" if win == "B" else "B"
             prev = data["promoted"].get(exp["env"])
             data["promoted"][exp["env"]] = str(exp[win])
@@ -286,7 +313,7 @@ def evaluate(root: Path, rows: Optional[List[Dict[str, Any]]] = None, now: Optio
         if w["n"] >= min_n():
             p_worse = learn_stats.p_better(int(kl), int(nl), w["kept"], w["n"]) if nl else None
             act["p_watch_worse"] = p_worse
-            rolled = p_worse is not None and p_worse >= p_need() and act.get("verdict") == "B"
+            rolled = p_worse is not None and p_worse >= p_need() and act.get("verdict") in ("B", "B_early")
             if rolled:
                 prev = act.get("prev_promoted")
                 if prev is None:

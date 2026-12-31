@@ -1558,7 +1558,9 @@ def release_for_min_runnable(root: Path, thr: set, per: Dict[str, int]) -> set:
     m = route_min_runnable()
     if not thr or m <= 0 or sum(n for r, n in per.items() if r not in thr) >= m:
         return thr
-    alloc = route_share.allocate(_graded_rows(root), routes=set(per))
+    from core.agent import repair_ledger
+    harm = repair_ledger.harmful_ids(root) if (route_share.yield_budget_enabled() and repair_ledger.enabled()) else None
+    alloc = route_share.allocate(_graded_rows(root), routes=set(per), harmful_ids=harm) if harm else route_share.allocate(_graded_rows(root), routes=set(per))
     thr = set(thr)
     released = []
 
@@ -1585,9 +1587,11 @@ def throttled_routes(root: Path, available: Optional[Iterable[str]] = None) -> s
     from core.agent import route_share
 
     if route_share.enabled():
+        from core.agent import repair_ledger
         graded = _graded_rows(root)
         routes = set(available) if available is not None else {route_share.via_of(r) for r in graded}
-        return route_share.throttled(graded, routes) if routes else set()
+        harm = repair_ledger.harmful_ids(root) if (route_share.yield_budget_enabled() and repair_ledger.enabled()) else None
+        return (route_share.throttled(graded, routes, harmful_ids=harm) if harm else route_share.throttled(graded, routes)) if routes else set()
     n = route_cap_n()
     if n <= 0:
         return set()  # ETHER_ROUTE_CAP_N=0 switches the whole rule off, map included
@@ -1735,9 +1739,11 @@ def why_blocked(root: Path, skip: Iterable[str] = ()) -> Dict[str, Any]:
         out["released_routes"] = list(ROUTE_RELEASED["released"])
     from core.agent import route_share
 
-    if route_share.enabled():  # batch 18: the budget each route gets, and what it used in the last window
+    if route_share.enabled():  # batch 18 + 32: the budget each route gets, and what it used in the last window
+        from core.agent import repair_ledger
         avail = {route_of(g) for g in rows if g["id"] not in skip and not _blocked(root, g, data, now, thr=set())}
-        out["route_share"] = route_share.report(_graded_rows(root), avail) if avail else {}
+        harm = repair_ledger.harmful_ids(root) if (route_share.yield_budget_enabled() and repair_ledger.enabled()) else None
+        out["route_share"] = (route_share.report(_graded_rows(root), avail, harmful_ids=harm) if harm else route_share.report(_graded_rows(root), avail)) if avail else {}
     if soonest is not None:
         out["next_retry"] = datetime.fromtimestamp(soonest, timezone.utc).isoformat(timespec="seconds")
     if counts.get("exhausted"):
@@ -1995,10 +2001,11 @@ def build_prompt(root: Path, goal: Dict[str, Any], behaviour: Any = None, feedba
     name = goal["symbol"].split(".")[-1]
     head = (f"Goal: make {goal.get('nodeid') or goal.get('rule')} pass by editing {goal['file']}.\n"
             f"Error ({goal.get('error_kind')}):\n{str(goal.get('error') or '')[-500:]}\n")
-    try:  # batch 31: one-line rule-specific transformation hint (ETHER_LINT_HINTS); '' when off
+    try:  # batch 31 + 32: rule hint (ETHER_LINT_HINTS) + AST mypy micro-hint (ETHER_TYPE_MICRO_HINTS)
         from core.agent import lint_hints as _lh
 
         head += _lh.hint(goal)
+        head += _lh.type_micro_hint(croot, goal)
     except Exception:
         pass
     test = _test_source(root, goal["nodeid"])[:1400] if goal.get("nodeid") else ""

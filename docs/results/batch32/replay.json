@@ -1,0 +1,95 @@
+{
+  "batch": 32,
+  "pillar1_route_yield_budget": {
+    "routes": [
+      "type_check",
+      "lint",
+      "test_growth"
+    ],
+    "harmful_subtracted": 11,
+    "live_ledger_entries": 15,
+    "off_targets": {
+      "type_check": 0.1966,
+      "lint": 0.3963,
+      "test_growth": 0.4072
+    },
+    "on_targets": {
+      "type_check": 0.1418,
+      "lint": 0.3488,
+      "test_growth": 0.5094
+    },
+    "on_capped": {
+      "type_check": false,
+      "lint": false,
+      "test_growth": false
+    },
+    "expected_verified_kph_off": 5.0905,
+    "expected_verified_kph_on": 5.5182,
+    "expected_kph_lift_pct": 8.4
+  },
+  "pillar2_grow_model_exemplars": {
+    "grown_files_available": 10,
+    "targets_tested": 10,
+    "exemplar_hits": 10,
+    "avg_exemplar_chars": 496.6,
+    "surgical_failure_extracted": true
+  },
+  "pillar3_strategy_lab_sequential": {
+    "null_4pct_vs_4pct": {
+      "fixed": {
+        "trials": 200,
+        "b_win_rate": 0.08,
+        "a_win_rate": 0.075,
+        "inconclusive_rate": 0.845,
+        "avg_total_attempts": 225.6
+      },
+      "sequential": {
+        "trials": 200,
+        "b_win_rate": 0.075,
+        "a_win_rate": 0.075,
+        "inconclusive_rate": 0.85,
+        "avg_total_attempts": 225.7
+      }
+    },
+    "lift_4pct_to_10pct": {
+      "fixed": {
+        "trials": 200,
+        "b_win_rate": 0.62,
+        "a_win_rate": 0.005,
+        "inconclusive_rate": 0.375,
+        "avg_total_attempts": 175.2
+      },
+      "sequential": {
+        "trials": 200,
+        "b_win_rate": 0.635,
+        "a_win_rate": 0.01,
+        "inconclusive_rate": 0.355,
+        "avg_total_attempts": 172.1
+      },
+      "attempts_reduction_pct": 1.77
+    },
+    "strong_lift_4pct_to_20pct": {
+      "fixed": {
+        "trials": 200,
+        "b_win_rate": 1.0,
+        "a_win_rate": 0.0,
+        "inconclusive_rate": 0.0,
+        "avg_total_attempts": 94.0
+      },
+      "sequential": {
+        "trials": 200,
+        "b_win_rate": 1.0,
+        "a_win_rate": 0.0,
+        "inconclusive_rate": 0.0,
+        "avg_total_attempts": 81.7
+      },
+      "attempts_reduction_pct": 13.09
+    }
+  },
+  "pillar4_type_micro_hints": {
+    "cases": 5,
+    "micro_hints_generated": 5,
+    "sanity_catches": "2/2",
+    "clean_patch_allowed": true
+  }
+}

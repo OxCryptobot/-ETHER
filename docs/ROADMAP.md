@@ -164,3 +164,9 @@ strategy lab (one-knob live A/B, promote / watch / roll back). Epoch 31. docs/BA
 
 Next: read strategy_lab + attribution.by_lab once the 1650 has ~80 eligible attempts per experiment; shift type_check
 share toward routes with verified yield; make model-written tests pass (start from the synthesized ones as exemplars).
+
+### Batch 32 (shipped 2026-12-30, epoch 32)
+- Yield-weighted dynamic route budget (`ETHER_ROUTE_YIELD_BUDGET=1`): subtracts harmful keeps from route yield, tightens prior, caps proven low-yield routes at 35% when higher-yield routes are runnable (+8.4% expected verified kph in replay).
+- Grounded 1-shot test exemplars + surgical pytest assertion repair (`ETHER_GROW_MODEL_EXEMPLARS=1`) to push model-written `test_growth` keep rate higher while keeping `model` vs `oracle_synth` strictly separated.
+- Live auto-block exemplar disk purge (`ETHER_REPAIR_AUTO_BLOCK=1`) + bounded sequential early-stopping in `strategy_lab` (`ETHER_LAB_SEQUENTIAL=1`) with expanded safe experiment queue.
+- AST/error-extracted mypy micro-hints + pre-gate `# type: ignore` / stub sanity check (`ETHER_TYPE_MICRO_HINTS=1`).

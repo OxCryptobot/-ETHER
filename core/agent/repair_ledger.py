@@ -33,6 +33,12 @@ def enabled() -> bool:
     return os.getenv("ETHER_REPAIR_LEDGER", "0").strip().lower() in ("1", "on", "true", "yes")
 
 
+def auto_block_enabled() -> bool:
+    """Batch 32 (ETHER_REPAIR_AUTO_BLOCK, code default off, host on): on live harmful keep detection, immediately
+    purge matching rows from exemplars.json on disk and propagate blocking without waiting for a human batch."""
+    return os.getenv("ETHER_REPAIR_AUTO_BLOCK", "0").strip().lower() in ("1", "on", "true", "yes")
+
+
 def reaudit_k() -> int:
     try:
         return max(0, int(os.getenv("ETHER_REPAIR_REAUDIT_K", "12")))
@@ -200,8 +206,20 @@ def reaudit(root: Path, k: Optional[int] = None) -> Dict[str, Any]:
         tmp.write_text(json.dumps(live, indent=1) + "\n", encoding="utf-8")
         os.replace(tmp, live_path)
         _CACHE.pop(str(root), None)
-    return {"ran": True, "checked": n, "harmful_new": [r["goal"] for r in found],
-            "ledger": len(entries(root)), "secs": round(time.monotonic() - t0, 2)}
+    purged = 0
+    if found and auto_block_enabled():
+        try:
+            from core.agent import exemplars
+
+            purged = exemplars.purge_harmful(root)
+        except Exception:
+            purged = 0
+    out: Dict[str, Any] = {"ran": True, "checked": n, "harmful_new": [r["goal"] for r in found],
+                           "ledger": len(entries(root)), "secs": round(time.monotonic() - t0, 2)}
+    if auto_block_enabled():
+        out["auto_blocked"] = bool(found)
+        out["purged_exemplars"] = purged
+    return out
 
 
 def summary(root: Path) -> Dict[str, Any]:

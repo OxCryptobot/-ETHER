@@ -442,3 +442,19 @@ set user-wide it emptied the queue; remove it from the Windows user environment.
 | `ETHER_LAB_MAX_N` | 240 | attempts after which an undecided experiment keeps arm A |
 | `ETHER_LAB_P` | 0.95 | posterior probability needed to promote (or to roll back) |
 | `ETHER_LAB_RERUN_S` | 1209600 | seconds before a finished experiment is run again |
+
+## Batch 32 (docs/BATCH32.md)
+
+| flag | default | effect |
+|---|---|---|
+| `ETHER_ROUTE_YIELD_BUDGET` | 0 (host 1) | yield-weighted dynamic route budget: subtracts repair-ledger harmful keeps from route yield, tightens shrinkage prior (`min(prior_n, 20)`), and caps proven low-yield routes at `ETHER_ROUTE_LOW_YIELD_CAP` when higher-yield routes have selectable work (`core/agent/route_share.py`, `core/agent/goal_source.py`) |
+| `ETHER_ROUTE_LOW_YIELD_CAP` | 0.35 | maximum target route share for a proven low-yield route when `ETHER_ROUTE_YIELD_BUDGET=1` |
+| `ETHER_ROUTE_LOW_YIELD_MIN_N` | 40 | minimum graded attempts before a route can be capped as low-yield |
+| `ETHER_ROUTE_LOW_YIELD_RATE` | 0.03 | verified non-harmful keep rate threshold below which a high-attempt route is capped |
+| `ETHER_GROW_MODEL_EXEMPLARS` | 0 (host 1) | inject a compact grounded 1-shot verified test exemplar from `tests/grown/` into `test_growth.prompt()` and run a surgical assertion-repair pass using exact pytest failure lines on `stable` failures before falling back to `oracle_synth` (`core/agent/test_growth.py`) |
+| `ETHER_REPAIR_AUTO_BLOCK` | 0 (host 1) | when `repair_ledger.reaudit()` catches a newly harmful retained keep live, immediately purge matching rows from `memory/learning/exemplars.json` on disk and propagate blocking to `strategy_lab` and `route_share` without touching tracked `config/repair_ledger.json` (`core/agent/repair_ledger.py`, `core/agent/exemplars.py`) |
+| `ETHER_LAB_SEQUENTIAL` | 0 (host 1) | bounded sequential early-stopping in `strategy_lab` (`B_early` / `A_futile` after `ETHER_LAB_SEQ_MIN_N` per arm at `ETHER_LAB_SEQ_P_WIN` / `ETHER_LAB_SEQ_P_FUTILE`) + expanded safe experiment queue (`grow_model_exemplars`, `type_micro_hints`) (`core/agent/strategy_lab.py`) |
+| `ETHER_LAB_SEQ_MIN_N` | 20 | minimum attempts per arm before sequential early-stopping can trigger |
+| `ETHER_LAB_SEQ_P_WIN` | 0.985 | posterior probability threshold for early promotion (`B_early`) |
+| `ETHER_LAB_SEQ_P_FUTILE` | 0.025 | posterior probability threshold for futility early stop (`A_futile`) |
+| `ETHER_TYPE_MICRO_HINTS` | 0 (host 1) | AST/error-extracted mypy micro-hints for top `type_check` failure modes (`list-item`, `dict-item`, `union-attr`, `assignment`, `attr-defined`, `no-redef`) plus pre-gate sanity check rejecting newly added `# type: ignore` silencers or stubbed bodies (`core/agent/lint_hints.py`, `core/agent/goal_source.py`, `core/agent/sota.py`) |

@@ -10,7 +10,10 @@ Hints describe the rule, never the solution for this function (goal_quality's sp
 from __future__ import annotations
 
 import os
-from typing import Any, Dict, Optional
+import ast
+import re
+from pathlib import Path
+from typing import Any, Dict, List, Optional
 
 KEEP = "Change nothing else: keep every call, condition, argument, string and return value."
 
@@ -60,6 +63,12 @@ HINTS: Dict[str, str] = {
     "mypy:return-value": "return a value of the declared return type (fix the annotation if the value is right)",
     "mypy:call-arg": "call with the parameters the callee really has",
     "mypy:operator": "narrow or convert the operands so the operator is defined for their types",
+    "mypy:list-item": "widen the list annotation (e.g. List[Any] / List[Union[...]]) or match the appended element type; logic unchanged",
+    "mypy:dict-item": "widen the dict annotation (e.g. Dict[str, Any]) or match the value type; logic unchanged",
+    "mypy:no-redef": "reuse the existing variable/symbol without re-annotating or redefining it in the same scope",
+    "mypy:index": "check or narrow the container type before indexing (e.g. isinstance check or Optional guard)",
+    "mypy:var-annotated": "add an explicit type annotation to the empty container or variable (e.g. x: List[Any] = [])",
+    "mypy:misc": "satisfy the mypy constraint cleanly with an explicit annotation or cast without changing runtime behaviour",
 }
 
 
@@ -78,7 +87,7 @@ def rule_of(goal: Optional[Dict[str, Any]]) -> str:
         if not code:
             gid = str(goal.get("id") or "")
             for c in ("arg_type", "assignment", "union_attr", "attr_defined", "return_value", "call_arg",
-                      "operator"):
+                      "operator", "list_item", "dict_item", "no_redef", "index", "var_annotated", "misc"):
                 if gid.startswith("type_" + c):
                     code = c.replace("_", "-")
                     break
@@ -95,3 +104,89 @@ def hint(goal: Optional[Dict[str, Any]]) -> str:
     if not text:
         return ""
     return f"Rule hint ({rule}): {text}. {KEEP}\n"
+
+
+def type_micro_enabled() -> bool:
+    """Batch 32 (ETHER_TYPE_MICRO_HINTS, code default off, host on): AST-extracted mypy micro-hints for top
+    type_check failure modes (assignment, list-item, dict-item, union-attr, attr-defined, no-redef) + pre-gate
+    type-patch sanity check rejecting newly added '# type: ignore' silencers or stubbed bodies."""
+    return os.getenv("ETHER_TYPE_MICRO_HINTS", "0").strip().lower() in ("1", "on", "true", "yes")
+
+
+_LINE_RE = re.compile(r":(\d+)(?::\d+)?:\s*error:")
+_NONE_ATTR_RE = re.compile(r'Item "None" of "([^"]+)" has no attribute "([^"]+)"')
+_INCOMPAT_RE = re.compile(r'Incompatible types in assignment \(expression has type "([^"]+)", variable has type "([^"]+)"\)')
+_LIST_ITEM_RE = re.compile(r'List item \d+ has incompatible type "([^"]+)"; expected "([^"]+)"')
+_DICT_ITEM_RE = re.compile(r'Dict entry \d+ has incompatible type "([^"]+)": "([^"]+)"; expected "([^"]+)": "([^"]+)"')
+_ALREADY_DEF_RE = re.compile(r'Name "([^"]+)" already defined')
+_TYPE_IGNORE_RE = re.compile(r"#\s*type\s*:\s*ignore\b", re.IGNORECASE)
+
+
+def type_micro_hint(croot: Path, goal: Optional[Dict[str, Any]]) -> str:
+    """Surgical 1-line AST/error-extracted micro-hint for mypy/type_check goals; '' when off or not applicable."""
+    if not type_micro_enabled() or not isinstance(goal, dict):
+        return ""
+    rule = rule_of(goal)
+    if not rule.startswith("mypy:"):
+        return ""
+    err = str(goal.get("error") or "")
+    rel = str(goal.get("file") or "")
+    src_line = ""
+    m_line = _LINE_RE.search(err)
+    if m_line and rel:
+        try:
+            ln = int(m_line.group(1))
+            lines = (Path(croot) / rel).read_text(encoding="utf-8", errors="ignore").splitlines()
+            if 1 <= ln <= len(lines):
+                src_line = lines[ln - 1].strip()
+        except (OSError, ValueError):
+            src_line = ""
+
+    advice = ""
+    m_na = _NONE_ATTR_RE.search(err)
+    if m_na:
+        advice = f"guard the Optional value before accessing .{m_na.group(2)} (e.g. if x is not None:) with identical fallback behaviour"
+    elif (m_li := _LIST_ITEM_RE.search(err)):
+        advice = f"widen the list annotation to accept {m_li.group(1)} alongside {m_li.group(2)} (e.g. List[Any]) rather than changing element values"
+    elif (m_di := _DICT_ITEM_RE.search(err)):
+        advice = f"widen the dict annotation to accept ({m_di.group(1)}, {m_di.group(2)}) (e.g. Dict[str, Any]) rather than altering runtime keys/values"
+    elif (m_inc := _INCOMPAT_RE.search(err)):
+        advice = f"reconcile expression type {m_inc.group(1)} with declared variable type {m_inc.group(2)} via annotation or safe narrowing; keep runtime value identical"
+    elif (m_ad := _ALREADY_DEF_RE.search(err)):
+        advice = f"reuse existing name '{m_ad.group(1)}' without re-annotating or redefining it in the same scope"
+    elif rule in ("mypy:list-item", "mypy:dict-item", "mypy:var-annotated"):
+        advice = "add or widen the container type annotation (e.g. List[Any] / Dict[str, Any]) without changing runtime logic"
+    elif rule == "mypy:attr-defined":
+        advice = "verify the attribute name on the narrowed type or add an isinstance/hasattr guard before access"
+    if not advice:
+        return ""
+    loc = f" Line: `{src_line[:110]}`." if src_line else ""
+    return f"Mypy micro-hint ({rule}): {advice}.{loc} Do NOT add '# type: ignore'.\n"
+
+
+def check_type_patch_sanity(before: str, after: str, goal: Optional[Dict[str, Any]]) -> List[str]:
+    """Pre-gate sanity check for type_check patches when ETHER_TYPE_MICRO_HINTS=1.
+    Rejects newly introduced '# type: ignore' silencers or stubbed target bodies before spending a gate run."""
+    if not type_micro_enabled() or not isinstance(goal, dict):
+        return []
+    if not rule_of(goal).startswith("mypy:"):
+        return []
+    reasons: List[str] = []
+    if len(_TYPE_IGNORE_RE.findall(after or "")) > len(_TYPE_IGNORE_RE.findall(before or "")):
+        reasons.append("adds '# type: ignore' silencer")
+    sym = str(goal.get("symbol") or "").split(".")[-1]
+    if sym and before and after:
+        try:
+            tb, ta = ast.parse(before), ast.parse(after)
+            fn_b = next((n for n in ast.walk(tb) if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef)) and n.name == sym), None)
+            fn_a = next((n for n in ast.walk(ta) if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef)) and n.name == sym), None)
+            if fn_b is not None and fn_a is not None and len(fn_b.body) >= 2 and len(fn_a.body) == 1:
+                only = fn_a.body[0]
+                is_stub = isinstance(only, ast.Pass) or (
+                    isinstance(only, ast.Expr) and isinstance(only.value, ast.Constant) and only.value.value is Ellipsis
+                )
+                if is_stub:
+                    reasons.append(f"stubs {sym}() body with pass/...")
+        except SyntaxError:
+            pass
+    return reasons

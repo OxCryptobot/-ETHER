@@ -42,7 +42,7 @@ def cycle(
         row = {
             "ok": True,
             "decision": "observe",
-            "stages": stages + ["remember"],
+            "stages": [*stages, "remember"],
             "honest": False,
             "lesson": lesson,
             "writers": [],

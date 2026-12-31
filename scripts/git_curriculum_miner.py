@@ -50,7 +50,7 @@ def main() -> int:
         except Exception:
             continue
         # extract short pure functions
-        for m in re.finditer(r"^def (\w+)\(([^)]*)\):\n((?:[ \t].*\n)+)", blob, re.M):
+        for m in re.finditer(r"^def (\w+)\(([^)]*)\):\n((?:[ \t].*\n)+)", blob, re.MULTILINE):
             name, args, body = m.group(1), m.group(2), m.group(3)
             if name.startswith("_"):
                 continue

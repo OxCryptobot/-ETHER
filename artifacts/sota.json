@@ -196,27 +196,27 @@
     "lint_PERF401_operator_surface_swarm_enqueue",
     "lint_RUF005_sandbox_ClearQuartz_execute",
     "lint_RUF005_batch22_replay_main",
-    "lint_PERF401_batch_phase_d__run_pipeline"
+    "lint_PERF401_batch_phase_d__run_pipeline",
+    "lint_FURB167_git_curriculum_miner_main"
   ],
   "lessons": [
-    "2026-12-31 lint_PERF401_compare_run_main: no edit: syntax: '{' was never closed",
-    "2026-12-31 lint_PERF401_build_calibrated_static_gates: no edit: syntax: invalid syntax",
-    "2026-12-31 lint_PERF401_build_headroom_static_gates: no edit: syntax: unexpected indent",
-    "2026-12-31 lint_PERF102_first_hour_report_learning_view: no edit: syntax: expected an indented block after 'for' statement on line 87",
-    "2026-12-31 lint_PERF401_compare_run_main: structure blocked: adds undefined name path, results; PERF401 cleanup removes calls from main(): join, mkdir, now, strftime, write_text",
-    "2026-12-31 lint_PERF401_build_calibrated_static_gates: no edit: no change",
     "2026-12-31 lint_PERF401_build_headroom_static_gates: structure blocked: PERF401 cleanup removes calls from static_gates(): check_task_leakage, prompt_check, public_task",
-    "2026-12-31 lint_PERF102_first_hour_report_learning_view: duplicate reply"
+    "2026-12-31 lint_PERF102_first_hour_report_learning_view: duplicate reply",
+    "2026-12-31 lint_PERF401_build_calibrated_static_gates: duplicate reply",
+    "2026-12-31 lint_PERF401_build_headroom_static_gates: no edit: no change",
+    "2026-12-31 lint_PERF401_batch_phase_d_main: no edit: syntax: expected 'except' or 'finally' block",
+    "2026-12-31 lint_FURB167_git_curriculum_miner_main: tests passed, 0 regressions",
+    "2026-12-31 lint_PERF401_measure_pipeline_tool__measure_pipeline: no edit: syntax: invalid syntax",
+    "2026-12-31 lint_RUF005_measure_pipeline_tool_main: tests failed"
   ],
   "last": {
-    "goal": "lint_PERF102_first_hour_report_learning_view",
+    "goal": "lint_RUF005_measure_pipeline_tool_main",
     "kept": false,
     "file": "",
-    "ts": "2026-12-31T06:35:33.527224+00:00"
+    "ts": "2026-12-31T07:10:55.803150+00:00"
   },
   "kept_n": 0,
   "files": [
-    "scripts/batch23_replay.py",
     "core/symbol_index.py",
     "core/evolution_status.py",
     "core/tool_runtime.py",
@@ -235,11 +235,10 @@
     "core/kernel/agent.py",
     "gems/clear_quartz/sandbox.py",
     "scripts/batch22_replay.py",
-    "scripts/batch_phase_d.py"
+    "scripts/batch_phase_d.py",
+    "scripts/git_curriculum_miner.py"
   ],
   "skipped": [
-    "fix_test_moonshot_lora_off_box",
-    "fix_test_p3_75_fabricate_stub",
     "fix_test_gate_inactive_when_disabled",
     "fix_test_score_from_marked_code_fixed",
     "fix_test_validate_blocks_parent_traversal",
@@ -277,7 +276,9 @@
     "lint_PERF401_compare_run_main",
     "lint_PERF102_first_hour_report_learning_view",
     "lint_PERF401_build_calibrated_static_gates",
-    "lint_PERF401_build_headroom_static_gates"
+    "lint_PERF401_build_headroom_static_gates",
+    "lint_PERF401_measure_pipeline_tool__measure_pipeline",
+    "lint_RUF005_measure_pipeline_tool_main"
   ],
   "filler_retired": 80,
   "goals_real": [
@@ -396,18 +397,19 @@
     "lint_PERF401_operator_surface_swarm_enqueue",
     "lint_RUF005_sandbox_ClearQuartz_execute",
     "lint_RUF005_batch22_replay_main",
-    "lint_PERF401_batch_phase_d__run_pipeline"
+    "lint_PERF401_batch_phase_d__run_pipeline",
+    "lint_FURB167_git_curriculum_miner_main"
   ],
   "score": {
-    "ids": 196,
+    "ids": 197,
     "filler": 80,
     "ladder": 63,
-    "real": 48,
+    "real": 49,
     "reverted": 5,
     "share_cap": 0.2,
     "nonreal_allowed": 12,
     "nonreal_counted": 12,
-    "score": 60,
-    "real_share": 0.8
+    "score": 61,
+    "real_share": 0.8033
   }
 }

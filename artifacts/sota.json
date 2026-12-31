@@ -194,28 +194,28 @@
     "lint_RUF005_hard_live_playbook_mutations_from_bug_comments",
     "lint_RUF005_agent_cycle",
     "lint_PERF401_operator_surface_swarm_enqueue",
-    "lint_RUF005_sandbox_ClearQuartz_execute"
+    "lint_RUF005_sandbox_ClearQuartz_execute",
+    "lint_RUF005_batch22_replay_main",
+    "lint_PERF401_batch_phase_d__run_pipeline"
   ],
   "lessons": [
-    "2026-12-31 lint_PERF401_phase3_status_compute: no edit: syntax: expected an indented block after 'try' statement on line 28",
-    "2026-12-31 lint_PERF401_mcp_server_create_server: no edit: syntax: expected an indented block after 'if' statement on line 111",
-    "2026-12-31 lint_FURB167_profiler_Labradorite_execute: no edit: syntax: unmatched ')'",
     "2026-12-31 lint_PERF401_pep8_reviewer_format_report_md: tests failed",
     "2026-12-31 lint_PERF401_phase3_status_compute: no edit: syntax: unmatched ')'",
     "2026-12-31 lint_RUF005_sandbox_ClearQuartz_execute: no edit: syntax: unmatched ')'",
     "2026-12-31 lint_PERF401_mcp_server_create_server: duplicate reply",
-    "2026-12-31 lint_RUF005_sandbox_ClearQuartz_execute: tests passed, 0 regressions"
+    "2026-12-31 lint_RUF005_sandbox_ClearQuartz_execute: tests passed, 0 regressions",
+    "2026-12-31 lint_RUF005_hard_live_boot_patch_runtime: structure blocked: RUF005 cleanup removes calls from patch_runtime._init.guarded(): list",
+    "2026-12-31 lint_RUF005_batch22_replay_main: tests passed, 0 regressions",
+    "2026-12-31 lint_PERF401_batch_phase_d__run_pipeline: tests passed, 0 regressions"
   ],
   "last": {
-    "goal": "lint_RUF005_sandbox_ClearQuartz_execute",
+    "goal": "lint_PERF401_batch_phase_d__run_pipeline",
     "kept": true,
-    "file": "gems/clear_quartz/sandbox.py",
-    "ts": "2026-12-31T04:47:52.979402+00:00"
+    "file": "scripts/batch_phase_d.py",
+    "ts": "2026-12-31T05:34:30.506962+00:00"
   },
   "kept_n": 1,
   "files": [
-    "scripts/first_hour_report.py",
-    "gems/citrine/memory.py",
     "scripts/batch23_replay.py",
     "core/symbol_index.py",
     "core/evolution_status.py",
@@ -233,7 +233,9 @@
     "core/loop/handlers/tool_runtime_gate.py",
     "core/hard_live_playbook.py",
     "core/kernel/agent.py",
-    "gems/clear_quartz/sandbox.py"
+    "gems/clear_quartz/sandbox.py",
+    "scripts/batch22_replay.py",
+    "scripts/batch_phase_d.py"
   ],
   "skipped": [
     "lint_SIM102_autonomy_enqueue_failure",
@@ -392,18 +394,20 @@
     "lint_RUF005_hard_live_playbook_mutations_from_bug_comments",
     "lint_RUF005_agent_cycle",
     "lint_PERF401_operator_surface_swarm_enqueue",
-    "lint_RUF005_sandbox_ClearQuartz_execute"
+    "lint_RUF005_sandbox_ClearQuartz_execute",
+    "lint_RUF005_batch22_replay_main",
+    "lint_PERF401_batch_phase_d__run_pipeline"
   ],
   "score": {
-    "ids": 194,
+    "ids": 196,
     "filler": 80,
     "ladder": 63,
-    "real": 46,
+    "real": 48,
     "reverted": 5,
     "share_cap": 0.2,
-    "nonreal_allowed": 11,
-    "nonreal_counted": 11,
-    "score": 57,
-    "real_share": 0.807
+    "nonreal_allowed": 12,
+    "nonreal_counted": 12,
+    "score": 60,
+    "real_share": 0.8
   }
 }

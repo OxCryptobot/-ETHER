@@ -199,20 +199,20 @@
     "lint_PERF401_batch_phase_d__run_pipeline"
   ],
   "lessons": [
-    "2026-12-31 lint_FURB105_ablation_main: tests failed",
-    "2026-12-31 lint_PERF401_ablation_markdown_summary: no edit: no change",
-    "2026-12-31 lint_RUF046_ablation_bootstrap_ci: no edit: no change",
-    "2026-12-31 lint_FURB105_ablation_main: duplicate reply",
-    "2026-12-31 lint_PERF401_ablation_markdown_summary: no edit: syntax: '(' was never closed",
-    "2026-12-31 lint_RUF046_ablation_bootstrap_ci: structure blocked: RUF046 cleanup removes calls from bootstrap_ci(): ceil, floor",
-    "2026-12-31 lint_PERF401_batch_phase_d_main: no edit: no change",
-    "2026-12-31 lint_FURB105_ablation_main: no edit: syntax: '(' was never closed"
+    "2026-12-31 lint_PERF401_compare_run_main: no edit: syntax: '{' was never closed",
+    "2026-12-31 lint_PERF401_build_calibrated_static_gates: no edit: syntax: invalid syntax",
+    "2026-12-31 lint_PERF401_build_headroom_static_gates: no edit: syntax: unexpected indent",
+    "2026-12-31 lint_PERF102_first_hour_report_learning_view: no edit: syntax: expected an indented block after 'for' statement on line 87",
+    "2026-12-31 lint_PERF401_compare_run_main: structure blocked: adds undefined name path, results; PERF401 cleanup removes calls from main(): join, mkdir, now, strftime, write_text",
+    "2026-12-31 lint_PERF401_build_calibrated_static_gates: no edit: no change",
+    "2026-12-31 lint_PERF401_build_headroom_static_gates: structure blocked: PERF401 cleanup removes calls from static_gates(): check_task_leakage, prompt_check, public_task",
+    "2026-12-31 lint_PERF102_first_hour_report_learning_view: duplicate reply"
   ],
   "last": {
-    "goal": "lint_FURB105_ablation_main",
+    "goal": "lint_PERF102_first_hour_report_learning_view",
     "kept": false,
     "file": "",
-    "ts": "2026-12-31T06:06:26.735021+00:00"
+    "ts": "2026-12-31T06:35:33.527224+00:00"
   },
   "kept_n": 0,
   "files": [
@@ -238,10 +238,6 @@
     "scripts/batch_phase_d.py"
   ],
   "skipped": [
-    "type_assignment_memory_Citrine__connect",
-    "lint_PIE810_job_argv_argv_ok",
-    "lint_RET504_hard_live_playbook_wrap_live_decide",
-    "fix_test_gate_fails_broken_wallet",
     "fix_test_moonshot_lora_off_box",
     "fix_test_p3_75_fabricate_stub",
     "fix_test_gate_inactive_when_disabled",
@@ -277,7 +273,11 @@
     "lint_FURB105_ablation_main",
     "lint_PERF401_ablation_markdown_summary",
     "lint_RUF046_ablation_bootstrap_ci",
-    "lint_PERF401_batch_phase_d_main"
+    "lint_PERF401_batch_phase_d_main",
+    "lint_PERF401_compare_run_main",
+    "lint_PERF102_first_hour_report_learning_view",
+    "lint_PERF401_build_calibrated_static_gates",
+    "lint_PERF401_build_headroom_static_gates"
   ],
   "filler_retired": 80,
   "goals_real": [

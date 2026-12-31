@@ -256,7 +256,7 @@ class ClearQuartz:
                             exit_code=result.returncode,
                             total_tests=total_tests,
                             tests_passed=tests_passed,
-                            security_flags=flags + ["sandbox_fallback:local"],
+                            security_flags=[*flags, "sandbox_fallback:local"],
                             execution_time=round(execution_time, 3),
                             static_analysis_score=0.0 if flags else 1.0,
                         ),

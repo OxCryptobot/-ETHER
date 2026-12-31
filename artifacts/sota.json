@@ -197,27 +197,27 @@
     "lint_RUF005_sandbox_ClearQuartz_execute",
     "lint_RUF005_batch22_replay_main",
     "lint_PERF401_batch_phase_d__run_pipeline",
-    "lint_FURB167_git_curriculum_miner_main"
+    "lint_FURB167_git_curriculum_miner_main",
+    "lint_PERF401_measure_pipeline_tool__measure_pipeline"
   ],
   "lessons": [
-    "2026-12-31 lint_PERF401_build_headroom_static_gates: structure blocked: PERF401 cleanup removes calls from static_gates(): check_task_leakage, prompt_check, public_task",
-    "2026-12-31 lint_PERF102_first_hour_report_learning_view: duplicate reply",
-    "2026-12-31 lint_PERF401_build_calibrated_static_gates: duplicate reply",
-    "2026-12-31 lint_PERF401_build_headroom_static_gates: no edit: no change",
     "2026-12-31 lint_PERF401_batch_phase_d_main: no edit: syntax: expected 'except' or 'finally' block",
     "2026-12-31 lint_FURB167_git_curriculum_miner_main: tests passed, 0 regressions",
     "2026-12-31 lint_PERF401_measure_pipeline_tool__measure_pipeline: no edit: syntax: invalid syntax",
-    "2026-12-31 lint_RUF005_measure_pipeline_tool_main: tests failed"
+    "2026-12-31 lint_RUF005_measure_pipeline_tool_main: tests failed",
+    "2026-12-31 lint_FURB167_known_failures_failures_from: structure blocked: failures_from() is now a constant return (was 9 statements); failures_from() changes required parameters (1 -> 0); replaces stateful/logic body of failures_from",
+    "2026-12-31 lint_PERF401_measure_pipeline_tool__measure_pipeline: no edit: syntax: unmatched '}'",
+    "2026-12-31 lint_FURB171_gate_replay_estimate: tests failed",
+    "2026-12-31 lint_PERF401_measure_pipeline_tool__measure_pipeline: tests passed, 0 regressions"
   ],
   "last": {
-    "goal": "lint_RUF005_measure_pipeline_tool_main",
-    "kept": false,
-    "file": "",
-    "ts": "2026-12-31T07:10:55.803150+00:00"
+    "goal": "lint_PERF401_measure_pipeline_tool__measure_pipeline",
+    "kept": true,
+    "file": "scripts/measure_pipeline_tool.py",
+    "ts": "2026-12-31T07:34:38.218041+00:00"
   },
   "kept_n": 0,
   "files": [
-    "core/symbol_index.py",
     "core/evolution_status.py",
     "core/tool_runtime.py",
     "core/operator_surface.py",
@@ -236,10 +236,10 @@
     "gems/clear_quartz/sandbox.py",
     "scripts/batch22_replay.py",
     "scripts/batch_phase_d.py",
-    "scripts/git_curriculum_miner.py"
+    "scripts/git_curriculum_miner.py",
+    "scripts/measure_pipeline_tool.py"
   ],
   "skipped": [
-    "fix_test_gate_inactive_when_disabled",
     "fix_test_score_from_marked_code_fixed",
     "fix_test_validate_blocks_parent_traversal",
     "fix_test_stub_named_entrypoint_no_notimplemented",
@@ -278,7 +278,8 @@
     "lint_PERF401_build_calibrated_static_gates",
     "lint_PERF401_build_headroom_static_gates",
     "lint_PERF401_measure_pipeline_tool__measure_pipeline",
-    "lint_RUF005_measure_pipeline_tool_main"
+    "lint_RUF005_measure_pipeline_tool_main",
+    "lint_FURB171_gate_replay_estimate"
   ],
   "filler_retired": 80,
   "goals_real": [
@@ -398,18 +399,19 @@
     "lint_RUF005_sandbox_ClearQuartz_execute",
     "lint_RUF005_batch22_replay_main",
     "lint_PERF401_batch_phase_d__run_pipeline",
-    "lint_FURB167_git_curriculum_miner_main"
+    "lint_FURB167_git_curriculum_miner_main",
+    "lint_PERF401_measure_pipeline_tool__measure_pipeline"
   ],
   "score": {
-    "ids": 197,
+    "ids": 198,
     "filler": 80,
     "ladder": 63,
-    "real": 49,
+    "real": 50,
     "reverted": 5,
     "share_cap": 0.2,
     "nonreal_allowed": 12,
     "nonreal_counted": 12,
-    "score": 61,
-    "real_share": 0.8033
+    "score": 62,
+    "real_share": 0.8065
   }
 }

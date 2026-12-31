@@ -199,22 +199,22 @@
     "lint_PERF401_batch_phase_d__run_pipeline"
   ],
   "lessons": [
-    "2026-12-31 lint_PERF401_pep8_reviewer_format_report_md: tests failed",
-    "2026-12-31 lint_PERF401_phase3_status_compute: no edit: syntax: unmatched ')'",
-    "2026-12-31 lint_RUF005_sandbox_ClearQuartz_execute: no edit: syntax: unmatched ')'",
-    "2026-12-31 lint_PERF401_mcp_server_create_server: duplicate reply",
-    "2026-12-31 lint_RUF005_sandbox_ClearQuartz_execute: tests passed, 0 regressions",
-    "2026-12-31 lint_RUF005_hard_live_boot_patch_runtime: structure blocked: RUF005 cleanup removes calls from patch_runtime._init.guarded(): list",
-    "2026-12-31 lint_RUF005_batch22_replay_main: tests passed, 0 regressions",
-    "2026-12-31 lint_PERF401_batch_phase_d__run_pipeline: tests passed, 0 regressions"
+    "2026-12-31 lint_FURB105_ablation_main: tests failed",
+    "2026-12-31 lint_PERF401_ablation_markdown_summary: no edit: no change",
+    "2026-12-31 lint_RUF046_ablation_bootstrap_ci: no edit: no change",
+    "2026-12-31 lint_FURB105_ablation_main: duplicate reply",
+    "2026-12-31 lint_PERF401_ablation_markdown_summary: no edit: syntax: '(' was never closed",
+    "2026-12-31 lint_RUF046_ablation_bootstrap_ci: structure blocked: RUF046 cleanup removes calls from bootstrap_ci(): ceil, floor",
+    "2026-12-31 lint_PERF401_batch_phase_d_main: no edit: no change",
+    "2026-12-31 lint_FURB105_ablation_main: no edit: syntax: '(' was never closed"
   ],
   "last": {
-    "goal": "lint_PERF401_batch_phase_d__run_pipeline",
-    "kept": true,
-    "file": "scripts/batch_phase_d.py",
-    "ts": "2026-12-31T05:34:30.506962+00:00"
+    "goal": "lint_FURB105_ablation_main",
+    "kept": false,
+    "file": "",
+    "ts": "2026-12-31T06:06:26.735021+00:00"
   },
-  "kept_n": 1,
+  "kept_n": 0,
   "files": [
     "scripts/batch23_replay.py",
     "core/symbol_index.py",
@@ -238,10 +238,6 @@
     "scripts/batch_phase_d.py"
   ],
   "skipped": [
-    "lint_SIM102_autonomy_enqueue_failure",
-    "lint_SIM103_burst_policy_should_force_burst",
-    "lint_UP031_tool_runtime_path_run_tool_runtime_path",
-    "lint_RET503_batch23_replay_baseline",
     "type_assignment_memory_Citrine__connect",
     "lint_PIE810_job_argv_argv_ok",
     "lint_RET504_hard_live_playbook_wrap_live_decide",
@@ -277,7 +273,11 @@
     "lint_PERF401_mcp_server_create_server",
     "lint_FURB167_profiler_Labradorite_execute",
     "lint_PERF401_pep8_reviewer_format_report_md",
-    "lint_RUF005_sandbox_ClearQuartz_execute"
+    "lint_RUF005_sandbox_ClearQuartz_execute",
+    "lint_FURB105_ablation_main",
+    "lint_PERF401_ablation_markdown_summary",
+    "lint_RUF046_ablation_bootstrap_ci",
+    "lint_PERF401_batch_phase_d_main"
   ],
   "filler_retired": 80,
   "goals_real": [

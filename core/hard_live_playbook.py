@@ -156,7 +156,7 @@ def mutations_from_bug_comments(path: str, source: str) -> List[Dict[str, Any]]:
                     ret_indent_m = re.match(r"^(\s*)", ret)
                     ret_indent = ret_indent_m.group(1) if ret_indent_m else indent
                     old = "\n".join(lines[j : k + 1])
-                    inserted = list(lines[j:k]) + [ret_indent + fix, ret]
+                    inserted = [*list(lines[j:k]), ret_indent + fix, ret]
                     new = "\n".join(inserted)
                     if old != new:
                         steps.append(

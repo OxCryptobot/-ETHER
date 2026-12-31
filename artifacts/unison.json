@@ -7,7 +7,7 @@
     "watch": 7843,
     "retired": 8787
   },
-  "app_alive_ts": "2026-12-31T20:23:05.978869+00:00",
+  "app_alive_ts": "2026-12-31T21:09:11.497840+00:00",
   "ollama": true,
   "stale": false,
   "goal": "index",
@@ -73,7 +73,7 @@
     "2026-11-05 ignore: tests passed",
     "2026-11-05 index: tests passed"
   ],
-  "sota_goal": "type_call_arg_shadow_runner_main",
+  "sota_goal": "fix_test_arm_behaviour_changes_the_context",
   "sota_kept": false,
   "sota_goals": [
     "packed_count",
@@ -277,28 +277,8 @@
     "lint_UP006_bench_guardian_mode_of"
   ],
   "env_kept": 199,
-  "env_disk": 167.6,
+  "env_disk": 167.0,
   "env_history": [
-    {
-      "ts": "2026-12-31T19:12:54.842488+00:00",
-      "kept": 199,
-      "disk": 168.1
-    },
-    {
-      "ts": "2026-12-31T19:14:02.815690+00:00",
-      "kept": 199,
-      "disk": 168.1
-    },
-    {
-      "ts": "2026-12-31T19:15:15.152772+00:00",
-      "kept": 199,
-      "disk": 168.1
-    },
-    {
-      "ts": "2026-12-31T19:17:06.683175+00:00",
-      "kept": 199,
-      "disk": 168.1
-    },
     {
       "ts": "2026-12-31T19:18:39.900107+00:00",
       "kept": 199,
@@ -518,6 +498,26 @@
       "ts": "2026-12-31T20:43:59.781703+00:00",
       "kept": 199,
       "disk": 167.6
+    },
+    {
+      "ts": "2026-12-31T20:50:49.675365+00:00",
+      "kept": 199,
+      "disk": 167.3
+    },
+    {
+      "ts": "2026-12-31T20:53:32.894279+00:00",
+      "kept": 199,
+      "disk": 167.2
+    },
+    {
+      "ts": "2026-12-31T21:08:46.787284+00:00",
+      "kept": 199,
+      "disk": 167.2
+    },
+    {
+      "ts": "2026-12-31T21:15:00.334582+00:00",
+      "kept": 199,
+      "disk": 167.0
     }
   ],
   "skills": [
@@ -527,14 +527,14 @@
   "learning": {
     "present": true,
     "schema": 2,
-    "generated": "2026-12-31T20:43:56.778221+00:00",
+    "generated": "2026-12-31T21:14:58.957926+00:00",
     "stale": false,
-    "attempts": 428,
-    "kept": 29,
-    "kept_per_attempt": 0.0678,
-    "kept_per_gpu_hour": 2.746,
-    "revert_rate": 0.1332,
-    "dup_share": 0.4733,
+    "attempts": 431,
+    "kept": 30,
+    "kept_per_attempt": 0.0696,
+    "kept_per_gpu_hour": 2.811,
+    "revert_rate": 0.1323,
+    "dup_share": 0.4604,
     "filler_rate": 0.0,
     "regressions_caught": 1,
     "arms": {},
@@ -545,50 +545,51 @@
     },
     "real_queue": {
       "blocked": {
-        "exhausted": 30,
-        "infra_cooling": 49,
+        "exhausted": 32,
+        "infra_cooling": 19,
+        "route_retired": 39,
         "route_throttled": 3,
         "spec_drift": 14
       },
-      "done": 0,
+      "done": 1,
       "dropped": {
         "infra": 1,
         "no_repo_target": 3,
         "protected_target": 15,
         "source_text_assert": 8,
-        "spec_drift": 30,
+        "spec_drift": 31,
         "test_bug": 1,
         "too_many_sites": 3
       },
       "exhausted_detail": {
-        "cooling": 30,
+        "cooling": 32,
         "due": 0,
         "final": 0
       },
-      "next_retry": "2026-12-31T20:45:47+00:00",
-      "open": 118,
+      "next_retry": "2026-12-31T21:16:09+00:00",
+      "open": 122,
       "released_routes": [],
-      "runnable_under_budget": 25,
-      "selectable": 22
+      "runnable_under_budget": 18,
+      "selectable": 15
     },
     "exemplars": {
-      "kept_per_attempt_other": 0.0774,
-      "kept_per_attempt_shown": 0.0326,
+      "kept_per_attempt_other": 0.0794,
+      "kept_per_attempt_shown": 0.033,
       "kept_when_shown": 3,
       "library": 83,
       "mode": "record",
       "reuse_rate": 0.3253,
-      "shown": 92
+      "shown": 91
     }
   },
   "health": {
-    "health": "degraded",
-    "supervisor": "degraded",
-    "host": "degraded",
-    "worst": "sota_stale: no learning attempt recorded for 28005 s (sota.json last.ts)",
+    "health": "ok",
+    "supervisor": "ok",
+    "host": "ok",
+    "worst": null,
     "pull_failures": 0,
     "pull_fix": null,
-    "supervisor_ts": "2026-12-31T20:21:19.526875+00:00",
+    "supervisor_ts": "2026-12-31T21:08:48.222157+00:00",
     "supervisor_stale": false
   },
   "capabilities": {

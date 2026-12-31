@@ -202,20 +202,20 @@
     "lint_UP006_bench_guardian_mode_of"
   ],
   "lessons": [
-    "2026-12-31 lint_PERF401_measure_pipeline_tool__measure_pipeline: no edit: syntax: invalid syntax",
-    "2026-12-31 lint_RUF005_measure_pipeline_tool_main: tests failed",
-    "2026-12-31 lint_FURB167_known_failures_failures_from: structure blocked: failures_from() is now a constant return (was 9 statements); failures_from() changes required parameters (1 -> 0); replaces stateful/logic body of failures_from",
-    "2026-12-31 lint_PERF401_measure_pipeline_tool__measure_pipeline: no edit: syntax: unmatched '}'",
-    "2026-12-31 lint_FURB171_gate_replay_estimate: tests failed",
-    "2026-12-31 lint_PERF401_measure_pipeline_tool__measure_pipeline: tests passed, 0 regressions",
-    "2026-12-31 lint_UP006_bench_guardian_mode_of: tests passed, 0 regressions",
-    "2026-12-31 type_call_arg_shadow_runner_main: gate aborted: after-run timeout"
+    "2026-12-31 type_call_arg_shadow_runner_main: gate aborted: after-run timeout",
+    "2026-12-31 fix_test_arm_behaviour_changes_the_context: no edit: no change",
+    "2026-12-31 type_assignment_close_run_close_run: no edit: syntax: unindent does not match any outer indentation level",
+    "2026-12-31 type_union_attr_holdout_grade_against_holdout: no edit: no change",
+    "2026-12-31 type_attr_defined_unison_snapshot: structure blocked: mypy:attr-defined cleanup removes calls from snapshot(): _model_skills, _read_list, int, learning_view",
+    "2026-12-31 fix_test_arm_behaviour_changes_the_context: tests failed",
+    "2026-12-31 lint_SIM103_tool_runtime_gate_is_honest_tool_path_pass: tests passed, 0 regressions",
+    "2026-12-31 fix_test_an_honest_edit_is_still_kept: tests failed"
   ],
   "last": {
-    "goal": "type_call_arg_shadow_runner_main",
+    "goal": "fix_test_arm_behaviour_changes_the_context",
     "kept": false,
     "file": "",
-    "ts": "2026-12-31T20:43:55.347139+00:00"
+    "ts": "2026-12-31T21:14:58.325421+00:00"
   },
   "kept_n": 0,
   "files": [
@@ -241,10 +241,6 @@
     "core/bench_guardian.py"
   ],
   "skipped": [
-    "fix_test_score_from_marked_code_fixed",
-    "fix_test_validate_blocks_parent_traversal",
-    "fix_test_stub_named_entrypoint_no_notimplemented",
-    "fix_test_gate_passes_fixed_greeter",
     "fix_test_toy_fixture_passes_after_fix",
     "fix_test_wallet_marked_multi_file",
     "fix_test_one_read_then_a_different_tool",
@@ -280,7 +276,11 @@
     "lint_PERF401_build_headroom_static_gates",
     "lint_PERF401_measure_pipeline_tool__measure_pipeline",
     "lint_RUF005_measure_pipeline_tool_main",
-    "lint_FURB171_gate_replay_estimate"
+    "lint_FURB171_gate_replay_estimate",
+    "fix_test_arm_behaviour_changes_the_context",
+    "type_assignment_close_run_close_run",
+    "type_union_attr_holdout_grade_against_holdout",
+    "fix_test_an_honest_edit_is_still_kept"
   ],
   "filler_retired": 80,
   "goals_real": [

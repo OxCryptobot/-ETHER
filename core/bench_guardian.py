@@ -81,7 +81,7 @@ def load_latest() -> Optional[Dict[str, Any]]:
 DEFAULT_MODE = "full"
 
 
-def mode_of(payload: Optional[Dict[str, Any]]) -> str:
+def mode_of(payload: Optional[dict[str, Any]]) -> str:
     """Which task set a bench result came from.
 
     Baselines are per-mode because `--fast` runs only the five easiest tasks.

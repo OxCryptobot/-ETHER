@@ -200,27 +200,27 @@
     "lint_FURB167_git_curriculum_miner_main",
     "lint_PERF401_measure_pipeline_tool__measure_pipeline",
     "lint_UP006_bench_guardian_mode_of",
-    "lint_F601_measure_pipeline_tool__measure_pipeline"
+    "lint_F601_measure_pipeline_tool__measure_pipeline",
+    "lint_FURB171_evolution_loop_EvolutionController__labradorite"
   ],
   "lessons": [
-    "2027-01-01 type_attr_defined_unison_snapshot: no edit: no change",
-    "2027-01-01 type_arg_type_repo_fail_run: no edit: no change",
-    "2027-01-01 type_union_attr_hard_live_playbook_wrap_live_decide: no edit: no change",
-    "2027-01-01 type_attr_defined_flywheel_cycle: tests failed",
-    "2027-01-01 type_assignment_build_calibrated_build_document: no edit: syntax: unexpected indent",
-    "2027-01-01 type_list_item_ablation_model_fingerprint: tests failed",
     "2027-01-01 type_union_attr_repo_fail_run: tests failed",
-    "2027-01-01 type_union_attr_tool_runtime_ToolRuntime_run: tests failed"
+    "2027-01-01 type_union_attr_tool_runtime_ToolRuntime_run: tests failed",
+    "2027-01-01 type_union_attr_hard_live_playbook_wrap_live_decide: structure blocked: adds undefined name decide",
+    "2027-01-01 type_arg_type_repo_fail_run: duplicate reply",
+    "2027-01-01 type_union_attr_repo_fail_run: no edit: syntax: invalid syntax",
+    "2027-01-01 lint_RUF005_chat_sync_push_chat_now: tests failed",
+    "2027-01-01 lint_PERF401_curriculum_sync_from_vault: no edit: syntax: unterminated triple-quoted string literal (detected at line 459)",
+    "2027-01-01 lint_FURB171_evolution_loop_EvolutionController__labradorite: tests passed, 0 regressions"
   ],
   "last": {
-    "goal": "type_union_attr_tool_runtime_ToolRuntime_run",
-    "kept": false,
-    "file": "",
-    "ts": "2027-01-01T02:41:53.234496+00:00"
+    "goal": "lint_FURB171_evolution_loop_EvolutionController__labradorite",
+    "kept": true,
+    "file": "core/evolution_loop.py",
+    "ts": "2027-01-01T03:20:38.479956+00:00"
   },
-  "kept_n": 0,
+  "kept_n": 1,
   "files": [
-    "core/tool_runtime.py",
     "core/operator_surface.py",
     "core/pep8_reviewer.py",
     "core/verifier.py",
@@ -239,11 +239,10 @@
     "scripts/batch_phase_d.py",
     "scripts/git_curriculum_miner.py",
     "scripts/measure_pipeline_tool.py",
-    "core/bench_guardian.py"
+    "core/bench_guardian.py",
+    "core/evolution_loop.py"
   ],
   "skipped": [
-    "lint_FURB171_gate_replay_estimate",
-    "fix_test_arm_behaviour_changes_the_context",
     "type_assignment_close_run_close_run",
     "type_union_attr_holdout_grade_against_holdout",
     "fix_test_an_honest_edit_is_still_kept",
@@ -281,7 +280,9 @@
     "lint_C420_route_share_replay_simulate",
     "lint_UP034_live_edit_tx_main",
     "lint_B023_route_share_replay_simulate",
-    "type_union_attr_hard_live_playbook_wrap_live_decide"
+    "type_union_attr_hard_live_playbook_wrap_live_decide",
+    "lint_RUF005_chat_sync_push_chat_now",
+    "lint_PERF401_curriculum_sync_from_vault"
   ],
   "filler_retired": 80,
   "goals_real": [
@@ -404,18 +405,19 @@
     "lint_FURB167_git_curriculum_miner_main",
     "lint_PERF401_measure_pipeline_tool__measure_pipeline",
     "lint_UP006_bench_guardian_mode_of",
-    "lint_F601_measure_pipeline_tool__measure_pipeline"
+    "lint_F601_measure_pipeline_tool__measure_pipeline",
+    "lint_FURB171_evolution_loop_EvolutionController__labradorite"
   ],
   "score": {
-    "ids": 200,
+    "ids": 201,
     "filler": 80,
     "ladder": 63,
-    "real": 52,
+    "real": 53,
     "reverted": 5,
     "share_cap": 0.2,
     "nonreal_allowed": 13,
     "nonreal_counted": 13,
-    "score": 65,
-    "real_share": 0.8
+    "score": 66,
+    "real_share": 0.803
   }
 }

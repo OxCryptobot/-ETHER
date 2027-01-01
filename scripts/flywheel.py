@@ -444,7 +444,7 @@ def cycle(
                 for a in agentic.get("attempts", [])
             ],
         },
-        "push_allowed": True if want_push else False,
+        "push_allowed": bool(want_push),
         "quality_pass": gates_pass,
         "pushed": False,
     }

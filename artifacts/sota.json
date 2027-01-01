@@ -205,20 +205,20 @@
     "lint_FURB167_profiler_Labradorite_execute"
   ],
   "lessons": [
-    "2027-01-01 lint_PERF401_compare_run_main: no edit: no change",
-    "2027-01-01 lint_PERF401_compare_run_main: structure blocked: adds undefined name day, out_dir, path; PERF401 cleanup removes calls from main(): mkdir, now, strftime",
-    "2027-01-01 lint_PERF401_build_calibrated_static_gates: no edit: syntax: invalid syntax",
     "2027-01-01 lint_PERF401_build_headroom_static_gates: structure blocked: adds undefined name tree; PERF401 cleanup removes calls from static_gates(): count_real_asserts, parse",
     "2027-01-01 lint_PERF401_compare_run_main: no edit: syntax: closing parenthesis ']' does not match opening parenthesis '(' on line 48",
     "2027-01-01 lint_PERF401_build_calibrated_static_gates: no edit: no change",
     "2027-01-01 lint_PERF401_build_headroom_static_gates: no edit: no change",
-    "2027-01-01 lint_PERF401_batch_phase_d_main: no edit: no change"
+    "2027-01-01 lint_PERF401_batch_phase_d_main: no edit: no change",
+    "2027-01-01 lint_PERF102_first_hour_report_learning_view: no edit: syntax: expected an indented block after 'for' statement on line 87",
+    "2027-01-01 lint_PERF102_first_hour_report_learning_view: tests failed",
+    "2027-01-01 lint_FURB171_gate_replay_estimate: tests failed"
   ],
   "last": {
-    "goal": "lint_PERF401_batch_phase_d_main",
+    "goal": "lint_FURB171_gate_replay_estimate",
     "kept": false,
     "file": "",
-    "ts": "2027-01-01T05:53:17.270536+00:00"
+    "ts": "2027-01-01T06:21:29.864035+00:00"
   },
   "kept_n": 0,
   "files": [
@@ -244,8 +244,6 @@
     "gems/labradorite/profiler.py"
   ],
   "skipped": [
-    "fix_test_whats_next_no_dual_dashboard_blocker",
-    "fix_test_whats_next_signals",
     "fix_test_framing_diagnostics_definition_references__alt_winhide_enabled",
     "lint_SIM103_burst_policy_should_force_burst",
     "lint_UP031_autopilot_step",
@@ -283,7 +281,9 @@
     "lint_PERF401_compare_run_main",
     "lint_PERF401_build_calibrated_static_gates",
     "lint_PERF401_build_headroom_static_gates",
-    "lint_PERF401_batch_phase_d_main"
+    "lint_PERF401_batch_phase_d_main",
+    "lint_PERF102_first_hour_report_learning_view",
+    "lint_FURB171_gate_replay_estimate"
   ],
   "filler_retired": 80,
   "goals_real": [

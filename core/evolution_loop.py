@@ -330,7 +330,7 @@ class EvolutionController:
                 "root_cause": root_cause,
                 "evidence": evidence,
                 "confidence": round(confidence, 3),
-                "severity": "block" if root_cause in ("parse_fail",) else "improve",
+                "severity": "block" if root_cause == "parse_fail" else "improve",
                 "critique": critique_text[:500],
                 "suggested_improvements": suggestions[:10],
                 "complexity_score": complexity,

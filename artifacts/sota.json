@@ -203,23 +203,24 @@
     "lint_F601_measure_pipeline_tool__measure_pipeline",
     "lint_FURB171_evolution_loop_EvolutionController__labradorite",
     "lint_FURB167_profiler_Labradorite_execute",
-    "lint_SIM210_flywheel_cycle"
+    "lint_SIM210_flywheel_cycle",
+    "lint_RUF005_measure_pipeline_tool_main"
   ],
   "lessons": [
-    "2027-01-01 lint_PERF401_build_headroom_static_gates: no edit: no change",
-    "2027-01-01 lint_PERF401_batch_phase_d_main: no edit: no change",
-    "2027-01-01 lint_PERF102_first_hour_report_learning_view: no edit: syntax: expected an indented block after 'for' statement on line 87",
     "2027-01-01 lint_PERF102_first_hour_report_learning_view: tests failed",
     "2027-01-01 lint_FURB171_gate_replay_estimate: tests failed",
     "2027-01-01 lint_PERF102_first_hour_report_learning_view: structure blocked: adds undefined name arms, bandit; PERF102 cleanup rewrites learning_view() (116 of 235 names and literals lost); PERF102 cleanup removes calls from learning_vie",
     "2027-01-01 lint_SIM210_flywheel_cycle: tests passed, 0 regressions",
-    "2027-01-01 lint_FURB171_gate_replay_estimate: no edit: syntax: expected an indented block after 'if' statement on line 119"
+    "2027-01-01 lint_FURB171_gate_replay_estimate: no edit: syntax: expected an indented block after 'if' statement on line 119",
+    "2027-01-01 lint_PERF401_batch_phase_d_main: tests failed",
+    "2027-01-01 lint_RUF005_measure_pipeline_tool_main: tests passed, 0 regressions",
+    "2027-01-01 lint_RUF005_pull_canary_canary: no function"
   ],
   "last": {
-    "goal": "lint_FURB171_gate_replay_estimate",
+    "goal": "lint_RUF005_pull_canary_canary",
     "kept": false,
     "file": "",
-    "ts": "2027-01-01T06:58:32.760278+00:00"
+    "ts": "2027-01-01T07:28:41.775259+00:00"
   },
   "kept_n": 0,
   "files": [
@@ -410,18 +411,19 @@
     "lint_F601_measure_pipeline_tool__measure_pipeline",
     "lint_FURB171_evolution_loop_EvolutionController__labradorite",
     "lint_FURB167_profiler_Labradorite_execute",
-    "lint_SIM210_flywheel_cycle"
+    "lint_SIM210_flywheel_cycle",
+    "lint_RUF005_measure_pipeline_tool_main"
   ],
   "score": {
-    "ids": 203,
+    "ids": 204,
     "filler": 80,
     "ladder": 63,
-    "real": 55,
+    "real": 56,
     "reverted": 5,
     "share_cap": 0.2,
-    "nonreal_allowed": 13,
-    "nonreal_counted": 13,
-    "score": 68,
-    "real_share": 0.8088
+    "nonreal_allowed": 14,
+    "nonreal_counted": 14,
+    "score": 70,
+    "real_share": 0.8
   }
 }

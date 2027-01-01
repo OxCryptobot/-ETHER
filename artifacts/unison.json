@@ -7,11 +7,11 @@
     "watch": 7843,
     "retired": 8787
   },
-  "app_alive_ts": "2027-01-01T00:58:06.879475+00:00",
+  "app_alive_ts": "2027-01-01T01:28:40.228371+00:00",
   "ollama": true,
   "stale": false,
   "goal": "index",
-  "generation": 1788,
+  "generation": 1792,
   "walk_ok": true,
   "gaps": [
     "runner_count_unknown"
@@ -73,7 +73,7 @@
     "2026-11-05 ignore: tests passed",
     "2026-11-05 index: tests passed"
   ],
-  "sota_goal": "type_union_attr_repo_fail_run",
+  "sota_goal": "lint_C420_route_share_replay_simulate",
   "sota_kept": false,
   "sota_goals": [
     "packed_count",
@@ -274,41 +274,12 @@
     "lint_PERF401_batch_phase_d__run_pipeline",
     "lint_FURB167_git_curriculum_miner_main",
     "lint_PERF401_measure_pipeline_tool__measure_pipeline",
-    "lint_UP006_bench_guardian_mode_of"
+    "lint_UP006_bench_guardian_mode_of",
+    "lint_F601_measure_pipeline_tool__measure_pipeline"
   ],
-  "env_kept": 199,
-  "env_disk": 167.1,
+  "env_kept": 200,
+  "env_disk": 167.6,
   "env_history": [
-    {
-      "ts": "2026-12-31T22:47:23.888121+00:00",
-      "kept": 199,
-      "disk": 168.3
-    },
-    {
-      "ts": "2026-12-31T22:48:06.319705+00:00",
-      "kept": 199,
-      "disk": 168.3
-    },
-    {
-      "ts": "2026-12-31T22:51:50.335174+00:00",
-      "kept": 199,
-      "disk": 168.3
-    },
-    {
-      "ts": "2026-12-31T22:55:32.554687+00:00",
-      "kept": 199,
-      "disk": 168.2
-    },
-    {
-      "ts": "2026-12-31T22:56:05.713948+00:00",
-      "kept": 199,
-      "disk": 168.2
-    },
-    {
-      "ts": "2026-12-31T23:03:52.764953+00:00",
-      "kept": 199,
-      "disk": 168.5
-    },
     {
       "ts": "2026-12-31T23:06:20.179438+00:00",
       "kept": 199,
@@ -518,6 +489,36 @@
       "ts": "2027-01-01T01:00:32.027641+00:00",
       "kept": 199,
       "disk": 167.1
+    },
+    {
+      "ts": "2027-01-01T01:01:27.513083+00:00",
+      "kept": 199,
+      "disk": 167.1
+    },
+    {
+      "ts": "2027-01-01T01:03:19.876620+00:00",
+      "kept": 199,
+      "disk": 167.1
+    },
+    {
+      "ts": "2027-01-01T01:06:03.037146+00:00",
+      "kept": 199,
+      "disk": 167.2
+    },
+    {
+      "ts": "2027-01-01T01:08:51.498235+00:00",
+      "kept": 199,
+      "disk": 167.2
+    },
+    {
+      "ts": "2027-01-01T01:28:16.234098+00:00",
+      "kept": 200,
+      "disk": 168.2
+    },
+    {
+      "ts": "2027-01-01T01:33:33.908825+00:00",
+      "kept": 200,
+      "disk": 167.6
     }
   ],
   "skills": [
@@ -527,14 +528,14 @@
   "learning": {
     "present": true,
     "schema": 2,
-    "generated": "2027-01-01T01:00:30.649605+00:00",
+    "generated": "2027-01-01T01:33:32.497080+00:00",
     "stale": false,
-    "attempts": 461,
-    "kept": 33,
-    "kept_per_attempt": 0.0716,
-    "kept_per_gpu_hour": 2.989,
-    "revert_rate": 0.1497,
-    "dup_share": 0.417,
+    "attempts": 468,
+    "kept": 34,
+    "kept_per_attempt": 0.0726,
+    "kept_per_gpu_hour": 2.997,
+    "revert_rate": 0.1496,
+    "dup_share": 0.4101,
     "filler_rate": 0.0,
     "regressions_caught": 0,
     "arms": {},
@@ -545,41 +546,40 @@
     },
     "real_queue": {
       "blocked": {
-        "exhausted": 79,
+        "exhausted": 84,
         "route_retired": 43,
+        "route_throttled": 16,
         "spec_drift": 14
       },
-      "done": 5,
+      "done": 6,
       "dropped": {
         "infra": 1,
         "no_repo_target": 4,
         "protected_target": 15,
-        "source_text_assert": 2,
-        "spec_drift": 47,
+        "source_text_assert": 1,
+        "spec_drift": 48,
         "test_bug": 1,
         "too_many_sites": 3
       },
       "exhausted_detail": {
-        "cooling": 79,
+        "cooling": 84,
         "due": 0,
         "final": 0
       },
       "next_retry": "2027-01-02T15:56:10+00:00",
-      "open": 160,
-      "released_routes": [
-        "type_check"
-      ],
+      "open": 165,
+      "released_routes": [],
       "runnable_under_budget": 24,
-      "selectable": 24
+      "selectable": 8
     },
     "exemplars": {
-      "kept_per_attempt_other": 0.0807,
-      "kept_per_attempt_shown": 0.026,
+      "kept_per_attempt_other": 0.0823,
+      "kept_per_attempt_shown": 0.0253,
       "kept_when_shown": 2,
-      "library": 83,
+      "library": 84,
       "mode": "record",
-      "reuse_rate": 0.2892,
-      "shown": 77
+      "reuse_rate": 0.2857,
+      "shown": 79
     }
   },
   "health": {
@@ -589,7 +589,7 @@
     "worst": null,
     "pull_failures": 0,
     "pull_fix": null,
-    "supervisor_ts": "2027-01-01T00:57:45.203246+00:00",
+    "supervisor_ts": "2027-01-01T01:28:17.754119+00:00",
     "supervisor_stale": false
   },
   "capabilities": {

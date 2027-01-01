@@ -201,27 +201,27 @@
     "lint_PERF401_measure_pipeline_tool__measure_pipeline",
     "lint_UP006_bench_guardian_mode_of",
     "lint_F601_measure_pipeline_tool__measure_pipeline",
-    "lint_FURB171_evolution_loop_EvolutionController__labradorite"
+    "lint_FURB171_evolution_loop_EvolutionController__labradorite",
+    "lint_FURB167_profiler_Labradorite_execute"
   ],
   "lessons": [
-    "2027-01-01 lint_PERF401_honest_path_progress_compute: tests failed",
-    "2027-01-01 lint_PERF401_phase3_status_compute: no edit: syntax: unmatched ')'",
-    "2027-01-01 lint_PERF401_multifile_write_pair: structure blocked: adds undefined name result; PERF401 cleanup removes calls from write_pair(): bool, commit, verify, verify_and_commit, write",
-    "2027-01-01 lint_FURB110_model_select_select_primary_model: no edit: syntax: '(' was never closed",
-    "2027-01-01 lint_PERF401_pep8_reviewer_format_report_md: tests failed",
-    "2027-01-01 lint_PERF401_honest_path_progress_compute: duplicate reply",
-    "2027-01-01 lint_PERF401_multifile_write_pair: no edit: syntax: expected an indented block after 'for' statement on line 86",
-    "2027-01-01 lint_FURB110_model_select_select_primary_model: no edit: syntax: invalid syntax. Perhaps you forgot a comma?"
+    "2027-01-01 lint_FURB110_model_select_select_primary_model: no edit: syntax: invalid syntax. Perhaps you forgot a comma?",
+    "2027-01-01 lint_PERF401_symbol_index_extract_symbols: structure blocked: extract_symbols() adds 'self' to module-level function; PERF401 cleanup changes the parameters of extract_symbols(); PERF401 cleanup rewrites extract_symbols() ",
+    "2027-01-01 lint_PERF401_mcp_server_create_server: no edit: syntax: expected an indented block after 'if' statement on line 111",
+    "2027-01-01 lint_FURB167_profiler_Labradorite_execute: no edit: syntax: expected an indented block after 'if' statement on line 44",
+    "2027-01-01 lint_PERF401_mcp_server_create_server: duplicate reply",
+    "2027-01-01 lint_FURB167_profiler_Labradorite_execute: tests passed, 0 regressions",
+    "2027-01-01 lint_FURB105_ablation_main: tests failed",
+    "2027-01-01 lint_PERF401_ablation_markdown_summary: no edit: no change"
   ],
   "last": {
-    "goal": "lint_FURB110_model_select_select_primary_model",
+    "goal": "lint_PERF401_ablation_markdown_summary",
     "kept": false,
     "file": "",
-    "ts": "2027-01-01T04:16:51.728092+00:00"
+    "ts": "2027-01-01T04:52:31.351221+00:00"
   },
   "kept_n": 0,
   "files": [
-    "core/operator_surface.py",
     "core/pep8_reviewer.py",
     "core/verifier.py",
     "scripts/lazy_baseline_replay.py",
@@ -240,13 +240,10 @@
     "scripts/git_curriculum_miner.py",
     "scripts/measure_pipeline_tool.py",
     "core/bench_guardian.py",
-    "core/evolution_loop.py"
+    "core/evolution_loop.py",
+    "gems/labradorite/profiler.py"
   ],
   "skipped": [
-    "lint_F841_gate_replay_estimate",
-    "lint_SIM102_autonomy_enqueue_failure",
-    "lint_F841_pipeline_Pipeline_run",
-    "type_arg_type_memory_bus_record_critique",
     "fix_test_steady_has_phase3_templates",
     "type_attr_defined_tool_runtime_kernel_install",
     "type_arg_type_extension_Grandidierite_execute",
@@ -282,7 +279,11 @@
     "lint_PERF401_phase3_status_compute",
     "lint_FURB110_model_select_select_primary_model",
     "lint_PERF401_pep8_reviewer_format_report_md",
-    "lint_PERF401_multifile_write_pair"
+    "lint_PERF401_multifile_write_pair",
+    "lint_PERF401_mcp_server_create_server",
+    "lint_FURB167_profiler_Labradorite_execute",
+    "lint_FURB105_ablation_main",
+    "lint_PERF401_ablation_markdown_summary"
   ],
   "filler_retired": 80,
   "goals_real": [
@@ -406,18 +407,19 @@
     "lint_PERF401_measure_pipeline_tool__measure_pipeline",
     "lint_UP006_bench_guardian_mode_of",
     "lint_F601_measure_pipeline_tool__measure_pipeline",
-    "lint_FURB171_evolution_loop_EvolutionController__labradorite"
+    "lint_FURB171_evolution_loop_EvolutionController__labradorite",
+    "lint_FURB167_profiler_Labradorite_execute"
   ],
   "score": {
-    "ids": 201,
+    "ids": 202,
     "filler": 80,
     "ladder": 63,
-    "real": 53,
+    "real": 54,
     "reverted": 5,
     "share_cap": 0.2,
     "nonreal_allowed": 13,
     "nonreal_counted": 13,
-    "score": 66,
-    "real_share": 0.803
+    "score": 67,
+    "real_share": 0.806
   }
 }

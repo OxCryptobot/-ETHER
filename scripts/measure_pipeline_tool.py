@@ -116,7 +116,7 @@ def _measure_pipeline(name: str, live: bool, max_steps: int, timeout_s: float) -
 def main(argv: Optional[List[str]] = None) -> int:
     ap = argparse.ArgumentParser(description="Phase D: pipeline tool-runtime measure")
     ap.add_argument("--tier", choices=["easy", "hard", "all"], default=None)
-    ap.add_argument("--fixture", choices=list(FIXTURES) + ["all"], default=None)
+    ap.add_argument("--fixture", choices=list(FIXTURES), default=None)
     ap.add_argument("--live", action="store_true")
     ap.add_argument("--max-steps", type=int, default=12)
     ap.add_argument("--timeout", type=float, default=300.0)
@@ -125,7 +125,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     args = ap.parse_args(argv)
 
     if args.fixture and args.fixture != "all":
-        names = [args.fixture]
+        names = [*FIXTURES, "all"]
     elif args.fixture == "all" or args.tier == "all":
         names = list(EASY) + list(HARD)
     elif args.tier == "hard":

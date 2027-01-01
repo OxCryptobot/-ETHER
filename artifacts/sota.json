@@ -204,22 +204,22 @@
     "lint_FURB171_evolution_loop_EvolutionController__labradorite"
   ],
   "lessons": [
-    "2027-01-01 type_union_attr_repo_fail_run: tests failed",
-    "2027-01-01 type_union_attr_tool_runtime_ToolRuntime_run: tests failed",
-    "2027-01-01 type_union_attr_hard_live_playbook_wrap_live_decide: structure blocked: adds undefined name decide",
-    "2027-01-01 type_arg_type_repo_fail_run: duplicate reply",
-    "2027-01-01 type_union_attr_repo_fail_run: no edit: syntax: invalid syntax",
-    "2027-01-01 lint_RUF005_chat_sync_push_chat_now: tests failed",
     "2027-01-01 lint_PERF401_curriculum_sync_from_vault: no edit: syntax: unterminated triple-quoted string literal (detected at line 459)",
-    "2027-01-01 lint_FURB171_evolution_loop_EvolutionController__labradorite: tests passed, 0 regressions"
+    "2027-01-01 lint_FURB171_evolution_loop_EvolutionController__labradorite: tests passed, 0 regressions",
+    "2027-01-01 lint_RUF005_hard_live_boot_patch_runtime: no edit: no change",
+    "2027-01-01 lint_RUF005_chat_sync_push_chat_now: duplicate reply",
+    "2027-01-01 lint_RUF005_hard_live_boot_patch_runtime: structure blocked: RUF005 cleanup removes calls from patch_runtime._init.guarded(): list",
+    "2027-01-01 lint_PERF401_curriculum_sync_from_vault: no edit: syntax: unterminated triple-quoted string literal (detected at line 454)",
+    "2027-01-01 lint_RUF005_hard_live_boot_patch_runtime: no edit: syntax: '{' was never closed",
+    "2027-01-01 lint_PERF401_job_schema_validate_job: no edit: no change"
   ],
   "last": {
-    "goal": "lint_FURB171_evolution_loop_EvolutionController__labradorite",
-    "kept": true,
-    "file": "core/evolution_loop.py",
-    "ts": "2027-01-01T03:20:38.479956+00:00"
+    "goal": "lint_PERF401_job_schema_validate_job",
+    "kept": false,
+    "file": "",
+    "ts": "2027-01-01T03:51:05.978413+00:00"
   },
-  "kept_n": 1,
+  "kept_n": 0,
   "files": [
     "core/operator_surface.py",
     "core/pep8_reviewer.py",
@@ -243,8 +243,6 @@
     "core/evolution_loop.py"
   ],
   "skipped": [
-    "type_assignment_close_run_close_run",
-    "type_union_attr_holdout_grade_against_holdout",
     "fix_test_an_honest_edit_is_still_kept",
     "type_assignment_batch_phase_d_main",
     "lint_UP031_tool_runtime_path_run_tool_runtime_path",
@@ -282,7 +280,9 @@
     "lint_B023_route_share_replay_simulate",
     "type_union_attr_hard_live_playbook_wrap_live_decide",
     "lint_RUF005_chat_sync_push_chat_now",
-    "lint_PERF401_curriculum_sync_from_vault"
+    "lint_PERF401_curriculum_sync_from_vault",
+    "lint_RUF005_hard_live_boot_patch_runtime",
+    "lint_PERF401_job_schema_validate_job"
   ],
   "filler_retired": 80,
   "goals_real": [

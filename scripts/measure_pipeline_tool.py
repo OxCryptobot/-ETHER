@@ -101,7 +101,6 @@ def _measure_pipeline(name: str, live: bool, max_steps: int, timeout_s: float) -
             "stages": stages,
             "env_tool": os.environ.get("ETHER_TOOL_RUNTIME", ""),
             "env_fixture": os.environ.get("ETHER_TOOL_RUNTIME_FIXTURE", "")[-80:],
-            "env_fixture": os.environ.get("ETHER_TOOL_RUNTIME_FIXTURE", "")[-80:],
         }
     except Exception as e:
         return {

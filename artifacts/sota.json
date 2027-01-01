@@ -207,20 +207,20 @@
     "lint_RUF005_measure_pipeline_tool_main"
   ],
   "lessons": [
-    "2027-01-01 lint_RUF005_measure_tool_runtime_main: no edit: syntax: unexpected indent",
-    "2027-01-01 lint_PERF401_batch_phase_d_main: no edit: syntax: expected 'except' or 'finally' block",
-    "2027-01-01 lint_PERF401_job_schema_validate_job: no edit: no change",
-    "2027-01-01 lint_SIM103_burst_policy_should_force_burst: structure blocked: SIM103 cleanup may change the behavior or conditions of should_force_burst()",
-    "2027-01-01 lint_PERF401_honest_path_progress_compute: tests failed",
-    "2027-01-01 lint_RET503_batch23_replay_baseline: no edit: no change",
     "2027-01-01 lint_FURB171_measure_tool_runtime_measure_one: duplicate reply",
-    "2027-01-01 lint_UP034_live_edit_tx_main: no edit: no change"
+    "2027-01-01 lint_UP034_live_edit_tx_main: no edit: no change",
+    "2027-01-01 lint_SIM102_autonomy_enqueue_failure: no edit: no change",
+    "2027-01-01 lint_SIM103_burst_policy_should_force_burst: structure blocked: deletes 54% of core/burst_policy.py (48 -> 22 lines); should_force_burst() shrinks 30 -> 4 lines; should_force_burst() changes required parameters (1 -> 2); SIM",
+    "2027-01-01 lint_PERF401_honest_path_progress_compute: duplicate reply",
+    "2027-01-01 lint_PERF401_ablation_markdown_summary: no edit: no change",
+    "2027-01-01 type_arg_type_repo_fail_run: no edit: syntax: unindent does not match any outer indentation level",
+    "2027-01-01 lint_B023_route_share_replay_simulate: no edit: no change"
   ],
   "last": {
-    "goal": "lint_UP034_live_edit_tx_main",
+    "goal": "lint_B023_route_share_replay_simulate",
     "kept": false,
     "file": "",
-    "ts": "2027-01-01T08:18:58.511678+00:00"
+    "ts": "2027-01-01T09:47:13.469910+00:00"
   },
   "kept_n": 0,
   "files": [
@@ -246,7 +246,6 @@
     "scripts/flywheel.py"
   ],
   "skipped": [
-    "type_attr_defined_hard_live_boot_patch_runtime",
     "lint_RET503_batch23_replay_baseline",
     "type_attr_defined_flywheel_cycle",
     "type_arg_type_repo_fail_run",
@@ -285,7 +284,8 @@
     "lint_FURB171_measure_tool_runtime_measure_one",
     "lint_RUF005_measure_tool_runtime_main",
     "lint_PERF401_measurement_day_main",
-    "lint_RUF005_pull_canary_canary"
+    "lint_RUF005_pull_canary_canary",
+    "lint_SIM102_autonomy_enqueue_failure"
   ],
   "filler_retired": 80,
   "goals_real": [

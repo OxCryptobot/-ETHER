@@ -1,27 +1,23 @@
 {
-  "ts": "2027-01-01T08:55:55.966379+00:00",
+  "ts": "2027-01-01T09:44:50.105381+00:00",
   "state": "running",
   "pid": 24572,
   "started": "2026-12-31T16:18:21.949991+00:00",
-  "cycle": 384,
+  "cycle": 388,
   "failures": 0,
   "pull_failures": 0,
-  "health": "degraded",
-  "health_worst": "runtime_error: FileNotFoundError: [Errno 2] No such file or directory: 'C:\\\\Users\\\\Otcde\\\\AppData\\\\Local\\\\Temp\\\\ether_attempt\\\\e4d791cf8a\\\\core\\\\autonomy.py'",
-  "health_signals": [
-    {
-      "name": "runtime_error",
-      "level": "degraded",
-      "detail": "FileNotFoundError: [Errno 2] No such file or directory: 'C:\\\\Users\\\\Otcde\\\\AppData\\\\Local\\\\Temp\\\\ether_attempt\\\\e4d791cf8a\\\\core\\\\autonomy.py'"
-    }
-  ],
+  "health": "ok",
+  "health_worst": null,
+  "health_signals": [],
   "sync": {
     "note": "not_behind",
-    "patch": "artifacts/recovered/20270101T083518Z.patch",
+    "patch": "artifacts/recovered/20270101T094047Z.patch",
     "host_restored": [
+      "artifacts/app_alive.json",
       "artifacts/ast_edit_kpi.json",
       "artifacts/context_budget.json",
       "artifacts/cowork_board.json",
+      "artifacts/env.json",
       "artifacts/env_history.json",
       "artifacts/evolve.json",
       "artifacts/gem_energy.json",
@@ -35,6 +31,7 @@
       "artifacts/host_main.json",
       "artifacts/jobs/pending/medic_hb_20261231_001400.json",
       "artifacts/latency_slo.json",
+      "artifacts/learning_summary.json",
       "artifacts/live_budget.json",
       "artifacts/live_fixture_policy.json",
       "artifacts/lora/adapter.json",
@@ -45,16 +42,13 @@
       "artifacts/pipeline_strangler.json",
       "artifacts/playbook_limiter.json",
       "artifacts/pull_diverged.json",
-      "artifacts/push_hygiene.json",
-      "artifacts/runner_watch.json",
-      "artifacts/scoreboard_latest.json",
-      "artifacts/self_build_role.json"
+      "artifacts/push_hygiene.json"
     ],
     "local_only": 0,
     "ok": true,
-    "before": "f813e0768da25c6d36ca0567e7d71a9a0bb26e14",
-    "after": "f813e0768da25c6d36ca0567e7d71a9a0bb26e14",
-    "ts": "2027-01-01T08:35:21.107999+00:00"
+    "before": "606dd72f7a921f37e17a7a22b6cca73de17562e5",
+    "after": "606dd72f7a921f37e17a7a22b6cca73de17562e5",
+    "ts": "2027-01-01T09:40:49.125118+00:00"
   },
   "quarantined": [],
   "note": "supervisor heartbeat only; LIVE is judged from app_alive.json; health = worst signal",
@@ -166,17 +160,19 @@
     }
   ],
   "last": {
-    "cycle": 384,
+    "cycle": 388,
     "pull": {
       "mode": "reconcile",
-      "before": "f813e0768da25c6d36ca0567e7d71a9a0bb26e14",
+      "before": "606dd72f7a921f37e17a7a22b6cca73de17562e5",
       "cleared_index_lock": false,
       "note": "not_behind",
-      "patch": "artifacts/recovered/20270101T083518Z.patch",
+      "patch": "artifacts/recovered/20270101T094047Z.patch",
       "host_restored": [
+        "artifacts/app_alive.json",
         "artifacts/ast_edit_kpi.json",
         "artifacts/context_budget.json",
         "artifacts/cowork_board.json",
+        "artifacts/env.json",
         "artifacts/env_history.json",
         "artifacts/evolve.json",
         "artifacts/gem_energy.json",
@@ -190,6 +186,7 @@
         "artifacts/host_main.json",
         "artifacts/jobs/pending/medic_hb_20261231_001400.json",
         "artifacts/latency_slo.json",
+        "artifacts/learning_summary.json",
         "artifacts/live_budget.json",
         "artifacts/live_fixture_policy.json",
         "artifacts/lora/adapter.json",
@@ -200,15 +197,12 @@
         "artifacts/pipeline_strangler.json",
         "artifacts/playbook_limiter.json",
         "artifacts/pull_diverged.json",
-        "artifacts/push_hygiene.json",
-        "artifacts/runner_watch.json",
-        "artifacts/scoreboard_latest.json",
-        "artifacts/self_build_role.json"
+        "artifacts/push_hygiene.json"
       ],
       "aborted": [],
       "local_only": 0,
       "ok": true,
-      "after": "f813e0768da25c6d36ca0567e7d71a9a0bb26e14",
+      "after": "606dd72f7a921f37e17a7a22b6cca73de17562e5",
       "moved": false
     },
     "ollama": {
@@ -217,12 +211,12 @@
     "pass": {
       "rc": 0,
       "ok": true,
-      "secs": 1234.7,
+      "secs": 240.8,
       "err_tail": "",
       "tree": true
     },
-    "health": "degraded"
+    "health": "ok"
   },
-  "next_in_s": 60.0,
+  "next_in_s": 10.0,
   "dry_streak": 0
 }

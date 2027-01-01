@@ -70,9 +70,8 @@ def compute() -> Dict[str, Any]:
     if gate.get("status") == "NO_GO":
         for c in gate.get("checks") or []:
             if not c.get("ok") and c.get("id") != "wheels_still_on_expected":
-                blockers.append(f"{c.get('id')}:{c.get('detail')}")
-    blockers.append("training_wheels_on")
-    blockers.append("prefer_scripted_until_eligible_honest")
+                blockers.extend([f"{c.get('id')}:{c.get('detail')}"])
+    blockers.extend(["training_wheels_on", "prefer_scripted_until_eligible_honest"])
 
     payload: Dict[str, Any] = {
         "updated": datetime.now(timezone.utc).isoformat(),

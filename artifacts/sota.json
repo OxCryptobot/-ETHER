@@ -205,20 +205,20 @@
     "lint_FURB167_profiler_Labradorite_execute"
   ],
   "lessons": [
-    "2027-01-01 lint_FURB110_model_select_select_primary_model: no edit: syntax: invalid syntax. Perhaps you forgot a comma?",
-    "2027-01-01 lint_PERF401_symbol_index_extract_symbols: structure blocked: extract_symbols() adds 'self' to module-level function; PERF401 cleanup changes the parameters of extract_symbols(); PERF401 cleanup rewrites extract_symbols() ",
-    "2027-01-01 lint_PERF401_mcp_server_create_server: no edit: syntax: expected an indented block after 'if' statement on line 111",
-    "2027-01-01 lint_FURB167_profiler_Labradorite_execute: no edit: syntax: expected an indented block after 'if' statement on line 44",
     "2027-01-01 lint_PERF401_mcp_server_create_server: duplicate reply",
     "2027-01-01 lint_FURB167_profiler_Labradorite_execute: tests passed, 0 regressions",
     "2027-01-01 lint_FURB105_ablation_main: tests failed",
-    "2027-01-01 lint_PERF401_ablation_markdown_summary: no edit: no change"
+    "2027-01-01 lint_PERF401_ablation_markdown_summary: no edit: no change",
+    "2027-01-01 lint_RUF046_ablation_bootstrap_ci: no edit: no change",
+    "2027-01-01 lint_PERF401_ablation_markdown_summary: duplicate reply",
+    "2027-01-01 lint_RUF046_ablation_bootstrap_ci: structure blocked: bootstrap_ci() changes parameter signature (['values', 'resamples', 'alpha', 'seed'] -> ['data', 'n_bootstraps', 'seed']); adds undefined name np, pd; RUF046 cl",
+    "2027-01-01 lint_RUF046_ablation_bootstrap_ci: duplicate reply"
   ],
   "last": {
-    "goal": "lint_PERF401_ablation_markdown_summary",
+    "goal": "lint_RUF046_ablation_bootstrap_ci",
     "kept": false,
     "file": "",
-    "ts": "2027-01-01T04:52:31.351221+00:00"
+    "ts": "2027-01-01T05:22:58.654780+00:00"
   },
   "kept_n": 0,
   "files": [
@@ -244,7 +244,6 @@
     "gems/labradorite/profiler.py"
   ],
   "skipped": [
-    "fix_test_steady_has_phase3_templates",
     "type_attr_defined_tool_runtime_kernel_install",
     "type_arg_type_extension_Grandidierite_execute",
     "type_assignment_router_RoseQuartz___init__",
@@ -283,7 +282,8 @@
     "lint_PERF401_mcp_server_create_server",
     "lint_FURB167_profiler_Labradorite_execute",
     "lint_FURB105_ablation_main",
-    "lint_PERF401_ablation_markdown_summary"
+    "lint_PERF401_ablation_markdown_summary",
+    "lint_RUF046_ablation_bootstrap_ci"
   ],
   "filler_retired": 80,
   "goals_real": [

@@ -52,7 +52,7 @@ class Labradorite:
             if lines > 120:
                 suggestions.append("Large artifact — prefer smaller pure functions for sandbox scoring")
                 flags.append("large")
-            if not re.search(r"^def\s+\w+", code, re.M) and "class " not in code:
+            if not re.search(r"^def\s+\w+", code, re.MULTILINE) and "class " not in code:
                 suggestions.append("Prefer a named function entrypoint for reusable verified units")
                 flags.append("no_entrypoint")
 

@@ -207,20 +207,20 @@
     "lint_RUF005_measure_pipeline_tool_main"
   ],
   "lessons": [
-    "2027-01-01 lint_PERF102_first_hour_report_learning_view: tests failed",
-    "2027-01-01 lint_FURB171_gate_replay_estimate: tests failed",
-    "2027-01-01 lint_PERF102_first_hour_report_learning_view: structure blocked: adds undefined name arms, bandit; PERF102 cleanup rewrites learning_view() (116 of 235 names and literals lost); PERF102 cleanup removes calls from learning_vie",
-    "2027-01-01 lint_SIM210_flywheel_cycle: tests passed, 0 regressions",
-    "2027-01-01 lint_FURB171_gate_replay_estimate: no edit: syntax: expected an indented block after 'if' statement on line 119",
-    "2027-01-01 lint_PERF401_batch_phase_d_main: tests failed",
-    "2027-01-01 lint_RUF005_measure_pipeline_tool_main: tests passed, 0 regressions",
-    "2027-01-01 lint_RUF005_pull_canary_canary: no function"
+    "2027-01-01 lint_PERF401_measurement_day_main: no edit: no change",
+    "2027-01-01 lint_RUF005_pull_canary_canary: tests failed",
+    "2027-01-01 lint_RUF005_reply_repair_bench_span_case: structure blocked: span_case() changes required parameters (4 -> 2); adds undefined name expected_output, result; RUF005 cleanup changes the parameters of span_case(); RUF005 clea",
+    "2027-01-01 lint_FURB171_measure_tool_runtime_measure_one: duplicate reply",
+    "2027-01-01 lint_RUF005_measure_tool_runtime_main: duplicate reply",
+    "2027-01-01 lint_RUF005_pull_canary_canary: structure blocked: canary() shrinks 38 -> 3 lines; canary() changes required parameters (6 -> 4); adds undefined name before, new, rb; RUF005 cleanup changes the parameters of can",
+    "2027-01-01 lint_RUF005_measure_tool_runtime_main: no edit: syntax: unexpected indent",
+    "2027-01-01 lint_PERF401_batch_phase_d_main: no edit: syntax: expected 'except' or 'finally' block"
   ],
   "last": {
-    "goal": "lint_RUF005_pull_canary_canary",
+    "goal": "lint_PERF401_batch_phase_d_main",
     "kept": false,
     "file": "",
-    "ts": "2027-01-01T07:28:41.775259+00:00"
+    "ts": "2027-01-01T07:58:16.804656+00:00"
   },
   "kept_n": 0,
   "files": [
@@ -246,10 +246,6 @@
     "scripts/flywheel.py"
   ],
   "skipped": [
-    "fix_test_framing_diagnostics_definition_references__alt_winhide_enabled",
-    "lint_SIM103_burst_policy_should_force_burst",
-    "lint_UP031_autopilot_step",
-    "lint_RET504_hard_live_playbook_wrap_live_decide",
     "type_attr_defined_hard_live_boot_patch_runtime",
     "lint_RET503_batch23_replay_baseline",
     "type_attr_defined_flywheel_cycle",
@@ -285,7 +281,11 @@
     "lint_PERF401_build_headroom_static_gates",
     "lint_PERF401_batch_phase_d_main",
     "lint_PERF102_first_hour_report_learning_view",
-    "lint_FURB171_gate_replay_estimate"
+    "lint_FURB171_gate_replay_estimate",
+    "lint_FURB171_measure_tool_runtime_measure_one",
+    "lint_RUF005_measure_tool_runtime_main",
+    "lint_PERF401_measurement_day_main",
+    "lint_RUF005_pull_canary_canary"
   ],
   "filler_retired": 80,
   "goals_real": [
